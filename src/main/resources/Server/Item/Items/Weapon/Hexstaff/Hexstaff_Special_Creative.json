@@ -129,6 +129,7 @@
         {
           "Type": "HexDrawMode",
           "Parent": "Drawmode_Default",
+          "HexLayoutId": "authored",
           "GlyphEffects": {
             "Sustain": {
               "Particles": [

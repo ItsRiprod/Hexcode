@@ -52,6 +52,11 @@ public class IdentifyGlyph extends GlyphAsset {
             return -1;
         CommandBuffer<EntityStore> accessor = ctx.getAccessor();
 
+        if (a instanceof EntityVar entityA && b instanceof EntityVar entityB)
+            return compareEntities(entityA, entityB, accessor);
+        if (a instanceof EntityVar || b instanceof EntityVar)
+            return -1;
+
         var baseType = a.type();
 
         return switch (baseType) {
@@ -93,7 +98,9 @@ public class IdentifyGlyph extends GlyphAsset {
         Ref<EntityStore> refB = b.getRef(accessor);
         if (refA == null || !refA.isValid() || refB == null || !refB.isValid())
             return -1;
-        return entityKind(refA, accessor) == entityKind(refB, accessor) ? 0 : 1;
+        if (refA.equals(refB))
+            return 0;
+        return entityKind(refA, accessor) == entityKind(refB, accessor) ? 1 : -1;
     }
 
     private int entityKind(Ref<EntityStore> ref, CommandBuffer<EntityStore> accessor) {

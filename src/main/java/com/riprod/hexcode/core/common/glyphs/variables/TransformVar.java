@@ -25,7 +25,11 @@ public final class TransformVar extends HexVar {
     }
 
     public Transform getValue() {
-        return transform;
+        return copyOf(transform);
+    }
+
+    private static Transform copyOf(Transform t) {
+        return t == null ? null : new Transform(new Vector3d(t.getPosition()), new Rotation3f(t.getRotation()));
     }
     
     @Override
@@ -35,7 +39,7 @@ public final class TransformVar extends HexVar {
 
     @Override
     public HexVar copy() {
-        return new TransformVar(transform);
+        return new TransformVar(copyOf(transform));
     }
 
     @Override
@@ -62,7 +66,7 @@ public final class TransformVar extends HexVar {
 
     @Override 
     public Transform transform(ComponentAccessor<EntityStore> accessor) {
-        return transform;
+        return copyOf(transform);
     }
 
     @Override

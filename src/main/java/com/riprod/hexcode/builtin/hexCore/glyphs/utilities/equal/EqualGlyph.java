@@ -1,12 +1,10 @@
 package com.riprod.hexcode.builtin.hexCore.glyphs.utilities.equal;
 
-import java.util.Arrays;
 import java.util.List;
 
 import com.riprod.hexcode.api.execution.HexExecuter;
 import com.riprod.hexcode.core.common.execution.context.HexContext;
 import com.riprod.hexcode.core.common.glyphs.component.Glyph;
-import com.riprod.hexcode.core.common.glyphs.component.Slot;
 import com.riprod.hexcode.core.common.glyphs.registry.GlyphAsset;
 import com.riprod.hexcode.core.common.glyphs.variables.HexVar;
 import com.riprod.hexcode.utils.HexCompareUtil;
@@ -38,10 +36,9 @@ public class EqualGlyph extends GlyphAsset {
         boolean result = HexCompareUtil.isEqual(a, b);
 
         List<String> next = glyph.getNextLinks();
-        Slot greaterSlot = glyph.getSlot(EqualGlyphSlots.GREATER);
-        List<String> greaterLinks = Arrays.asList(greaterSlot.getLinks());
-        Slot lessSlot = glyph.getSlot(EqualGlyphSlots.LESS);
-        List<String> lessLinks = Arrays.asList(lessSlot.getLinks());
+
+        List<String> greaterLinks = glyph.getLinks(EqualGlyphSlots.GREATER);
+        List<String> lessLinks = glyph.getLinks(EqualGlyphSlots.LESS);
 
         List<String> selected;
         if (result) {
