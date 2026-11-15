@@ -117,11 +117,6 @@ public abstract class GlyphAsset implements JsonAssetWithMap<String, DefaultAsse
         return glyph == null ? null : get(glyph.getGlyphId(), glyphClass);
     }
 
-    @Override
-    public final String getId() {
-        return this.id;
-    }
-
     public boolean isEnabled() {
         return this.isEnabled;
     }
