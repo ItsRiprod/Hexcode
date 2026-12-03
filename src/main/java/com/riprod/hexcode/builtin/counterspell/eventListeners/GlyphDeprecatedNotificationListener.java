@@ -14,7 +14,6 @@ import com.riprod.hexcode.core.common.glyphs.registry.GlyphAsset;
 
 public class GlyphDeprecatedNotificationListener implements Consumer<GlyphDrawnEvent> {
 
-
     @Override
     public void accept(GlyphDrawnEvent event) {
         Ref<EntityStore> playerRef = event.getPlayerRef();

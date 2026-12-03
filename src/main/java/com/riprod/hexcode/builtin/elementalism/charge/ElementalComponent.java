@@ -27,7 +27,6 @@ import com.riprod.hexcode.core.common.execution.cast.ecs.LifecycleCastComponent;
 import com.riprod.hexcode.core.common.execution.cast.ecs.TickingCastComponent;
 import com.riprod.hexcode.core.common.execution.context.HexContext;
 import com.riprod.hexcode.core.common.glyphs.component.Glyph;
-import com.riprod.hexcode.core.common.glyphs.registry.GlyphAsset;
 
 import it.unimi.dsi.fastutil.objects.Object2FloatLinkedOpenHashMap;
 import it.unimi.dsi.fastutil.objects.Object2FloatMap;
@@ -113,6 +112,7 @@ public final class ElementalComponent
     public Object2FloatMap<String> charges() {
         return Object2FloatMaps.unmodifiable(charges);
     }
+    
 
     public void clear() {
         charges.clear();
@@ -139,6 +139,8 @@ public final class ElementalComponent
         if (element == null) {
             return;
         }
+
+        
         var t = elapsed.getFloat(active);
         var branches = ctx.get(ElementThreads.TYPE).count(active);
         var gain = element.rate(t, branches, velocity, host, buffer)

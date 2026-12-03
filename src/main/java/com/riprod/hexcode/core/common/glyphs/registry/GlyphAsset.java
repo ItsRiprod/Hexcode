@@ -54,6 +54,7 @@ public abstract class GlyphAsset implements JsonAssetWithMap<String, DefaultAsse
     protected static final float PASSIVE_FLOOR = 0.1f;
 
     protected AssetExtraInfo.Data data;
+    @Getter 
     protected String id;
     protected String modelPath = "Glyph_Template";
     protected String icon;
