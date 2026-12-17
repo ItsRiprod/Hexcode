@@ -71,14 +71,14 @@ public final class HexProtection {
         }
 
         if (action == BlockAction.BREAK) {
-            BreakBlockEvent event = new BreakBlockEvent(null, pos, blockType != null ? blockType : BlockType.EMPTY);
+            BreakBlockEvent event = new BreakBlockEvent(world.getChunkStore(), null, pos, blockType != null ? blockType : BlockType.EMPTY);
             accessor.invoke(casterRef, event);
             if (event.isCancelled()) {
                 return false;
             }
             pos.set(event.getTargetBlock());
         } else {
-            PlaceBlockEvent event = new PlaceBlockEvent(null, pos, RotationTuple.NONE);
+            PlaceBlockEvent event = new PlaceBlockEvent(world.getChunkStore(), null, pos, RotationTuple.NONE);
             accessor.invoke(casterRef, event);
             if (event.isCancelled()) {
                 return false;

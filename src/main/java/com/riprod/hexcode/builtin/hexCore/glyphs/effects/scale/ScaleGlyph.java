@@ -16,7 +16,6 @@ import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.RemoveReason;
 import com.hypixel.hytale.logger.HytaleLogger;
 import com.hypixel.hytale.math.vector.Rotation3f;
-import com.hypixel.hytale.protocol.MountController;
 import com.hypixel.hytale.server.core.asset.type.entityeffect.config.EntityEffect;
 import com.hypixel.hytale.server.core.asset.type.entityeffect.config.OverlapBehavior;
 import com.hypixel.hytale.server.core.entity.UUIDComponent;
@@ -44,6 +43,7 @@ import com.riprod.hexcode.core.common.glyphs.variables.NumberVar;
 import com.riprod.hexcode.core.common.protection.HexProtection;
 import com.riprod.hexcode.core.common.protection.HexcodeComponent;
 import com.riprod.hexcode.utils.HexVarUtil;
+import com.riprod.hexcode.utils.MountUtils;
 import com.riprod.hexcode.utils.VfxUtil;
 
 public class ScaleGlyph extends GlyphAsset {
@@ -263,9 +263,8 @@ public class ScaleGlyph extends GlyphAsset {
                 new NetworkId(accessor.getExternalData().takeNextNetworkId()));
         holder.ensureComponent(EntityStore.REGISTRY.getNonSerializedComponentType());
         holder.addComponent(MountedComponent.getComponentType(),
-                new MountedComponent(targetRef,
-                        new Vector3f(0f, mountOffsetY, 0f),
-                        MountController.Minecart));
+                MountUtils.attach(targetRef,
+                        new Vector3f(0f, mountOffsetY, 0f)));
 
         HexConstructSpawner.attachModel(holder, hexContext, this);
 

@@ -31,7 +31,7 @@ public final class DebugEmitter {
     public static DisplayDebug packet(DebugShape shape, Matrix4d matrix, Vector3fc color,
             float opacity, float time, int flags) {
         return new DisplayDebug(shape, Matrix4dUtil.asFloatData(matrix), color, time,
-                (byte) flags, null, opacity);
+                (byte) flags, null, opacity, null);
     }
 
     public static void add(ComponentAccessor<EntityStore> accessor, DebugShape shape, Matrix4d matrix,

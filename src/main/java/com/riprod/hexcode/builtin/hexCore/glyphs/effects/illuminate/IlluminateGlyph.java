@@ -16,7 +16,6 @@ import com.hypixel.hytale.component.Holder;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.math.util.MathUtil;
 import com.hypixel.hytale.protocol.ColorLight;
-import com.hypixel.hytale.protocol.MountController;
 import com.hypixel.hytale.server.core.modules.entity.component.DynamicLight;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
@@ -32,6 +31,7 @@ import com.riprod.hexcode.core.common.glyphs.registry.GlyphAsset;
 import com.riprod.hexcode.core.common.glyphs.variables.EntityVar;
 import com.riprod.hexcode.core.common.glyphs.variables.HexVar;
 import com.riprod.hexcode.utils.HexVarUtil;
+import com.riprod.hexcode.utils.MountUtils;
 import com.riprod.hexcode.utils.VfxUtil;
 
 public class IlluminateGlyph extends GlyphAsset {
@@ -126,7 +126,7 @@ public class IlluminateGlyph extends GlyphAsset {
             holder.addComponent(DynamicLight.getComponentType(), new DynamicLight(light));
             if (mountTo != null) {
                 holder.addComponent(MountedComponent.getComponentType(),
-                        new MountedComponent(mountTo, new Vector3f(), MountController.Minecart));
+                        MountUtils.attach(mountTo, new Vector3f()));
             }
             accessor.addEntity(holder, AddReason.SPAWN);
         }

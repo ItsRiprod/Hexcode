@@ -11,7 +11,6 @@ import com.hypixel.hytale.codec.builder.BuilderCodec;
 import com.hypixel.hytale.component.CommandBuffer;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.logger.HytaleLogger;
-import com.hypixel.hytale.math.util.ChunkUtil;
 import com.hypixel.hytale.math.vector.Vector3dUtil;
 import com.hypixel.hytale.server.core.asset.type.entityeffect.config.EntityEffect;
 import com.hypixel.hytale.server.core.asset.type.entityeffect.config.OverlapBehavior;
@@ -171,8 +170,6 @@ public class ErodeGlyph extends GlyphAsset {
             return;
         }
 
-        if (pos.y < ChunkUtil.MIN_Y)
-            return;
 
         ChunkStore chunkStore = world.getChunkStore();
         var chunkSection = chunkStore.getChunkSectionReferenceAtBlock(pos.x, pos.y, pos.z);

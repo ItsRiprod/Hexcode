@@ -10,7 +10,7 @@ import com.hypixel.hytale.logger.HytaleLogger;
 import com.hypixel.hytale.server.core.entity.ExplosionConfig;
 import com.hypixel.hytale.server.core.entity.ExplosionUtils;
 import com.hypixel.hytale.server.core.modules.entity.damage.Damage;
-import com.hypixel.hytale.server.core.modules.interaction.interaction.config.server.combat.PointKnockback;
+import com.hypixel.hytale.server.core.modules.interaction.interaction.config.server.combat.RadialKnockback;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.riprod.hexcode.api.event.GlyphFizzleEvent;
 import com.riprod.hexcode.api.execution.HexExecuter;
@@ -102,7 +102,7 @@ public class GustGlyph extends GlyphAsset {
                 entityDamageRadius = (float) radius;
                 entityDamage = GustGlyph.this.entityDamage;
                 entityDamageFalloff = GustGlyph.this.entityDamageFalloff;
-                knockback = new PointKnockback() {
+                knockback = new RadialKnockback() {
                     {
                         force = (float) mag;
                         velocityY = (float) (mag * verticalKnockbackScale);

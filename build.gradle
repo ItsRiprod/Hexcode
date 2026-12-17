@@ -30,7 +30,7 @@ configurations {
     testRuntimeOnly.extendsFrom(compileOnly)
 }
 
-def lombokVersion = "1.18.40"
+def lombokVersion = "1.18.48"
 dependencies {
     compileOnly libs.jetbrains.annotations
     compileOnly libs.jspecify

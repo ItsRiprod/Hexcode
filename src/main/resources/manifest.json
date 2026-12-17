@@ -1,7 +1,7 @@
 {
     "Group": "Riprod",
     "Name": "Hexcode",
-    "Version": "0.12.0",
+    "Version": "0.12.1",
     "Description": "Magic By Design.",
     "Authors": [
         {
@@ -9,7 +9,7 @@
         }
     ],
     "Website": "https://modtale.net/mod/hexcode",
-    "ServerVersion": "^0.7.0",
+    "ServerVersion": "^0.8.0",
     "Dependencies": {
         
     },

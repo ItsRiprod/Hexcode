@@ -4,7 +4,6 @@ import com.hypixel.hytale.builtin.mounts.MountedComponent;
 import com.hypixel.hytale.component.CommandBuffer;
 import com.hypixel.hytale.component.Ref;
 import org.joml.Vector3f;
-import com.hypixel.hytale.protocol.MountController;
 import com.hypixel.hytale.server.core.modules.entity.component.HeadRotation;
 import com.hypixel.hytale.server.core.modules.entity.component.ModelComponent;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
@@ -12,6 +11,7 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.riprod.hexcode.core.common.positioning.utils.HexEntityFactory;
 import com.riprod.hexcode.core.common.pedestal.component.HexcasterCraftingComponent;
 import com.riprod.hexcode.utils.CleanupUtils;
+import com.riprod.hexcode.utils.MountUtils;
 
 public class CraftingDragHandler {
 
@@ -26,7 +26,7 @@ public class CraftingDragHandler {
         var headAnchorRef = HexEntityFactory.createHeadAnchor(accessor, playerRef, eyeHeight);
 
         accessor.putComponent(entityRef, MountedComponent.getComponentType(),
-                new MountedComponent(headAnchorRef, new Vector3f(0, 0, -2f), MountController.Minecart));
+                MountUtils.attach(headAnchorRef, new Vector3f(0, 0, -2f)));
 
         return headAnchorRef;
     }

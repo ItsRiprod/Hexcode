@@ -15,7 +15,6 @@ import org.joml.Vector3d;
 import org.joml.Vector3f;
 import org.joml.Vector3i;
 import com.hypixel.hytale.math.vector.Rotation3f;
-import com.hypixel.hytale.protocol.MountController;
 import com.hypixel.hytale.server.core.asset.type.blocktype.config.BlockType;
 import com.hypixel.hytale.server.core.asset.type.blocktype.config.CustomModelTexture;
 import com.hypixel.hytale.server.core.asset.type.item.config.Item;
@@ -33,6 +32,7 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.riprod.hexcode.core.common.imbuement.asset.ImbuementProfileAsset;
 import com.riprod.hexcode.core.common.pedestal.component.PedestalBlockComponent;
 import com.riprod.hexcode.core.common.pedestal.session.HexcodeSessionComponent;
+import com.riprod.hexcode.utils.MountUtils;
 import com.hypixel.hytale.logger.HytaleLogger;
 
 public class PedestalEntity {
@@ -123,8 +123,7 @@ public class PedestalEntity {
         Ref<EntityStore> anchorRef = session.getAnchorRef();
         if (anchorRef != null) {
             holder.addComponent(MountedComponent.getComponentType(),
-                    new MountedComponent(anchorRef, new Vector3f(posOff.x, posOff.y, posOff.z),
-                            MountController.Minecart));
+                    MountUtils.attach(anchorRef, new Vector3f(posOff.x, posOff.y, posOff.z)));
         } else {
             logger.atWarning().log("pedestal spawnBookDisplay: no anchor, display will not be mounted");
         }
@@ -185,13 +184,14 @@ public class PedestalEntity {
         }
 
         Model model = new Model(
-                modelAsset.getId(), scale, (Map<String, String>) null, modelAsset.getAttachments(null),
+                modelAsset.getId(), scale, (Map<String, String>) null, modelAsset.getAttachments(null, null, null),
                 modelAsset.getBoundingBox(), modelId, textureId,
                 modelAsset.getGradientSet(), modelAsset.getGradientId(), modelAsset.getEyeHeight(),
                 modelAsset.getCrouchOffset(), modelAsset.getSittingOffset(),
                 modelAsset.getSleepingOffset(),
                 pedestal.getAnimationSetMap(), modelAsset.getCamera(),
                 modelAsset.getLight(), modelAsset.getParticles(), modelAsset.getTrails(),
+                modelAsset.getBlockCollisionEffects(),
                 modelAsset.getPhysicsValues(),
                 modelAsset.getDetailBoxes(), modelAsset.getPhobia(),
                 modelAsset.getPhobiaModelAssetId());

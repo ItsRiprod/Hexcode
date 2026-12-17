@@ -29,6 +29,7 @@ import com.hypixel.hytale.server.core.modules.entity.tracker.NetworkId;
 import com.hypixel.hytale.server.core.modules.interaction.InteractionModule;
 import com.hypixel.hytale.server.core.modules.interaction.interaction.config.Interaction;
 import com.hypixel.hytale.server.core.modules.interaction.interaction.config.RootInteraction;
+import com.hypixel.hytale.server.core.universe.world.storage.ChunkGrid;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.core.util.UUIDUtil;
 import com.riprod.hexcode.api.event.GlyphFizzleEvent;
@@ -203,7 +204,7 @@ public class InteractionGlyph extends GlyphAsset {
         InteractionChain chain;
         if (awaitCompletion) {
             InteractionChainData data = new InteractionChainData(targetNetworkId,
-                    UUIDUtil.EMPTY_UUID, null, null, targetBlock, Integer.MIN_VALUE, null);
+                    UUIDUtil.EMPTY_UUID, null, null, ChunkGrid.MAIN_CHUNK_GRID_NETWORK_ID, targetBlock, Integer.MIN_VALUE, null);
             Runnable onCompletion = () -> {
                 CommandBuffer<EntityStore> buffer = interactionContext.getCommandBuffer();
                 if (buffer == null) {

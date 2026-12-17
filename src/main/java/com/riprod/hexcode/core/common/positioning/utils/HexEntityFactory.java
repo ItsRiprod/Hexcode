@@ -12,7 +12,6 @@ import org.joml.Vector3d;
 import org.joml.Vector3f;
 import com.hypixel.hytale.math.vector.Rotation3f;
 import com.hypixel.hytale.server.core.modules.entity.component.HeadRotation;
-import com.hypixel.hytale.protocol.MountController;
 import com.hypixel.hytale.server.core.asset.type.model.config.Model;
 import com.hypixel.hytale.server.core.asset.type.model.config.ModelAsset;
 import com.hypixel.hytale.server.core.asset.type.model.config.ModelAttachment;
@@ -30,6 +29,7 @@ import com.riprod.hexcode.core.common.glyphs.registry.GlyphAsset;
 import com.riprod.hexcode.core.common.hexes.component.Hex;
 import com.riprod.hexcode.core.common.hexes.component.HexComponent;
 import com.riprod.hexcode.core.common.glyphs.utils.GlyphModelUtil;
+import com.riprod.hexcode.utils.MountUtils;
 
 /** Builds the entities a displayed hex is made of: hex entity, glyph entities, the head anchor. */
 public final class HexEntityFactory {
@@ -63,8 +63,7 @@ public final class HexEntityFactory {
     holder.addComponent(NetworkId.getComponentType(), new NetworkId(networkId));
 
     holder.addComponent(MountedComponent.getComponentType(),
-        new MountedComponent(playerRef, new Vector3f(0, eyeHeight, 0),
-            MountController.Minecart));
+        MountUtils.attach(playerRef, new Vector3f(0, eyeHeight, 0)));
 
     return accessor.addEntity(holder, AddReason.SPAWN);
   }
@@ -112,8 +111,7 @@ public final class HexEntityFactory {
 
     if (hexRoot != null) {
       Vector3f goff = glyph.getOffset();
-      MountedComponent mountComponent = new MountedComponent(hexRoot, new Vector3f(goff.x, goff.y, goff.z),
-          MountController.Minecart);
+      var mountComponent = MountUtils.attach(hexRoot, new Vector3f(goff.x, goff.y, goff.z));
       holder.addComponent(MountedComponent.getComponentType(), mountComponent);
     }
 
@@ -155,7 +153,7 @@ public final class HexEntityFactory {
     if (hexParent != null) {
       Vector3f hoff = hex.getOffset();
       holder.addComponent(MountedComponent.getComponentType(),
-          new MountedComponent(hexParent, new Vector3f(hoff.x, hoff.y, hoff.z), MountController.Minecart));
+          MountUtils.attach(hexParent, new Vector3f(hoff.x, hoff.y, hoff.z)));
     }
     return holder;
   }

@@ -10,7 +10,7 @@ import com.hypixel.hytale.server.core.asset.type.blocktype.config.BlockType;
 import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.riprod.hexcode.api.execution.HexExecuter;
 import com.riprod.hexcode.core.common.execution.context.HexContext;
 import com.riprod.hexcode.core.common.glyphs.component.Glyph;
@@ -106,7 +106,7 @@ public class IdentifyGlyph extends GlyphAsset {
     private int entityKind(Ref<EntityStore> ref, CommandBuffer<EntityStore> accessor) {
         if (accessor.getComponent(ref, Player.getComponentType()) != null)
             return PLAYER_KIND;
-        NPCEntity npc = accessor.getComponent(ref, NPCEntity.getComponentType());
+        var npc = accessor.getComponent(ref, NPCComponent.getComponentType());
         if (npc != null)
             return npc.getNPCTypeIndex();
         return UNKNOWN_KIND;

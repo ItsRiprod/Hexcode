@@ -66,7 +66,7 @@ public class GeyserTier extends ElementalTier {
                 continue;
             }
             var position = buffer.getComponent(ref, TransformComponent.getComponentType()).getPosition();
-            VelocityUtil.knockback(ref, this.knockback.calculateVector(base, 0f, position),
+            VelocityUtil.knockback(ref, this.knockback.calculateVector(base, position),
                     this.knockback.getVelocityType(), this.knockback.getVelocityConfig(),
                     this.knockback.getDuration(), buffer);
         }

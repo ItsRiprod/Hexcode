@@ -18,7 +18,6 @@ import com.riprod.hexcode.utils.CleanupUtils;
 import com.hypixel.hytale.logger.HytaleLogger;
 import org.joml.Vector3d;
 import org.joml.Vector3f;
-import com.hypixel.hytale.protocol.MountController;
 import com.hypixel.hytale.server.core.modules.entity.component.HeadRotation;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
@@ -28,6 +27,7 @@ import com.riprod.hexcode.core.common.hexes.component.HexComponent;
 import com.riprod.hexcode.core.common.positioning.utils.HexEntityFactory;
 import com.riprod.hexcode.core.common.casting.registry.CastingStyleRegistry;
 import com.riprod.hexcode.utils.GlyphMath;
+import com.riprod.hexcode.utils.MountUtils;
 
 public class HexSpawner {
     public static final HytaleLogger LOGGER = HytaleLogger.forEnclosingClass();
@@ -120,8 +120,7 @@ public class HexSpawner {
             childGlyph.setHexRef(droppedOnGlyph.getHexRef());
         }
 
-        MountedComponent mounted = new MountedComponent(droppedOnGlyph.getSelfRef(), new Vector3f(),
-                MountController.Minecart);
+        var mounted = MountUtils.attach(droppedOnGlyph.getSelfRef(), new Vector3f());
         accessor.putComponent(firstGlyphRef, MountedComponent.getComponentType(), mounted);
 
         CleanupUtils.safeRemoveMountParent(accessor, draggedHex.getSelfRef());

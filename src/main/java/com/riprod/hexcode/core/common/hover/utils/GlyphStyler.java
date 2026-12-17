@@ -7,10 +7,10 @@ import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.logger.HytaleLogger;
 
 import org.joml.Vector3f;
-import com.hypixel.hytale.protocol.MountController;
 import com.hypixel.hytale.server.core.modules.entity.component.EntityScaleComponent;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.riprod.hexcode.core.common.glyphs.component.GlyphComponent;
+import com.riprod.hexcode.utils.MountUtils;
 
 public final class GlyphStyler {
     private static final HytaleLogger LOGGER = HytaleLogger.forEnclosingClass();
@@ -56,9 +56,8 @@ public final class GlyphStyler {
             Vector3f newPosition) {
         try {
 
-            var newMount = new MountedComponent(glyph.getParentRef(),
-                    new Vector3f(newPosition.x, newPosition.y, newPosition.z),
-                    MountController.Minecart);
+            var newMount = MountUtils.attach(glyph.getParentRef(),
+                    new Vector3f(newPosition.x, newPosition.y, newPosition.z));
             accessor.putComponent(glyph.getSelfRef(), MountedComponent.getComponentType(), newMount);
 
         } catch (Exception e) {

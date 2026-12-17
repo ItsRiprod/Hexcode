@@ -12,7 +12,6 @@ import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.logger.HytaleLogger;
 import com.hypixel.hytale.math.shape.Box;
-import com.hypixel.hytale.math.util.ChunkUtil;
 import com.hypixel.hytale.math.vector.Rotation3f;
 import com.hypixel.hytale.math.vector.Vector3dUtil;
 import com.hypixel.hytale.protocol.BlockPosition;
@@ -83,8 +82,6 @@ public class BlockUtils {
     }
 
     private static BlockMove planMove(World world, Vector3i source, Vector3d destination) {
-        if (source.y() < ChunkUtil.MIN_Y)
-            return null;
 
         int blockId = BlockAccess.blockId(world, source);
         if (blockId == BlockType.EMPTY_ID)
@@ -167,8 +164,6 @@ public class BlockUtils {
 
     public static boolean rotateBlock(Vector3i target, Rotation3f rotation, World world,
             CommandBuffer<EntityStore> accessor, Ref<EntityStore> caster, String glyphName) {
-        if (target.y() < ChunkUtil.MIN_Y)
-            return false;
 
         int blockId = BlockAccess.blockId(world, target);
         if (blockId == BlockType.EMPTY_ID)
@@ -186,8 +181,6 @@ public class BlockUtils {
                 target.x() - FillerBlockUtil.unpackX(filler),
                 target.y() - FillerBlockUtil.unpackY(filler),
                 target.z() - FillerBlockUtil.unpackZ(filler));
-        if (base.y < ChunkUtil.MIN_Y)
-            return false;
 
         var baseSection = BlockAccess.section(world, base);
         if (baseSection == null || baseSection.get(base.x, base.y, base.z) != blockId)
@@ -254,8 +247,6 @@ public class BlockUtils {
     }
 
     private static void markDecoAt(World world, Vector3i pos) {
-        if (pos.y < ChunkUtil.MIN_Y)
-            return;
         Ref<ChunkStore> sectionRef = world.getChunkStore().getChunkSectionReferenceAtBlock(pos.x, pos.y, pos.z);
         if (sectionRef == null || !sectionRef.isValid())
             return;
@@ -263,8 +254,6 @@ public class BlockUtils {
     }
 
     private static boolean isMultiCell(World world, Vector3i pos) {
-        if (pos.y < ChunkUtil.MIN_Y)
-            return false;
         BlockSection section = BlockAccess.section(world, pos);
         if (section == null)
             return false;
@@ -437,7 +426,7 @@ public class BlockUtils {
 
         final var blockType = cursor.blockType();
 
-        final var event = new DamageBlockEvent(null, cursor.get(), blockType, health, damage);
+        final var event = new DamageBlockEvent(store, null, cursor.get(), blockType, health, damage);
         accessor.invoke(event);
 
         final float remainingHealth = blockHealthSection.damage(cursor.get().x, cursor.get().y, cursor.get().z,

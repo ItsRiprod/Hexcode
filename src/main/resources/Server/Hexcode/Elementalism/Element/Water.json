@@ -107,7 +107,7 @@
       "Radius": 1.5,
       "Height": 4,
       "Knockback": {
-        "Type": "Point",
+        "Type": "Radial",
         "Force": 0,
         "VelocityY": 28,
         "VelocityType": "Set"
@@ -168,7 +168,7 @@
         "EntityDamageRadius": 10,
         "EntityDamageFalloff": 0.25,
         "Knockback": {
-          "Type": "Point",
+          "Type": "Radial",
           "VelocityConfig": {
             "AirResistance": 0.97,
             "AirResistanceMax": 0.96,

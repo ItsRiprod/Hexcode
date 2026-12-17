@@ -22,15 +22,11 @@ import com.hypixel.hytale.server.core.util.FillerBlockUtil;
 public class BlockAccess {
 
     public static Ref<ChunkStore> sectionRef(World world, Vector3i pos) {
-        if (pos.y < ChunkUtil.MIN_Y)
-            return null;
         Ref<ChunkStore> ref = world.getChunkStore().getChunkSectionReferenceAtBlock(pos.x, pos.y, pos.z);
         return ref == null || !ref.isValid() ? null : ref;
     }
 
     public static Ref<ChunkStore> sectionRef(ChunkStore store, Vector3i pos) {
-        if (pos.y < ChunkUtil.MIN_Y)
-            return null;
         var ref = store.getChunkSectionReferenceAtBlock(pos.x, pos.y, pos.z);
         return ref == null || !ref.isValid() ? null : ref;
     }
@@ -179,8 +175,6 @@ public class BlockAccess {
         public Vector3i get() { return pos; }
 
         public int blockId(Vector3i pos) {
-            if (pos.y < ChunkUtil.MIN_Y)
-                return BlockType.EMPTY_ID;
             set(pos);
             return section == null ? BlockType.EMPTY_ID : section.get(pos.x, pos.y, pos.z);
         }

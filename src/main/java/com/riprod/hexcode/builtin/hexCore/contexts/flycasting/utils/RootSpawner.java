@@ -11,7 +11,6 @@ import com.hypixel.hytale.component.Ref;
 import org.joml.Vector3d;
 import org.joml.Vector3f;
 import com.hypixel.hytale.math.vector.Rotation3f;
-import com.hypixel.hytale.protocol.MountController;
 import com.hypixel.hytale.server.core.asset.type.model.config.Model;
 import com.hypixel.hytale.server.core.asset.type.model.config.ModelAsset;
 import com.hypixel.hytale.server.core.entity.UUIDComponent;
@@ -22,6 +21,7 @@ import com.hypixel.hytale.server.core.modules.entity.tracker.NetworkId;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.riprod.hexcode.core.common.effects.registry.GlyphEffects;
 import com.riprod.hexcode.core.common.effects.utils.EffectRenderer;
+import com.riprod.hexcode.utils.MountUtils;
 
 public class RootSpawner {
     public static Ref<EntityStore> createCastingRoot(ComponentAccessor<EntityStore> accessor,
@@ -33,8 +33,7 @@ public class RootSpawner {
         holder.addComponent(TransformComponent.getComponentType(),
                 new TransformComponent(playerPos, new Rotation3f()));
         holder.addComponent(MountedComponent.getComponentType(),
-                new MountedComponent(playerRef, new Vector3f(0, eyeHeight, 0),
-                        MountController.Minecart));
+                MountUtils.attach(playerRef, new Vector3f(0, eyeHeight, 0)));
 
         holder.addComponent(UUIDComponent.getComponentType(),
                 new UUIDComponent(UUID.randomUUID()));

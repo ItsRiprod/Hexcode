@@ -4,7 +4,6 @@ import com.hypixel.hytale.builtin.mounts.MountedComponent;
 import com.hypixel.hytale.component.CommandBuffer;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.logger.HytaleLogger;
-import com.hypixel.hytale.protocol.MountController;
 import com.hypixel.hytale.server.core.modules.entity.component.HeadRotation;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
@@ -19,6 +18,7 @@ import com.riprod.hexcode.core.common.positioning.utils.HexEntities;
 import com.riprod.hexcode.core.common.hexes.component.HexComponent;
 import com.hypixel.hytale.math.vector.Rotation3f;
 import com.riprod.hexcode.utils.GlyphMath;
+import com.riprod.hexcode.utils.MountUtils;
 
 public final class FlycastingDragHandler {
     private static final HytaleLogger LOGGER = HytaleLogger.forEnclosingClass();
@@ -35,7 +35,7 @@ public final class FlycastingDragHandler {
         }
         var headAnchorRef = DrawAnchorUtils.ensureAnchor(buffer, player, capture);
         buffer.putComponent(hexRef, MountedComponent.getComponentType(),
-                new MountedComponent(headAnchorRef, new Vector3f(0, 0, -hex.getDistance()), MountController.Minecart));
+                MountUtils.attach(headAnchorRef, new Vector3f(0, 0, -hex.getDistance())));
         hex.setDragState(true);
         state.setDraggingHex(hexRef);
     }
@@ -102,8 +102,7 @@ public final class FlycastingDragHandler {
         var dropPos = GlyphMath.sphericalToCartesian(facing);
         draggedHex.setOffset(new Vector3f((float) dropPos.x, (float) dropPos.y, (float) dropPos.z));
         buffer.putComponent(draggedRef, MountedComponent.getComponentType(),
-                new MountedComponent(draggedHex.getRootRef(), new Vector3f(draggedHex.getOffset()),
-                        MountController.Minecart));
+                MountUtils.attach(draggedHex.getRootRef(), new Vector3f(draggedHex.getOffset())));
         setFacing(buffer, draggedRef, facing.x, facing.y);
     }
 

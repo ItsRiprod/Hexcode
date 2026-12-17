@@ -17,7 +17,6 @@ import com.hypixel.hytale.math.shape.Box;
 import org.joml.Vector3d;
 import org.joml.Vector3f;
 import com.hypixel.hytale.math.vector.Rotation3f;
-import com.hypixel.hytale.protocol.MountController;
 import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.modules.entity.component.BoundingBox;
 import com.hypixel.hytale.server.core.modules.entity.component.HeadRotation;
@@ -31,6 +30,7 @@ import com.riprod.hexcode.core.common.glyphs.component.GlyphComponent;
 import com.riprod.hexcode.core.common.glyphs.component.Slot;
 import com.riprod.hexcode.core.common.glyphs.registry.SlotConfig;
 import com.riprod.hexcode.core.common.hexes.component.HexComponent;
+import com.riprod.hexcode.utils.MountUtils;
 import com.riprod.hexcode.utils.VfxUtil;
 import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.modules.entity.component.DisplayNameComponent;
@@ -154,7 +154,7 @@ public class SlotNodeHandler extends BaseSlotHandler {
                 new NodeComponent(parentRef, config.getId()));
 
         holder.addComponent(MountedComponent.getComponentType(),
-                new MountedComponent(parentRef, new Vector3f(offset.x, offset.y, offset.z), MountController.Minecart));
+                MountUtils.attach(parentRef, new Vector3f(offset.x, offset.y, offset.z)));
 
         List<AttachedBeam> beams = hexComp != null ? VfxUtil.linkBeams(hexComp, slot, config) : List.of();
         holder.addComponent(BeamComponent.getComponentType(),

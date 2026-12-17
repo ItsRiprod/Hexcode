@@ -102,11 +102,11 @@ public final class GlyphModelUtil {
             @Nullable Box box, @Nullable ColorLight light, @Nullable ModelParticle[] particles,
             @Nullable ModelTrail[] trails) {
         return new Model(scaled.getModelAssetId(), scaled.getScale(), scaled.getRandomAttachmentIds(),
-                attachments, box, scaled.getModel(),
+                scaled.getConditionalAttachmentIds(), attachments, box, scaled.getModel(),
                 scaled.getTexture(), scaled.getGradientSet(), scaled.getGradientId(), scaled.getEyeHeight(),
                 scaled.getCrouchOffset(), scaled.getSittingOffset(), scaled.getSleepingOffset(),
                 scaled.getAnimationSetMap(), scaled.getCamera(), light, particles,
-                trails, scaled.getPhysicsValues(), scaled.getDetailBoxes(), scaled.getPhobia(),
+                trails, scaled.getBlockCollisionEffects(), scaled.getPhysicsValues(), scaled.getDetailBoxes(), scaled.getPhobia(),
                 scaled.getPhobiaModelAssetId());
     }
 
