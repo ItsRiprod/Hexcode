@@ -27,7 +27,7 @@ import com.riprod.hexcode.core.common.construct.registry.ConstructRegistry;
 import com.riprod.hexcode.core.common.construct.state.ConstructState;
 import com.riprod.hexcode.core.common.effects.component.EffectSlot;
 import com.riprod.hexcode.core.common.effects.registry.GlyphEffects;
-import com.riprod.hexcode.core.common.effects.utils.EffectRenderer;
+import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
 import com.riprod.hexcode.core.common.execution.cast.HexComponentRegistry;
 import com.riprod.hexcode.core.common.execution.cast.component.CastEffectsComponent;
 import com.riprod.hexcode.core.common.glyphs.registry.GlyphAsset;
@@ -201,9 +201,9 @@ public class HexConstructSystem extends EntityTickingSystem<EntityStore> {
     }
 
     private static void startSustain(HexStatus<?> status, ConstructTickContext ctx) {
-        var center = EffectRenderer.entityCenter(ctx.getEntityRef(), ctx.getBuffer());
+        var center = EffectsUtils.entityCenter(ctx.getEntityRef(), ctx.getBuffer());
         if (center != null) {
-            EffectRenderer.render(EffectSlot.Sustain, effects(status), center, null, 1.0f, null, ctx.getBuffer());
+            EffectsUtils.render(EffectSlot.Sustain, effects(status), center, null, 1.0f, null, ctx.getBuffer());
         }
     }
 
@@ -211,9 +211,9 @@ public class HexConstructSystem extends EntityTickingSystem<EntityStore> {
         var buffer = ctx.getBuffer();
         var ref = ctx.getEntityRef();
         if (!status.ownsHost()) {
-            var center = EffectRenderer.entityCenter(ref, buffer);
+            var center = EffectsUtils.entityCenter(ref, buffer);
             if (center != null) {
-                EffectRenderer.pulse(status.getSustain(), effects(status), center, dt, buffer);
+                EffectsUtils.pulse(status.getSustain(), effects(status), center, dt, buffer);
             }
             return;
         }
@@ -239,12 +239,12 @@ public class HexConstructSystem extends EntityTickingSystem<EntityStore> {
         var live = buffer.getComponent(ref, ModelComponent.getComponentType());
         if (live != null) {
             buffer.putComponent(ref, ModelComponent.getComponentType(),
-                    new ModelComponent(EffectRenderer.strip(live.getModel(), status.getSustain())));
+                    new ModelComponent(EffectsUtils.strip(live.getModel(), status.getSustain())));
         }
     }
 
     private static GlyphEffects effects(HexStatus<?> status) {
-        return EffectRenderer.resolve(glyphOf(status), status.getHexContext());
+        return EffectsUtils.resolve(glyphOf(status), status.getHexContext());
     }
 
     @Nullable

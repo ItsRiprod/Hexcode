@@ -1,7 +1,5 @@
 package com.riprod.hexcode.builtin.elementalism.element.efficiency;
 
-import org.joml.Vector3dc;
-
 import com.hypixel.hytale.codec.Codec;
 import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
@@ -19,7 +17,7 @@ public class AsymptoticBranchEfficiency extends BranchEfficiency {
     protected float rate = 0.5f;
 
     @Override
-    public float efficiency(float elapsedActive, int branches, Vector3dc velocity,
+    public float efficiency(float elapsedActive, int branches,
             Ref<EntityStore> host, ComponentAccessor<EntityStore> accessor) {
         var extra = Math.max(0, branches - 1);
         return this.limit + (this.base - this.limit) * (float) Math.pow(this.rate, extra);

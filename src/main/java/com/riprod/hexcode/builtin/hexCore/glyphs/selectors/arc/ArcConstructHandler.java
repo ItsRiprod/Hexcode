@@ -15,7 +15,7 @@ import com.riprod.hexcode.core.common.construct.component.HexStatus;
 import com.riprod.hexcode.core.common.construct.handler.ConstructHandler;
 import com.riprod.hexcode.api.execution.HexExecuter;
 import com.riprod.hexcode.core.common.effects.component.EffectSlot;
-import com.riprod.hexcode.core.common.effects.utils.EffectRenderer;
+import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
 import com.riprod.hexcode.builtin.hexCore.glyphs.selectors.arc.utils.ArcUtils;
 import com.riprod.hexcode.core.common.execution.context.HexContext;
 import com.riprod.hexcode.core.common.glyphs.component.Glyph;
@@ -39,7 +39,7 @@ public class ArcConstructHandler implements ConstructHandler<ArcState> {
         Vector3d origin = originPosition(ctx);
         if (origin != null) {
             var asset = GlyphAsset.of(status.getTriggeringGlyph(), ArcGlyph.class);
-            EffectRenderer.render(EffectSlot.Start, asset, status.getHexContext(), origin, ctx.getBuffer());
+            EffectsUtils.render(EffectSlot.Start, asset, status.getHexContext(), origin, ctx.getBuffer());
         }
     }
 
@@ -101,14 +101,14 @@ public class ArcConstructHandler implements ConstructHandler<ArcState> {
 
         Glyph triggeringGlyph = status.getTriggeringGlyph();
         var asset = GlyphAsset.of(triggeringGlyph, ArcGlyph.class);
-        var effects = EffectRenderer.resolve(asset, hexContext);
+        var effects = EffectsUtils.resolve(asset, hexContext);
         VfxUtil.line(buffer, origin, targetPos, VfxUtil.resolvePrimaryColor(effects), BEAM_THICKNESS, BEAM_DURATION, 0,
                 VfxUtil.resolveAlpha(effects));
         for (var i = 0; i < PARTICLES_PER_ARC; i++) {
             var point = new Vector3d(origin).lerp(targetPos, (double) i / PARTICLES_PER_ARC);
-            EffectRenderer.render(EffectSlot.Path, effects, point, null, 1.0f, null, buffer);
+            EffectsUtils.render(EffectSlot.Path, effects, point, null, 1.0f, null, buffer);
         }
-        EffectRenderer.render(EffectSlot.Hit, effects, targetPos, null, 1.0f, null, buffer);
+        EffectsUtils.render(EffectSlot.Hit, effects, targetPos, null, 1.0f, null, buffer);
 
         if (triggeringGlyph != null && targetUuid != null) {
             HexContext branchContext = hexContext.branch();

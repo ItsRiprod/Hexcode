@@ -24,7 +24,7 @@ import com.hypixel.hytale.server.core.modules.entity.component.PropComponent;
 import com.hypixel.hytale.server.core.modules.entity.hitboxcollision.HitboxCollision;
 import com.hypixel.hytale.server.core.modules.entity.hitboxcollision.HitboxCollisionConfig;
 import com.hypixel.hytale.server.core.modules.physics.component.Velocity;
-import com.riprod.hexcode.core.common.effects.utils.EffectRenderer;
+import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
 import com.riprod.hexcode.api.event.GlyphFizzleEvent;
 import com.riprod.hexcode.api.execution.HexExecuter;
 import com.riprod.hexcode.builtin.hexCore.glyphs.effects.conjure.component.ConjureZoneComponent;
@@ -216,9 +216,9 @@ public class ConjureGlyph extends GlyphAsset {
 
                 holder.ensureComponent(PropComponent.getComponentType());
                 holder.ensureComponent(EffectControllerComponent.getComponentType());
-                float debugAlpha = VfxUtil.resolveAlpha(EffectRenderer.resolve(this, hexContext));
+                float debugAlpha = VfxUtil.resolveAlpha(EffectsUtils.resolve(this, hexContext));
                 if (debugAlpha > 0f) {
-                        Vector3f debugColor = VfxUtil.resolvePrimaryColor(EffectRenderer.resolve(this, hexContext));
+                        Vector3f debugColor = VfxUtil.resolvePrimaryColor(EffectsUtils.resolve(this, hexContext));
                         DebugComponent debugComp = new DebugComponent(DebugShape.Cube, debugColor,
                                         zoneComp.getDebugSize(), 0.1f);
                         debugComp.setOpacity(debugAlpha * 0.5f);
@@ -257,7 +257,7 @@ public class ConjureGlyph extends GlyphAsset {
                 var zoneRef = hexContext.getAccessor().addEntity(holder, AddReason.SPAWN);
                 zoneComp.setZoneRef(zoneRef);
 
-                EffectRenderer.render(EffectSlot.Start, this, hexContext, center, hexContext.getAccessor());
+                EffectsUtils.render(EffectSlot.Start, this, hexContext, center, hexContext.getAccessor());
 
                 UUIDComponent zoneUuidComp = holder.getComponent(UUIDComponent.getComponentType());
                 UUID zoneUuid = zoneUuidComp != null ? zoneUuidComp.getUuid() : UUID.randomUUID();

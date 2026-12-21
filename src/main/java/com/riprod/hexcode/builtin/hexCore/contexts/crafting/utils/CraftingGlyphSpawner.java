@@ -57,7 +57,7 @@ public final class CraftingGlyphSpawner {
             HexcodeSessionComponent session, Vector3d worldPos, Rotation3f rotation,
             Ref<EntityStore> playerRef) {
 
-        Ref<EntityStore> anchorRef = session.getAnchorNodeRef();
+        var anchorRef = session.getAnchorNodeRef();
         if (anchorRef == null || !anchorRef.isValid()) {
             HytaleServer.get().getEventBus().dispatchFor(CraftingEvent.class)
                     .dispatch(CraftingEvent.builder(CraftingEvent.Reason.ERROR_INVALID_HEX, playerRef)
@@ -66,26 +66,26 @@ public final class CraftingGlyphSpawner {
                             .build());
             return;
         }
-        NodeComponent nodeComp = buffer.getComponent(anchorRef, NodeComponent.getComponentType());
+        var nodeComp = buffer.getComponent(anchorRef, NodeComponent.getComponentType());
         if (nodeComp == null) {
             return;
         }
-        Ref<EntityStore> hexRef = nodeComp.getParentEntity();
+        var hexRef = nodeComp.getParentEntity();
         if (hexRef == null || !hexRef.isValid()) {
             return;
         }
-        HexComponent hexComp = buffer.getComponent(hexRef, HexComponent.getComponentType());
+        var hexComp = buffer.getComponent(hexRef, HexComponent.getComponentType());
         if (hexComp == null) {
             return;
         }
 
-        GlyphComponent glyphComponent = new GlyphComponent(glyph);
+        var glyphComponent = new GlyphComponent(glyph);
         glyphComponent.setRotation(rotation);
         glyph.setRotation(rotation);
 
-        TransformComponent hexTransform = buffer.getComponent(hexRef, TransformComponent.getComponentType());
+        var hexTransform = buffer.getComponent(hexRef, TransformComponent.getComponentType());
         if (hexTransform != null) {
-            Vector3d hexPos = hexTransform.getPosition();
+            var hexPos = hexTransform.getPosition();
             glyph.setPosition(new Vector3f(
                     (float) (worldPos.x - hexPos.x),
                     (float) (worldPos.y - hexPos.y),

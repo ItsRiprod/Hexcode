@@ -22,7 +22,7 @@ import com.riprod.hexcode.api.event.GlyphFizzleEvent;
 import com.riprod.hexcode.api.execution.HexExecuter;
 import com.riprod.hexcode.builtin.hexCore.glyphs.effects.disguise.components.DisguiseState;
 import com.riprod.hexcode.core.common.effects.component.EffectSlot;
-import com.riprod.hexcode.core.common.effects.utils.EffectRenderer;
+import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
 import com.riprod.hexcode.core.common.appearance.AppearanceLayer;
 import com.riprod.hexcode.core.common.appearance.HexAppearanceService;
 import com.riprod.hexcode.core.common.construct.system.HexConstructSpawner;
@@ -130,7 +130,7 @@ public class DisguiseGlyph extends GlyphAsset {
         Vector3d spawnPos = targetTransform != null
                 ? new Vector3d(targetTransform.getPosition())
                 : new Vector3d();
-        EffectRenderer.render(EffectSlot.Start, this, hexContext, spawnPos, accessor);
+        EffectsUtils.render(EffectSlot.Start, this, hexContext, spawnPos, accessor);
     }
 
     private void fireImmediate(Glyph glyph, HexContext hexContext, HexVar defaultVar) {

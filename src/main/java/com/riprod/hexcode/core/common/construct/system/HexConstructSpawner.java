@@ -30,7 +30,7 @@ import com.riprod.hexcode.core.common.glyphs.utils.GlyphModelUtil;
 import com.riprod.hexcode.core.common.effects.component.EffectSlot;
 import com.riprod.hexcode.core.common.effects.component.SustainState;
 import com.riprod.hexcode.core.common.effects.registry.GlyphEffects;
-import com.riprod.hexcode.core.common.effects.utils.EffectRenderer;
+import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
 import com.riprod.hexcode.core.common.execution.cast.component.CastEffectsComponent;
 import com.riprod.hexcode.core.common.construct.component.HexEffectsComponent;
 import com.riprod.hexcode.core.common.protection.HexcodeComponent;
@@ -100,7 +100,7 @@ public class HexConstructSpawner {
             @Nullable GlyphAsset glyphAsset) {
 
         var own = ownBody(glyphAsset);
-        var body = swappedBody(EffectRenderer.resolve(glyphAsset, hexContext), glyphAsset);
+        var body = swappedBody(EffectsUtils.resolve(glyphAsset, hexContext), glyphAsset);
         return body != null ? GlyphModelUtil.withDefaultBox(body, own) : own;
     }
 
@@ -122,7 +122,7 @@ public class HexConstructSpawner {
             @Nonnull Model live,
             @Nonnull SustainState sustain) {
 
-        var effects = EffectRenderer.resolve(glyphAsset, hexContext);
+        var effects = EffectsUtils.resolve(glyphAsset, hexContext);
         var body = swappedBody(effects, glyphAsset);
         var own = ownBody(glyphAsset);
         var installed = sustain.getBody() != null && sustain.getBody().equals(live.getModelAssetId());
@@ -131,12 +131,12 @@ public class HexConstructSpawner {
         if (!swap && !sustain.hasInjected() && effects.get(EffectSlot.Sustain) == null) {
             return null;
         }
-        var stripped = EffectRenderer.strip(live, sustain);
+        var stripped = EffectsUtils.strip(live, sustain);
         var base = !swap ? stripped : body != null ? GlyphModelUtil.withDefaultBox(body, own) : own;
         if (installed) {
             sustain.setBody(base.getModelAssetId());
         }
-        return EffectRenderer.inject(base, effects, sustain);
+        return EffectsUtils.inject(base, effects, sustain);
     }
 
     @Nullable
@@ -172,7 +172,7 @@ public class HexConstructSpawner {
         if (owner != null) {
             for (var status : owner.getEffects().values()) {
                 if (status.getHexContext() == hexContext) {
-                    model = EffectRenderer.inject(model, EffectRenderer.resolve(glyphAsset, hexContext),
+                    model = EffectsUtils.inject(model, EffectsUtils.resolve(glyphAsset, hexContext),
                             status.getSustain());
                     status.getSustain().setVersion(hexContext.get(CastEffectsComponent.TYPE).getVersion());
                     status.getSustain().setBody(model.getModelAssetId());

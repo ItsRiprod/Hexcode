@@ -2,8 +2,6 @@ package com.riprod.hexcode.builtin.elementalism.element;
 
 import javax.annotation.Nullable;
 
-import org.joml.Vector3dc;
-
 import com.hypixel.hytale.assetstore.AssetExtraInfo;
 import com.hypixel.hytale.assetstore.AssetKeyValidator;
 import com.hypixel.hytale.assetstore.AssetRegistry;
@@ -51,13 +49,13 @@ public abstract class ElementAsset implements JsonAssetWithMap<String, DefaultAs
         return getAssetStore().getAssetMap();
     }
 
-    public abstract float rate(float elapsedActive, int branches, Vector3dc velocity,
+    public abstract float rate(float elapsedActive, int branches,
             Ref<EntityStore> host, ComponentAccessor<EntityStore> accessor);
 
-    public float efficiency(float elapsedActive, int branches, Vector3dc velocity,
+    public float efficiency(float elapsedActive, int branches,
             Ref<EntityStore> host, ComponentAccessor<EntityStore> accessor) {
         return this.branchEfficiency != null
-                ? this.branchEfficiency.efficiency(elapsedActive, branches, velocity, host, accessor)
+                ? this.branchEfficiency.efficiency(elapsedActive, branches, host, accessor)
                 : 1.0f;
     }
 

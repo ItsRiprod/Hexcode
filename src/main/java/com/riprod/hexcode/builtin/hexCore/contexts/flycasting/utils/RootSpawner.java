@@ -20,7 +20,7 @@ import com.hypixel.hytale.server.core.modules.entity.component.TransformComponen
 import com.hypixel.hytale.server.core.modules.entity.tracker.NetworkId;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.riprod.hexcode.core.common.effects.registry.GlyphEffects;
-import com.riprod.hexcode.core.common.effects.utils.EffectRenderer;
+import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
 import com.riprod.hexcode.utils.MountUtils;
 
 public class RootSpawner {
@@ -41,7 +41,7 @@ public class RootSpawner {
 
         var model = Model.createScaledModel(ModelAsset.getAssetMap().getAsset("Casting_Anchor"), 1.0f);
         for (var aura : auras) {
-            model = EffectRenderer.inject(model, aura, null);
+            model = EffectsUtils.inject(model, aura, null);
         }
 
         holder.addComponent(ModelComponent.getComponentType(),

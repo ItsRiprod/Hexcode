@@ -18,7 +18,7 @@ import com.hypixel.hytale.server.core.modules.entity.component.TransformComponen
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.core.util.TargetUtil;
 import com.riprod.hexcode.core.common.effects.component.EffectSlot;
-import com.riprod.hexcode.core.common.effects.utils.EffectRenderer;
+import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
 import com.riprod.hexcode.core.common.construct.component.ConstructTickContext;
 import com.riprod.hexcode.core.common.construct.component.HexStatus;
 import com.riprod.hexcode.core.common.construct.handler.ConstructHandler;
@@ -120,7 +120,7 @@ public class DomainConstructHandler implements ConstructHandler<NoState> {
                     TransformComponent entityTransform = ctx.getBuffer().getComponent(
                             ref, TransformComponent.getComponentType());
                     if (entityTransform != null) {
-                        EffectRenderer.render(EffectSlot.Hit, asset, status.getHexContext(),
+                        EffectsUtils.render(EffectSlot.Hit, asset, status.getHexContext(),
                                 entityTransform.getPosition(), ctx.getBuffer());
                     }
 
@@ -149,7 +149,7 @@ public class DomainConstructHandler implements ConstructHandler<NoState> {
         TransformComponent transform = ctx.getBuffer().getComponent(
                 ctx.getEntityRef(), TransformComponent.getComponentType());
         if (transform != null) {
-            EffectRenderer.render(EffectSlot.End, GlyphAsset.of(status.getTriggeringGlyph(), DomainGlyph.class),
+            EffectsUtils.render(EffectSlot.End, GlyphAsset.of(status.getTriggeringGlyph(), DomainGlyph.class),
                     status.getHexContext(), transform.getPosition(), ctx.getBuffer());
         }
 
@@ -194,7 +194,7 @@ public class DomainConstructHandler implements ConstructHandler<NoState> {
         self.setContested(nowContested[0]);
 
         if (nowContested[0] && !wasContested) {
-            EffectRenderer.render(EffectSlot.Fizzle, asset, status.getHexContext(), selfCenter, buffer);
+            EffectsUtils.render(EffectSlot.Fizzle, asset, status.getHexContext(), selfCenter, buffer);
 
             DebugComponent debug = buffer.getComponent(selfRef, DebugComponent.getComponentType());
             if (debug != null) {
@@ -203,7 +203,7 @@ public class DomainConstructHandler implements ConstructHandler<NoState> {
         } else if (!nowContested[0] && wasContested) {
             DebugComponent debug = buffer.getComponent(selfRef, DebugComponent.getComponentType());
             if (debug != null) {
-                debug.setColor(VfxUtil.resolvePrimaryColor(EffectRenderer.resolve(asset, null)));
+                debug.setColor(VfxUtil.resolvePrimaryColor(EffectsUtils.resolve(asset, null)));
             }
         }
     }

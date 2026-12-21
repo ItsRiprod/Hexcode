@@ -30,10 +30,10 @@ import com.riprod.hexcode.core.common.glyphs.registry.GlyphAsset;
 import com.riprod.hexcode.core.common.glyphs.utils.GlyphModelUtil;
 import com.riprod.hexcode.utils.VfxUtil;
 
-public final class EffectRenderer {
+public final class EffectsUtils {
 
 
-    private EffectRenderer() {
+    private EffectsUtils() {
     }
 
     public static void render(EffectSlot slot, @Nullable GlyphAsset glyph, @Nullable HexContext ctx,

@@ -13,7 +13,7 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.riprod.hexcode.api.event.GlyphFizzleEvent;
 import com.riprod.hexcode.api.execution.HexExecuter;
 import com.riprod.hexcode.core.common.effects.component.EffectSlot;
-import com.riprod.hexcode.core.common.effects.utils.EffectRenderer;
+import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
 import com.riprod.hexcode.core.common.execution.context.HexContext;
 import com.riprod.hexcode.core.common.execution.impact.Impact;
 import com.riprod.hexcode.core.common.glyphs.component.Glyph;
@@ -99,8 +99,8 @@ public class WarpGlyph extends GlyphAsset {
         BlockUtils.moveToDestination(targets, destination, world, hexContext, TYPE);
         applyEffect(targets, hexContext);
         if (departurePos != null) {
-            EffectRenderer.render(EffectSlot.Start, this, hexContext, departurePos, hexContext.getAccessor());
-            EffectRenderer.render(EffectSlot.End, this, hexContext, destination, hexContext.getAccessor());
+            EffectsUtils.render(EffectSlot.Start, this, hexContext, departurePos, hexContext.getAccessor());
+            EffectsUtils.render(EffectSlot.End, this, hexContext, destination, hexContext.getAccessor());
         }
 
         HexExecuter.continueFromSlot(glyph, Glyph.NEXT_SLOT, hexContext);

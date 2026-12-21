@@ -11,7 +11,7 @@ import com.riprod.hexcode.api.execution.HexExecuter;
 import com.riprod.hexcode.builtin.hexCore.glyphs.effects.disguise.DisguiseGlyph;
 import com.riprod.hexcode.builtin.hexCore.glyphs.effects.disguise.components.DisguiseState;
 import com.riprod.hexcode.core.common.effects.component.EffectSlot;
-import com.riprod.hexcode.core.common.effects.utils.EffectRenderer;
+import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
 import com.riprod.hexcode.core.common.appearance.HexAppearanceService;
 import com.riprod.hexcode.core.common.construct.component.ConstructTickContext;
 import com.riprod.hexcode.core.common.construct.component.HexStatus;
@@ -81,7 +81,7 @@ public class DisguiseConstructHandler implements ConstructHandler<DisguiseState>
             TransformComponent tc = buffer.getComponent(targetRef, TransformComponent.getComponentType());
             if (tc != null) {
                 var asset = GlyphAsset.of(status.getTriggeringGlyph(), DisguiseGlyph.class);
-                EffectRenderer.render(EffectSlot.End, asset, status.getHexContext(), tc.getPosition(), buffer);
+                EffectsUtils.render(EffectSlot.End, asset, status.getHexContext(), tc.getPosition(), buffer);
             }
         } catch (Exception e) {
             LOGGER.atSevere().log("DisguiseConstructHandler cleanup failed: %s", e.getMessage());

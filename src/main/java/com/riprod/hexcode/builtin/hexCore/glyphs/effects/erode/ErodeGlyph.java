@@ -22,7 +22,7 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.riprod.hexcode.api.event.GlyphFizzleEvent;
 import com.riprod.hexcode.api.execution.HexExecuter;
 import com.riprod.hexcode.core.common.effects.component.EffectSlot;
-import com.riprod.hexcode.core.common.effects.utils.EffectRenderer;
+import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
 import com.riprod.hexcode.core.common.construct.system.HexConstructSpawner;
 import com.riprod.hexcode.core.common.execution.context.HexContext;
 import com.riprod.hexcode.core.common.glyphs.component.Glyph;
@@ -148,7 +148,7 @@ public class ErodeGlyph extends GlyphAsset {
 
         TransformComponent tc = accessor.getComponent(ref, TransformComponent.getComponentType());
         if (tc != null) {
-            EffectRenderer.render(EffectSlot.Entity, this, hexContext, tc.getPosition(), accessor);
+            EffectsUtils.render(EffectSlot.Entity, this, hexContext, tc.getPosition(), accessor);
         }
 
         LOGGER.atFine().log("erode: applied vulnerability effect for %.1fs to entity", durationSeconds);
@@ -181,6 +181,6 @@ public class ErodeGlyph extends GlyphAsset {
         var cursor = new BlockAccess.Cursor(world);
         cursor.set(pos);
         BlockUtils.damageBlock(cursor, hexContext.getRootRef(), accessor, damageScale);
-        EffectRenderer.render(EffectSlot.Block, this, hexContext, EffectRenderer.blockCenter(pos), accessor);
+        EffectsUtils.render(EffectSlot.Block, this, hexContext, EffectsUtils.blockCenter(pos), accessor);
     }
 }

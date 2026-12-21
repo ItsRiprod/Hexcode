@@ -27,7 +27,7 @@ import com.riprod.hexcode.api.execution.HexExecuter;
 import com.riprod.hexcode.builtin.hexCore.glyphs.selectors.projectile.ProjectileGlyph;
 import com.riprod.hexcode.builtin.hexCore.glyphs.selectors.projectile.component.ProjectileState;
 import com.riprod.hexcode.core.common.effects.component.EffectSlot;
-import com.riprod.hexcode.core.common.effects.utils.EffectRenderer;
+import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
 import com.riprod.hexcode.core.common.construct.component.HexStatus;
 import com.riprod.hexcode.core.common.construct.system.HexConstructSpawner;
 import com.riprod.hexcode.core.common.execution.context.HexContext;
@@ -105,7 +105,7 @@ public class HexProjectileMissInteraction extends SimpleInteraction {
                             hexContext);
                 }
 
-                EffectRenderer.render(EffectSlot.Block, asset, hexContext, hitPos, buffer);
+                EffectsUtils.render(EffectSlot.Block, asset, hexContext, hitPos, buffer);
             }
 
             detached = List.of();

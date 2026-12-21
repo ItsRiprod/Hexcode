@@ -15,7 +15,7 @@ import com.hypixel.hytale.server.core.universe.world.chunk.section.BlockSection;
 import com.hypixel.hytale.server.core.universe.world.chunk.section.ChunkSection;
 import com.hypixel.hytale.server.core.universe.world.storage.ChunkStore;
 import com.riprod.hexcode.builtin.elementalism.status.StatusAsset;
-import com.riprod.hexcode.core.common.effects.utils.EffectRenderer;
+import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
 
 import it.unimi.dsi.fastutil.shorts.Short2ObjectMaps;
 
@@ -68,7 +68,7 @@ public class BlockStatusSystem extends EntityTickingSystem<ChunkStore> {
                             ChunkUtil.minBlock(chunkSection.getX()) + ChunkUtil.xFromIndex(blockIndex),
                             ChunkUtil.minBlock(chunkSection.getY()) + ChunkUtil.yFromIndex(blockIndex),
                             ChunkUtil.minBlock(chunkSection.getZ()) + ChunkUtil.zFromIndex(blockIndex));
-                    EffectRenderer.pulse(status.getSustain(), effects, EffectRenderer.blockCenter(position),
+                    EffectsUtils.pulse(status.getSustain(), effects, EffectsUtils.blockCenter(position),
                             dt, entityAccessor);
                 }
             }

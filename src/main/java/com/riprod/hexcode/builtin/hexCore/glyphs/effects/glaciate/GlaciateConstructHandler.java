@@ -21,7 +21,7 @@ import com.riprod.hexcode.core.common.construct.component.ConstructTickContext;
 import com.riprod.hexcode.core.common.construct.component.HexStatus;
 import com.riprod.hexcode.core.common.construct.handler.ConstructHandler;
 import com.riprod.hexcode.core.common.effects.component.EffectSlot;
-import com.riprod.hexcode.core.common.effects.utils.EffectRenderer;
+import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
 import com.riprod.hexcode.api.execution.HexExecuter;
 import com.riprod.hexcode.builtin.hexCore.glyphs.effects.glaciate.component.GlaciateComponent;
 import com.riprod.hexcode.core.common.execution.context.HexContext;
@@ -108,7 +108,7 @@ public class GlaciateConstructHandler implements ConstructHandler<GlaciateState>
                 applyKnockback(ref, iceVelocity, speed, config, ctx);
             }
 
-            EffectRenderer.render(EffectSlot.Hit, config, status.getHexContext(), center, ctx.getBuffer());
+            EffectsUtils.render(EffectSlot.Hit, config, status.getHexContext(), center, ctx.getBuffer());
 
             Glyph triggering = status.getTriggeringGlyph();
             if (triggering != null && !nextLinks.isEmpty()) {
@@ -158,7 +158,7 @@ public class GlaciateConstructHandler implements ConstructHandler<GlaciateState>
         TransformComponent transform = ctx.getBuffer().getComponent(
                 ctx.getEntityRef(), TransformComponent.getComponentType());
         if (transform != null) {
-            EffectRenderer.render(EffectSlot.End, GlyphAsset.of(status.getTriggeringGlyph(), GlaciateGlyph.class),
+            EffectsUtils.render(EffectSlot.End, GlyphAsset.of(status.getTriggeringGlyph(), GlaciateGlyph.class),
                     status.getHexContext(), transform.getPosition(), ctx.getBuffer());
         }
         ctx.getBuffer().tryRemoveEntity(ctx.getEntityRef(), RemoveReason.REMOVE);

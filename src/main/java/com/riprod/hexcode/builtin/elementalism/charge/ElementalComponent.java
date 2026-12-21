@@ -5,14 +5,11 @@ import javax.annotation.Nullable;
 
 import java.util.Objects;
 
-import org.joml.Vector3d;
-
 import com.hypixel.hytale.codec.Codec;
 import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
 import com.hypixel.hytale.component.CommandBuffer;
 import com.hypixel.hytale.component.Ref;
-import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.riprod.hexcode.builtin.elementalism.element.ElementAsset;
 import com.riprod.hexcode.api.event.BranchEndEvent;
@@ -22,11 +19,9 @@ import com.riprod.hexcode.core.common.execution.cast.HexComponentRegistry;
 import com.riprod.hexcode.core.common.execution.cast.component.CastEffectsComponent;
 import com.riprod.hexcode.core.common.execution.cast.component.CastRate;
 import com.riprod.hexcode.core.common.execution.cast.ecs.CastComponentType;
-import com.riprod.hexcode.core.common.execution.cast.ecs.ConstructCastComponent;
 import com.riprod.hexcode.core.common.execution.cast.ecs.LifecycleCastComponent;
 import com.riprod.hexcode.core.common.execution.cast.ecs.TickingCastComponent;
 import com.riprod.hexcode.core.common.execution.context.HexContext;
-import com.riprod.hexcode.core.common.glyphs.component.Glyph;
 
 import it.unimi.dsi.fastutil.objects.Object2FloatLinkedOpenHashMap;
 import it.unimi.dsi.fastutil.objects.Object2FloatMap;
@@ -34,15 +29,16 @@ import it.unimi.dsi.fastutil.objects.Object2FloatMaps;
 import it.unimi.dsi.fastutil.objects.Object2FloatOpenHashMap;
 
 public final class ElementalComponent
-        implements TickingCastComponent, ConstructCastComponent, LifecycleCastComponent {
+        implements TickingCastComponent, LifecycleCastComponent {
 
     private final Object2FloatLinkedOpenHashMap<String> charges = new Object2FloatLinkedOpenHashMap<>();
     private final Object2FloatOpenHashMap<String> elapsed = new Object2FloatOpenHashMap<>();
-    @Nullable private String active;
-    @Nullable private Vector3d lastPos;
-    private final Vector3d velocity = new Vector3d();
-    @Nullable private String vesselTier;
-    @Nullable private String counted;
+    @Nullable
+    private String active;
+    @Nullable
+    private String vesselTier;
+    @Nullable
+    private String counted;
     private boolean open;
 
     public ElementalComponent() {
@@ -112,7 +108,6 @@ public final class ElementalComponent
     public Object2FloatMap<String> charges() {
         return Object2FloatMaps.unmodifiable(charges);
     }
-    
 
     public void clear() {
         charges.clear();
@@ -122,29 +117,20 @@ public final class ElementalComponent
     }
 
     @Override
-    public void onAttach(@Nonnull Ref<EntityStore> host, @Nullable Glyph holder, @Nonnull HexContext ctx,
-            @Nonnull CommandBuffer<EntityStore> buffer) {
-        var transform = buffer.getComponent(host, TransformComponent.getComponentType());
-        lastPos = transform != null ? new Vector3d(transform.getPosition()) : null;
-    }
-
-    @Override
     public void onTick(float dt, @Nonnull Ref<EntityStore> host, @Nonnull HexContext ctx,
             @Nonnull CommandBuffer<EntityStore> buffer) {
         if (active == null) {
             return;
         }
-        trackVelocity(host, dt, buffer);
         var element = ElementAsset.getAssetMap().getAsset(active);
         if (element == null) {
             return;
         }
 
-        
         var t = elapsed.getFloat(active);
         var branches = ctx.get(ElementThreads.TYPE).count(active);
-        var gain = element.rate(t, branches, velocity, host, buffer)
-                * element.efficiency(t, branches, velocity, host, buffer) * dt
+        var gain = element.rate(t, branches, host, buffer)
+                * element.efficiency(t, branches, host, buffer) * dt
                 * (1f + ctx.volatility().getSpent() / 100f)
                 * ctx.rates().get(CHARGE, active);
         charges.put(active, Math.max(0f, charges.getFloat(active) + gain));
@@ -172,22 +158,6 @@ public final class ElementalComponent
         ctx.get(CastEffectsComponent.TYPE).setOverride(null);
     }
 
-    private void trackVelocity(@Nonnull Ref<EntityStore> host, float dt, @Nonnull CommandBuffer<EntityStore> buffer) {
-        var transform = buffer.getComponent(host, TransformComponent.getComponentType());
-        if (transform == null) {
-            velocity.zero();
-            return;
-        }
-        var pos = transform.getPosition();
-        if (lastPos != null && dt > 0f) {
-            pos.sub(lastPos, velocity).div(dt);
-            lastPos.set(pos);
-        } else {
-            velocity.zero();
-            lastPos = new Vector3d(pos);
-        }
-    }
-
     @Nonnull
     @Override
     public ElementalComponent copy() {
@@ -198,7 +168,6 @@ public final class ElementalComponent
         copy.vesselTier = vesselTier;
         copy.counted = counted;
         copy.open = open;
-        copy.lastPos = lastPos != null ? new Vector3d(lastPos) : null;
         return copy;
     }
 
@@ -219,7 +188,8 @@ public final class ElementalComponent
 
     public static final class Overlay implements CastOverlay<ElementalComponent> {
 
-        @Nullable private String element;
+        @Nullable
+        private String element;
         private float charge;
 
         public Overlay() {

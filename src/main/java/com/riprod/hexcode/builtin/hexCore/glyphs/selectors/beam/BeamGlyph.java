@@ -20,7 +20,7 @@ import com.hypixel.hytale.server.core.util.TargetUtil;
 import com.riprod.hexcode.api.event.GlyphFizzleEvent;
 import com.riprod.hexcode.api.execution.HexExecuter;
 import com.riprod.hexcode.core.common.effects.component.EffectSlot;
-import com.riprod.hexcode.core.common.effects.utils.EffectRenderer;
+import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
 import com.riprod.hexcode.core.common.execution.cast.component.VolatilityComponent;
 import com.riprod.hexcode.core.common.execution.context.HexContext;
 import com.riprod.hexcode.core.common.execution.impact.Impact;
@@ -174,12 +174,12 @@ public class BeamGlyph extends GlyphAsset {
             hexContext.consumeVolatility(Impact.scale(volatilityImpact, new Vector3d(origin).sub(endPoint).length()));
 
         var accessor = hexContext.getAccessor();
-        var effects = EffectRenderer.resolve(this, hexContext);
-        EffectRenderer.render(EffectSlot.Start, effects, beamOrigin, direction, 1.0f, null, accessor);
+        var effects = EffectsUtils.resolve(this, hexContext);
+        EffectsUtils.render(EffectSlot.Start, effects, beamOrigin, direction, 1.0f, null, accessor);
         VfxUtil.line(accessor, beamOrigin, endPoint, VfxUtil.resolvePrimaryColor(effects), LINE_THICKNESS,
                 LINE_DURATION, DebugUtils.FLAG_FADE, VfxUtil.resolveAlpha(effects));
         if (hitSlot != null) {
-            EffectRenderer.render(hitSlot, effects, endPoint, null, 1.0f, null, accessor);
+            EffectsUtils.render(hitSlot, effects, endPoint, null, 1.0f, null, accessor);
         }
 
         HexExecuter.continueFromSlot(glyph, Glyph.NEXT_SLOT, hexContext);

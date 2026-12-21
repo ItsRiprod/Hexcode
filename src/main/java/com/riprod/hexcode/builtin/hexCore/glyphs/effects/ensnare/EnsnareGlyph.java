@@ -31,7 +31,7 @@ import com.riprod.hexcode.builtin.hexCore.glyphs.effects.ensnare.component.Ensna
 import com.riprod.hexcode.builtin.hexCore.glyphs.effects.ensnare.component.SpikeEntry;
 import com.riprod.hexcode.core.common.construct.system.HexConstructSpawner;
 import com.riprod.hexcode.core.common.effects.component.EffectSlot;
-import com.riprod.hexcode.core.common.effects.utils.EffectRenderer;
+import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
 import com.riprod.hexcode.core.common.execution.context.HexContext;
 import com.riprod.hexcode.core.common.execution.impact.Impact;
 import com.riprod.hexcode.core.common.glyphs.component.Glyph;
@@ -197,7 +197,7 @@ public class EnsnareGlyph extends GlyphAsset {
         spawnTrackerEntity(glyph, hexContext, spikes, (float) duration,
                 center, radius, accessor);
 
-        EffectRenderer.render(EffectSlot.Start, this, hexContext, center, accessor);
+        EffectsUtils.render(EffectSlot.Start, this, hexContext, center, accessor);
     }
 
     /** Mutates the initialPos in-place until it finds the ground */

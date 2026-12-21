@@ -20,7 +20,7 @@ import com.hypixel.hytale.server.core.modules.entity.component.PropComponent;
 import com.hypixel.hytale.server.core.modules.projectile.ProjectileModule;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.riprod.hexcode.core.common.effects.component.EffectSlot;
-import com.riprod.hexcode.core.common.effects.utils.EffectRenderer;
+import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
 import com.riprod.hexcode.api.event.GlyphFizzleEvent;
 import com.riprod.hexcode.api.execution.HexExecuter;
 import com.riprod.hexcode.builtin.hexCore.glyphs.effects.domain.component.DomainZoneComponent;
@@ -135,7 +135,7 @@ public class DomainGlyph extends GlyphAsset {
         holder.ensureComponent(ProjectileModule.get().getProjectileComponentType());
         holder.ensureComponent(EffectControllerComponent.getComponentType());
 
-        var effects = EffectRenderer.resolve(this, hexContext);
+        var effects = EffectsUtils.resolve(this, hexContext);
         float debugAlpha = VfxUtil.resolveAlpha(effects);
         if (debugAlpha > 0f) {
             Vector3f debugColor = VfxUtil.resolvePrimaryColor(effects);
@@ -158,7 +158,7 @@ public class DomainGlyph extends GlyphAsset {
             glyph.writeSelfOutput(zoneEntityVar, hexContext);
         }
 
-        EffectRenderer.render(EffectSlot.Start, this, hexContext, anchorPos, hexContext.getAccessor());
+        EffectsUtils.render(EffectSlot.Start, this, hexContext, anchorPos, hexContext.getAccessor());
 
         hexContext.addDependency(zoneRef);
     }

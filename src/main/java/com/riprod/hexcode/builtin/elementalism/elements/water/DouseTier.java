@@ -54,9 +54,9 @@ public class DouseTier extends EffectElement {
                 .plus(this.hydrateDuration, ChronoUnit.SECONDS);
         var cursor = new BlockAccess.Cursor(world);
         var changed = false;
-        for (var cell : WaterSweep.cells(block, this.radius)) {
-            changed |= WaterSweep.extinguish(cursor, cell, caster, buffer);
-            changed |= WaterSweep.hydrate(cursor, cell, wateredUntil, caster, buffer);
+        for (var cell : WaterUtils.cells(block, this.radius)) {
+            changed |= WaterUtils.extinguish(cursor, cell, caster, buffer);
+            changed |= WaterUtils.hydrate(cursor, cell, wateredUntil, caster, buffer);
         }
         var wet = ElementStatuses.applyBlock(world, new Vector3i(block), getStatusId(), this.duration);
         return changed || wet;

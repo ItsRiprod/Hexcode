@@ -33,7 +33,7 @@ import com.riprod.hexcode.api.execution.HexExecuter;
 import com.riprod.hexcode.builtin.hexCore.glyphs.effects.shatter.component.ShatterState;
 import com.riprod.hexcode.core.common.construct.system.HexConstructSpawner;
 import com.riprod.hexcode.core.common.effects.component.EffectSlot;
-import com.riprod.hexcode.core.common.effects.utils.EffectRenderer;
+import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
 import com.riprod.hexcode.core.common.execution.context.HexContext;
 import com.riprod.hexcode.core.common.glyphs.component.Glyph;
 import com.riprod.hexcode.core.common.glyphs.registry.GlyphAsset;
@@ -174,7 +174,7 @@ public class ShatterGlyph extends GlyphAsset {
                     shardTtl);
         }
 
-        EffectRenderer.render(EffectSlot.Start, this, hexContext, spawnPos, centralDir, hexContext.getAccessor());
+        EffectsUtils.render(EffectSlot.Start, this, hexContext, spawnPos, centralDir, hexContext.getAccessor());
 
         HexExecuter.endBranch(hexContext);
     }
@@ -274,8 +274,8 @@ public class ShatterGlyph extends GlyphAsset {
 
     public static void renderShardHit(ShatterGlyph asset, Vector3d hitPos, HexContext ctx,
             ComponentAccessor<EntityStore> accessor) {
-        var effects = EffectRenderer.resolve(asset, ctx);
-        EffectRenderer.render(EffectSlot.Hit, effects, hitPos, null, 1.0f, null, accessor);
+        var effects = EffectsUtils.resolve(asset, ctx);
+        EffectsUtils.render(EffectSlot.Hit, effects, hitPos, null, 1.0f, null, accessor);
         VfxUtil.line(accessor, hitPos, new Vector3d(hitPos).add(0, 0.5, 0), VfxUtil.resolvePrimaryColor(effects),
                 HIT_LINE_THICKNESS, HIT_LINE_DURATION, 0, VfxUtil.resolveAlpha(effects));
     }

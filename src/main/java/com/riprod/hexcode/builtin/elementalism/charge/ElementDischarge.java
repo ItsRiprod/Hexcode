@@ -14,7 +14,7 @@ import com.hypixel.hytale.logger.HytaleLogger;
 import com.hypixel.hytale.math.util.MathUtil;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.riprod.hexcode.core.common.effects.component.EffectSlot;
-import com.riprod.hexcode.core.common.effects.utils.EffectRenderer;
+import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
 import com.riprod.hexcode.builtin.elementalism.composite.CompositeResolver;
 import com.riprod.hexcode.builtin.elementalism.element.ElementAsset;
 import com.riprod.hexcode.builtin.elementalism.reclaim.ElementReclaimEvent;
@@ -63,12 +63,12 @@ public final class ElementDischarge {
         try {
             if (entity != null && tier.supportsEntity() && entity.isValid()) {
                 return land(tier, CompositeResolver.resolveEntity(entity, tier, ctx, buffer),
-                        () -> tier.applyEntity(entity, ctx, buffer), () -> EffectRenderer.entityCenter(entity, buffer),
+                        () -> tier.applyEntity(entity, ctx, buffer), () -> EffectsUtils.entityCenter(entity, buffer),
                         true, buffer);
             }
             if (block != null && tier.supportsBlock()) {
                 return land(tier, CompositeResolver.resolveBlock(block, tier, ctx, buffer),
-                        () -> tier.applyBlock(block, ctx, buffer), () -> EffectRenderer.blockCenter(block),
+                        () -> tier.applyBlock(block, ctx, buffer), () -> EffectsUtils.blockCenter(block),
                         false, buffer);
             }
             return false;
@@ -91,7 +91,7 @@ public final class ElementDischarge {
         }
         var position = landed ? center.get() : null;
         if (position != null) {
-            EffectRenderer.render(entity ? EffectSlot.Entity : EffectSlot.Block, result.landing(tier), position, null,
+            EffectsUtils.render(entity ? EffectSlot.Entity : EffectSlot.Block, result.landing(tier), position, null,
                     1.0f, null, buffer);
         }
         return landed;

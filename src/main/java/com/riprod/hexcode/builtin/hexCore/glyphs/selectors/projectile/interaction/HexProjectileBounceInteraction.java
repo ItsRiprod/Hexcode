@@ -26,7 +26,7 @@ import com.riprod.hexcode.builtin.hexCore.glyphs.selectors.projectile.Projectile
 import com.riprod.hexcode.builtin.hexCore.glyphs.selectors.projectile.ProjectileGlyphSlots;
 import com.riprod.hexcode.builtin.hexCore.glyphs.selectors.projectile.component.ProjectileState;
 import com.riprod.hexcode.core.common.effects.component.EffectSlot;
-import com.riprod.hexcode.core.common.effects.utils.EffectRenderer;
+import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
 import com.riprod.hexcode.core.common.execution.context.HexContext;
 import com.riprod.hexcode.core.common.glyphs.component.Glyph;
 import com.riprod.hexcode.core.common.glyphs.component.Slot;
@@ -96,7 +96,7 @@ public class HexProjectileBounceInteraction extends SimpleInteraction {
             hexContext.updateRuntimeAccessors(buffer);
 
             var asset = GlyphAsset.of(triggering, ProjectileGlyph.class);
-            EffectRenderer.render(EffectSlot.Block, asset, hexContext, hitPos, buffer);
+            EffectsUtils.render(EffectSlot.Block, asset, hexContext, hitPos, buffer);
 
             var bounceCtx = hexContext.branch();
             triggering.writeOutput(resultVar, bounceCtx);

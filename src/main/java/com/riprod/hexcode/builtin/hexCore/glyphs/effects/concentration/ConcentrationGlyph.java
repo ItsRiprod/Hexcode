@@ -27,7 +27,7 @@ import com.riprod.hexcode.api.execution.HexExecuter;
 import com.riprod.hexcode.core.common.construct.state.ConstructStateUtil;
 import com.riprod.hexcode.core.common.construct.system.HexConstructSpawner;
 import com.riprod.hexcode.core.common.effects.component.EffectSlot;
-import com.riprod.hexcode.core.common.effects.utils.EffectRenderer;
+import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
 import com.riprod.hexcode.core.common.execution.context.HexContext;
 import com.riprod.hexcode.core.common.execution.impact.Impact;
 import com.riprod.hexcode.core.common.glyphs.component.Glyph;
@@ -142,7 +142,7 @@ public class ConcentrationGlyph extends GlyphAsset {
 
         if (casterTransform != null) {
             visualRef = spawnVisual(accessor, casterTransform, casterRef, hexContext);
-            EffectRenderer.render(EffectSlot.Start, this, hexContext, casterTransform.getPosition(), accessor);
+            EffectsUtils.render(EffectSlot.Start, this, hexContext, casterTransform.getPosition(), accessor);
         }
 
         float manaRate = readRate(glyph, hexContext, ConcentrationGlyphSlots.MANA_PER_SECOND);
@@ -195,7 +195,7 @@ public class ConcentrationGlyph extends GlyphAsset {
             LOGGER.atWarning().log("concentration: primary model not found");
         } else {
             HexConstructSpawner.applyModel(holder, hexContext,
-                    EffectRenderer.inject(model, EffectRenderer.resolve(this, hexContext), null));
+                    EffectsUtils.inject(model, EffectsUtils.resolve(this, hexContext), null));
         }
 
         return accessor.addEntity(holder, AddReason.SPAWN);

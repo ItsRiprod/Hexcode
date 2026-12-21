@@ -18,7 +18,7 @@ import com.riprod.hexcode.api.event.GlyphFizzleEvent;
 import com.riprod.hexcode.api.execution.HexExecuter;
 import com.riprod.hexcode.api.imbuement.ImbuedBlockActivator;
 import com.riprod.hexcode.core.common.effects.component.EffectSlot;
-import com.riprod.hexcode.core.common.effects.utils.EffectRenderer;
+import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
 import com.riprod.hexcode.core.common.execution.context.HexContext;
 import com.riprod.hexcode.core.common.glyphs.component.Glyph;
 import com.riprod.hexcode.core.common.glyphs.registry.GlyphAsset;
@@ -89,7 +89,7 @@ public class InteractGlyph extends GlyphAsset {
             return;
         }
 
-        EffectRenderer.render(EffectSlot.Entity, this, hexContext, targetTc.getPosition(), accessor);
+        EffectsUtils.render(EffectSlot.Entity, this, hexContext, targetTc.getPosition(), accessor);
     }
 
     private void handleBlockTarget(Glyph glyph, HexContext hexContext, BlockVar blockVar,
@@ -101,7 +101,7 @@ public class InteractGlyph extends GlyphAsset {
             return;
         }
 
-        EffectRenderer.render(EffectSlot.Block, this, hexContext, EffectRenderer.blockCenter(blockPos), accessor);
+        EffectsUtils.render(EffectSlot.Block, this, hexContext, EffectsUtils.blockCenter(blockPos), accessor);
 
         ImbuedBlockActivator.ActivationOutcome outcome = ImbuedBlockActivator.tryConsume(world, blockPos,
                 hexContext.getRootRef(), accessor);

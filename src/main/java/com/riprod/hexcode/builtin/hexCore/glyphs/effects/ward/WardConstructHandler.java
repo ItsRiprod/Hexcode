@@ -16,7 +16,7 @@ import com.riprod.hexcode.core.common.construct.component.ConstructTickContext;
 import com.riprod.hexcode.core.common.construct.component.HexStatus;
 import com.riprod.hexcode.core.common.construct.handler.ConstructHandler;
 import com.riprod.hexcode.core.common.effects.component.EffectSlot;
-import com.riprod.hexcode.core.common.effects.utils.EffectRenderer;
+import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
 import com.riprod.hexcode.core.common.execution.cast.component.VolatilityComponent;
 import com.riprod.hexcode.core.common.glyphs.registry.GlyphAsset;
 import com.riprod.hexcode.core.common.redirect.EntityRedirectSpawner;
@@ -78,7 +78,7 @@ public class WardConstructHandler implements ConstructHandler<WardState> {
         TransformComponent deferralTransform = buffer.getComponent(deferralRef, TransformComponent.getComponentType());
         if (targetTransform == null || deferralTransform == null)
             return;
-        var effects = EffectRenderer.resolve(asset, status.getHexContext());
+        var effects = EffectsUtils.resolve(asset, status.getHexContext());
         OrientedDebugUtil.addCylinder(buffer, new Vector3d(targetTransform.getPosition()),
                 new Vector3d(deferralTransform.getPosition()), VfxUtil.resolvePrimaryColor(effects),
                 WARD_LINE_THICKNESS, WARD_LINE_DURATION, 0, VfxUtil.resolveAlpha(effects));
@@ -100,7 +100,7 @@ public class WardConstructHandler implements ConstructHandler<WardState> {
                 ctx.getEntityRef(), TransformComponent.getComponentType());
         if (casterTransform != null) {
             var asset = GlyphAsset.of(status.getTriggeringGlyph(), WardGlyph.class);
-            EffectRenderer.render(EffectSlot.End, asset, status.getHexContext(), casterTransform.getPosition(),
+            EffectsUtils.render(EffectSlot.End, asset, status.getHexContext(), casterTransform.getPosition(),
                     ctx.getBuffer());
         }
     }

@@ -15,7 +15,7 @@ import com.hypixel.hytale.component.CommandBuffer;
 import com.hypixel.hytale.component.Holder;
 import com.hypixel.hytale.server.core.modules.debug.DebugUtils;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.riprod.hexcode.core.common.effects.utils.EffectRenderer;
+import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
 import com.riprod.hexcode.api.event.GlyphFizzleEvent;
 import com.riprod.hexcode.api.execution.HexExecuter;
 import com.riprod.hexcode.core.common.effects.component.EffectSlot;
@@ -143,10 +143,10 @@ public class AreaGlyph extends GlyphAsset {
             return;
         }
 
-        float alpha = VfxUtil.resolveAlpha(EffectRenderer.resolve(this, hexContext));
+        float alpha = VfxUtil.resolveAlpha(EffectsUtils.resolve(this, hexContext));
         if (alpha > 0f) {
             DebugComponent debug = new DebugComponent(shape.debugShape(),
-                    VfxUtil.resolvePrimaryColor(EffectRenderer.resolve(this, hexContext)), new Vector3d(), 0.1f);
+                    VfxUtil.resolvePrimaryColor(EffectsUtils.resolve(this, hexContext)), new Vector3d(), 0.1f);
             debug.setOpacity(alpha * 0.15f);
             debug.setIntervalMultiplier(0.01f);
             debug.setFadeMultiplier(2.0f);
@@ -156,6 +156,6 @@ public class AreaGlyph extends GlyphAsset {
 
         accessor.addEntity(holder, AddReason.SPAWN);
 
-        EffectRenderer.render(EffectSlot.Start, this, hexContext, new Vector3d(center), accessor);
+        EffectsUtils.render(EffectSlot.Start, this, hexContext, new Vector3d(center), accessor);
     }
 }

@@ -3,8 +3,10 @@ package com.riprod.hexcode.utils;
 import javax.annotation.Nullable;
 
 import org.joml.Vector3d;
+import org.joml.Vector3f;
 import org.joml.Vector3i;
 
+import com.hypixel.hytale.component.AddReason;
 import com.hypixel.hytale.component.CommandBuffer;
 import com.hypixel.hytale.component.ComponentAccessor;
 import com.hypixel.hytale.component.Holder;
@@ -13,7 +15,9 @@ import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.logger.HytaleLogger;
 import com.hypixel.hytale.math.shape.Box;
 import com.hypixel.hytale.math.vector.Rotation3f;
+import com.hypixel.hytale.math.vector.Rotation3fc;
 import com.hypixel.hytale.math.vector.Vector3dUtil;
+import com.hypixel.hytale.math.vector.Vector3iUtil;
 import com.hypixel.hytale.protocol.BlockPosition;
 import com.hypixel.hytale.protocol.InteractionType;
 import com.hypixel.hytale.server.core.asset.type.blockhitbox.BlockBoundingBoxes;
@@ -26,10 +30,12 @@ import com.hypixel.hytale.server.core.entity.InteractionManager;
 import com.hypixel.hytale.server.core.event.events.ecs.BreakBlockEvent;
 import com.hypixel.hytale.server.core.event.events.ecs.DamageBlockEvent;
 import com.hypixel.hytale.server.core.event.events.ecs.EnvironmentBreakBlockEvent;
+import com.hypixel.hytale.server.core.inventory.ItemStack;
 import com.hypixel.hytale.server.core.modules.block.BlockEntity;
 import com.hypixel.hytale.server.core.modules.blockhealth.BlockHealth;
 import com.hypixel.hytale.server.core.modules.blockhealth.BlockHealthSection;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
+import com.hypixel.hytale.server.core.modules.entity.item.ItemComponent;
 import com.hypixel.hytale.server.core.modules.entity.teleport.Teleport;
 import com.hypixel.hytale.server.core.modules.interaction.BlockHarvestUtils;
 import com.hypixel.hytale.server.core.modules.interaction.InteractionModule;
@@ -407,13 +413,35 @@ public class BlockUtils {
         selB.placeNoReturn(world, new Vector3i(), accessor);
     }
 
-    public static boolean damageBlock(BlockAccess.Cursor cursor, Ref<EntityStore> caster,
-            ComponentAccessor<EntityStore> accessor,
-            float damage) {
-        return damageBlock(cursor, caster, null, accessor, damage);
+    public static boolean blockToEntity(BlockAccess.Cursor cursor, Ref<EntityStore> owner,
+            ComponentAccessor<EntityStore> accessor) {
+        var store = cursor.chunkStore();
+        var blockType = cursor.blockType();
+        var gathering = blockType.getGathering();
+        final var breaking = gathering.getBreaking();
+        final var itemId = breaking.getItemId();
+
+        var chunkStore = store.getStore();
+        BlockHarvestUtils.performBlockBreak(cursor.get(), blockType, null, 0, itemId, null,
+                SetBlockSettings.NONE, owner, owner, cursor.sectionRef(), accessor, chunkStore);
+
+        var blockAssetId = blockType.getId();
+        var itemStack = new ItemStack(blockAssetId, 1, null);
+        var holder = ItemComponent.generateItemDrop(accessor, itemStack, Vector3iUtil.toVector3d(cursor.get()),
+                new Rotation3f(), 0, 0, 0);
+        if (holder == null)
+            return false;
+        var ref = accessor.addEntity(holder, AddReason.SPAWN);
+        return ref.isValid();
     }
 
-    public static boolean damageBlock(BlockAccess.Cursor cursor, Ref<EntityStore> caster, Ref<EntityStore> vessel,
+    public static boolean damageBlock(BlockAccess.Cursor cursor, Ref<EntityStore> owner,
+            ComponentAccessor<EntityStore> accessor,
+            float damage) {
+        return damageBlock(cursor, owner, null, accessor, damage);
+    }
+
+    public static boolean damageBlock(BlockAccess.Cursor cursor, Ref<EntityStore> owner, Ref<EntityStore> vessel,
             ComponentAccessor<EntityStore> accessor,
             float damage) {
         // perform damage
@@ -440,7 +468,7 @@ public class BlockUtils {
             final var itemId = breaking.getItemId();
             var dropQuantity = breaking.getQuantity();
             BlockHarvestUtils.performBlockBreak(cursor.get(), blockType, null, dropQuantity, itemId, dropList,
-                    SetBlockSettings.NONE, caster, vessel, cursor.sectionRef(), accessor, chunkStore);
+                    SetBlockSettings.NONE, owner, vessel, cursor.sectionRef(), accessor, chunkStore);
         }
         return true;
     }

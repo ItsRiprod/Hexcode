@@ -14,7 +14,7 @@ import com.riprod.hexcode.core.common.construct.component.HexStatus;
 import com.riprod.hexcode.core.common.construct.handler.ConstructHandler;
 import com.riprod.hexcode.api.execution.HexExecuter;
 import com.riprod.hexcode.core.common.effects.component.EffectSlot;
-import com.riprod.hexcode.core.common.effects.utils.EffectRenderer;
+import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
 import com.riprod.hexcode.core.common.execution.context.HexContext;
 import com.riprod.hexcode.core.common.glyphs.component.Glyph;
 import com.riprod.hexcode.core.common.glyphs.component.Slot;
@@ -86,7 +86,7 @@ public class DelayConstructHandler implements ConstructHandler<DelayState> {
                     ctx.getEntityRef(), TransformComponent.getComponentType());
             if (tc != null) {
                 var asset = GlyphAsset.of(status.getTriggeringGlyph(), DelayGlyph.class);
-                EffectRenderer.render(EffectSlot.End, asset, status.getHexContext(), tc.getPosition(), buffer);
+                EffectsUtils.render(EffectSlot.End, asset, status.getHexContext(), tc.getPosition(), buffer);
             }
             status.getHexContext().updateRuntimeAccessors(buffer);
             HexExecuter.continueExecution(state.getNextGlyphIds(), status.getHexContext());

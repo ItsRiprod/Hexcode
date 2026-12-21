@@ -26,7 +26,7 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.riprod.hexcode.api.event.GlyphFizzleEvent;
 import com.riprod.hexcode.api.execution.HexExecuter;
 import com.riprod.hexcode.core.common.effects.component.EffectSlot;
-import com.riprod.hexcode.core.common.effects.utils.EffectRenderer;
+import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
 import com.riprod.hexcode.core.common.construct.system.HexConstructSpawner;
 import com.riprod.hexcode.core.common.execution.context.HexContext;
 import com.riprod.hexcode.core.common.glyphs.component.Glyph;
@@ -118,7 +118,7 @@ public class DelayGlyph extends GlyphAsset {
             TransformComponent targetTransform = accessor.getComponent(
                     targetRef, TransformComponent.getComponentType());
             if (targetTransform != null) {
-                EffectRenderer.render(EffectSlot.Start, this, hexContext, targetTransform.getPosition(), accessor);
+                EffectsUtils.render(EffectSlot.Start, this, hexContext, targetTransform.getPosition(), accessor);
             }
             HexConstructSpawner.applyWithState(accessor, targetRef, hexContext, glyph, TYPE, state);
             return;
@@ -152,7 +152,7 @@ public class DelayGlyph extends GlyphAsset {
             }
         }
 
-        EffectRenderer.render(EffectSlot.Start, this, hexContext, spawnPos, accessor);
+        EffectsUtils.render(EffectSlot.Start, this, hexContext, spawnPos, accessor);
 
         Holder<EntityStore> holder = HexConstructSpawner.createWithState(
                 accessor, hexContext, glyph, DelayGlyph.TYPE, spawnPos, state);

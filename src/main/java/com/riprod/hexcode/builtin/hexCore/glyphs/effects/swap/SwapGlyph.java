@@ -10,7 +10,7 @@ import com.hypixel.hytale.server.core.universe.world.World;
 import com.riprod.hexcode.api.event.GlyphFizzleEvent;
 import com.riprod.hexcode.api.execution.HexExecuter;
 import com.riprod.hexcode.core.common.effects.component.EffectSlot;
-import com.riprod.hexcode.core.common.effects.utils.EffectRenderer;
+import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
 import com.riprod.hexcode.core.common.execution.context.HexContext;
 import com.riprod.hexcode.core.common.execution.impact.Impact;
 import com.riprod.hexcode.core.common.glyphs.component.Glyph;
@@ -81,8 +81,8 @@ public class SwapGlyph extends GlyphAsset {
         Vector3d posA = varsA.position(hexContext.getAccessor());
         Vector3d posB = varsB.position(hexContext.getAccessor());
         if (posA != null && posB != null) {
-            EffectRenderer.render(EffectSlot.Hit, this, hexContext, posA, hexContext.getAccessor());
-            EffectRenderer.render(EffectSlot.Hit, this, hexContext, posB, hexContext.getAccessor());
+            EffectsUtils.render(EffectSlot.Hit, this, hexContext, posA, hexContext.getAccessor());
+            EffectsUtils.render(EffectSlot.Hit, this, hexContext, posB, hexContext.getAccessor());
         }
         BlockUtils.swapPair(varsA, varsB, world, hexContext, TYPE);
         applyEffect(varsA, hexContext);

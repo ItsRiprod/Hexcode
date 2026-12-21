@@ -17,7 +17,7 @@ import com.riprod.hexcode.api.event.GlyphFizzleEvent;
 import com.riprod.hexcode.api.execution.HexExecuter;
 import com.riprod.hexcode.core.common.construct.system.HexConstructSpawner;
 import com.riprod.hexcode.core.common.effects.component.EffectSlot;
-import com.riprod.hexcode.core.common.effects.utils.EffectRenderer;
+import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
 import com.riprod.hexcode.core.common.execution.context.HexContext;
 import com.riprod.hexcode.core.common.glyphs.component.Glyph;
 import com.riprod.hexcode.core.common.glyphs.component.Slot;
@@ -119,7 +119,7 @@ public class LevitateGlyph extends GlyphAsset {
 
             TransformComponent tc = accessor.getComponent(ref, TransformComponent.getComponentType());
             if (tc != null) {
-                EffectRenderer.render(EffectSlot.Start, this, hexContext, tc.getPosition(), accessor);
+                EffectsUtils.render(EffectSlot.Start, this, hexContext, tc.getPosition(), accessor);
             }
         } catch (Exception e) {
             if (constructId != null) {

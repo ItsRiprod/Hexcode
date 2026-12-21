@@ -40,7 +40,7 @@ import com.riprod.hexcode.builtin.hexCore.glyphs.effects.conjure.ConjureGlyph;
 import com.riprod.hexcode.builtin.hexCore.glyphs.effects.conjure.ConjureGlyphSlots;
 import com.riprod.hexcode.builtin.hexCore.glyphs.effects.conjure.component.ConjureZoneComponent;
 import com.riprod.hexcode.core.common.effects.component.EffectSlot;
-import com.riprod.hexcode.core.common.effects.utils.EffectRenderer;
+import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
 import com.riprod.hexcode.core.common.execution.context.HexContext;
 import com.riprod.hexcode.core.common.glyphs.component.Glyph;
 import com.riprod.hexcode.core.common.glyphs.component.Slot;
@@ -275,7 +275,7 @@ public class ConjureConstructHandler implements ConstructHandler<NoState> {
         TransformComponent transform = ctx.getBuffer().getComponent(
                 ctx.getEntityRef(), TransformComponent.getComponentType());
         if (transform != null) {
-            EffectRenderer.render(EffectSlot.End, asset, status.getHexContext(), transform.getPosition(),
+            EffectsUtils.render(EffectSlot.End, asset, status.getHexContext(), transform.getPosition(),
                     ctx.getBuffer());
         }
         ctx.getBuffer().tryRemoveEntity(ctx.getEntityRef(), RemoveReason.REMOVE);
@@ -289,7 +289,7 @@ public class ConjureConstructHandler implements ConstructHandler<NoState> {
             HexContext hexCtx = status.getHexContext().branch();
             hexCtx.updateRuntimeAccessors(ctx.getBuffer());
             if (entityTransform != null) {
-                EffectRenderer.render(EffectSlot.Hit, config, hexCtx, entityTransform.getPosition(),
+                EffectsUtils.render(EffectSlot.Hit, config, hexCtx, entityTransform.getPosition(),
                         ctx.getBuffer());
             }
             triggering.writeDefaultOutput(

@@ -1,7 +1,5 @@
 package com.riprod.hexcode.builtin.elementalism.elements.fire;
 
-import org.joml.Vector3dc;
-
 import com.hypixel.hytale.codec.Codec;
 import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
@@ -19,7 +17,7 @@ public class FireElement extends ElementAsset {
     protected float slope;
 
     @Override
-    public float rate(float elapsedActive, int branches, Vector3dc velocity,
+    public float rate(float elapsedActive, int branches,
             Ref<EntityStore> host, ComponentAccessor<EntityStore> accessor) {
         return this.start - this.slope * elapsedActive;
     }

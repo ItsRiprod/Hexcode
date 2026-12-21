@@ -15,7 +15,7 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.riprod.hexcode.api.event.GlyphFizzleEvent;
 import com.riprod.hexcode.api.execution.HexExecuter;
 import com.riprod.hexcode.core.common.effects.component.EffectSlot;
-import com.riprod.hexcode.core.common.effects.utils.EffectRenderer;
+import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
 import com.riprod.hexcode.core.common.execution.context.HexContext;
 import com.riprod.hexcode.core.common.execution.impact.Impact;
 import com.riprod.hexcode.core.common.glyphs.component.Glyph;
@@ -121,7 +121,7 @@ public class GustGlyph extends GlyphAsset {
                 accessor,
                 accessor.getExternalData().getWorld().getChunkStore().getStore());
 
-        EffectRenderer.render(EffectSlot.Start, EffectRenderer.resolve(this, hexContext), center, null, (float) radius,
+        EffectsUtils.render(EffectSlot.Start, EffectsUtils.resolve(this, hexContext), center, null, (float) radius,
                 null, accessor);
 
         HexExecuter.continueFromSlot(glyph, Glyph.NEXT_SLOT, hexContext);

@@ -34,7 +34,7 @@ import com.hypixel.hytale.server.core.universe.world.storage.ChunkStore;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.riprod.hexcode.api.execution.HexExecuter;
 import com.riprod.hexcode.core.common.effects.component.EffectSlot;
-import com.riprod.hexcode.core.common.effects.utils.EffectRenderer;
+import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
 import com.riprod.hexcode.core.common.construct.system.HexConstructSpawner;
 import com.riprod.hexcode.core.common.execution.context.HexContext;
 import com.riprod.hexcode.core.common.glyphs.component.Glyph;
@@ -171,7 +171,7 @@ public class GrowthGlyph extends GlyphAsset {
 
         TransformComponent tc = accessor.getComponent(ref, TransformComponent.getComponentType());
         if (tc != null) {
-            EffectRenderer.render(EffectSlot.Entity, this, hexContext, tc.getPosition(), accessor);
+            EffectsUtils.render(EffectSlot.Entity, this, hexContext, tc.getPosition(), accessor);
         }
 
         var state = new GrowthState(durationSeconds, effectId, glyph.getNextLinks());
@@ -274,7 +274,7 @@ public class GrowthGlyph extends GlyphAsset {
                 ChunkUtil.localCoordinate(pos.z), previousStage);
         blockSection.setTicking(pos.x, pos.y, pos.z, true);
 
-        EffectRenderer.render(EffectSlot.Block, this, hexContext, EffectRenderer.blockCenter(pos), accessor);
+        EffectsUtils.render(EffectSlot.Block, this, hexContext, EffectsUtils.blockCenter(pos), accessor);
 
         LOGGER.atFine().log("growth: advanced crop at %s from stage %d to %d", pos, currentStage, newStage);
         return true;
@@ -341,7 +341,7 @@ public class GrowthGlyph extends GlyphAsset {
             BlockAccess.setBlock(cursor, block, vegetationType,
                     RotationTuple.NONE_INDEX, SetBlockSettings.PERFORM_BLOCK_UPDATE);
 
-            EffectRenderer.render(EffectSlot.Block, this, hexContext, EffectRenderer.blockCenter(block), accessor);
+            EffectsUtils.render(EffectSlot.Block, this, hexContext, EffectsUtils.blockCenter(block), accessor);
         }
 
         if (blocked) {

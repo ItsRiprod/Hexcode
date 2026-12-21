@@ -24,9 +24,9 @@ import com.riprod.hexcode.core.common.protection.BlockAction;
 import com.riprod.hexcode.core.common.protection.HexProtection;
 import com.riprod.hexcode.utils.BlockAccess;
 
-final class WaterSweep {
+final class WaterUtils {
 
-    private WaterSweep() {
+    private WaterUtils() {
     }
 
     static List<Vector3i> cells(Vector3i center, float radius) {

@@ -1,7 +1,5 @@
 package com.riprod.hexcode.builtin.elementalism.elements.water;
 
-import org.joml.Vector3dc;
-
 import com.hypixel.hytale.codec.Codec;
 import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
@@ -10,6 +8,7 @@ import com.hypixel.hytale.component.ComponentAccessor;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.riprod.hexcode.builtin.elementalism.element.ElementAsset;
+import com.riprod.hexcode.utils.VelocityUtil;
 
 public class WaterElement extends ElementAsset {
     public static final String TYPE = "Water";
@@ -20,9 +19,9 @@ public class WaterElement extends ElementAsset {
     protected float rise;
 
     @Override
-    public float rate(float elapsedActive, int branches, Vector3dc velocity,
+    public float rate(float elapsedActive, int branches,
             Ref<EntityStore> host, ComponentAccessor<EntityStore> accessor) {
-        var vertical = (float) velocity.y();
+        var vertical = (float) VelocityUtil.currentVelocity(host, accessor).y();
         return this.base + this.fall * Math.max(0f, -vertical) - this.rise * Math.max(0f, vertical);
     }
 

@@ -23,7 +23,7 @@ import com.riprod.hexcode.api.execution.HexExecuter;
 import com.riprod.hexcode.builtin.hexCore.glyphs.effects.illuminate.utils.GlowUtil;
 import com.riprod.hexcode.core.common.construct.state.ConstructStateUtil;
 import com.riprod.hexcode.core.common.construct.system.HexConstructSpawner;
-import com.riprod.hexcode.core.common.effects.utils.EffectRenderer;
+import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
 import com.riprod.hexcode.core.common.execution.context.HexContext;
 import com.riprod.hexcode.core.common.glyphs.component.Glyph;
 import com.riprod.hexcode.core.common.glyphs.component.Slot;
@@ -62,7 +62,7 @@ public class IlluminateGlyph extends GlyphAsset {
             return;
         }
 
-        var effects = EffectRenderer.resolve(this, hexContext);
+        var effects = EffectsUtils.resolve(this, hexContext);
         ColorLight light = GlowUtil.toColorLight(VfxUtil.resolvePrimaryColorRaw(effects), lightRadius);
         Vector3f boxColor = VfxUtil.resolvePrimaryColor(effects);
         boolean showBox = mode == 0;

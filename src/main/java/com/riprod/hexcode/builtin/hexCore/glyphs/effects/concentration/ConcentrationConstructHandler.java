@@ -19,7 +19,7 @@ import com.riprod.hexcode.core.common.construct.component.ConstructTickContext;
 import com.riprod.hexcode.core.common.construct.component.HexStatus;
 import com.riprod.hexcode.core.common.construct.handler.ConstructHandler;
 import com.riprod.hexcode.core.common.effects.component.EffectSlot;
-import com.riprod.hexcode.core.common.effects.utils.EffectRenderer;
+import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
 import com.riprod.hexcode.core.common.execution.cast.component.VolatilityComponent;
 import com.riprod.hexcode.core.common.execution.cast.component.ManaSourceComponent;
 import com.riprod.hexcode.core.common.execution.context.HexContext;
@@ -167,7 +167,7 @@ public class ConcentrationConstructHandler implements ConstructHandler<Concentra
         TransformComponent casterTransform = buffer.getComponent(
                 casterRef, TransformComponent.getComponentType());
         if (casterTransform != null) {
-            EffectRenderer.render(EffectSlot.End, glyph, heldCtx, casterTransform.getPosition(), buffer);
+            EffectsUtils.render(EffectSlot.End, glyph, heldCtx, casterTransform.getPosition(), buffer);
         }
 
         HexExecuter.continueFromSlot(trigger, ConcentrationGlyphSlots.RELEASE, heldCtx);

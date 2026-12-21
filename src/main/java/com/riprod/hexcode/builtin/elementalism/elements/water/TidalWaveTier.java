@@ -23,7 +23,7 @@ import com.hypixel.hytale.server.core.modules.entity.damage.DamageCause;
 import com.hypixel.hytale.server.core.modules.entity.damage.DamageSystems;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.riprod.hexcode.builtin.elementalism.tier.ElementalTier;
-import com.riprod.hexcode.core.common.effects.utils.EffectRenderer;
+import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
 import com.riprod.hexcode.core.common.execution.context.HexContext;
 import com.riprod.hexcode.utils.BlockAccess;
 
@@ -52,12 +52,12 @@ public class TidalWaveTier extends ElementalTier {
         if (cause != null) {
             DamageSystems.executeDamage(target, buffer, new Damage(damageSource(ctx), cause, this.damage));
         }
-        return surge(EffectRenderer.entityCenter(target, buffer), ctx, buffer);
+        return surge(EffectsUtils.entityCenter(target, buffer), ctx, buffer);
     }
 
     @Override
     public boolean applyBlock(Vector3i block, HexContext ctx, CommandBuffer<EntityStore> buffer) {
-        return surge(EffectRenderer.blockCenter(block), ctx, buffer);
+        return surge(EffectsUtils.blockCenter(block), ctx, buffer);
     }
 
     private boolean surge(@Nullable Vector3d center, HexContext ctx, CommandBuffer<EntityStore> buffer) {
@@ -68,8 +68,8 @@ public class TidalWaveTier extends ElementalTier {
         var caster = ctx.getRootRef();
         var origin = new Vector3i(MathUtil.floor(center.x), MathUtil.floor(center.y), MathUtil.floor(center.z));
         var cursor = new BlockAccess.Cursor(world);
-        for (var cell : WaterSweep.cells(origin, this.radius)) {
-            WaterSweep.extinguish(cursor, cell, caster, buffer);
+        for (var cell : WaterUtils.cells(origin, this.radius)) {
+            WaterUtils.extinguish(cursor, cell, caster, buffer);
         }
         ExplosionUtils.performExplosion(damageSource(ctx), center, new Rotation3f(), this.wave, null, buffer,
                 world.getChunkStore().getStore());
