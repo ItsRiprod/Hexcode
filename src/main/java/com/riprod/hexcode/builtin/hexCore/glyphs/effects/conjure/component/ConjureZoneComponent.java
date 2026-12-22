@@ -5,6 +5,7 @@ import java.util.Set;
 import java.util.UUID;
 
 import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
 
 import com.hypixel.hytale.component.Component;
 import com.hypixel.hytale.component.ComponentType;
@@ -27,6 +28,9 @@ public class ConjureZoneComponent implements Component<EntityStore> {
         return componentType;
     }
 
+    private static final float AFTER_IMAGE_INTERVAL = 0.1f;
+    private static final double AFTER_IMAGE_DISTANCE_SQUARED = 0.0025;
+
     private Vector3d baseHalfExtents;
     private float interval;
     private float intervalTimer;
@@ -48,6 +52,9 @@ public class ConjureZoneComponent implements Component<EntityStore> {
     private Quaterniond inverseRotation;
     private boolean identityRotation = true;
 
+    private float afterImageTimer;
+    private Vector3d afterImagePosition;
+
     public ConjureZoneComponent() {
     }
 
@@ -62,21 +69,20 @@ public class ConjureZoneComponent implements Component<EntityStore> {
         project();
     }
 
-    public boolean reproject(float pitch, float yaw, float roll, float scale) {
+    public void reproject(float pitch, float yaw, float roll, float scale) {
         if (baseHalfExtents == null) {
-            return false;
+            return;
         }
         if (effectiveHalfExtents != null
                 && pitch == cachedPitch && yaw == cachedYaw && roll == cachedRoll
                 && scale == cachedScale) {
-            return false;
+            return;
         }
         cachedPitch = pitch;
         cachedYaw = yaw;
         cachedRoll = roll;
         cachedScale = scale;
         project();
-        return true;
     }
 
     private void project() {
@@ -112,8 +118,21 @@ public class ConjureZoneComponent implements Component<EntityStore> {
         return aabbHalfExtents;
     }
 
-    public Vector3d getDebugSize() {
+    public Vector3d getSize() {
         return new Vector3d(effectiveHalfExtents).mul(2.0);
+    }
+
+    @Nullable
+    public Vector3d nextAfterImage(Vector3dc position, float dt) {
+        afterImageTimer -= dt;
+        if (afterImageTimer > 0f) {
+            return null;
+        }
+        afterImageTimer = AFTER_IMAGE_INTERVAL;
+        var previous = afterImagePosition;
+        afterImagePosition = new Vector3d(position);
+        var moved = previous != null && previous.distanceSquared(position) > AFTER_IMAGE_DISTANCE_SQUARED;
+        return moved ? previous : null;
     }
 
     public boolean containsPoint(Vector3dc center, Vector3dc point) {

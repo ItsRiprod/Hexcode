@@ -96,6 +96,7 @@ import com.riprod.hexcode.core.common.hexbook.component.HexBookAsset;
 import com.riprod.hexcode.core.common.hexes.codec.HexCacheResource;
 import com.riprod.hexcode.core.common.hexes.component.HexComponent;
 import com.riprod.hexcode.core.common.effects.registry.GlyphEffects;
+import com.riprod.hexcode.core.common.effects.utils.BoxParticleUtils;
 import com.riprod.hexcode.core.common.hexes.saved.SavedHexAsset;
 import com.riprod.hexcode.core.common.hover.component.HoverableComponent;
 import com.riprod.hexcode.core.common.hover.system.HoverableSpatialSystem;
@@ -134,6 +135,7 @@ public class HexCore {
 
         registerCastComponents(plugin);
         registerAssets(plugin);
+        BoxParticleUtils.registerAssets();
         registerEntityComponents(plugin);
         registerBlockComponents(plugin);
         registerHexContent(plugin);

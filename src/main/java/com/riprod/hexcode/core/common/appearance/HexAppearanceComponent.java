@@ -78,6 +78,9 @@ public class HexAppearanceComponent implements Component<EntityStore> {
     @Nullable
     private transient PlayerSkin originalSkin;
 
+    @Nullable
+    private transient Model originalConstruct;
+
     private final transient Map<String, AppearanceLayer> layers = new LinkedHashMap<>();
 
     public HexAppearanceComponent() {
@@ -119,6 +122,15 @@ public class HexAppearanceComponent implements Component<EntityStore> {
     }
 
     @Nullable
+    public Model getOriginalConstruct() {
+        return originalConstruct;
+    }
+
+    public void setOriginalConstruct(@Nullable Model originalConstruct) {
+        this.originalConstruct = originalConstruct;
+    }
+
+    @Nullable
     public String getOriginalNameplate() {
         return originalNameplate;
     }
@@ -154,6 +166,7 @@ public class HexAppearanceComponent implements Component<EntityStore> {
                 originalModelAssetId, originalScale, originalStatic, originalRandomAttachmentIds);
         copy.originalNameplate = originalNameplate;
         copy.originalSkin = originalSkin;
+        copy.originalConstruct = originalConstruct;
         copy.layers.putAll(layers);
         return copy;
     }

@@ -23,6 +23,8 @@ import com.hypixel.hytale.server.core.modules.entity.component.TransformComponen
 import com.hypixel.hytale.server.core.modules.entity.player.PlayerSkinComponent;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.riprod.hexcode.config.HexcodeConfig;
+import com.riprod.hexcode.core.common.glyphs.utils.GlyphModelUtil;
+import com.riprod.hexcode.core.common.protection.HexcodeComponent;
 import com.riprod.hexcode.utils.HexRefs;
 
 public final class HexAppearanceService {
@@ -100,6 +102,10 @@ public final class HexAppearanceService {
                 reference.getModelAssetId(), reference.getScale(), reference.isStaticModel(),
                 attachments != null ? new LinkedHashMap<>(attachments) : null);
 
+        if (buffer.getComponent(ref, HexcodeComponent.getComponentType()) != null) {
+            appearance.setOriginalConstruct(model);
+        }
+
         PlayerSkinComponent skinComponent = buffer.getComponent(ref, PlayerSkinComponent.getComponentType());
         if (skinComponent != null) {
             appearance.setOriginalSkin(skinComponent.getPlayerSkin());
@@ -158,8 +164,7 @@ public final class HexAppearanceService {
 
         Model model = overridden
                 ? Model.createScaledModel(asset, scale, null)
-                : Model.createScaledModel(asset, scale, appearance.getOriginalRandomAttachmentIds(),
-                        null, appearance.isOriginalStatic());
+                : original(asset, scale, appearance);
 
         buffer.putComponent(ref, ModelComponent.getComponentType(), new ModelComponent(model));
         buffer.putComponent(ref, EntityScaleComponent.getComponentType(), new EntityScaleComponent(scale));
@@ -168,6 +173,21 @@ public final class HexAppearanceService {
         applySkin(buffer, ref, overridden, disguiseSkin, appearance.getOriginalSkin());
         applyNameplate(buffer, ref, nameplate, appearance.getOriginalNameplate());
         return true;
+    }
+
+    private static Model original(@Nonnull ModelAsset asset, float scale,
+            @Nonnull HexAppearanceComponent appearance) {
+        var construct = appearance.getOriginalConstruct();
+        var box = construct != null && construct.getBoundingBox() != null
+                ? construct.getBoundingBox().clone().scale(1f / appearance.getOriginalScale())
+                : null;
+        var model = Model.createScaledModel(asset, scale, appearance.getOriginalRandomAttachmentIds(), box,
+                appearance.isOriginalStatic());
+        if (construct == null) {
+            return model;
+        }
+        return GlyphModelUtil.rebuild(model, construct.getAttachments(), model.getBoundingBox(),
+                construct.getLight(), construct.getParticles(), construct.getTrails());
     }
 
     private static void applyBoundingBox(@Nonnull ComponentAccessor<EntityStore> buffer, @Nonnull Ref<EntityStore> ref,
