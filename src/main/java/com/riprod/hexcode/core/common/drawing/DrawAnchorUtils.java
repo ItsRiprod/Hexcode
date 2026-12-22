@@ -1,6 +1,5 @@
 package com.riprod.hexcode.core.common.drawing;
 
-import com.hypixel.hytale.builtin.mounts.MountedComponent;
 import com.hypixel.hytale.component.CommandBuffer;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.server.core.modules.entity.component.HeadRotation;
@@ -47,7 +46,6 @@ public final class DrawAnchorUtils {
     public static void removeAnchor(CommandBuffer<EntityStore> buffer, DrawCaptureComponent capture) {
         Ref<EntityStore> anchor = capture.getHeadAnchorRef();
         if (anchor != null && anchor.isValid()) {
-            buffer.tryRemoveComponent(anchor, MountedComponent.getComponentType());
             CleanupUtils.safeRemoveMountParent(buffer, anchor);
         }
         capture.setHeadAnchorRef(null);

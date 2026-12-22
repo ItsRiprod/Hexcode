@@ -11,7 +11,6 @@ import javax.annotation.Nullable;
 import org.joml.Vector3d;
 import org.joml.Vector3f;
 
-import com.hypixel.hytale.builtin.mounts.MountedComponent;
 import com.hypixel.hytale.component.AddReason;
 import com.hypixel.hytale.component.CommandBuffer;
 import com.hypixel.hytale.component.Holder;
@@ -99,8 +98,7 @@ public final class HexEntities {
             CleanupUtils.safeRemoveEntities(accessor, glyph.getSlotEntityRefs());
             glyph.getSlotEntityRefs().clear();
         }
-        accessor.tryRemoveComponent(glyphRef, MountedComponent.getComponentType());
-        CleanupUtils.safeRemoveMountParent(accessor, glyphRef);
+        CleanupUtils.safeRemoveWithPassengers(accessor, glyphRef);
     }
 
     public static void despawnTree(@Nonnull CommandBuffer<EntityStore> accessor, @Nonnull HexComponent hex) {
@@ -120,7 +118,6 @@ public final class HexEntities {
         if (hex != null) {
             despawnTree(accessor, hex);
         }
-        accessor.tryRemoveComponent(hexRef, MountedComponent.getComponentType());
-        CleanupUtils.safeRemoveMountParent(accessor, hexRef);
+        CleanupUtils.safeRemoveWithPassengers(accessor, hexRef);
     }
 }

@@ -4,7 +4,6 @@ import java.util.List;
 
 import javax.annotation.Nonnull;
 
-import com.hypixel.hytale.builtin.mounts.MountedComponent;
 import com.hypixel.hytale.component.ArchetypeChunk;
 import com.hypixel.hytale.component.CommandBuffer;
 import com.hypixel.hytale.component.Ref;
@@ -64,7 +63,6 @@ public class CraftingTickSystem extends EntityTickingSystem<EntityStore> {
         if (craftingComp.getDraggingRef() == null
                 && craftingComp.getHeadAnchorRef() != null
                 && craftingComp.getHeadAnchorRef().isValid()) {
-            buffer.tryRemoveComponent(craftingComp.getHeadAnchorRef(), MountedComponent.getComponentType());
             buffer.tryRemoveEntity(craftingComp.getHeadAnchorRef(), RemoveReason.REMOVE);
             craftingComp.setHeadAnchorRef(buffer, null);
         }
@@ -77,7 +75,6 @@ public class CraftingTickSystem extends EntityTickingSystem<EntityStore> {
                 continue;
             }
             if (pendingRef.isValid()) {
-                buffer.tryRemoveComponent(pendingRef, MountedComponent.getComponentType());
                 buffer.tryRemoveEntity(pendingRef, RemoveReason.REMOVE);
                 pending.remove(i);
             }

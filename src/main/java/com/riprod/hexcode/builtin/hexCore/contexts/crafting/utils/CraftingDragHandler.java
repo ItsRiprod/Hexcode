@@ -52,7 +52,6 @@ public class CraftingDragHandler {
         }
         if (headAnchorRef != null) {
             if (headAnchorRef.isValid()) {
-                accessor.tryRemoveComponent(headAnchorRef, MountedComponent.getComponentType());
                 CleanupUtils.safeRemoveMountParent(accessor, headAnchorRef);
             } else if (craftingComp != null) {
                 craftingComp.addPendingDespawn(headAnchorRef);

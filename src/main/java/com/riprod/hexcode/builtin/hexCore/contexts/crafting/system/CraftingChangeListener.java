@@ -211,12 +211,10 @@ public class CraftingChangeListener extends WorldEventSystem<EntityStore, HexCon
                             continue;
                         }
                         SlotNodeHandler.INSTANCE.despawnSlotsForGlyph(buffer, childRef);
-                        buffer.tryRemoveComponent(childRef, MountedComponent.getComponentType());
                         buffer.tryRemoveEntity(childRef, RemoveReason.REMOVE);
                     }
                 }
             }
-            buffer.tryRemoveComponent(containerRef, MountedComponent.getComponentType());
             buffer.tryRemoveEntity(containerRef, RemoveReason.REMOVE);
         }
         session.setActiveContainerRef(null);

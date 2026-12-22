@@ -176,7 +176,7 @@ public class PreviewNodeHandler extends BaseNodeHandler {
             return InteractionState.Failed;
         }
 
-        if (!session.isOwner(playerRef)) {
+        if (!session.isOwner(playerRef) || !session.getHexPreviewRefs().contains(node)) {
             return InteractionState.Failed;
         }
 

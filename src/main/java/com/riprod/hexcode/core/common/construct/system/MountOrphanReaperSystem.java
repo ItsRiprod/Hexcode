@@ -35,7 +35,6 @@ public class MountOrphanReaperSystem extends EntityTickingSystem<EntityStore> {
             if (parentRef == null && mounted.getMountedToBlock() != null) return;
 
             Ref<EntityStore> selfRef = chunk.getReferenceTo(index);
-            buffer.tryRemoveComponent(selfRef, MountedComponent.getComponentType());
             CleanupUtils.safeRemoveMountParent(buffer, selfRef);
         } catch (Exception e) {
             LOGGER.atSevere().log("[hexcode] MountOrphanReaperSystem failed: %s", e.getMessage());
