@@ -26,7 +26,6 @@ import com.hypixel.hytale.server.core.modules.interaction.interaction.config.Int
 import com.hypixel.hytale.server.core.modules.interaction.interaction.config.RootInteraction;
 import com.hypixel.hytale.server.core.plugin.JavaPlugin;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.riprod.hexcode.builtin.hexCore.contexts.crafting.utils.CraftingGlyphEditorSpawn;
 import com.riprod.hexcode.command.HexcodeCommand;
 import com.riprod.hexcode.api.event.CastEvent;
 import com.riprod.hexcode.api.event.GlyphEvent;
@@ -129,6 +128,7 @@ import com.riprod.hexcode.core.common.utilities.resource.DebugMessageQueue;
 import com.riprod.hexcode.core.common.utilities.system.DebugMessageFlushSystem;
 import com.riprod.hexcode.core.common.utilities.system.DebugTickSystem;
 import com.riprod.hexcode.interaction.PedestalInteraction;
+import com.riprod.hexcode.plugins.hexCore.contexts.crafting.utils.CraftingGlyphEditorSpawn;
 
 public class HexCore {
     public static void setup(JavaPlugin plugin) {

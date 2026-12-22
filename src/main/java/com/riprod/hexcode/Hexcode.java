@@ -3,13 +3,13 @@ package com.riprod.hexcode;
 import com.hypixel.hytale.server.core.plugin.JavaPlugin;
 import com.hypixel.hytale.server.core.plugin.JavaPluginInit;
 import com.riprod.configly.Configly;
-import com.riprod.hexcode.builtin.counterspell.CounterspellPlugin;
-import com.riprod.hexcode.builtin.elementalism.ElementalismPlugin;
-import com.riprod.hexcode.builtin.hexCore.HexCorePlugin;
-import com.riprod.hexcode.builtin.hextreme.HextremePlugin;
-import com.riprod.hexcode.builtin.imbued.ImbuedPlugin;
 import com.riprod.hexcode.config.HexcodeConfig;
 import com.riprod.hexcode.core.HexCore;
+import com.riprod.hexcode.plugins.counterspell.CounterspellPlugin;
+import com.riprod.hexcode.plugins.elementalism.ElementalismPlugin;
+import com.riprod.hexcode.plugins.hexCore.HexCorePlugin;
+import com.riprod.hexcode.plugins.hextreme.HextremePlugin;
+import com.riprod.hexcode.plugins.imbued.ImbuedPlugin;
 import com.riprod.patchly.PatchManager;
 
 public class Hexcode extends JavaPlugin {
