@@ -10,10 +10,12 @@ import com.hypixel.hytale.codec.builder.BuilderCodec;
 import com.hypixel.hytale.component.AddReason;
 import com.hypixel.hytale.logger.HytaleLogger;
 import com.hypixel.hytale.math.shape.Box;
+import com.hypixel.hytale.protocol.DebugShape;
 import com.hypixel.hytale.server.core.asset.type.model.config.Model;
 import com.hypixel.hytale.server.core.asset.type.model.config.ModelAsset;
 import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.entity.effect.EffectControllerComponent;
+import com.hypixel.hytale.server.core.modules.debug.DebugUtils;
 import com.hypixel.hytale.server.core.modules.entity.component.BoundingBox;
 import com.hypixel.hytale.server.core.modules.entity.component.ModelComponent;
 import com.hypixel.hytale.server.core.modules.entity.component.PersistentModel;
@@ -21,7 +23,6 @@ import com.hypixel.hytale.server.core.modules.entity.component.PropComponent;
 import com.hypixel.hytale.server.core.modules.entity.hitboxcollision.HitboxCollision;
 import com.hypixel.hytale.server.core.modules.entity.hitboxcollision.HitboxCollisionConfig;
 import com.hypixel.hytale.server.core.modules.physics.component.Velocity;
-import com.riprod.hexcode.core.common.effects.utils.BoxParticleUtils;
 import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
 import com.riprod.hexcode.api.event.GlyphFizzleEvent;
 import com.riprod.hexcode.api.execution.HexExecuter;
@@ -31,11 +32,11 @@ import com.riprod.hexcode.core.common.execution.context.HexContext;
 import com.riprod.hexcode.core.common.execution.impact.Impact;
 import com.riprod.hexcode.core.common.glyphs.component.Glyph;
 import com.riprod.hexcode.core.common.glyphs.registry.GlyphAsset;
-import com.riprod.hexcode.core.common.glyphs.utils.GlyphModelUtil;
 import com.riprod.hexcode.core.common.glyphs.variables.EntityVar;
 import com.riprod.hexcode.core.common.glyphs.variables.HexVar;
 import com.riprod.hexcode.core.common.glyphs.variables.NumberVar;
 import com.riprod.hexcode.core.common.glyphs.variables.PositionVar;
+import com.riprod.hexcode.core.common.utilities.component.DebugComponent;
 import com.riprod.hexcode.plugins.hexCore.glyphs.effects.conjure.component.ConjureZoneComponent;
 import com.riprod.hexcode.utils.HexVarUtil;
 import com.riprod.hexcode.utils.VfxUtil;
@@ -214,6 +215,7 @@ public class ConjureGlyph extends GlyphAsset {
 
                 holder.ensureComponent(PropComponent.getComponentType());
                 holder.ensureComponent(EffectControllerComponent.getComponentType());
+                holder.addComponent(DebugComponent.getComponentType(), body(hexContext, zoneComp));
                 holder.addComponent(BoundingBox.getComponentType(),
                                 new BoundingBox(Box.horizontallyCentered(halfExtents.x * 2, halfExtents.y * 2,
                                                 halfExtents.z * 2)));
@@ -235,14 +237,7 @@ public class ConjureGlyph extends GlyphAsset {
                         Box modelBox = new Box(
                                         -halfExtents.x, -halfExtents.y, -halfExtents.z,
                                         halfExtents.x, halfExtents.y, halfExtents.z);
-                        var anchor = Model.createUnitScaleModel(modelAsset, modelBox);
-                        var effects = EffectsUtils.resolve(this, hexContext);
-                        var model = GlyphModelUtil.rebuild(anchor, anchor.getAttachments(), modelBox,
-                                        anchor.getLight(),
-                                        BoxParticleUtils.box(zoneComp.getSize(),
-                                                        VfxUtil.resolvePrimaryColorRaw(effects),
-                                                        VfxUtil.resolveAlpha(effects)),
-                                        anchor.getTrails());
+                        var model = Model.createUnitScaleModel(modelAsset, modelBox);
 
                         holder.addComponent(ModelComponent.getComponentType(), new ModelComponent(model));
                         holder.addComponent(PersistentModel.getComponentType(),
@@ -261,5 +256,16 @@ public class ConjureGlyph extends GlyphAsset {
                 glyph.writeOutput(zoneEntityVar, hexContext);
 
                 hexContext.addDependency(zoneRef);
+        }
+
+        private DebugComponent body(HexContext hexContext, ConjureZoneComponent zone) {
+                var effects = EffectsUtils.resolve(this, hexContext);
+                var cube = new DebugComponent(DebugShape.Cube, VfxUtil.resolvePrimaryColor(effects),
+                                zone.getDebugSize(), 0.1f);
+                cube.setIntervalMultiplier(0.01f);
+                cube.setFlags(DebugUtils.FLAG_NO_WIREFRAME);
+                cube.setVisibleOpacity(VfxUtil.resolveAlpha(effects),
+                                hexContext.getAccessor().getExternalData().getWorld().getTps());
+                return cube;
         }
 }

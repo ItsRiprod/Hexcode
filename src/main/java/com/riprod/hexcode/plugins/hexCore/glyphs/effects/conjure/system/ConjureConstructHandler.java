@@ -13,15 +13,12 @@ import com.hypixel.hytale.math.shape.Box;
 import com.hypixel.hytale.math.vector.Rotation3f;
 import com.hypixel.hytale.math.vector.Vector3dUtil;
 import com.hypixel.hytale.protocol.BlockMaterial;
-import com.hypixel.hytale.protocol.DebugShape;
-import org.joml.Matrix4d;
 import org.joml.Vector3d;
 import org.joml.Vector3i;
 
 import com.hypixel.hytale.server.core.asset.type.blocktype.config.BlockType;
 import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.entity.entities.Player;
-import com.hypixel.hytale.server.core.modules.debug.DebugUtils;
 import com.hypixel.hytale.server.core.modules.entity.component.BoundingBox;
 import com.hypixel.hytale.server.core.modules.entity.component.EntityScaleComponent;
 import com.hypixel.hytale.server.core.modules.entity.component.Intangible;
@@ -46,16 +43,12 @@ import com.riprod.hexcode.core.common.glyphs.component.Glyph;
 import com.riprod.hexcode.core.common.glyphs.component.Slot;
 import com.riprod.hexcode.core.common.glyphs.registry.GlyphAsset;
 import com.riprod.hexcode.core.common.glyphs.variables.EntityVar;
-import com.riprod.hexcode.core.common.utilities.DebugEmitter;
+import com.riprod.hexcode.core.common.utilities.component.DebugComponent;
 import com.riprod.hexcode.plugins.hexCore.glyphs.effects.conjure.ConjureGlyph;
 import com.riprod.hexcode.plugins.hexCore.glyphs.effects.conjure.ConjureGlyphSlots;
 import com.riprod.hexcode.plugins.hexCore.glyphs.effects.conjure.component.ConjureZoneComponent;
-import com.riprod.hexcode.utils.VfxUtil;
 
 public class ConjureConstructHandler implements ConstructHandler<NoState> {
-
-    private static final float AFTER_IMAGE_OPACITY = 0.22f;
-    private static final float AFTER_IMAGE_SECONDS = 0.6f;
 
     @Override
     public void onFirstTick(HexStatus<NoState> status, ConstructTickContext ctx) {
@@ -105,10 +98,11 @@ public class ConjureConstructHandler implements ConstructHandler<NoState> {
         EntityScaleComponent scaleComponent = ctx.getChunk().getComponent(
                 ctx.getIndex(), EntityScaleComponent.getComponentType());
         float scale = scaleComponent != null ? scaleComponent.getScale() : 1f;
-        zone.reproject(rotation.pitch(), rotation.yaw(), rotation.roll(), scale);
-        var afterImage = zone.nextAfterImage(transform.getPosition(), dt);
-        if (afterImage != null) {
-            leaveAfterImage(afterImage, rotation, zone, status, ctx);
+        if (zone.reproject(rotation.pitch(), rotation.yaw(), rotation.roll(), scale)) {
+            var debug = ctx.getBuffer().getComponent(ctx.getEntityRef(), DebugComponent.getComponentType());
+            if (debug != null) {
+                debug.setScale(zone.getDebugSize());
+            }
         }
 
         Glyph triggering = status.getTriggeringGlyph();
@@ -205,22 +199,6 @@ public class ConjureConstructHandler implements ConstructHandler<NoState> {
 
         drainSustain(dt, status);
         return false;
-    }
-
-    private void leaveAfterImage(Vector3d position, Rotation3f rotation, ConjureZoneComponent zone,
-            HexStatus<NoState> status, ConstructTickContext ctx) {
-        var glyph = GlyphAsset.of(status.getTriggeringGlyph(), ConjureGlyph.class);
-        var effects = EffectsUtils.resolve(glyph, status.getHexContext());
-        var alpha = VfxUtil.resolveAlpha(effects);
-        if (alpha <= 0f) {
-            return;
-        }
-        var matrix = new Matrix4d()
-                .translate(position)
-                .rotateYXZ(rotation.yaw(), rotation.pitch(), rotation.roll())
-                .scale(zone.getSize());
-        DebugEmitter.add(ctx.getBuffer(), DebugShape.Cube, matrix, VfxUtil.resolvePrimaryColor(effects),
-                AFTER_IMAGE_OPACITY * alpha, AFTER_IMAGE_SECONDS, DebugUtils.FLAG_FADE | DebugUtils.FLAG_NO_WIREFRAME);
     }
 
     private void containEntities(ConjureZoneComponent zone, Vector3d center,

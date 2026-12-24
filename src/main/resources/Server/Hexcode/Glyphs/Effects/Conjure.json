@@ -3,6 +3,7 @@
   "Effects": {
     "PrimaryColor": "#3399FF",
     "SecondaryColor": "#A3CCFF",
+    "Alpha": 0.75,
     "Start": {
       "Particles": [
         {

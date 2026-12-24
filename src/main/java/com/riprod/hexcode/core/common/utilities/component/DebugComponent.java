@@ -158,6 +158,13 @@ public class DebugComponent implements Component<EntityStore> {
         this.opacity = opacity;
     }
 
+    public void setVisibleOpacity(float visibleOpacity, int tps) {
+        var resendSeconds = Math.max(respawnInterval * intervalMultiplier, 1f / tps);
+        var overlappingCopies = Math.max(1f, getFadeTime() / resendSeconds);
+        var transparency = 1f - Math.clamp(visibleOpacity, 0f, 1f);
+        this.opacity = 1f - (float) Math.pow(transparency, 1f / overlappingCopies);
+    }
+
     public int getFlags() {
         return flags;
     }

@@ -23,11 +23,17 @@ public final class HexcodeConfig extends Config {
     @Nonnull
     public static final BuilderCodec<HexcodeConfig> CODEC = BuilderCodec
             .builder(HexcodeConfig.class, HexcodeConfig::new)
+            .append(new KeyedCodec<>("ExperimentalFeatures", Codec.BOOLEAN),
+                    (config, b) -> config.experimental = b,
+                    config -> config.experimental)
+            .documentation("Whether or not experimental features are enabled")
+            .add()
             .append(new KeyedCodec<>("RespectPvp", Codec.BOOLEAN),
                     (config, b) -> config.respectPvp = b,
                     config -> config.respectPvp)
             .metadata(new UIEditorSectionStart("Gameplay"))
-            .documentation("Whether Hexcode utility/status spells honour the server PVP setting - damage spells will always respect the PVP config.")
+            .documentation(
+                    "Whether Hexcode utility/status spells honour the server PVP setting - damage spells will always respect the PVP config.")
             .add()
             .append(new KeyedCodec<>("RespectClaims", Codec.BOOLEAN),
                     (config, b) -> config.respectClaims = b,
@@ -112,30 +118,35 @@ public final class HexcodeConfig extends Config {
             .append(new KeyedCodec<>("ChildSpread", Codec.FLOAT),
                     (config, f) -> config.childSpread = f,
                     config -> config.childSpread)
-            .documentation("Radial layout: how far children sit from their parent, in multiples of the parent's hover radius")
+            .documentation(
+                    "Radial layout: how far children sit from their parent, in multiples of the parent's hover radius")
             .addValidator(Validators.min(0f))
             .add()
             .append(new KeyedCodec<>("AuthoredRadius", Codec.FLOAT),
                     (config, f) -> config.authoredRadius = f,
                     config -> config.authoredRadius)
-            .documentation("Authored layout: the crafted arrangement is scaled to this radius (blocks) times the root glyph's size")
+            .documentation(
+                    "Authored layout: the crafted arrangement is scaled to this radius (blocks) times the root glyph's size")
             .addValidator(Validators.greaterThan(0f))
             .add()
             .append(new KeyedCodec<>("AuthoredDepthFalloff", Codec.FLOAT),
                     (config, f) -> config.authoredDepthFalloff = f,
                     config -> config.authoredDepthFalloff)
-            .documentation("Authored layout: each step along the flow from the first glyph multiplies glyph size by this")
+            .documentation(
+                    "Authored layout: each step along the flow from the first glyph multiplies glyph size by this")
             .addValidator(Validators.greaterThan(0f))
             .add()
             .append(new KeyedCodec<>("AuthoredLayerSpacing", Codec.FLOAT),
                     (config, f) -> config.authoredLayerSpacing = f,
                     config -> config.authoredLayerSpacing)
-            .documentation("Authored layout: gap between crafted heights, used only to decide which overlapping glyph draws on top")
+            .documentation(
+                    "Authored layout: gap between crafted heights, used only to decide which overlapping glyph draws on top")
             .addValidator(Validators.min(0f))
             .add()
             .afterDecode((config, extraInfo) -> {
                 if (config.maxGlyphsPerCast > config.maxGlyphsPerTick) {
-                    extraInfo.getValidationResults().warn("MaxGlyphsPerCast (" + config.maxGlyphsPerCast
+                    extraInfo.getValidationResults().warn("MaxGlyphsPerCast ("
+                            + config.maxGlyphsPerCast
                             + ") exceeds MaxGlyphsPerTick (" + config.maxGlyphsPerTick
                             + "); clamping MaxGlyphsPerCast to MaxGlyphsPerTick");
                     config.maxGlyphsPerCast = config.maxGlyphsPerTick;
@@ -149,38 +160,40 @@ public final class HexcodeConfig extends Config {
             })
             .build();
 
+    @Getter
+    private boolean experimental = false;
     private boolean respectPvp = true;
     private boolean respectClaims = true;
     private boolean allowNametagOverrides = true;
-    @Getter 
+    @Getter
     private float minEntityScale = 0.001f;
-    @Getter 
+    @Getter
     private float maxEntityScale = 100f;
-    @Getter 
+    @Getter
     private int maxGlyphsPerTick = 1024;
-    @Getter 
+    @Getter
     private long maxGlyphNanosPerTick = 5_000_000L;
-    @Getter 
+    @Getter
     private int maxGlyphsPerCast = 128;
-    @Getter 
+    @Getter
     private int maxCastLifetimeTicks = 12000;
-    @Getter 
+    @Getter
     private int maxActiveCastsPerWorld = 512;
-    @Getter 
+    @Getter
     private float rootScalePerGlyph = 0.05f;
-    @Getter 
+    @Getter
     private float rootScaleMaxGrowth = 1.0f;
-    @Getter 
+    @Getter
     private float childScale = 0.2f;
-    @Getter 
+    @Getter
     private float onlyChildScale = 0.45f;
-    @Getter 
+    @Getter
     private float childSpread = 1.2f;
-    @Getter 
+    @Getter
     private float authoredRadius = 0.6f;
-    @Getter 
+    @Getter
     private float authoredDepthFalloff = 0.7f;
-    @Getter 
+    @Getter
     private float authoredLayerSpacing = 0.02f;
 
     private HexcodeConfig() {

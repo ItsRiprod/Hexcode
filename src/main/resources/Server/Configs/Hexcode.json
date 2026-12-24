@@ -1,5 +1,6 @@
 {
   "Type": "Hexcode",
+  "ExperimentalFeatures": false,
   "RespectPvp": true,
   "RespectClaims": true,
   "AllowNametagOverrides": true,
