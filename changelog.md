@@ -1,3 +1,9 @@
+# [v0.12.1]
+
+V8 Compatibility release
+
+NOTE: Elementalism is DELAYED until the rest of the elements are in. Change `IsEnabled` to true on the Catalyst glyph to use the two currently implemented elements (fire and water)
+
 # [v0.12.0]
 
 ## Elementalism Is Here
@@ -13,33 +19,33 @@
 **ICE**
 - Charges over time, charges faster when moving slower
 - Deals
-1. A
-2. B
-3. C
+1. A - placeholder
+2. B - placeholder
+3. C - placeholder
 **WATER**
 - Charges over time, charges faster when moving down
 - Deals
-1. A
-2. B
-3. C
+1. A - placeholder
+2. B - placeholder
+3. C - placeholder
 **LIGHTNING**
 - Charges over time, charges faster when moving faster
 - Deals
-1. A
-2. B
-3. C
+1. A - placeholder
+2. B - placeholder
+3. C - placeholder
 **LIFE**
 - Charges over time, charges faster when on an entity
 - Deals
-1. A
-2. B
-3. C
+1. A - placeholder
+2. B - placeholder
+3. C - placeholder
 **VOID**
 - Charges over time, charges faster when there are more branches
 - Deals
-1. A
-2. B
-3. C
+1. A - placeholder
+2. B - placeholder
+3. C - placeholder
 
 ## Bugfixes / changes
 
