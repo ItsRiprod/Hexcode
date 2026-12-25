@@ -18,8 +18,8 @@ public class ColorGlyph extends GlyphAsset {
     private double[] resolveRgba(Glyph glyph, HexContext hexContext) {
         var buf = hexContext.getAccessor();
         var r = glyph.readSlot(ColorGlyphSlots.R, hexContext, NumberVar::new).position(buf).x;
-        var g = glyph.readSlot(ColorGlyphSlots.G, hexContext, NumberVar::new).position(buf).x;
-        var b = glyph.readSlot(ColorGlyphSlots.B, hexContext, NumberVar::new).position(buf).x;
+        var g = glyph.readSlot(ColorGlyphSlots.G, hexContext, NumberVar::new).position(buf).y;
+        var b = glyph.readSlot(ColorGlyphSlots.B, hexContext, NumberVar::new).position(buf).z;
         var a = glyph.readSlot(ColorGlyphSlots.A, hexContext, NumberVar::new).scalar();
 
         return new double[] {

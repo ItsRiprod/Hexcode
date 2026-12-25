@@ -27,7 +27,7 @@ public class AddGlyph extends GlyphAsset {
 
         ComponentAccessor<EntityStore> buf = hexContext.getAccessor();
 
-        var baseType = a.type();
+        var baseType = glyph.hasLinks(AddGlyphSlots.A) ? a.type() : b.type();
 
         return switch (baseType) {
             case POSITION -> new PositionVar(a.position(buf).add(b.position(buf)));

@@ -25,7 +25,7 @@ public class PowerGlyph extends GlyphAsset {
             return new NumberVar(1); // 0^0 = 1 because math ig
         if (b == null)
             return new NumberVar(1); // x^0 = 1
-        if (a == null || b.scalar() == 0)
+        if (a == null)
             return b.scalar() == 0 ? new NumberVar(1) : new NumberVar(0);
 
         ComponentAccessor<EntityStore> buf = hexContext.getAccessor();

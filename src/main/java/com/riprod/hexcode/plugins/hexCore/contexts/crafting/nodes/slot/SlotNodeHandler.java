@@ -14,12 +14,10 @@ import com.hypixel.hytale.component.Holder;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.RemoveReason;
 import com.hypixel.hytale.math.shape.Box;
-import org.joml.Vector3d;
 import org.joml.Vector3f;
 import com.hypixel.hytale.math.vector.Rotation3f;
 import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.modules.entity.component.BoundingBox;
-import com.hypixel.hytale.server.core.modules.entity.component.HeadRotation;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.modules.entity.tracker.NetworkId;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
@@ -50,9 +48,10 @@ public class SlotNodeHandler extends BaseSlotHandler {
     public static final double SLOT_SCALE = 0.2;
     private static final float SLOT_RESPAWN_INTERVAL = 0.5f;
     private static final float SLOT_RADIUS = 0.6f;
+    private static final Vector3f GLYPH_LEFT = new Vector3f(-1f, 0f, 0f);
+    private static final Vector3f GLYPH_UP = new Vector3f(0f, 1f, 0f);
 
-    public void spawnSlotsForGlyph(CommandBuffer<EntityStore> accessor, Ref<EntityStore> glyphRef,
-            Ref<EntityStore> playerRef) {
+    public void spawnSlotsForGlyph(CommandBuffer<EntityStore> accessor, Ref<EntityStore> glyphRef) {
         GlyphComponent glyphComp = accessor.getComponent(glyphRef, GlyphComponent.getComponentType());
         if (glyphComp == null) return;
 
@@ -64,18 +63,11 @@ public class SlotNodeHandler extends BaseSlotHandler {
                 ? accessor.getComponent(glyphComp.getHexRef(), HexComponent.getComponentType())
                 : null;
 
-        HeadRotation headRot = accessor.getComponent(playerRef, HeadRotation.getComponentType());
-        float pitch = headRot != null ? headRot.getRotation().x : 0f;
-        float yaw = headRot != null ? headRot.getRotation().y : 0f;
-        float cp = (float) Math.cos(pitch);
-        float sp = (float) Math.sin(pitch);
-        float cy = (float) Math.cos(yaw);
-        float sy = (float) Math.sin(yaw);
-        Vector3f right = new Vector3f(-cy, 0f, sy);
-        Vector3f up = new Vector3f(sp * sy, cp, sp * cy);
+        var glyphTransform = accessor.getComponent(glyphRef, TransformComponent.getComponentType());
+        if (glyphTransform == null) return;
 
         List<Vector3f> radialFallbacks =
-                RadialPositionUtil.calculateOffsets(assetSlots.size(), SLOT_RADIUS, 0f, right, up);
+                RadialPositionUtil.calculateOffsets(assetSlots.size(), SLOT_RADIUS, 0f, GLYPH_LEFT, GLYPH_UP);
         int radialIndex = 0;
 
         for (Map.Entry<String, SlotConfig> entry : assetSlots.entrySet()) {
@@ -91,11 +83,8 @@ public class SlotNodeHandler extends BaseSlotHandler {
             }
             slot.hydrateFrom(config, key, offset);
 
-            TransformComponent parentTransform = accessor.getComponent(glyphRef, TransformComponent.getComponentType());
-            if (parentTransform == null) continue;
-
             Ref<EntityStore> slotRef = spawnSlotEntityAt(accessor, glyphRef, key, config, offset,
-                    parentTransform.getPosition(), slot, hexComp);
+                    glyphTransform, slot, hexComp);
             if (slotRef != null) {
                 glyphComp.getSlotEntityRefs().add(slotRef);
             }
@@ -114,11 +103,8 @@ public class SlotNodeHandler extends BaseSlotHandler {
 
     private Ref<EntityStore> spawnSlotEntityAt(CommandBuffer<EntityStore> accessor,
             Ref<EntityStore> parentRef, String slotKey, SlotConfig config, Vector3f offset,
-            Vector3d parentWorldPos, Slot slot, HexComponent hexComp) {
-        Vector3d slotPos = new Vector3d(
-                parentWorldPos.x + offset.x,
-                parentWorldPos.y + offset.y,
-                parentWorldPos.z + offset.z);
+            TransformComponent parentTransform, Slot slot, HexComponent hexComp) {
+        var slotPos = MountUtils.worldPosition(parentTransform, offset);
 
         Holder<EntityStore> holder = EntityStore.REGISTRY.newHolder();
 

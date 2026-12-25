@@ -16,7 +16,8 @@ public class HexCastDiagnosticListener implements Consumer<CastEvent> {
     public void accept(CastEvent event) {
         HexContext data = event.getContext();
         Hex hex = data != null ? data.getHex() : null;
-        String firstGlyph = hex != null ? hex.get(hex.getFirstGlyphId()).getGlyphId() : "<null>";
+        var first = hex != null ? hex.get(hex.getFirstGlyphId()) : null;
+        var firstGlyph = first != null ? first.getGlyphId() : "<null>";
 
         if (data == null) {
             LOGGER.atFine().log("CastEvent: context is null");

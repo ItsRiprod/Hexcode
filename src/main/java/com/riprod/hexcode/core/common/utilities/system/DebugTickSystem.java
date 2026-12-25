@@ -17,6 +17,7 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.riprod.hexcode.core.common.utilities.DebugEmitter;
 import com.riprod.hexcode.core.common.utilities.component.DebugComponent;
+import com.riprod.hexcode.utils.MountUtils;
 import com.hypixel.hytale.logger.HytaleLogger;
 import com.hypixel.hytale.math.vector.Rotation3f;
 
@@ -63,12 +64,7 @@ public class DebugTickSystem extends EntityTickingSystem<EntityStore> {
                     TransformComponent parentTransform = store.getComponent(parentRef,
                             TransformComponent.getComponentType());
                     if (parentTransform != null) {
-                        Vector3d parentPos = parentTransform.getPosition();
-                        var offset = mount.getAttachmentOffset();
-                        pos = new Vector3d(
-                                parentPos.x + offset.x(),
-                                parentPos.y + offset.y(),
-                                parentPos.z + offset.z());
+                        pos = MountUtils.worldPosition(parentTransform, mount.getAttachmentOffset());
                     }
                 }
             }

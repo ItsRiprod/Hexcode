@@ -3,7 +3,6 @@ package com.riprod.hexcode.utils;
 import javax.annotation.Nullable;
 
 import org.joml.Vector3d;
-import org.joml.Vector3f;
 import org.joml.Vector3i;
 
 import com.hypixel.hytale.component.AddReason;
@@ -15,7 +14,6 @@ import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.logger.HytaleLogger;
 import com.hypixel.hytale.math.shape.Box;
 import com.hypixel.hytale.math.vector.Rotation3f;
-import com.hypixel.hytale.math.vector.Rotation3fc;
 import com.hypixel.hytale.math.vector.Vector3dUtil;
 import com.hypixel.hytale.math.vector.Vector3iUtil;
 import com.hypixel.hytale.protocol.BlockPosition;
@@ -27,9 +25,7 @@ import com.hypixel.hytale.server.core.asset.type.blocktype.config.RotationTuple;
 import com.hypixel.hytale.server.core.blocktype.component.BlockPhysics;
 import com.hypixel.hytale.server.core.entity.InteractionContext;
 import com.hypixel.hytale.server.core.entity.InteractionManager;
-import com.hypixel.hytale.server.core.event.events.ecs.BreakBlockEvent;
 import com.hypixel.hytale.server.core.event.events.ecs.DamageBlockEvent;
-import com.hypixel.hytale.server.core.event.events.ecs.EnvironmentBreakBlockEvent;
 import com.hypixel.hytale.server.core.inventory.ItemStack;
 import com.hypixel.hytale.server.core.modules.block.BlockEntity;
 import com.hypixel.hytale.server.core.modules.blockhealth.BlockHealth;
@@ -316,9 +312,11 @@ public class BlockUtils {
             return false;
         }
         var ctx = InteractionContext.forInteraction(manager, casterRef, InteractionType.Use, accessor);
-        var blockPosition = new BlockPosition(blockPos.x, blockPos.y, blockPos.z);
-        ctx.getMetaStore().putMetaObject(Interaction.TARGET_BLOCK, blockPosition);
-        ctx.getMetaStore().putMetaObject(Interaction.TARGET_BLOCK_RAW, blockPosition);
+        var block = new BlockPosition(blockPos.x, blockPos.y, blockPos.z);
+        ctx.getMetaStore().putMetaObject(Interaction.TARGET_BLOCK,
+                BlockOperations.resolveBaseBlockPosition(world.getChunkStore(), block));
+        ctx.getMetaStore().putMetaObject(Interaction.TARGET_BLOCK_RAW, block);
+
         var chain = manager.initChain(InteractionType.Use, ctx, rootInteraction, false);
         chain.setOnCompletion(onCompletion);
         manager.queueExecuteChain(chain);

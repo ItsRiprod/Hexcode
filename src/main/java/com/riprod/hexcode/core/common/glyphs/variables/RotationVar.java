@@ -42,7 +42,9 @@ public final class RotationVar extends HexVar {
 
     @Override
     public Double scalar() {
-        return rotation == null ? 0.0 : 1.0;
+        if (rotation == null)
+            return 0.0;
+        return Math.sqrt(rotation.x * rotation.x + rotation.y * rotation.y + rotation.z * rotation.z);
     }
 
     @Override
@@ -95,8 +97,7 @@ public final class RotationVar extends HexVar {
                 return -1;
             if (rb.rotation == null)
                 return 1;
-            return Double.compare(Math.sqrt(rotation.x*rotation.x + rotation.y*rotation.y + rotation.z*rotation.z),
-                                  Math.sqrt(rb.rotation.x*rb.rotation.x + rb.rotation.y*rb.rotation.y + rb.rotation.z*rb.rotation.z));
+            return Double.compare(scalar(), rb.scalar());
         }
         return super.compareTo(other);
     }

@@ -54,7 +54,7 @@ public final class ColorVar extends HexVar {
 
     @Override @Nonnull
     public Rotation3f rotation(ComponentAccessor<EntityStore> accessor) {
-        return new Rotation3f(0, 0, 0);
+        return Rotation3f.lookAt(position(accessor));
     }
 
     @Override

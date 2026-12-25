@@ -29,6 +29,7 @@ import com.hypixel.hytale.server.core.modules.entity.tracker.NetworkId;
 import com.hypixel.hytale.server.core.modules.interaction.InteractionModule;
 import com.hypixel.hytale.server.core.modules.interaction.interaction.config.Interaction;
 import com.hypixel.hytale.server.core.modules.interaction.interaction.config.RootInteraction;
+import com.hypixel.hytale.server.core.universe.world.chunk.BlockOperations;
 import com.hypixel.hytale.server.core.universe.world.storage.ChunkGrid;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.core.util.UUIDUtil;
@@ -41,6 +42,7 @@ import com.riprod.hexcode.core.common.glyphs.variables.BlockVar;
 import com.riprod.hexcode.core.common.glyphs.variables.EntityVar;
 import com.riprod.hexcode.core.common.glyphs.variables.HexVar;
 import com.riprod.hexcode.core.common.glyphs.variables.PositionVar;
+import com.riprod.hexcode.utils.BlockUtils;
 import com.riprod.hexcode.utils.LogScopes;
 
 public class InteractionGlyph extends GlyphAsset {
@@ -185,7 +187,9 @@ public class InteractionGlyph extends GlyphAsset {
             interactionContext.getMetaStore().putMetaObject(Interaction.TARGET_ENTITY, targetRef);
         }
         if (targetBlock != null) {
-            interactionContext.getMetaStore().putMetaObject(Interaction.TARGET_BLOCK, targetBlock);
+            var world = accessor.getExternalData().getWorld();
+            interactionContext.getMetaStore().putMetaObject(Interaction.TARGET_BLOCK,
+                    BlockOperations.resolveBaseBlockPosition(world.getChunkStore(), targetBlock));
             interactionContext.getMetaStore().putMetaObject(Interaction.TARGET_BLOCK_RAW, targetBlock);
         }
         if (targetHit != null) {
@@ -204,7 +208,8 @@ public class InteractionGlyph extends GlyphAsset {
         InteractionChain chain;
         if (awaitCompletion) {
             InteractionChainData data = new InteractionChainData(targetNetworkId,
-                    UUIDUtil.EMPTY_UUID, null, null, ChunkGrid.MAIN_CHUNK_GRID_NETWORK_ID, targetBlock, Integer.MIN_VALUE, null);
+                    UUIDUtil.EMPTY_UUID, null, null, ChunkGrid.MAIN_CHUNK_GRID_NETWORK_ID, targetBlock,
+                    Integer.MIN_VALUE, null);
             Runnable onCompletion = () -> {
                 CommandBuffer<EntityStore> buffer = interactionContext.getCommandBuffer();
                 if (buffer == null) {

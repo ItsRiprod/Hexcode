@@ -148,15 +148,13 @@ public class GlyphNodeHandler extends BaseNodeHandler {
     Ref<EntityStore> previouslyExpanded = craftingComp != null ? craftingComp.getExpandedGlyphRef() : null;
     boolean clickedIsExpanded = previouslyExpanded != null && previouslyExpanded.equals(nodeRef);
 
-    setExpandedGlyph(accessor, craftingComp, clickedIsExpanded ? null : nodeRef, playerRef);
-
     resetGlyphTransform(accessor, nodeRef, playerRef, glyphComp);
+    setExpandedGlyph(accessor, craftingComp, clickedIsExpanded ? null : nodeRef);
     return InteractionState.Finished;
   }
 
   private static void setExpandedGlyph(CommandBuffer<EntityStore> accessor,
-      HexcasterCraftingComponent craftingComp, Ref<EntityStore> newRef,
-      Ref<EntityStore> playerRef) {
+      HexcasterCraftingComponent craftingComp, Ref<EntityStore> newRef) {
     if (craftingComp == null)
       return;
 
@@ -177,7 +175,7 @@ public class GlyphNodeHandler extends BaseNodeHandler {
         var beams = accessor.getComponent(newRef, BeamComponent.getComponentType());
         if (beams != null)
           beams.clear();
-        SlotNodeHandler.INSTANCE.spawnSlotsForGlyph(accessor, newRef, playerRef);
+        SlotNodeHandler.INSTANCE.spawnSlotsForGlyph(accessor, newRef);
       }
     }
   }

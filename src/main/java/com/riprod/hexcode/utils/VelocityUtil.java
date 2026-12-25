@@ -22,6 +22,11 @@ public class VelocityUtil {
                 && buffer.getComponent(ref, HeadRotation.getComponentType()) != null;
     }
 
+    public static boolean facesVelocity(Ref<EntityStore> ref, ComponentAccessor<EntityStore> buffer) {
+        var physics = buffer.getComponent(ref, StandardPhysicsProvider.getComponentType());
+        return physics != null && physics.getPhysicsConfig().toPacket().computeYaw;
+    }
+
     public static Vector3d currentVelocity(Ref<EntityStore> ref, ComponentAccessor<EntityStore> buffer) {
         Velocity vel = buffer.getComponent(ref, Velocity.getComponentType());
         if (vel == null) return new Vector3d();

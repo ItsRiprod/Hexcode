@@ -100,14 +100,13 @@ public final class EntityVar extends HexVar {
         try {
             var headRot = accessor.getComponent(entityRef, HeadRotation.getComponentType());
             if (headRot != null)
-                return headRot.getRotation();
+                return new Rotation3f(headRot.getRotation());
         } catch (Exception e) {
         }
         var tc = accessor.getComponent(entityRef, TransformComponent.getComponentType());
         if (tc == null)
             return new Rotation3f();
-        var r = tc.getRotation();
-        return r;
+        return new Rotation3f(tc.getRotation());
     }
 
     @Override

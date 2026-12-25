@@ -14,7 +14,7 @@ import com.hypixel.hytale.math.vector.Vector3dUtil;
 import com.hypixel.hytale.protocol.ChangeVelocityType;
 import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.modules.entity.component.HeadRotation;
-import com.hypixel.hytale.server.core.modules.physics.component.Velocity;
+import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.modules.splitvelocity.VelocityConfig;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
@@ -31,6 +31,7 @@ import com.riprod.hexcode.core.common.glyphs.variables.EntityVar;
 import com.riprod.hexcode.core.common.glyphs.variables.HexVar;
 import com.riprod.hexcode.core.common.glyphs.variables.NumberVar;
 import com.riprod.hexcode.core.common.glyphs.variables.RotationVar;
+import com.riprod.hexcode.core.common.glyphs.variables.VarType;
 import com.riprod.hexcode.core.common.protection.HexProtection;
 import com.riprod.hexcode.plugins.hexCore.glyphs.utilities.rotation.components.RotationState;
 import com.riprod.hexcode.plugins.hexCore.glyphs.utilities.rotation.utils.RotationUtils;
@@ -79,21 +80,19 @@ public class RotationValue extends GlyphAsset {
 
     @Override
     public void execute(Glyph glyph, HexContext hexContext) {
+        var target = glyph.hasLinks(RotationValueSlots.TARGET)
+                ? glyph.readSlot(RotationValueSlots.TARGET, hexContext)
+                : null;
         HexVar result = compute(glyph, hexContext);
 
         if (result != null) {
             glyph.writeOutput(result, hexContext);
         }
 
-        // Only an explicitly wired Target is rotated. Unlinked, readSlot would fall back to the default
-        // variable, which writeOutput just set to this RotationVar: its forward vector then picked a block
-        // near the world origin to rotate.
-        if (glyph.hasLinks(RotationValueSlots.TARGET)
-                && result instanceof RotationVar rotVar && rotVar.getValue() != null) {
-            HexVar target = glyph.readSlot(RotationValueSlots.TARGET, hexContext);
+        if (target != null && result instanceof RotationVar rotVar && rotVar.getValue() != null) {
             if (target instanceof EntityVar entityVar) {
                 applyToEntity(entityVar, rotVar.getValue(), glyph, hexContext);
-            } else if (target != null) {
+            } else if (target.type() == VarType.POSITION || target.type() == VarType.TRANSFORM) {
                 applyToBlock(Vector3dUtil.toVector3i(target.position(hexContext.getAccessor())), rotVar.getValue(),
                         hexContext);
             }
@@ -119,7 +118,7 @@ public class RotationValue extends GlyphAsset {
         }
 
         if (VelocityUtil.isPhysicsTicked(ref, accessor)) {
-            applyToProjectile(ref, rotation, hexContext);
+            applyToPhysicsBody(ref, rotation, accessor);
             return;
         }
 
@@ -182,29 +181,22 @@ public class RotationValue extends GlyphAsset {
         return null;
     }
 
-    private void applyToProjectile(Ref<EntityStore> ref, Rotation3f rotation, HexContext hexContext) {
-        Velocity vel = hexContext.getAccessor().getComponent(ref, Velocity.getComponentType());
-        double speed = 0.0;
-        if (vel != null) {
-            Vector3d current = vel.getVelocity();
-            if (current != null) {
-                speed = Math.sqrt(current.x * current.x + current.y * current.y + current.z * current.z);
-            }
+    private void applyToPhysicsBody(Ref<EntityStore> ref, Rotation3f rotation,
+            CommandBuffer<EntityStore> accessor) {
+        var transform = accessor.getComponent(ref, TransformComponent.getComponentType());
+        if (transform == null)
+            return;
+        transform.setRotation(rotation);
+        accessor.getComponent(ref, HeadRotation.getComponentType()).setRotation(rotation);
 
-        }
-        if (speed <= 0.0001)
-            speed = 1.0;
-
-        Vector3d newVel = Vector3dUtil
-                .setYawPitch(rotation.yaw(), rotation.pitch(), new Vector3d())
-                .mul(speed);
-
-        try {
-            VelocityUtil.applyVelocity(ref, newVel, ChangeVelocityType.Set,
-                    new VelocityConfig(), hexContext.getAccessor());
-        } catch (Exception e) {
-            LOGGER.atWarning().log("rotation glyph: could not re-aim projectile: %s", e.getMessage());
-        }
+        if (!VelocityUtil.facesVelocity(ref, accessor))
+            return;
+        var velocity = VelocityUtil.currentVelocity(ref, accessor);
+        if (velocity.lengthSquared() == 0.0)
+            return;
+        VelocityUtil.applyVelocity(ref,
+                Vector3dUtil.setYawPitch(rotation.yaw(), rotation.pitch(), new Vector3d()).mul(velocity.length()),
+                ChangeVelocityType.Set, new VelocityConfig(), accessor);
     }
 
     private void applyToBlock(Vector3i pos, Rotation3f rotation, HexContext hexContext) {

@@ -11,22 +11,19 @@ import com.riprod.hexcode.core.common.glyphs.variables.NumberVar;
 import com.riprod.hexcode.core.common.glyphs.variables.PositionVar;
 import com.riprod.hexcode.core.common.glyphs.variables.RotationVar;
 import com.riprod.hexcode.core.common.glyphs.variables.TransformVar;
-import com.riprod.hexcode.plugins.hexCore.glyphs.utilities.power.PowerGlyphSlots;
 
 public class SubtractGlyph extends GlyphAsset {
     public static final String TYPE = "Subtract";
 
     private HexVar compute(Glyph glyph, HexContext hexContext) {
-        HexVar a = glyph.readSlot(PowerGlyphSlots.A, hexContext);
-        HexVar b = glyph.readSlot(PowerGlyphSlots.B, hexContext);
+        var a = glyph.readSlot(SubtractGlyphSlots.A, hexContext);
+        var b = glyph.readSlot(SubtractGlyphSlots.B, hexContext);
         if (a == null && b == null)
             return null;
         if (b == null)
             return a; // X - 0 = X, skip the math and return directly
 
-        // set the type to a if a is not null, otherwise, set it to B so B negates
-        // correctly
-        var baseType = a == null ? b.type() : a.type();
+        var baseType = a != null && glyph.hasLinks(SubtractGlyphSlots.A) ? a.type() : b.type();
 
         if (a == null)
             a = new NumberVar(0); // set A to 0 so that it results in 0 - B or -B
