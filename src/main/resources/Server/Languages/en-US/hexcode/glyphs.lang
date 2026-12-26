@@ -670,6 +670,14 @@ Force.Next.description=The next glyph in the execution chain
 
 Fortify.name=Fortify
 Fortify.description=Nullifies the full force of the damage from the next attack
+Fortify.immediate.name=Immediate
+Fortify.immediate.description=Fires as soon as it is applied
+Fortify.Next.name=Next
+Fortify.Next.description=Fires when the ward ends, carrying the attacker
+Fortify.ResourceLimit.name=Unused
+Fortify.ResourceLimit.description=No longer has an effect
+Fortify.target.name=Target
+Fortify.target.description=Entity to affect
 
 Glaciate.name=Glaciate
 Glaciate.description=Conjures a solid ice block at a target with gravity and speed-based impact damage
@@ -886,28 +894,82 @@ Ward.Next.description=Fires when the ward ends, either on release or Volatility 
 # Elementals
 
 Scorch.name=Scorch
-Scorch.description=Discharges accumulated complexity as a burst of fire damage
+Scorch.description=A small burst of fire damage that leaves the target burning. Spends surplus Fire charge to hit harder
+Scorch.Next.name=Next
+Scorch.Next.description=The next glyph in the chain
+Scorch.ResourceLimit.name=Unused
+Scorch.ResourceLimit.description=No longer has an effect
+Scorch.target.name=Target
+Scorch.target.description=Entity to affect
 
 Ignite.name=Ignite
-Ignite.description=Sets the target ablaze, dealing fire damage over time
+Ignite.description=Sets the target ablaze for a short time. Spends surplus Fire charge to burn longer
+Ignite.immediate.name=Immediate
+Ignite.immediate.description=Fires as soon as it is applied
+Ignite.Next.name=Next
+Ignite.Next.description=Fires when the status ends
+Ignite.ResourceLimit.name=Unused
+Ignite.ResourceLimit.description=No longer has an effect
+Ignite.target.name=Target
+Ignite.target.description=Entity to affect
 
-Snap.name=Snap
-Snap.description=Discharges accumulated complexity as a brittle burst of ice damage
+Snap.name=Frostbite
+Snap.description=A small burst of ice damage that briefly slows the target
+Snap.Next.name=Next
+Snap.Next.description=The next glyph in the chain
+Snap.ResourceLimit.name=Unused
+Snap.ResourceLimit.description=No longer has an effect
+Snap.target.name=Target
+Snap.target.description=Entity to affect
 
 Freeze.name=Freeze
 Freeze.description=Freezes the target, slowing its movement
+Freeze.immediate.name=Immediate
+Freeze.immediate.description=Fires as soon as it is applied
+Freeze.Next.name=Next
+Freeze.Next.description=Fires when the status ends
+Freeze.ResourceLimit.name=Unused
+Freeze.ResourceLimit.description=No longer has an effect
+Freeze.target.name=Target
+Freeze.target.description=Entity to affect
 
 Bolt.name=Bolt
-Bolt.description=Discharges accumulated complexity as an instant burst of lightning damage
+Bolt.description=A small burst of lightning damage
+Bolt.Next.name=Next
+Bolt.Next.description=The next glyph in the chain
+Bolt.ResourceLimit.name=Unused
+Bolt.ResourceLimit.description=No longer has an effect
+Bolt.target.name=Target
+Bolt.target.description=Entity to affect
 
-Electrocute.name=Electrocute
-Electrocute.description=Electrocutes the target, making it faster
+Electrocute.name=Galvanize
+Electrocute.description=Shocks the target into moving faster while lightning slowly hurts it
+Electrocute.immediate.name=Immediate
+Electrocute.immediate.description=Fires as soon as it is applied
+Electrocute.Next.name=Next
+Electrocute.Next.description=Fires when the status ends
+Electrocute.ResourceLimit.name=Unused
+Electrocute.ResourceLimit.description=No longer has an effect
+Electrocute.target.name=Target
+Electrocute.target.description=Entity to affect
 
 Drown.name=Drown
-Drown.description=Discharges accumulated complexity as a crushing surge of water damage
+Drown.description=A small burst of water damage that leaves the target wet. Spends surplus Water charge to hit harder
+Drown.Next.name=Next
+Drown.Next.description=The next glyph in the chain
+Drown.ResourceLimit.name=Unused
+Drown.ResourceLimit.description=No longer has an effect
+Drown.target.name=Target
+Drown.target.description=Entity to affect
 
 HealthSurge.name=Health Surge
-HealthSurge.description=Converts accumulated complexity into healing, restoring the target's health
+HealthSurge.description=Restores a small amount of the target's health
+HealthSurge.Next.name=Next
+HealthSurge.Next.description=The next glyph in the chain
+HealthSurge.ResourceLimit.name=Unused
+HealthSurge.ResourceLimit.description=No longer has an effect
+HealthSurge.target.name=Target
+HealthSurge.target.description=Entity to affect
 
 MageArmor.name=Mage Armor
 MageArmor.description=Grants the target temporary hitpoints that absorb incoming damage for a duration
@@ -921,4 +983,12 @@ MageArmor.duration.name=Duration
 MageArmor.duration.description=How long the status lasts in seconds
 
 Rebreathing.name=Rebreathing
-Rebreathing.description=Fills the target's lungs with air, letting it breathe underwater for a duration
+Rebreathing.description=Fills the target's lungs with air, letting it breathe underwater. Spends surplus Water charge to last longer
+Rebreathing.immediate.name=Immediate
+Rebreathing.immediate.description=Fires as soon as it is applied
+Rebreathing.Next.name=Next
+Rebreathing.Next.description=Fires when the status ends
+Rebreathing.ResourceLimit.name=Unused
+Rebreathing.ResourceLimit.description=No longer has an effect
+Rebreathing.target.name=Target
+Rebreathing.target.description=Entity to affect

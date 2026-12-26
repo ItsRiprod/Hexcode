@@ -1,7 +1,19 @@
 {
-  "Type": "Deprecated",
+  "Type": "Electrocute",
+  "Effects": {
+    "Parent": "Essence_Lightning",
+    "Hit": {
+      "Particles": [
+        {
+          "SystemId": "Bolt_Hit"
+        }
+      ]
+    }
+  },
   "Title": "hexcode.glyphs.Electrocute.name",
   "Description": "hexcode.glyphs.Electrocute.description",
+  "BasePower": 1.0,
+  "ManaConsumption": 35,
   "ShapeStructure": [
     {
       "Parent": "Square"
@@ -18,5 +30,38 @@
       "Parent": "Circle",
       "RelativeSize": 0.4
     }
-  ]
+  ],
+  "Slots": {
+    "Next": {
+      "Type": "Next",
+      "Parent": "Next",
+      "Label": "hexcode.glyphs.Electrocute.Next.name",
+      "Description": "hexcode.glyphs.Electrocute.Next.description"
+    },
+    "ResourceLimit": {
+      "Type": "Input",
+      "Parent": "Input",
+      "Label": "hexcode.glyphs.Electrocute.ResourceLimit.name",
+      "Description": "hexcode.glyphs.Electrocute.ResourceLimit.description",
+      "DefaultValue": -1
+    },
+    "Immediate": {
+      "Type": "Next",
+      "Parent": "Next",
+      "Label": "hexcode.glyphs.Electrocute.immediate.name",
+      "Description": "hexcode.glyphs.Electrocute.immediate.description"
+    },
+    "Target": {
+      "Type": "Input",
+      "Parent": "Input",
+      "Label": "hexcode.glyphs.Electrocute.target.name",
+      "Description": "hexcode.glyphs.Electrocute.target.description"
+    }
+  },
+  "Volatility": {
+    "InstantCost": 30,
+    "DrainPerSecond": 0.2
+  },
+  "Status": "Charge",
+  "Duration": 3.2
 }

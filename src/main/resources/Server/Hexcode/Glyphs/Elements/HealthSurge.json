@@ -1,7 +1,20 @@
 {
-  "Type": "Deprecated",
+  "Type": "HealthSurge",
+  "Effects": {
+    "Parent": "Essence_Life",
+    "Hit": {
+      "Particles": [
+        {
+          "SystemId": "Plant_Health_Tier1"
+        }
+      ],
+      "Sound": "SFX_Deployable_Totem_Heal_Spawn"
+    }
+  },
   "Title": "hexcode.glyphs.HealthSurge.name",
   "Description": "hexcode.glyphs.HealthSurge.description",
+  "BasePower": 1.0,
+  "ManaConsumption": 35,
   "ShapeStructure": [
     {
       "Parent": "Circle"
@@ -18,5 +31,31 @@
       "Parent": "Square",
       "RelativeSize": 0.4
     }
-  ]
+  ],
+  "Slots": {
+    "Next": {
+      "Type": "Next",
+      "Parent": "Next",
+      "Label": "hexcode.glyphs.HealthSurge.Next.name",
+      "Description": "hexcode.glyphs.HealthSurge.Next.description"
+    },
+    "ResourceLimit": {
+      "Type": "Input",
+      "Parent": "Input",
+      "Label": "hexcode.glyphs.HealthSurge.ResourceLimit.name",
+      "Description": "hexcode.glyphs.HealthSurge.ResourceLimit.description",
+      "DefaultValue": -1
+    },
+    "Target": {
+      "Type": "Input",
+      "Parent": "Input",
+      "Label": "hexcode.glyphs.HealthSurge.target.name",
+      "Description": "hexcode.glyphs.HealthSurge.target.description"
+    }
+  },
+  "Volatility": {
+    "InstantCost": 30,
+    "DrainPerSecond": 0
+  },
+  "Heal": 6
 }

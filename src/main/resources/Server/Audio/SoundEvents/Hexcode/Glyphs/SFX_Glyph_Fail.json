@@ -1,0 +1,20 @@
+{
+  "Layers": [
+    {
+      "Looping": false,
+      "Files": [
+        "Sounds/Projectiles/Blunderbuss_Bullet/Blunderbuss_Bullet_WhizBy_02.ogg"
+      ],
+      "RandomSettings": {
+        "MaxPitch": 0,
+        "MinPitch": -3,
+        "MinVolume": -2
+      }
+    }
+  ],
+  "Volume": -4.0,
+  "MaxInstance": 4,
+  "PreventSoundInterruption": false,
+  "MaxDistance": 20,
+  "StartAttenuationDistance": 4
+}

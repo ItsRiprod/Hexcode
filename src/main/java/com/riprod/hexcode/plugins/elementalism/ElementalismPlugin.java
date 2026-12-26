@@ -17,6 +17,7 @@ import com.hypixel.hytale.server.core.modules.interaction.interaction.config.Int
 import com.hypixel.hytale.server.core.modules.interaction.interaction.config.RootInteraction;
 import com.hypixel.hytale.server.core.plugin.JavaPlugin;
 import com.riprod.hexcode.api.event.CastEvent;
+import com.riprod.hexcode.core.common.construct.registry.ConstructRegistry;
 import com.riprod.hexcode.core.common.effects.registry.GlyphEffects;
 import com.riprod.hexcode.core.common.execution.cast.HexComponentRegistry;
 import com.riprod.hexcode.core.common.execution.config.HexConfigAsset;
@@ -41,7 +42,24 @@ import com.riprod.hexcode.plugins.elementalism.elements.water.DouseTier;
 import com.riprod.hexcode.plugins.elementalism.elements.water.GeyserTier;
 import com.riprod.hexcode.plugins.elementalism.elements.water.TidalWaveTier;
 import com.riprod.hexcode.plugins.elementalism.elements.water.WaterElement;
+import com.riprod.hexcode.plugins.elementalism.glyphs.bolt.BoltGlyph;
 import com.riprod.hexcode.plugins.elementalism.glyphs.catalyst.CatalystGlyph;
+import com.riprod.hexcode.plugins.elementalism.glyphs.drown.DrownGlyph;
+import com.riprod.hexcode.plugins.elementalism.glyphs.electrocute.ElectrocuteConstructHandler;
+import com.riprod.hexcode.plugins.elementalism.glyphs.electrocute.ElectrocuteGlyph;
+import com.riprod.hexcode.plugins.elementalism.glyphs.fortify.FortifyGlyph;
+import com.riprod.hexcode.plugins.elementalism.glyphs.fortify.components.FortifyWardComponent;
+import com.riprod.hexcode.plugins.elementalism.glyphs.fortify.handlers.FortifyConstructHandler;
+import com.riprod.hexcode.plugins.elementalism.glyphs.fortify.systems.FortifyWardDamageSystem;
+import com.riprod.hexcode.plugins.elementalism.glyphs.freeze.FreezeConstructHandler;
+import com.riprod.hexcode.plugins.elementalism.glyphs.freeze.FreezeGlyph;
+import com.riprod.hexcode.plugins.elementalism.glyphs.healthsurge.HealthSurgeGlyph;
+import com.riprod.hexcode.plugins.elementalism.glyphs.ignite.IgniteConstructHandler;
+import com.riprod.hexcode.plugins.elementalism.glyphs.ignite.IgniteGlyph;
+import com.riprod.hexcode.plugins.elementalism.glyphs.rebreathing.RebreathingConstructHandler;
+import com.riprod.hexcode.plugins.elementalism.glyphs.rebreathing.RebreathingGlyph;
+import com.riprod.hexcode.plugins.elementalism.glyphs.scorch.ScorchGlyph;
+import com.riprod.hexcode.plugins.elementalism.glyphs.snap.SnapGlyph;
 import com.riprod.hexcode.plugins.elementalism.status.StatusAsset;
 import com.riprod.hexcode.plugins.elementalism.status.block.BlockStatusSection;
 import com.riprod.hexcode.plugins.elementalism.status.block.BlockStatusSystem;
@@ -52,6 +70,7 @@ public class ElementalismPlugin {
     public static void setup(JavaPlugin plugin) {
         registerCastComponents();
         registerGlyphs();
+        registerConstructs();
         registerElements();
         registerAssets();
         registerListeners(plugin);
@@ -66,6 +85,24 @@ public class ElementalismPlugin {
 
     private static void registerGlyphs() {
         GlyphAsset.register(CatalystGlyph.class, CatalystGlyph.TYPE, CatalystGlyph::new);
+        GlyphAsset.register(BoltGlyph.class, BoltGlyph.TYPE, BoltGlyph.CODEC);
+        GlyphAsset.register(DrownGlyph.class, DrownGlyph.TYPE, DrownGlyph.CODEC);
+        GlyphAsset.register(ElectrocuteGlyph.class, ElectrocuteGlyph.TYPE, ElectrocuteGlyph.CODEC);
+        GlyphAsset.register(FortifyGlyph.class, FortifyGlyph.TYPE, FortifyGlyph.CODEC);
+        GlyphAsset.register(FreezeGlyph.class, FreezeGlyph.TYPE, FreezeGlyph.CODEC);
+        GlyphAsset.register(HealthSurgeGlyph.class, HealthSurgeGlyph.TYPE, HealthSurgeGlyph.CODEC);
+        GlyphAsset.register(IgniteGlyph.class, IgniteGlyph.TYPE, IgniteGlyph.CODEC);
+        GlyphAsset.register(RebreathingGlyph.class, RebreathingGlyph.TYPE, RebreathingGlyph.CODEC);
+        GlyphAsset.register(ScorchGlyph.class, ScorchGlyph.TYPE, ScorchGlyph.CODEC);
+        GlyphAsset.register(SnapGlyph.class, SnapGlyph.TYPE, SnapGlyph.CODEC);
+    }
+
+    private static void registerConstructs() {
+        ConstructRegistry.register(ElectrocuteGlyph.TYPE, new ElectrocuteConstructHandler());
+        ConstructRegistry.register(FortifyGlyph.TYPE, new FortifyConstructHandler());
+        ConstructRegistry.register(FreezeGlyph.TYPE, new FreezeConstructHandler());
+        ConstructRegistry.register(IgniteGlyph.TYPE, new IgniteConstructHandler());
+        ConstructRegistry.register(RebreathingGlyph.TYPE, new RebreathingConstructHandler());
     }
 
     private static void registerElements() {
@@ -138,5 +175,10 @@ public class ElementalismPlugin {
                 .registerComponent(BlockStatusSection.class, BlockStatusSection::new);
         BlockStatusSection.setComponentType(blockStatusSectionType);
         chunkStoreRegistry.registerSystem(new BlockStatusSystem(blockStatusSectionType));
+
+        var entityStoreRegistry = plugin.getEntityStoreRegistry();
+        FortifyWardComponent.setComponentType(
+                entityStoreRegistry.registerComponent(FortifyWardComponent.class, FortifyWardComponent::new));
+        entityStoreRegistry.registerSystem(new FortifyWardDamageSystem());
     }
 }

@@ -1,0 +1,19 @@
+{
+  "LifeSpan": 1.0,
+  "CullDistance": 100.0,
+  "BoundingRadius": 1.0,
+  "IsImportant": true,
+  "Spawners": [
+    {
+      "SpawnerId": "Glyph_Fail_Collapse"
+    },
+    {
+      "SpawnerId": "Glyph_Fail_Puff",
+      "StartDelay": 0.26
+    },
+    {
+      "SpawnerId": "Glyph_Fail_Motes",
+      "StartDelay": 0.26
+    }
+  ]
+}

@@ -1,7 +1,19 @@
 {
-  "Type": "Deprecated",
+  "Type": "Bolt",
+  "Effects": {
+    "Parent": "Essence_Lightning",
+    "Hit": {
+      "Particles": [
+        {
+          "SystemId": "Bolt_Hit"
+        }
+      ]
+    }
+  },
   "Title": "hexcode.glyphs.Bolt.name",
   "Description": "hexcode.glyphs.Bolt.description",
+  "BasePower": 1.0,
+  "ManaConsumption": 35,
   "ShapeStructure": [
     {
       "Parent": "Circle"
@@ -18,5 +30,32 @@
       "Parent": "Circle",
       "RelativeSize": 0.4
     }
-  ]
+  ],
+  "Slots": {
+    "Next": {
+      "Type": "Next",
+      "Parent": "Next",
+      "Label": "hexcode.glyphs.Bolt.Next.name",
+      "Description": "hexcode.glyphs.Bolt.Next.description"
+    },
+    "ResourceLimit": {
+      "Type": "Input",
+      "Parent": "Input",
+      "Label": "hexcode.glyphs.Bolt.ResourceLimit.name",
+      "Description": "hexcode.glyphs.Bolt.ResourceLimit.description",
+      "DefaultValue": -1
+    },
+    "Target": {
+      "Type": "Input",
+      "Parent": "Input",
+      "Label": "hexcode.glyphs.Bolt.target.name",
+      "Description": "hexcode.glyphs.Bolt.target.description"
+    }
+  },
+  "Volatility": {
+    "InstantCost": 30,
+    "DrainPerSecond": 0
+  },
+  "DamageCause": "Lightning",
+  "Damage": 5
 }

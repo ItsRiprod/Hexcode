@@ -109,6 +109,20 @@ public final class ElementalComponent
         return Object2FloatMaps.unmodifiable(charges);
     }
 
+    public float popSurplus(@Nonnull String elementId) {
+        var element = ElementAsset.getAssetMap().getAsset(elementId);
+        if (element == null) {
+            return 0f;
+        }
+        var charge = charges.getFloat(elementId);
+        var reached = element.getTiers().tierFor(charge);
+        var surplus = reached != null ? charge - reached.threshold() : charge;
+        if (surplus > 0f) {
+            charges.put(elementId, charge - surplus);
+        }
+        return surplus;
+    }
+
     public void clear() {
         charges.clear();
         elapsed.clear();

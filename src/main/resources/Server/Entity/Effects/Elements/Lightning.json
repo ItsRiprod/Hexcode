@@ -1,0 +1,24 @@
+{
+  "DamageCalculatorCooldown": 1,
+  "DamageCalculator": {
+    "BaseDamage": {
+      "Lightning": 1
+    }
+  },
+  "OverlapBehavior": "Overwrite",
+  "Infinite": false,
+  "Debuff": true,
+  "Duration": 3,
+  "StatusEffectIcon": "UI/Custom/Pages/Memories/glyphs/Electrocute.png",
+  "ApplicationEffects": {
+    "HorizontalSpeedMultiplier": 1.5,
+    "Particles": [
+      {
+        "SystemId": "Bolt_Hit",
+        "TargetEntityPart": "Entity"
+      }
+    ],
+    "ScreenEffect": "ScreenEffects/Daggers.png",
+    "ModelVFXId": "Elemental_Lightning"
+  }
+}

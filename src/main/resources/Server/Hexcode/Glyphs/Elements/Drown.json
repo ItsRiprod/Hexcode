@@ -1,7 +1,10 @@
 {
-  "Type": "Deprecated",
+  "Type": "Drown",
+  "Effects": "Essence_Water",
   "Title": "hexcode.glyphs.Drown.name",
   "Description": "hexcode.glyphs.Drown.description",
+  "BasePower": 1.0,
+  "ManaConsumption": 35,
   "ShapeStructure": [
     {
       "Parent": "Circle"
@@ -18,5 +21,37 @@
       "Parent": "Triangle",
       "RelativeSize": 0.4
     }
-  ]
+  ],
+  "Slots": {
+    "Next": {
+      "Type": "Next",
+      "Parent": "Next",
+      "Label": "hexcode.glyphs.Drown.Next.name",
+      "Description": "hexcode.glyphs.Drown.Next.description"
+    },
+    "ResourceLimit": {
+      "Type": "Input",
+      "Parent": "Input",
+      "Label": "hexcode.glyphs.Drown.ResourceLimit.name",
+      "Description": "hexcode.glyphs.Drown.ResourceLimit.description",
+      "DefaultValue": -1
+    },
+    "Target": {
+      "Type": "Input",
+      "Parent": "Input",
+      "Label": "hexcode.glyphs.Drown.target.name",
+      "Description": "hexcode.glyphs.Drown.target.description"
+    }
+  },
+  "Volatility": {
+    "InstantCost": 30,
+    "DrainPerSecond": 0
+  },
+  "Element": "Water",
+  "Tier": "Douse",
+  "DamageCause": "Water",
+  "Damage": 3,
+  "Status": "Wet",
+  "StatusDuration": 2.2,
+  "SurplusHalf": 40
 }

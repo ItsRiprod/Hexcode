@@ -1,7 +1,21 @@
 {
-  "Type": "Deprecated",
+  "Type": "Fortify",
+  "Effects": {
+    "PrimaryColor": "#607D8B",
+    "SecondaryColor": "#B0BEC5",
+    "Hit": {
+      "Particles": [
+        {
+          "SystemId": "Halt_Crystallize"
+        }
+      ],
+      "Sound": "SFX_Shield_T1_Raise"
+    }
+  },
   "Title": "hexcode.glyphs.Fortify.name",
   "Description": "hexcode.glyphs.Fortify.description",
+  "BasePower": 1.0,
+  "ManaConsumption": 45,
   "ShapeStructure": [
     {
       "Parent": "Square"
@@ -18,5 +32,38 @@
       "Parent": "Square",
       "RelativeSize": 0.4
     }
-  ]
+  ],
+  "Slots": {
+    "Target": {
+      "Type": "Input",
+      "Parent": "Input",
+      "Label": "hexcode.glyphs.Fortify.target.name",
+      "Description": "hexcode.glyphs.Fortify.target.description"
+    },
+    "ResourceLimit": {
+      "Type": "Input",
+      "Parent": "Input",
+      "Label": "hexcode.glyphs.Fortify.ResourceLimit.name",
+      "Description": "hexcode.glyphs.Fortify.ResourceLimit.description",
+      "DefaultValue": -1
+    },
+    "Next": {
+      "Type": "Next",
+      "Parent": "Next",
+      "Label": "hexcode.glyphs.Fortify.Next.name",
+      "Description": "hexcode.glyphs.Fortify.Next.description"
+    },
+    "Immediate": {
+      "Type": "Next",
+      "Parent": "Next",
+      "Label": "hexcode.glyphs.Fortify.immediate.name",
+      "Description": "hexcode.glyphs.Fortify.immediate.description"
+    }
+  },
+  "Volatility": {
+    "InstantCost": 40,
+    "DrainPerSecond": 0.2
+  },
+  "Effect": "Hexcode_Fortify",
+  "Duration": 3
 }

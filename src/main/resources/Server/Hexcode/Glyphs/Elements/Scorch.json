@@ -1,7 +1,10 @@
 {
-  "Type": "Deprecated",
+  "Type": "Scorch",
+  "Effects": "Essence_Fire",
   "Title": "hexcode.glyphs.Scorch.name",
   "Description": "hexcode.glyphs.Scorch.description",
+  "BasePower": 1.0,
+  "ManaConsumption": 35,
   "ShapeStructure": [
     {
       "Parent": "Circle"
@@ -18,5 +21,37 @@
       "Parent": "Antisquare",
       "RelativeSize": 0.4
     }
-  ]
+  ],
+  "Slots": {
+    "Next": {
+      "Type": "Next",
+      "Parent": "Next",
+      "Label": "hexcode.glyphs.Scorch.Next.name",
+      "Description": "hexcode.glyphs.Scorch.Next.description"
+    },
+    "ResourceLimit": {
+      "Type": "Input",
+      "Parent": "Input",
+      "Label": "hexcode.glyphs.Scorch.ResourceLimit.name",
+      "Description": "hexcode.glyphs.Scorch.ResourceLimit.description",
+      "DefaultValue": -1
+    },
+    "Target": {
+      "Type": "Input",
+      "Parent": "Input",
+      "Label": "hexcode.glyphs.Scorch.target.name",
+      "Description": "hexcode.glyphs.Scorch.target.description"
+    }
+  },
+  "Volatility": {
+    "InstantCost": 30,
+    "DrainPerSecond": 0
+  },
+  "Element": "Fire",
+  "Tier": "Ignite",
+  "DamageCause": "Fire",
+  "Damage": 3,
+  "Status": "Burning",
+  "StatusDuration": 1.2,
+  "SurplusHalf": 40
 }

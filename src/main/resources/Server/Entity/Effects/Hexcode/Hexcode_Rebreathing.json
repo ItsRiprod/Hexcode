@@ -1,0 +1,28 @@
+{
+  "ApplicationEffects": {
+    "EntityBottomTint": "#0a1a40",
+    "EntityTopTint": "#4351e5",
+    "Particles": [
+      {
+        "SystemId": "Water_Soak"
+      }
+    ]
+  },
+  "RawStatModifiers": {
+    "Oxygen": [
+      {
+        "Amount": 1000,
+        "CalculationType": "Additive"
+      }
+    ]
+  },
+  "OverlapBehavior": "Overwrite",
+  "Infinite": false,
+  "Debuff": false,
+  "Duration": 10,
+  "StatusEffectIcon": "UI/Custom/Pages/Memories/glyphs/Rebreathing.png",
+  "StatModifiers": {
+    "Oxygen": 100
+  },
+  "ValueType": "Percent"
+}
