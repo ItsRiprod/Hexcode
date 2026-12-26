@@ -5,9 +5,11 @@ import org.joml.Vector3i;
 
 import com.hypixel.hytale.component.ComponentAccessor;
 import com.hypixel.hytale.component.Ref;
+import com.hypixel.hytale.protocol.SoundCategory;
 import com.hypixel.hytale.server.core.asset.type.blocktype.config.BlockType;
 import com.hypixel.hytale.server.core.modules.block.BlockModule;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
+import com.hypixel.hytale.server.core.universe.world.SoundUtil;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.riprod.hexcode.core.common.pedestal.component.HexcasterCraftingComponent;
@@ -23,6 +25,7 @@ public class PedestalBlockUtil {
             return;
         }
 
+        var previousId = blockType.getId();
         String baseKey = blockType.getDefaultStateKey();
         if (baseKey != null) {
             BlockType baseType = BlockType.getAssetMap().getAsset(baseKey);
@@ -32,6 +35,12 @@ public class PedestalBlockUtil {
         }
 
         BlockAccess.setInteractionState(world, pos, blockType, stateName);
+
+        var newType = BlockAccess.blockType(world, pos);
+        if (newType != null && !newType.getId().equals(previousId)) {
+            SoundUtil.playSoundEvent3d(newType.getInteractionSoundEventIndex(), SoundCategory.SFX,
+                    pos.x + 0.5, pos.y + 0.5, pos.z + 0.5, world.getEntityStore().getStore());
+        }
     }
 
     public static PedestalBlockComponent resolvePedestal(Ref<EntityStore> playerRef,

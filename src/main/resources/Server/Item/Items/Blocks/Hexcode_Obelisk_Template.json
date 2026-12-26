@@ -41,6 +41,7 @@
     "State": {
       "Definitions": {
         "Idle": {
+          "InteractionSoundEventId": "SFX_Hexcode_Obelisk_Basic_Close",
           "Light": {
             "Color": "#3a1a5e"
           },
@@ -54,6 +55,7 @@
           "CustomModel": "Blocks/Hexcode/Obelisks/Obelisk.blockymodel"
         },
         "Selecting": {
+          "InteractionSoundEventId": "SFX_Hexcode_Obelisk_Basic_Open",
           "Light": {
             "Color": "#aa55ff"
           },

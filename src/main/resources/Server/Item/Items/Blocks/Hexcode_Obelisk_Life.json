@@ -45,6 +45,7 @@
     "State": {
       "Definitions": {
         "Idle": {
+          "InteractionSoundEventId": "SFX_Hexcode_Obelisk_Life_Close",
           "Light": {
             "Color": "#3a1a5e"
           },
@@ -67,6 +68,7 @@
           ]
         },
         "Selecting": {
+          "InteractionSoundEventId": "SFX_Hexcode_Obelisk_Life_Open",
           "Light": {
             "Color": "#aa55ff"
           },

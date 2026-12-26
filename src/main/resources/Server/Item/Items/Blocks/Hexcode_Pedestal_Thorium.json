@@ -72,6 +72,7 @@
 		"State": {
 			"Definitions": {
 				"Idle": {
+					"InteractionSoundEventId": "SFX_Hexcode_Pedestal_Thorium_Close",
 					"CustomModelAnimation": "Blocks/Hexcode/Pedestals/Animations/Pedestal_Life_Idle.blockyanim",
 					"Light": {
 						"Color": "#446677"
@@ -80,6 +81,7 @@
 					"Looping": false
 				},
 				"Ready": {
+					"InteractionSoundEventId": "SFX_Hexcode_Pedestal_Thorium_Open",
 					"DrawType": "Model",
 					"CustomModelAnimation": "Blocks/Hexcode/Pedestals/Animations/Pedestal_Life_Ready.blockyanim",
 					"Light": {

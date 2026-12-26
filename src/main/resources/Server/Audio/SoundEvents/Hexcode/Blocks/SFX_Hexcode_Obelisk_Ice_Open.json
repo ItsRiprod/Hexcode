@@ -1,0 +1,141 @@
+{
+  "Layers": [
+    {
+      "Files": [
+        "Sounds/Items/Coffin/Stone_Casket_Movement_01.ogg",
+        "Sounds/Items/Coffin/Stone_Casket_Movement_02.ogg",
+        "Sounds/Items/Coffin/Stone_Casket_Movement_03.ogg",
+        "Sounds/Items/Coffin/Stone_Casket_Movement_04.ogg",
+        "Sounds/Items/Coffin/Stone_Casket_Movement_05.ogg"
+      ],
+      "StartDelay": 0.2,
+      "Volume": 2.0,
+      "RandomSettings": {
+        "MinVolume": -1.5,
+        "MinPitch": -1,
+        "MaxPitch": 1
+      },
+      "RoundRobinHistorySize": 2
+    },
+    {
+      "Files": [
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Winding_03.ogg",
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Winding_04.ogg"
+      ],
+      "StartDelay": 0.62,
+      "Volume": 8.0,
+      "RandomSettings": {
+        "MinVolume": -1.5,
+        "MinPitch": -1.5,
+        "MaxPitch": 1.5
+      }
+    },
+    {
+      "Files": [
+        "Sounds/Items/Coffin/Stone_Casket_Movement_01.ogg",
+        "Sounds/Items/Coffin/Stone_Casket_Movement_02.ogg",
+        "Sounds/Items/Coffin/Stone_Casket_Movement_03.ogg",
+        "Sounds/Items/Coffin/Stone_Casket_Movement_04.ogg",
+        "Sounds/Items/Coffin/Stone_Casket_Movement_05.ogg"
+      ],
+      "StartDelay": 1.05,
+      "Volume": 7.0,
+      "RandomSettings": {
+        "MinVolume": -1.5,
+        "MinPitch": -1,
+        "MaxPitch": 1
+      },
+      "RoundRobinHistorySize": 2
+    },
+    {
+      "Files": [
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Arena_Mechanism_01.ogg",
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Arena_Mechanism_02.ogg",
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Arena_Mechanism_03.ogg",
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Arena_Mechanism_04.ogg",
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Arena_Mechanism_05.ogg",
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Arena_Mechanism_06.ogg"
+      ],
+      "StartDelay": 1.08,
+      "Volume": -7.0,
+      "RandomSettings": {
+        "MinVolume": -1.5,
+        "MinPitch": -1,
+        "MaxPitch": 1
+      },
+      "RoundRobinHistorySize": 2
+    },
+    {
+      "Files": [
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Pipes_Activate_01.ogg",
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Pipes_Activate_02.ogg",
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Pipes_Activate_03.ogg",
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Pipes_Activate_04.ogg"
+      ],
+      "StartDelay": 1.42,
+      "Volume": -12.0,
+      "RandomSettings": {
+        "MinVolume": -1.5,
+        "MinPitch": -1,
+        "MaxPitch": 1
+      },
+      "RoundRobinHistorySize": 2
+    },
+    {
+      "Files": [
+        "Sounds/Movement/Landing/FS_Land_Ice_01.ogg",
+        "Sounds/Movement/Landing/FS_Land_Ice_02.ogg",
+        "Sounds/Movement/Landing/FS_Land_Ice_03.ogg",
+        "Sounds/Movement/Landing/FS_Land_Ice_04.ogg",
+        "Sounds/Movement/Landing/FS_Land_Ice_05.ogg"
+      ],
+      "StartDelay": 1.47,
+      "Volume": -13.0,
+      "RandomSettings": {
+        "MinVolume": -1.5,
+        "MinPitch": -1,
+        "MaxPitch": 1
+      },
+      "RoundRobinHistorySize": 2
+    },
+    {
+      "Files": [
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Steam_A_01.ogg",
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Steam_A_02.ogg",
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Steam_A_03.ogg",
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Steam_A_04.ogg",
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Steam_A_05.ogg"
+      ],
+      "StartDelay": 1.5,
+      "Volume": -4.0,
+      "RandomSettings": {
+        "MinVolume": -1.5,
+        "MinPitch": -1,
+        "MaxPitch": 1
+      },
+      "RoundRobinHistorySize": 2
+    },
+    {
+      "Files": [
+        "Sounds/Blocks/Crystal/Crystal_Magic_Sweetener_01.ogg",
+        "Sounds/Blocks/Crystal/Crystal_Magic_Sweetener_02.ogg",
+        "Sounds/Blocks/Crystal/Crystal_Magic_Sweetener_03.ogg",
+        "Sounds/Blocks/Crystal/Crystal_Magic_Sweetener_04.ogg",
+        "Sounds/Blocks/Crystal/Crystal_Magic_Sweetener_05.ogg"
+      ],
+      "StartDelay": 1.95,
+      "FadeIn": 0.12,
+      "Volume": -17.0,
+      "RandomSettings": {
+        "MinVolume": -1.5,
+        "MinPitch": -0.5,
+        "MaxPitch": 0.5
+      },
+      "RoundRobinHistorySize": 2
+    }
+  ],
+  "Volume": -5.0,
+  "MaxInstance": 6,
+  "PreventSoundInterruption": true,
+  "Parent": "SFX_Attn_Quiet"
+}

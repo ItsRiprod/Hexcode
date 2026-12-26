@@ -8,7 +8,7 @@
     "Square",
     "Antisquare"
   ],
-  "IsEnabled": false,
+  "IsEnabled": true,
   "Slots": {
     "Next": {
       "Type": "Next",

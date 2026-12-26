@@ -70,6 +70,7 @@
     "State": {
       "Definitions": {
         "Idle": {
+          "InteractionSoundEventId": "SFX_Hexcode_Pedestal_Void_Close",
           "CustomModelAnimation": "Blocks/Hexcode/Pedestals/Animations/Pedestal_Void_Idle.blockyanim",
           "Light": {
             "Color": "#2a0040"
@@ -77,6 +78,7 @@
           "InteractionHint": "hexcode.blocks.pedestal.interact.idle"
         },
         "Ready": {
+          "InteractionSoundEventId": "SFX_Hexcode_Pedestal_Void_Open",
           "CustomModelAnimation": "Blocks/Hexcode/Pedestals/Animations/Pedestal_Void_Ready.blockyanim",
           "Light": {
             "Color": "#92c"

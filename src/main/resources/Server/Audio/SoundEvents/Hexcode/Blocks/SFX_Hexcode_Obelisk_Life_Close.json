@@ -1,0 +1,84 @@
+{
+  "Layers": [
+    {
+      "Files": [
+        "Sounds/Movement/Landing/FS_Land_Stone_01.ogg",
+        "Sounds/Movement/Landing/FS_Land_Stone_02.ogg",
+        "Sounds/Movement/Landing/FS_Land_Stone_03.ogg",
+        "Sounds/Movement/Landing/FS_Land_Stone_04.ogg",
+        "Sounds/Movement/Landing/FS_Land_Stone_05.ogg"
+      ],
+      "Volume": -1.0,
+      "RandomSettings": {
+        "MinVolume": -1.5,
+        "MinPitch": -1,
+        "MaxPitch": 1
+      },
+      "RoundRobinHistorySize": 2
+    },
+    {
+      "Files": [
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Pipes_Activate_01.ogg",
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Pipes_Activate_02.ogg",
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Pipes_Activate_03.ogg",
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Pipes_Activate_04.ogg"
+      ],
+      "Volume": -10.0,
+      "RandomSettings": {
+        "MinVolume": -1.5,
+        "MinPitch": -1,
+        "MaxPitch": 1
+      },
+      "RoundRobinHistorySize": 2
+    },
+    {
+      "Files": [
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Winding_03.ogg",
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Winding_04.ogg"
+      ],
+      "Volume": 6.0,
+      "RandomSettings": {
+        "MinVolume": -1.5,
+        "MinPitch": -1.5,
+        "MaxPitch": 1.5
+      }
+    },
+    {
+      "Files": [
+        "Sounds/Blocks/Stone/Stone_Hit_Debris_01.ogg",
+        "Sounds/Blocks/Stone/Stone_Hit_Debris_02.ogg",
+        "Sounds/Blocks/Stone/Stone_Hit_Debris_03.ogg",
+        "Sounds/Blocks/Stone/Stone_Hit_Debris_04.ogg"
+      ],
+      "StartDelay": 0.06,
+      "Volume": -7.0,
+      "RandomSettings": {
+        "MinVolume": -1.5,
+        "MinPitch": -1.5,
+        "MaxPitch": 1.5
+      },
+      "RoundRobinHistorySize": 2
+    },
+    {
+      "Files": [
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Steam_B_01.ogg",
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Steam_B_02.ogg",
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Steam_B_03.ogg",
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Steam_B_04.ogg",
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Steam_B_05.ogg",
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Steam_B_06.ogg"
+      ],
+      "Volume": -6.0,
+      "RandomSettings": {
+        "MinVolume": -1.5,
+        "MinPitch": -1,
+        "MaxPitch": 1
+      },
+      "RoundRobinHistorySize": 2
+    }
+  ],
+  "Volume": -2.5,
+  "MaxInstance": 6,
+  "PreventSoundInterruption": true,
+  "Parent": "SFX_Attn_Quiet"
+}

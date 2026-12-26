@@ -89,6 +89,7 @@
     "State": {
       "Definitions": {
         "Idle": {
+          "InteractionSoundEventId": "SFX_Hexcode_Obelisk_Ice_Close",
           "Light": {
             "Color": "#00bbdd"
           },
@@ -109,6 +110,7 @@
           ]
         },
         "Selecting": {
+          "InteractionSoundEventId": "SFX_Hexcode_Obelisk_Ice_Open",
           "Light": {
             "Color": "#44eeff"
           },

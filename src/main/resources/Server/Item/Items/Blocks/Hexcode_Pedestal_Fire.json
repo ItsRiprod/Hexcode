@@ -23,6 +23,7 @@
     "State": {
       "Definitions": {
         "Idle": {
+          "InteractionSoundEventId": "SFX_Hexcode_Pedestal_Arcane_Close",
           "Light": {
             "Color": "#ff4400"
           },
@@ -30,6 +31,7 @@
           "InteractionHint": "hexcode.blocks.pedestal.interact.idle"
         },
         "Ready": {
+          "InteractionSoundEventId": "SFX_Hexcode_Pedestal_Arcane_Open",
           "Light": {
             "Color": "#ff6600"
           },
