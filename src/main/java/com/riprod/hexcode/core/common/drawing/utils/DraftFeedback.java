@@ -7,23 +7,27 @@ import com.hypixel.hytale.server.core.modules.entity.component.HeadRotation;
 import com.hypixel.hytale.server.core.modules.entity.component.ModelComponent;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
+import com.riprod.hexcode.config.HexcodeConfig;
+import com.riprod.hexcode.core.common.effects.component.EffectSlot;
+import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
 import com.riprod.hexcode.utils.GlyphMath;
-import com.riprod.hexcode.utils.VfxUtil;
 
 public final class DraftFeedback {
-    private static final String FAIL_PARTICLE = "Hexcode_Drawing_Dot";
-    private static final String FAIL_SOUND = "SFX_Hexcode_Node_Unlink";
     private static final float FORWARD_DISTANCE = 2.0f;
 
     private DraftFeedback() {
     }
 
     public static void playFailFeedback(ComponentAccessor<EntityStore> accessor, Ref<EntityStore> playerRef) {
-        Vector3d pos = forwardOfEye(accessor, playerRef);
-        if (pos == null) {
-            return;
-        }
-        VfxUtil.effect(FAIL_PARTICLE, FAIL_SOUND, pos, accessor);
+        play(EffectSlot.Fizzle, accessor, playerRef);
+    }
+
+    public static void playRecognizedFeedback(ComponentAccessor<EntityStore> accessor, Ref<EntityStore> playerRef) {
+        play(EffectSlot.Hit, accessor, playerRef);
+    }
+
+    private static void play(EffectSlot slot, ComponentAccessor<EntityStore> accessor, Ref<EntityStore> playerRef) {
+        EffectsUtils.render(slot, HexcodeConfig.get().getDrawEffects(), forwardOfEye(accessor, playerRef), accessor);
     }
 
     public static Vector3d forwardOfEye(ComponentAccessor<EntityStore> accessor, Ref<EntityStore> playerRef) {

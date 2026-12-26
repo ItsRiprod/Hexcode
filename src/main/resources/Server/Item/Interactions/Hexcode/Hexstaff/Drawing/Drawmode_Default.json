@@ -5,6 +5,7 @@
     "Ability4": "Hexstaff_Ability4"
   },
   "AllowIndefiniteHold": true,
+  "DisplayProgress": false,
   "Effects": {
     "ItemAnimationId": "HexCrafting_Enter",
     "ClearAnimationOnFinish": true,
@@ -38,13 +39,22 @@
       "Effects": {
         "ClearAnimationOnFinish": true
       }
+    },
+    "0.2": {
+      "Type": "Interrupt",
+      "Entity": "Owner",
+      "Effects": {
+        "ClearAnimationOnFinish": true,
+        "LocalSoundEventId": "SFX_Hexcode_Draw_Exit"
+      }
     }
   },
   "Failed": {
     "Type": "Interrupt",
     "Entity": "Owner",
     "Effects": {
-      "ClearAnimationOnFinish": true
+      "ClearAnimationOnFinish": true,
+      "LocalSoundEventId": "SFX_Hexcode_Draw_Exit"
     }
   },
   "CastStyleId": "ring",

@@ -3,7 +3,8 @@
     "ScreenEffect": "ScreenEffects/Immune.png",
     "ModelVFXId": "Elemental_Mage_Armor",
     "EntityBottomTint": "#002a2f",
-    "EntityTopTint": "#005261"
+    "EntityTopTint": "#005261",
+    "WorldSoundEventId": "SFX_Hexcode_Mage_Armor"
   },
   "OverlapBehavior": "Overwrite",
   "Infinite": false,

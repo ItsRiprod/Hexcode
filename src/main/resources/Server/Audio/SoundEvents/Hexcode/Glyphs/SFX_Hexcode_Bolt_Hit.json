@@ -1,0 +1,54 @@
+{
+  "Layers": [
+    {
+      "Files": [
+        "Sounds/Hexcode/Glyphs/Arc/Arc_Impact.ogg"
+      ],
+      "Volume": 0.0,
+      "RandomSettings": {
+        "MinVolume": -1.0,
+        "MinPitch": -0.5,
+        "MaxPitch": 0.5
+      }
+    },
+    {
+      "Files": [
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Electric_Sparks_A_01.ogg",
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Electric_Sparks_A_02.ogg",
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Electric_Sparks_A_03.ogg",
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Electric_Sparks_A_04.ogg",
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Electric_Sparks_A_05.ogg",
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Electric_Sparks_A_07.ogg",
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Electric_Sparks_A_08.ogg",
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Electric_Sparks_A_09.ogg",
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Electric_Sparks_A_10.ogg"
+      ],
+      "StartDelay": 0.04,
+      "Volume": 2.0,
+      "RandomSettings": {
+        "MinVolume": -1.0,
+        "MinPitch": -0.5,
+        "MaxPitch": 0.5
+      },
+      "RoundRobinHistorySize": 2
+    },
+    {
+      "Files": [
+        "Sounds/NPC/Beasts/Spirit_Root/Spirit_Root_Hurt_01.ogg",
+        "Sounds/NPC/Beasts/Spirit_Root/Spirit_Root_Hurt_02.ogg",
+        "Sounds/NPC/Beasts/Spirit_Root/Spirit_Root_Hurt_03.ogg"
+      ],
+      "Volume": -10.0,
+      "RandomSettings": {
+        "MinVolume": -1.0,
+        "MinPitch": -0.5,
+        "MaxPitch": 0.5
+      },
+      "RoundRobinHistorySize": 1
+    }
+  ],
+  "Volume": -4.9,
+  "MaxInstance": 6,
+  "PreventSoundInterruption": true,
+  "Parent": "SFX_Attn_Moderate"
+}

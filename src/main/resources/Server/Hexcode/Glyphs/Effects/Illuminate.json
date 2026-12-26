@@ -48,7 +48,10 @@
   },
   "LightRadius": 12,
   "Effects": {
-    "PrimaryColor": "#00CCCC"
+    "PrimaryColor": "#00CCCC",
+    "Start": {
+      "Sound": "SFX_Hexcode_Illuminate"
+    }
   },
   "Volatility": {
     "InstantCost": 5,

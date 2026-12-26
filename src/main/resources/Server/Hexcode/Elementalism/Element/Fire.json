@@ -64,6 +64,9 @@
       "FluidLevel": 1,
       "UnlitState": "Off",
       "Effects": {
+        "Reach": {
+          "Sound": "SFX_Hexcode_Fire_Tier_1"
+        },
         "Start": {
           "Particles": [
             {
@@ -110,6 +113,9 @@
       "Effects": {
         "PrimaryColor": "#FFC23A",
         "SecondaryColor": "#FFF1C9",
+        "Reach": {
+          "Sound": "SFX_Hexcode_Fire_Tier_2"
+        },
         "Start": {
           "Particles": [
             {
@@ -201,6 +207,9 @@
       "Effects": {
         "PrimaryColor": "#802012",
         "SecondaryColor": "#7e7058",
+        "Reach": {
+          "Sound": "SFX_Hexcode_Fire_Tier_3"
+        },
         "Start": {
           "Particles": [
             {

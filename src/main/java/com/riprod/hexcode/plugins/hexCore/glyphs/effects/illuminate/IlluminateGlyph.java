@@ -2,6 +2,8 @@ package com.riprod.hexcode.plugins.hexCore.glyphs.effects.illuminate;
 
 import java.util.Arrays;
 
+import javax.annotation.Nullable;
+
 import org.joml.Vector3d;
 import org.joml.Vector3f;
 import org.joml.Vector3i;
@@ -12,7 +14,6 @@ import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
 import com.hypixel.hytale.component.AddReason;
 import com.hypixel.hytale.component.CommandBuffer;
-import com.hypixel.hytale.component.Holder;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.math.util.MathUtil;
 import com.hypixel.hytale.protocol.ColorLight;
@@ -22,6 +23,7 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.riprod.hexcode.api.execution.HexExecuter;
 import com.riprod.hexcode.core.common.construct.state.ConstructStateUtil;
 import com.riprod.hexcode.core.common.construct.system.HexConstructSpawner;
+import com.riprod.hexcode.core.common.effects.component.EffectSlot;
 import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
 import com.riprod.hexcode.core.common.execution.context.HexContext;
 import com.riprod.hexcode.core.common.glyphs.component.Glyph;
@@ -73,66 +75,68 @@ public class IlluminateGlyph extends GlyphAsset {
             return;
         }
 
-        if (targetSlot instanceof EntityVar entityVar && mode >= 0) {
-            var targetRef = entityVar.getRef(accessor);
-            if (targetRef == null || !targetRef.isValid()) {
-                finish(glyph, hexContext);
-                return;
-            }
-            // glow the target entity in place; it owns the effect
-            var previousLight = resolvePreviousLight(accessor, targetRef);
-            HexConstructSpawner.abortExisting(accessor, targetRef, TYPE);
-            var state = new IlluminateState(seconds, showBox, false,
-                    GlowUtil.nextVolumeId(), boxColor, glyph.getNextLinks(), null, previousLight);
-            accessor.putComponent(targetRef, DynamicLight.getComponentType(), new DynamicLight(light));
-            HexConstructSpawner.applyWithState(accessor, targetRef, hexContext, glyph, TYPE, state);
-        } else {
-            // blocks can't be lit, and mode -1 wants a separate entity: spawn a light
-            // holder that owns the effect
-            Vector3d spawnPos;
-            Ref<EntityStore> mountTo = null;
-            Vector3i blockPos = null;
-            if (targetSlot instanceof EntityVar entityVar) {
-                var targetRef = entityVar.getRef(accessor);
-                if (targetRef == null || !targetRef.isValid()) {
-                    finish(glyph, hexContext);
-                    return;
-                }
+        var targetRef = targetSlot instanceof EntityVar entityVar ? entityVar.getRef(accessor) : null;
+        var position = targetSlot instanceof EntityVar ? null : targetSlot.position(accessor);
+        if (position == null && (targetRef == null || !targetRef.isValid())) {
+            finish(glyph, hexContext);
+            return;
+        }
 
-                TransformComponent tc = accessor.getComponent(targetRef, TransformComponent.getComponentType());
-                spawnPos = tc != null ? new Vector3d(tc.getPosition()) : new Vector3d();
-                mountTo = targetRef;
-            } else {
-                var pos = targetSlot.position(accessor);
-                if (pos == null) {
-                    finish(glyph, hexContext);
-                    return;
-                }
-                blockPos = new Vector3i(MathUtil.floor(pos.x() - 0.5), MathUtil.floor(pos.y() - 0.5),
-                        MathUtil.floor(pos.z() - 0.5));
-
-                spawnPos = pos;
-            }
-
-            IlluminateState state = new IlluminateState(seconds, showBox, true,
-                    GlowUtil.nextVolumeId(), boxColor, glyph.getNextLinks(), blockPos, null);
-            // createWithState bakes the construct into the holder so a fresh
-            // (not-yet-valid) ref is never used
-            Holder<EntityStore> holder = HexConstructSpawner.createWithState(
-                    accessor, hexContext, glyph, TYPE, spawnPos, state);
-            if (holder == null) {
-                return;
-            }
-            holder.addComponent(DynamicLight.getComponentType(), new DynamicLight(light));
-            if (mountTo != null) {
-                holder.addComponent(MountedComponent.getComponentType(),
-                        MountUtils.attach(mountTo, new Vector3f()));
-            }
-            accessor.addEntity(holder, AddReason.SPAWN);
+        // blocks can't be lit, and mode -1 wants a separate entity
+        if (targetRef != null && mode >= 0) {
+            glowEntity(glyph, hexContext, targetRef, light, boxColor, seconds, showBox);
+        } else if (!spawnLight(glyph, hexContext, targetRef, position, light, boxColor, seconds, showBox)) {
+            return;
         }
 
         fireImmediate(glyph, hexContext);
         // Next is deferred to the construct's onEnd
+    }
+
+    private void glowEntity(Glyph glyph, HexContext hexContext, Ref<EntityStore> targetRef, ColorLight light,
+            Vector3f boxColor, float seconds, boolean showBox) {
+        var accessor = hexContext.getAccessor();
+        var previousLight = resolvePreviousLight(accessor, targetRef);
+        HexConstructSpawner.abortExisting(accessor, targetRef, TYPE);
+        var state = new IlluminateState(seconds, showBox, false,
+                GlowUtil.nextVolumeId(), boxColor, glyph.getNextLinks(), null, previousLight);
+        accessor.putComponent(targetRef, DynamicLight.getComponentType(), new DynamicLight(light));
+        HexConstructSpawner.applyWithState(accessor, targetRef, hexContext, glyph, TYPE, state);
+        var center = EffectsUtils.entityCenter(targetRef, accessor);
+        if (center != null) {
+            EffectsUtils.render(EffectSlot.Start, this, hexContext, center, accessor);
+        }
+    }
+
+    private boolean spawnLight(Glyph glyph, HexContext hexContext, @Nullable Ref<EntityStore> mountTo,
+            @Nullable Vector3d position, ColorLight light, Vector3f boxColor, float seconds, boolean showBox) {
+        var accessor = hexContext.getAccessor();
+        var blockPos = position != null
+                ? new Vector3i(MathUtil.floor(position.x() - 0.5), MathUtil.floor(position.y() - 0.5),
+                        MathUtil.floor(position.z() - 0.5))
+                : null;
+        var spawnPos = position != null ? position : entityPosition(accessor, mountTo);
+        var state = new IlluminateState(seconds, showBox, true,
+                GlowUtil.nextVolumeId(), boxColor, glyph.getNextLinks(), blockPos, null);
+        // the construct goes into the holder because a fresh ref is not valid yet
+        var holder = HexConstructSpawner.createWithState(
+                accessor, hexContext, glyph, TYPE, spawnPos, state);
+        if (holder == null) {
+            return false;
+        }
+        holder.addComponent(DynamicLight.getComponentType(), new DynamicLight(light));
+        if (mountTo != null) {
+            holder.addComponent(MountedComponent.getComponentType(),
+                    MountUtils.attach(mountTo, new Vector3f()));
+        }
+        accessor.addEntity(holder, AddReason.SPAWN);
+        EffectsUtils.render(EffectSlot.Start, this, hexContext, spawnPos, accessor);
+        return true;
+    }
+
+    private static Vector3d entityPosition(CommandBuffer<EntityStore> accessor, Ref<EntityStore> ref) {
+        var transform = accessor.getComponent(ref, TransformComponent.getComponentType());
+        return transform != null ? new Vector3d(transform.getPosition()) : new Vector3d();
     }
 
     private static ColorLight resolvePreviousLight(CommandBuffer<EntityStore> accessor, Ref<EntityStore> targetRef) {

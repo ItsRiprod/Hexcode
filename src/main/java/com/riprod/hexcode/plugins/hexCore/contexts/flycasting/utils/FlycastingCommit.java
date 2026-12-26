@@ -72,6 +72,7 @@ public final class FlycastingCommit {
             return;
         }
         state.getActiveHexes().add(hexRef);
+        DraftFeedback.playRecognizedFeedback(buffer, player);
     }
 
     public static void emitGlyphDrawn(Ref<EntityStore> player, Glyph glyph,

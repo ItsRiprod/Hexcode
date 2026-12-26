@@ -1,5 +1,8 @@
 package com.riprod.hexcode.plugins.hexCore.contexts.crafting.nodes.anchor;
 
+import javax.annotation.Nullable;
+
+import com.riprod.hexcode.core.common.node.component.NodeAction;
 import com.riprod.hexcode.core.common.positioning.utils.HexEntities;
 import com.riprod.hexcode.core.common.node.BaseNodeHandler;
 
@@ -74,7 +77,9 @@ public class AnchorNodeHandler extends BaseNodeHandler {
         return InteractionState.NotFinished;
     }
 
-    public InteractionState exit(CommandBuffer<EntityStore> accessor, Ref<EntityStore> nodeRef,
+    @Override
+    @Nullable
+    public NodeAction exit(CommandBuffer<EntityStore> accessor, Ref<EntityStore> nodeRef,
             Ref<EntityStore> playerRef) {
 
         HexcasterCraftingComponent craftingComp = accessor.getComponent(playerRef,
@@ -84,7 +89,7 @@ public class AnchorNodeHandler extends BaseNodeHandler {
 
         NodeComponent nodeComp = accessor.getComponent(nodeRef, NodeComponent.getComponentType());
         if (nodeComp == null)
-            return InteractionState.Failed;
+            return null;
 
         HexComponent hexComp = accessor.getComponent(nodeComp.getParentEntity(),
                 HexComponent.getComponentType());
@@ -94,45 +99,48 @@ public class AnchorNodeHandler extends BaseNodeHandler {
         return result;
     }
 
-    private static InteractionState linkFirstGlyph(CommandBuffer<EntityStore> accessor,
+    @Nullable
+    private static NodeAction linkFirstGlyph(CommandBuffer<EntityStore> accessor,
             HexComponent hexComp, Ref<EntityStore> dropTargetRef) {
         if (dropTargetRef == null || !dropTargetRef.isValid())
-            return InteractionState.Finished;
+            return NodeAction.DROP;
 
         Ref<EntityStore> targetGlyphRef = HoverableUtils.getGlyphFromHoverable(accessor, dropTargetRef);
         if (targetGlyphRef == null || !targetGlyphRef.isValid())
-            return InteractionState.Failed;
+            return null;
 
         GlyphComponent targetEffect = accessor.getComponent(targetGlyphRef,
                 GlyphComponent.getComponentType());
-        if (hexComp != null && targetEffect != null) {
-            hexComp.getHex().setFirstGlyphId(targetEffect.getId());
-        }
-        return InteractionState.Finished;
+        if (hexComp == null || targetEffect == null)
+            return NodeAction.DROP;
+        hexComp.getHex().setFirstGlyphId(targetEffect.getId());
+        return NodeAction.LINK;
     }
 
-    public InteractionState ability(CommandBuffer<EntityStore> accessor, Ref<EntityStore> nodeRef,
+    @Override
+    @Nullable
+    public NodeAction ability(CommandBuffer<EntityStore> accessor, Ref<EntityStore> nodeRef,
             InteractionType type, Ref<EntityStore> playerRef) {
 
         if (type != InteractionType.Ability1)
-            return InteractionState.Finished;
+            return null;
 
         NodeComponent nodeComp = accessor.getComponent(nodeRef, NodeComponent.getComponentType());
         if (nodeComp == null)
-            return InteractionState.Failed;
+            return null;
 
         Ref<EntityStore> hexRef = nodeComp.getParentEntity();
         if (hexRef == null || !hexRef.isValid())
-            return InteractionState.Finished;
+            return null;
 
         HexComponent hexComp = accessor.getComponent(hexRef, HexComponent.getComponentType());
         if (hexComp == null)
-            return InteractionState.Failed;
+            return null;
 
         if (hexComp.getHex().getFirstGlyphId() != null) {
             hexComp.getHex().setFirstGlyphId(null);
             syncBeams(accessor, nodeRef, nodeComp, hexComp);
-            return InteractionState.Finished;
+            return NodeAction.UNLINK;
         }
 
         List<Ref<EntityStore>> children = hexComp.getChildGlyphRefsList();
@@ -154,7 +162,7 @@ public class AnchorNodeHandler extends BaseNodeHandler {
             craftingComp.setDragTickCount(0);
         }
 
-        return InteractionState.Finished;
+        return NodeAction.DELETE;
     }
 
     public Ref<EntityStore> spawnNode(CommandBuffer<EntityStore> accessor, HexComponent hexComp,

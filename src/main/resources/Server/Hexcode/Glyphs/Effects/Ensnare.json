@@ -18,7 +18,8 @@
           "SystemId": "Ensnare_Hit"
         }
       ],
-      "Tint": "Secondary"
+      "Tint": "Secondary",
+      "Sound": "SFX_Hexcode_Ensnare_Hit"
     },
     "End": {
       "Particles": [

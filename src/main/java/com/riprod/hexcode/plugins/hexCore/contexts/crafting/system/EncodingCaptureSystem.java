@@ -23,6 +23,7 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.core.util.NotificationUtil;
 import com.riprod.hexcode.api.dispatch.ShapeDrawnEvent;
 import com.riprod.hexcode.core.common.drawing.component.DrawnShapeComponent;
+import com.riprod.hexcode.core.common.effects.component.EffectSlot;
 import com.riprod.hexcode.core.common.hexes.component.EncodingStroke;
 import com.riprod.hexcode.core.common.hexes.component.Hex;
 import com.riprod.hexcode.core.common.hexes.component.HexComponent;
@@ -93,6 +94,7 @@ public class EncodingCaptureSystem extends EntityEventSystem<EntityStore, ShapeD
         if (obeliskPos != null) {
             EncodingDisplay.refresh(buffer, state, obeliskPos, strokes);
         }
+        EncryptionObelisk.playFeedback(EffectSlot.Start, obeliskPos, buffer);
         if (pr != null) {
             NotificationUtil.sendNotification(pr.getPacketHandler(),
                     Message.translation("hexcode.components.encode.set"),

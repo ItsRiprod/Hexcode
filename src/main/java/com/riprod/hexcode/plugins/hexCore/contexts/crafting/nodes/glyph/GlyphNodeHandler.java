@@ -1,5 +1,7 @@
 package com.riprod.hexcode.plugins.hexCore.contexts.crafting.nodes.glyph;
 
+import javax.annotation.Nullable;
+
 import com.hypixel.hytale.server.core.util.TargetUtil;
 import com.hypixel.hytale.math.vector.Transform;
 import com.hypixel.hytale.component.ComponentAccessor;
@@ -21,6 +23,7 @@ import com.hypixel.hytale.protocol.InteractionType;
 import com.hypixel.hytale.server.core.modules.entity.component.HeadRotation;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
+import com.riprod.hexcode.core.common.node.component.NodeAction;
 import com.riprod.hexcode.core.common.glyphs.component.Glyph;
 import com.riprod.hexcode.core.common.glyphs.component.GlyphComponent;
 import com.riprod.hexcode.core.common.glyphs.registry.GlyphAsset;
@@ -95,20 +98,20 @@ public class GlyphNodeHandler extends BaseNodeHandler {
   }
 
   @Override
-  public InteractionState exit(CommandBuffer<EntityStore> accessor, Ref<EntityStore> nodeRef,
+  public NodeAction exit(CommandBuffer<EntityStore> accessor, Ref<EntityStore> nodeRef,
       Ref<EntityStore> playerRef) {
     HexcasterCraftingComponent craftingComp = accessor.getComponent(playerRef,
         HexcasterCraftingComponent.getComponentType());
     if (craftingComp == null)
-      return InteractionState.Finished;
+      return NodeAction.DROP;
 
     PedestalBlockComponent blockComp = PedestalBlockUtil.resolvePedestal(playerRef, accessor);
     if (blockComp == null)
-      return InteractionState.Finished;
+      return NodeAction.DROP;
 
     HexcodeSessionComponent session = SessionUtils.resolveSession(blockComp, accessor);
     if (session == null)
-      return InteractionState.Finished;
+      return NodeAction.DROP;
 
     Vector3f dropOffset = lookToHexOffset(accessor, playerRef,
         session.getAnchorNodeRef(), 2.0f);
@@ -117,17 +120,17 @@ public class GlyphNodeHandler extends BaseNodeHandler {
 
     GlyphComponent glyphComp = accessor.getComponent(nodeRef, GlyphComponent.getComponentType());
     if (glyphComp == null)
-      return InteractionState.Finished;
+      return NodeAction.DROP;
 
     Ref<EntityStore> headAnchorRef = craftingComp.getHeadAnchorRef();
     TransformComponent headTransform = accessor.getComponent(headAnchorRef, TransformComponent.getComponentType());
     if (headTransform == null)
-      return InteractionState.Finished;
+      return NodeAction.DROP;
 
     Rotation3f playerRotation = headTransform.getRotation();
     TransformComponent nodeTransform = accessor.getComponent(nodeRef, TransformComponent.getComponentType());
     if (nodeTransform == null)
-      return InteractionState.Finished;
+      return NodeAction.DROP;
 
     nodeTransform.getPosition().set(dropWorldPos);
     nodeTransform.getRotation().set(playerRotation);
@@ -135,7 +138,7 @@ public class GlyphNodeHandler extends BaseNodeHandler {
     glyphComp.setOffset(dropOffset);
     glyphComp.setRotation(playerRotation);
     closeGlyph(accessor, playerRef, nodeRef);
-    return InteractionState.Finished;
+    return NodeAction.DROP;
   }
 
   @Override
@@ -224,14 +227,15 @@ public class GlyphNodeHandler extends BaseNodeHandler {
   }
 
   @Override
-  public InteractionState ability(CommandBuffer<EntityStore> accessor, Ref<EntityStore> nodeRef,
+  @Nullable
+  public NodeAction ability(CommandBuffer<EntityStore> accessor, Ref<EntityStore> nodeRef,
       InteractionType inputType, Ref<EntityStore> playerRef) {
     if (inputType != InteractionType.Ability1)
-      return InteractionState.Failed;
+      return null;
 
     GlyphComponent glyphComp = accessor.getComponent(nodeRef, GlyphComponent.getComponentType());
     if (glyphComp == null)
-      return InteractionState.Failed;
+      return null;
 
     Glyph glyph = glyphComp.getGlyph();
     boolean hasAnyLink = glyph.getSlots().values().stream()
@@ -240,7 +244,7 @@ public class GlyphNodeHandler extends BaseNodeHandler {
     if (hasAnyLink) {
       glyph.clearAllSlots();
       clearLinkBeams(accessor, nodeRef, glyphComp);
-      return InteractionState.Finished;
+      return NodeAction.UNLINK;
     }
 
     return deleteGlyph(accessor, nodeRef, playerRef, glyphComp);
@@ -263,7 +267,7 @@ public class GlyphNodeHandler extends BaseNodeHandler {
       beams.clear();
   }
 
-  private InteractionState deleteGlyph(CommandBuffer<EntityStore> accessor, Ref<EntityStore> nodeRef,
+  private NodeAction deleteGlyph(CommandBuffer<EntityStore> accessor, Ref<EntityStore> nodeRef,
       Ref<EntityStore> playerRef, GlyphComponent glyphComp) {
     HexComponent hexComp = hexComponentOf(accessor, glyphComp);
 
@@ -276,7 +280,7 @@ public class GlyphNodeHandler extends BaseNodeHandler {
     closeGlyph(accessor, playerRef, nodeRef);
     HexEntities.despawnGlyph(accessor, nodeRef);
     LOGGER.atFine().log("glyph node: deleted glyph %s", glyphId);
-    return InteractionState.Finished;
+    return NodeAction.DELETE;
   }
 
   private static void closeGlyph(CommandBuffer<EntityStore> accessor,

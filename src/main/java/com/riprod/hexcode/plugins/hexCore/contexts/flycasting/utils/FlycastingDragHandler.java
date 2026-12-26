@@ -12,6 +12,7 @@ import org.joml.Vector3f;
 
 import com.riprod.hexcode.core.common.drawing.DrawAnchorUtils;
 import com.riprod.hexcode.core.common.drawing.component.DrawCaptureComponent;
+import com.riprod.hexcode.core.common.node.component.NodeAction;
 import com.riprod.hexcode.core.common.positioning.GlyphSelector;
 import com.riprod.hexcode.core.common.positioning.utils.HexEntities;
 import com.riprod.hexcode.plugins.hexCore.contexts.flycasting.component.FlycastingState;
@@ -38,6 +39,7 @@ public final class FlycastingDragHandler {
                 MountUtils.attach(headAnchorRef, new Vector3f(0, 0, -hex.getDistance())));
         hex.setDragState(true);
         state.setDraggingHex(hexRef);
+        FlycastingHover.play(NodeAction.DRAG, buffer, player);
     }
 
 
@@ -88,6 +90,7 @@ public final class FlycastingDragHandler {
                 state.getActiveHexes().remove(draggedRef);
                 state.setDraggingHex(null);
                 FlycastingHover.applyGlyphHover(buffer, state, null);
+                FlycastingHover.play(NodeAction.LINK, buffer, player);
                 return;
             } catch (Exception e) {
                 LOGGER.atWarning().withCause(e).log("Error merging glyphs, dropping instead");
@@ -104,6 +107,7 @@ public final class FlycastingDragHandler {
         buffer.putComponent(draggedRef, MountedComponent.getComponentType(),
                 MountUtils.attach(draggedHex.getRootRef(), new Vector3f(draggedHex.getOffset())));
         setFacing(buffer, draggedRef, facing.x, facing.y);
+        FlycastingHover.play(NodeAction.DROP, buffer, player);
     }
 
     private static void turnGlyphs(CommandBuffer<EntityStore> buffer, HexComponent hex, float pitch, float yaw) {

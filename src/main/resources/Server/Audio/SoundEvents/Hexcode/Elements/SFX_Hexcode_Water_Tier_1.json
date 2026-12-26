@@ -1,0 +1,35 @@
+{
+  "Layers": [
+    {
+      "Files": [
+        "Sounds/PlayerActions/Footsteps/Block_Steps_Misc/Swim_Fast_01.ogg",
+        "Sounds/PlayerActions/Footsteps/Block_Steps_Misc/Swim_Fast_02.ogg",
+        "Sounds/PlayerActions/Footsteps/Block_Steps_Misc/Swim_Fast_05.ogg"
+      ],
+      "Volume": 0.0,
+      "RandomSettings": {
+        "MinVolume": -1.0,
+        "MinPitch": -0.5,
+        "MaxPitch": 0.5
+      },
+      "RoundRobinHistorySize": 1
+    },
+    {
+      "Files": [
+        "Sounds/Tools/Watering_Can/Watering_Can_Success_01.ogg",
+        "Sounds/Tools/Watering_Can/Watering_Can_Success_02.ogg"
+      ],
+      "StartDelay": 0.06,
+      "Volume": -6.0,
+      "RandomSettings": {
+        "MinVolume": -1.0,
+        "MinPitch": -0.5,
+        "MaxPitch": 0.5
+      }
+    }
+  ],
+  "Volume": -4.6,
+  "MaxInstance": 3,
+  "PreventSoundInterruption": true,
+  "Parent": "SFX_Attn_Quiet"
+}

@@ -64,6 +64,9 @@
       "Radius": 2,
       "HydrateDuration": 300,
       "Effects": {
+        "Reach": {
+          "Sound": "SFX_Hexcode_Water_Tier_1"
+        },
         "Start": {
           "Particles": [
             {
@@ -115,6 +118,9 @@
       "Effects": {
         "PrimaryColor": "#2FA8D8",
         "SecondaryColor": "#C9F2FF",
+        "Reach": {
+          "Sound": "SFX_Hexcode_Water_Tier_2"
+        },
         "Start": {
           "Particles": [
             {
@@ -184,6 +190,9 @@
       "Effects": {
         "PrimaryColor": "#1E5FA8",
         "SecondaryColor": "#E8F7FF",
+        "Reach": {
+          "Sound": "SFX_Hexcode_Water_Tier_3"
+        },
         "Start": {
           "Particles": [
             {

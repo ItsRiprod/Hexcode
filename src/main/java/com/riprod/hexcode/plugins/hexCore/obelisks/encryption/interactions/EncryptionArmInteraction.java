@@ -10,11 +10,12 @@ import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.logger.HytaleLogger;
 import com.hypixel.hytale.protocol.InteractionState;
 import com.hypixel.hytale.protocol.InteractionType;
+import com.hypixel.hytale.protocol.WaitForDataFrom;
 import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.entity.InteractionContext;
 import com.hypixel.hytale.server.core.modules.block.BlockModule;
 import com.hypixel.hytale.server.core.modules.interaction.interaction.CooldownHandler;
-import com.hypixel.hytale.server.core.modules.interaction.interaction.config.SimpleInteraction;
+import com.hypixel.hytale.server.core.modules.interaction.interaction.config.SimpleInstantInteraction;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
@@ -29,26 +30,27 @@ import com.riprod.hexcode.plugins.hexCore.contexts.crafting.component.CraftingSt
 import com.riprod.hexcode.plugins.hexCore.obelisks.encryption.EncryptionObelisk;
 import com.riprod.hexcode.plugins.hexCore.obelisks.encryption.EncryptionSessionState;
 
-public class EncryptionArmInteraction extends SimpleInteraction {
+public class EncryptionArmInteraction extends SimpleInstantInteraction {
     private static final HytaleLogger LOGGER = HytaleLogger.forEnclosingClass();
 
     @Nonnull
     public static final BuilderCodec<EncryptionArmInteraction> CODEC = BuilderCodec
-            .builder(EncryptionArmInteraction.class, EncryptionArmInteraction::new, SimpleInteraction.CODEC)
+            .builder(EncryptionArmInteraction.class, EncryptionArmInteraction::new, SimpleInstantInteraction.CODEC)
             .build();
 
     public EncryptionArmInteraction() {
     }
 
+    @Nonnull
     @Override
-    protected void tick0(boolean firstRun, float time, @Nonnull InteractionType type,
-            @Nonnull InteractionContext ctx, @Nonnull CooldownHandler cooldown) {
-        try {
-            if (!firstRun) {
-                ctx.getState().state = InteractionState.Finished;
-                return;
-            }
+    public WaitForDataFrom getWaitForDataFrom() {
+        return WaitForDataFrom.Server;
+    }
 
+    @Override
+    protected void firstRun(@Nonnull InteractionType type, @Nonnull InteractionContext ctx,
+            @Nonnull CooldownHandler cooldown) {
+        try {
             CommandBuffer<EntityStore> buffer = ctx.getCommandBuffer();
             Ref<EntityStore> playerRef = ctx.getEntity();
             if (buffer == null || playerRef == null || !playerRef.isValid()) {
@@ -58,6 +60,7 @@ public class EncryptionArmInteraction extends SimpleInteraction {
 
             PlayerRef pr = buffer.getComponent(playerRef, PlayerRef.getComponentType());
             if (pr == null) {
+                ctx.getState().state = InteractionState.Failed;
                 return;
             }
 
@@ -101,17 +104,9 @@ public class EncryptionArmInteraction extends SimpleInteraction {
             NotificationUtil.sendNotification(pr.getPacketHandler(),
                     Message.translation("hexcode.components.encode.armed"),
                     Message.translation("hexcode.components.encode.armedDesc"));
-
-            ctx.getState().state = InteractionState.Finished;
-            super.tick0(firstRun, time, type, ctx, cooldown);
         } catch (Exception e) {
-            LOGGER.atSevere().log("[hexcode] EncryptionArmInteraction failed: %s", e.getMessage());
+            LOGGER.atSevere().withCause(e).log("EncryptionArmInteraction failed");
             ctx.getState().state = InteractionState.Failed;
         }
-    }
-
-    @Override
-    protected void simulateTick0(boolean firstRun, float time, @Nonnull InteractionType type,
-            @Nonnull InteractionContext ctx, @Nonnull CooldownHandler cooldown) {
     }
 }

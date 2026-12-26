@@ -1,0 +1,38 @@
+{
+  "Layers": [
+    {
+      "Files": [
+        "Sounds/Abilities/Wind_Strike/Ability_Wind_Strike_Imbue_01.ogg",
+        "Sounds/Abilities/Wind_Strike/Ability_Wind_Strike_Imbue_02.ogg",
+        "Sounds/Abilities/Wind_Strike/Ability_Wind_Strike_Imbue_03.ogg"
+      ],
+      "Volume": 0.0,
+      "RandomSettings": {
+        "MinVolume": -1.0,
+        "MinPitch": -0.5,
+        "MaxPitch": 0.5
+      },
+      "RoundRobinHistorySize": 1
+    },
+    {
+      "Files": [
+        "Sounds/Weapons/Shield/Shield_T1_Raise_01.ogg",
+        "Sounds/Weapons/Shield/Shield_T1_Raise_02.ogg",
+        "Sounds/Weapons/Shield/Shield_T1_Raise_03.ogg"
+      ],
+      "StartDelay": 0.48,
+      "Volume": -14.0,
+      "RandomSettings": {
+        "MinVolume": -1.0,
+        "MinPitch": -0.5,
+        "MaxPitch": 0.5
+      },
+      "RoundRobinHistorySize": 1
+    }
+  ],
+  "Volume": -5.5,
+  "Pitch": -2.0,
+  "MaxInstance": 4,
+  "PreventSoundInterruption": true,
+  "Parent": "SFX_Attn_Quiet"
+}

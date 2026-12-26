@@ -9,6 +9,12 @@
   },
   "Failed": {
     "Type": "HexDispel",
-    "OnItemChangeBehavior": "Cancel"
+    "OnItemChangeBehavior": "Cancel",
+    "Next": {
+      "Type": "Simple",
+      "Effects": {
+        "WorldSoundEventId": "SFX_Hexcode_Dispel"
+      }
+    }
   }
 }

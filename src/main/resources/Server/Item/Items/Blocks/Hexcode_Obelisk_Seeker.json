@@ -24,7 +24,14 @@
       "Use": {
         "Interactions": [
           {
-            "Type": "HexNameInteraction"
+            "Type": "HexNameInteraction",
+            "CloseSoundEventId": "SFX_Hexcode_Seeker_Page_Close",
+            "Next": {
+              "Type": "Simple",
+              "Effects": {
+                "WorldSoundEventId": "SFX_Hexcode_Seeker_Page_Open"
+              }
+            }
           }
         ]
       }

@@ -13,6 +13,8 @@ import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.riprod.hexcode.api.event.BranchEndEvent;
 import com.riprod.hexcode.api.event.CastEvent;
+import com.riprod.hexcode.core.common.effects.component.EffectSlot;
+import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
 import com.riprod.hexcode.core.common.execution.cast.CastOverlay;
 import com.riprod.hexcode.core.common.execution.cast.HexComponentRegistry;
 import com.riprod.hexcode.core.common.execution.cast.component.CastEffectsComponent;
@@ -33,6 +35,7 @@ public final class ElementalComponent
 
     private final Object2FloatLinkedOpenHashMap<String> charges = new Object2FloatLinkedOpenHashMap<>();
     private final Object2FloatOpenHashMap<String> elapsed = new Object2FloatOpenHashMap<>();
+    private final Object2FloatOpenHashMap<String> announced = new Object2FloatOpenHashMap<>();
     @Nullable
     private String active;
     @Nullable
@@ -98,6 +101,18 @@ public final class ElementalComponent
             vesselTier = tierId;
             ctx.get(CastEffectsComponent.TYPE).setOverride(element.vessel(tier));
         }
+        if (force) {
+            announceTier(element);
+        }
+    }
+
+    private boolean announceTier(@Nonnull ElementAsset element) {
+        var entry = element.getTiers().tierFor(charges.getFloat(active));
+        if (entry == null || entry.threshold() <= announced.getFloat(active)) {
+            return false;
+        }
+        announced.put(active, entry.threshold());
+        return true;
     }
 
     public float charge(@Nonnull String elementId) {
@@ -126,6 +141,7 @@ public final class ElementalComponent
     public void clear() {
         charges.clear();
         elapsed.clear();
+        announced.clear();
         active = null;
         vesselTier = null;
     }
@@ -150,6 +166,10 @@ public final class ElementalComponent
         charges.put(active, Math.max(0f, charges.getFloat(active) + gain));
         elapsed.put(active, t + dt);
         vessel(ctx, false);
+        var center = announceTier(element) ? EffectsUtils.entityCenter(host, buffer) : null;
+        if (center != null) {
+            EffectsUtils.render(EffectSlot.Reach, null, ctx, center, buffer);
+        }
     }
 
     @Override
@@ -180,6 +200,7 @@ public final class ElementalComponent
         var copy = new ElementalComponent();
         copy.charges.putAll(charges);
         copy.elapsed.putAll(elapsed);
+        copy.announced.putAll(announced);
         copy.active = active;
         copy.vesselTier = vesselTier;
         copy.counted = counted;
@@ -197,6 +218,7 @@ public final class ElementalComponent
             child.charges.put(entry.getKey(), half);
         }
         child.elapsed.putAll(elapsed);
+        child.announced.putAll(announced);
         child.active = active;
         child.vesselTier = vesselTier;
         return child;

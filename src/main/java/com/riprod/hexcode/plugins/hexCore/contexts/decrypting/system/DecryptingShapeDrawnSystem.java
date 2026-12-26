@@ -15,6 +15,7 @@ import com.hypixel.hytale.server.core.util.NotificationUtil;
 import com.riprod.hexcode.api.dispatch.ShapeDrawnEvent;
 import com.riprod.hexcode.core.common.drawing.system.GlyphCreationManager;
 import com.riprod.hexcode.core.common.drawing.utils.DraftFeedback;
+import com.riprod.hexcode.core.common.effects.component.EffectSlot;
 import com.riprod.hexcode.core.common.hexes.component.Hex;
 import com.riprod.hexcode.core.common.pedestal.component.PedestalBlockComponent;
 import com.riprod.hexcode.core.common.pedestal.session.HexcodeSessionComponent;
@@ -66,6 +67,7 @@ public class DecryptingShapeDrawnSystem extends EntityEventSystem<EntityStore, S
         float score = GlyphCreationManager.ScoreSequence(event.getStructure().getShapes(), encoding);
         if (score >= GlyphCreationManager.MATCH_THRESHOLD) {
             state.setUnlocked(true);
+            EncryptionObelisk.playFeedback(EffectSlot.End, EncryptionObelisk.boundPosition(pedestal, buffer), buffer);
             if (pr != null) {
                 NotificationUtil.sendNotification(pr.getPacketHandler(),
                         Message.translation("hexcode.components.decrypted.title"),

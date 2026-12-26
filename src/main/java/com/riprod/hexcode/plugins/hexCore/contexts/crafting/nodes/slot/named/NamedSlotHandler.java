@@ -7,6 +7,7 @@ import com.hypixel.hytale.protocol.InteractionState;
 import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
+import com.riprod.hexcode.core.common.node.component.NodeAction;
 import com.riprod.hexcode.core.common.glyphs.component.GlyphComponent;
 import com.riprod.hexcode.core.common.node.component.NodeComponent;
 import com.riprod.hexcode.core.common.pedestal.component.HexcasterCraftingComponent;
@@ -36,7 +37,7 @@ public final class NamedSlotHandler extends BaseSlotHandler {
     }
 
     @Override
-    public InteractionState exit(CommandBuffer<EntityStore> accessor, Ref<EntityStore> nodeRef,
+    public NodeAction exit(CommandBuffer<EntityStore> accessor, Ref<EntityStore> nodeRef,
             Ref<EntityStore> playerRef) {
         HexcasterCraftingComponent craftingComp = accessor.getComponent(playerRef,
                 HexcasterCraftingComponent.getComponentType());
@@ -44,6 +45,6 @@ public final class NamedSlotHandler extends BaseSlotHandler {
             craftingComp.setDraggingRef(null);
             craftingComp.setDragTickCount(0);
         }
-        return InteractionState.Finished;
+        return NodeAction.DROP;
     }
 }

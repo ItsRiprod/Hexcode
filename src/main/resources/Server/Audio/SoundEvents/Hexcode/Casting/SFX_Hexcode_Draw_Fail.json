@@ -1,0 +1,5 @@
+{
+  "Layers": [{"Files": ["Sounds/Hexcode/Crafting/Node/Unlink/Node_Unlink_01.ogg"]}],
+  "Volume": -10.0,
+  "Parent": "SFX_Attn_Quiet"
+}

@@ -55,6 +55,14 @@ public final class EffectsUtils {
         render(slot, glyph, ctx, position, null, accessor);
     }
 
+    public static void render(EffectSlot slot, String effectsId, @Nullable Vector3d position,
+            ComponentAccessor<EntityStore> accessor) {
+        var effects = GlyphEffects.getAssetMap().getAsset(effectsId);
+        if (position != null && effects != null) {
+            render(slot, effects, position, null, 1.0f, null, accessor);
+        }
+    }
+
     public static void render(EffectSlot slot, GlyphEffects effects, Vector3d position, @Nullable Vector3d facing,
             float scale, @Nullable List<Ref<EntityStore>> recipients, ComponentAccessor<EntityStore> accessor) {
         var effect = effects.get(slot);

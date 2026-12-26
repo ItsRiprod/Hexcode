@@ -1,11 +1,14 @@
 package com.riprod.hexcode.core.common.node;
 
+import javax.annotation.Nullable;
+
 import com.hypixel.hytale.component.CommandBuffer;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.RemoveReason;
 import com.hypixel.hytale.protocol.InteractionState;
 import com.hypixel.hytale.protocol.InteractionType;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
+import com.riprod.hexcode.core.common.node.component.NodeAction;
 import com.riprod.hexcode.core.common.utilities.component.DebugComponent;
 
 public abstract class BaseNodeHandler implements NodeInterface {
@@ -22,9 +25,9 @@ public abstract class BaseNodeHandler implements NodeInterface {
     }
 
     @Override
-    public InteractionState exit(CommandBuffer<EntityStore> accessor, Ref<EntityStore> node,
+    public NodeAction exit(CommandBuffer<EntityStore> accessor, Ref<EntityStore> node,
             Ref<EntityStore> playerRef) {
-        return InteractionState.Finished;
+        return NodeAction.DROP;
     }
 
     @Override
@@ -34,9 +37,10 @@ public abstract class BaseNodeHandler implements NodeInterface {
     }
 
     @Override
-    public InteractionState ability(CommandBuffer<EntityStore> accessor, Ref<EntityStore> node,
+    @Nullable
+    public NodeAction ability(CommandBuffer<EntityStore> accessor, Ref<EntityStore> node,
             InteractionType inputType, Ref<EntityStore> playerRef) {
-        return InteractionState.Failed;
+        return null;
     }
 
     @Override

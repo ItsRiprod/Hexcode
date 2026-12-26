@@ -1,5 +1,41 @@
 {
-  "Layers": [{"Files": ["Sounds/Hexcode/Crafting/Node/Unlink/Node_Unlink_01.ogg"]}],
-  "Volume": -10.0,
+  "Layers": [
+    {
+      "Files": [
+        "Sounds/Hexcode/Crafting/Node/Link/Node_Link_01.ogg",
+        "Sounds/Hexcode/Crafting/Node/Link/Node_Link_02.ogg",
+        "Sounds/Hexcode/Crafting/Node/Link/Node_Link_03.ogg",
+        "Sounds/Hexcode/Crafting/Node/Link/Node_Link_04.ogg"
+      ],
+      "Volume": 0.0,
+      "RandomSettings": {
+        "MinVolume": -1.0,
+        "MinPitch": -0.5,
+        "MaxPitch": 0.5
+      },
+      "RoundRobinHistorySize": 2
+    },
+    {
+      "Files": [
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Electric_Sparks_B_01.ogg",
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Electric_Sparks_B_02.ogg",
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Electric_Sparks_B_03.ogg",
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Electric_Sparks_B_04.ogg",
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Electric_Sparks_B_05.ogg",
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Electric_Sparks_B_06.ogg"
+      ],
+      "Volume": 2.0,
+      "RandomSettings": {
+        "MinVolume": -1.0,
+        "MinPitch": -0.5,
+        "MaxPitch": 0.5
+      },
+      "RoundRobinHistorySize": 2
+    }
+  ],
+  "Volume": -11.0,
+  "Pitch": -6.0,
+  "MaxInstance": 6,
+  "PreventSoundInterruption": true,
   "Parent": "SFX_Attn_Quiet"
 }

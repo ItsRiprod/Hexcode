@@ -52,7 +52,13 @@
       "Use": {
         "Interactions": [
           {
-            "Type": "HexEncryptionArmInteraction"
+            "Type": "HexEncryptionArmInteraction",
+            "Next": {
+              "Type": "Simple",
+              "Effects": {
+                "WorldSoundEventId": "SFX_Hexcode_Encryption_Arm"
+              }
+            }
           }
         ]
       }

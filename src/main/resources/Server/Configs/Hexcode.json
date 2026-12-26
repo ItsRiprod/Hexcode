@@ -5,6 +5,17 @@
   "RespectClaims": true,
   "AllowNametagOverrides": true,
   "FizzleEffects": "Glyph_Fail",
+  "DrawEffects": "Glyph_Draw",
+  "EncryptionEffects": "Obelisk_Encryption",
+  "NodeSounds": {
+    "Hover": "SFX_Hexcode_Node_Hover",
+    "Click": "SFX_Hexcode_Node_Click",
+    "Drag": "SFX_Hexcode_Node_Drag",
+    "Drop": "SFX_Hexcode_Node_Drop",
+    "Link": "SFX_Hexcode_Node_Link",
+    "Unlink": "SFX_Hexcode_Node_Unlink",
+    "Delete": "SFX_Hexcode_Node_Delete"
+  },
   "MinEntityScale": 0.001,
   "MaxEntityScale": 100,
   "MaxGlyphsPerTick": 1024,

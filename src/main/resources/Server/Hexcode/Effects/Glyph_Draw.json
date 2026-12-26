@@ -1,0 +1,14 @@
+{
+  "Hit": {
+    "Sound": "SFX_Hexcode_Draw_Recognized"
+  },
+  "Fizzle": {
+    "Particles": [
+      {
+        "SystemId": "Hexcode_Drawing_Dot"
+      }
+    ],
+    "Tint": "None",
+    "Sound": "SFX_Hexcode_Draw_Fail"
+  }
+}

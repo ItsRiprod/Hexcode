@@ -7,6 +7,9 @@ import javax.annotation.Nullable;
 import com.hypixel.hytale.component.CommandBuffer;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.logger.HytaleLogger;
+import com.riprod.hexcode.core.common.drawing.utils.DraftFeedback;
+import com.riprod.hexcode.core.common.node.component.NodeAction;
+import com.riprod.hexcode.core.common.node.NodeRouter;
 import com.riprod.hexcode.utils.LogScopes;
 import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
@@ -36,10 +39,21 @@ public final class FlycastingHover {
         setHexHover(buffer, previous, false);
         state.setHoveredHex(hovered);
         if (hovered != null) {
+            var opening = state.getLastHoveredHex() == null;
             state.setLastHoveredHex(hovered);
             setHexHover(buffer, hovered, true);
+            if (!opening) {
+                play(NodeAction.HOVER, buffer, player);
+            }
         }
         applyHoverInfo(buffer, player, hexOf(buffer, hovered));
+    }
+
+    static void play(NodeAction action, CommandBuffer<EntityStore> buffer, Ref<EntityStore> player) {
+        var position = DraftFeedback.forwardOfEye(buffer, player);
+        if (position != null) {
+            NodeRouter.play(action, position, buffer);
+        }
     }
 
     private static void applyHoverInfo(CommandBuffer<EntityStore> buffer, Ref<EntityStore> player,

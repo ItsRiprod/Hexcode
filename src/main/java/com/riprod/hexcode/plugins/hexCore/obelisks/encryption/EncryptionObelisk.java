@@ -12,6 +12,9 @@ import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.server.core.modules.block.BlockModule;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
+import com.riprod.hexcode.config.HexcodeConfig;
+import com.riprod.hexcode.core.common.effects.component.EffectSlot;
+import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
 import com.riprod.hexcode.core.common.hexes.component.EncodingStroke;
 import com.riprod.hexcode.core.common.hexes.component.Hex;
 import com.riprod.hexcode.core.common.hexes.component.HexComponent;
@@ -96,6 +99,12 @@ public class EncryptionObelisk implements ObeliskInterface {
             }
         }
         return null;
+    }
+
+    public static void playFeedback(EffectSlot slot, @Nullable Vector3i obeliskPos,
+            CommandBuffer<EntityStore> buffer) {
+        var center = obeliskPos != null ? EffectsUtils.blockCenter(obeliskPos) : null;
+        EffectsUtils.render(slot, HexcodeConfig.get().getEncryptionEffects(), center, buffer);
     }
 
     public static boolean bound(PedestalBlockComponent pedestal, CommandBuffer<EntityStore> buffer) {

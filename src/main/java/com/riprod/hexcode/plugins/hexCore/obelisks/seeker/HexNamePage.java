@@ -22,6 +22,7 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.ParticleUtil;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.core.modules.entity.component.DisplayNameComponent;
+import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
 import com.riprod.hexcode.core.common.glyphs.component.Glyph;
 import com.riprod.hexcode.core.common.glyphs.component.Slot;
 import com.riprod.hexcode.core.common.hexes.component.Hex;
@@ -31,18 +32,23 @@ import com.riprod.hexcode.core.common.pedestal.session.SessionUtils;
 import com.riprod.hexcode.plugins.hexCore.contexts.crafting.nodes.slot.named.NamedSlot;
 import com.riprod.hexcode.plugins.hexCore.glyphs.utilities.slot.SlotGlyphSlots;
 import com.riprod.hexcode.plugins.hexCore.obelisks.ObeliskStatus;
+import com.riprod.hexcode.utils.VfxUtil;
 
 public class HexNamePage extends InteractiveCustomUIPage<HexNamePage.PageEventData> {
 
     private static final int MAX_NAME_LENGTH = 32;
 
     private final Vector3i obeliskPosition;
+    @Nullable
+    private final String closeSoundEventId;
     private final String targetGlyphId;
     private final Ref<EntityStore> targetNodeRef;
 
-    public HexNamePage(@Nonnull PlayerRef playerRef, Vector3i obeliskPosition) {
+    public HexNamePage(@Nonnull PlayerRef playerRef, Vector3i obeliskPosition,
+            @Nullable String closeSoundEventId) {
         super(playerRef, CustomPageLifetime.CanDismissOrCloseThroughInteraction, PageEventData.CODEC);
         this.obeliskPosition = obeliskPosition;
+        this.closeSoundEventId = closeSoundEventId;
         this.targetGlyphId = null;
         this.targetNodeRef = null;
     }
@@ -51,6 +57,7 @@ public class HexNamePage extends InteractiveCustomUIPage<HexNamePage.PageEventDa
             @Nullable Ref<EntityStore> targetNodeRef) {
         super(playerRef, CustomPageLifetime.CanDismissOrCloseThroughInteraction, PageEventData.CODEC);
         this.obeliskPosition = null;
+        this.closeSoundEventId = null;
         this.targetGlyphId = targetGlyphId;
         this.targetNodeRef = targetNodeRef;
     }
@@ -132,6 +139,13 @@ public class HexNamePage extends InteractiveCustomUIPage<HexNamePage.PageEventDa
             spawnParticleEffect(new Vector3d(obeliskPosition), store);
         }
         close();
+    }
+
+    @Override
+    public void onDismiss(@Nonnull Ref<EntityStore> ref, @Nonnull Store<EntityStore> store) {
+        if (obeliskPosition != null && closeSoundEventId != null) {
+            VfxUtil.sound(closeSoundEventId, EffectsUtils.blockCenter(obeliskPosition), store);
+        }
     }
 
     private void writeInitialStatus(UICommandBuilder cmd, Ref<EntityStore> ref, Store<EntityStore> store) {

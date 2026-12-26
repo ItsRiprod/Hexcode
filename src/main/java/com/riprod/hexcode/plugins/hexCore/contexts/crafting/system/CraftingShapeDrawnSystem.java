@@ -12,6 +12,7 @@ import com.hypixel.hytale.logger.HytaleLogger;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.riprod.hexcode.api.dispatch.GlyphPlaceEvent;
 import com.riprod.hexcode.api.dispatch.ShapeDrawnEvent;
+import com.riprod.hexcode.core.common.drawing.utils.DraftFeedback;
 import com.riprod.hexcode.core.common.glyphs.utils.GlyphResolver;
 import com.riprod.hexcode.plugins.hexCore.contexts.crafting.component.CraftingState;
 import com.riprod.hexcode.utils.LogScopes;
@@ -40,6 +41,7 @@ public class CraftingShapeDrawnSystem extends EntityEventSystem<EntityStore, Sha
                 CraftingState.CONTEXT_ID);
         if (resolution.status() == GlyphResolver.Status.NO_MATCH) {
             LOGGER.atFine().log("no matching glyph found for drawn shape");
+            DraftFeedback.playFailFeedback(buffer, player);
             return;
         }
         if (!resolution.isResolved()) {

@@ -1,16 +1,22 @@
 package com.riprod.hexcode.config;
 
+import java.util.EnumMap;
+import java.util.Map;
+
 import com.hypixel.hytale.codec.Codec;
 import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
+import com.hypixel.hytale.codec.codecs.map.EnumMapCodec;
 import com.hypixel.hytale.codec.schema.metadata.ui.UIEditorSectionStart;
 import com.hypixel.hytale.codec.validation.Validators;
+import com.hypixel.hytale.server.core.asset.type.soundevent.config.SoundEvent;
 import com.riprod.hexcode.core.common.effects.registry.GlyphEffects;
 import com.riprod.configly.Configly;
 
 import lombok.Getter;
 
 import com.riprod.configly.Config;
+import com.riprod.hexcode.core.common.node.component.NodeAction;
 import javax.annotation.Nonnull;
 
 public final class HexcodeConfig extends Config {
@@ -54,6 +60,27 @@ public final class HexcodeConfig extends Config {
             .documentation("GlyphEffects asset whose Fizzle slot plays when a glyph fails and nothing on the "
                     + "glyph, staff or element defines its own")
             .addValidatorLate(() -> GlyphEffects.VALIDATOR_CACHE.getValidator().late())
+            .add()
+            .append(new KeyedCodec<>("DrawEffects", Codec.STRING),
+                    (config, s) -> config.drawEffects = s,
+                    config -> config.drawEffects)
+            .documentation("GlyphEffects asset played in front of the caster when a drawn shape becomes an air "
+                    + "glyph (Hit) or matches nothing (Fizzle)")
+            .addValidatorLate(() -> GlyphEffects.VALIDATOR_CACHE.getValidator().late())
+            .add()
+            .append(new KeyedCodec<>("EncryptionEffects", Codec.STRING),
+                    (config, s) -> config.encryptionEffects = s,
+                    config -> config.encryptionEffects)
+            .documentation("GlyphEffects asset played at the encryption obelisk when a hex is locked (Start) or "
+                    + "unlocked (End)")
+            .addValidatorLate(() -> GlyphEffects.VALIDATOR_CACHE.getValidator().late())
+            .add()
+            .append(new KeyedCodec<>("NodeSounds", new EnumMapCodec<>(NodeAction.class, Codec.STRING)),
+                    (config, sounds) -> config.nodeSounds.putAll(sounds),
+                    config -> config.nodeSounds)
+            .documentation("Sound events played when a node or air hex is hovered, clicked, dragged, dropped, "
+                    + "linked, unlinked or deleted. Actions left out keep their default.")
+            .addValidatorLate(() -> SoundEvent.VALIDATOR_CACHE.getMapValueValidator().late())
             .add()
             .append(new KeyedCodec<>("MinEntityScale", Codec.FLOAT),
                     (config, f) -> config.minEntityScale = f,
@@ -176,6 +203,18 @@ public final class HexcodeConfig extends Config {
     @Getter
     private String fizzleEffects = "Glyph_Fail";
     @Getter
+    private String drawEffects = "Glyph_Draw";
+    @Getter
+    private String encryptionEffects = "Obelisk_Encryption";
+    private final Map<NodeAction, String> nodeSounds = new EnumMap<>(Map.of(
+            NodeAction.HOVER, "SFX_Hexcode_Node_Hover",
+            NodeAction.CLICK, "SFX_Hexcode_Node_Click",
+            NodeAction.DRAG, "SFX_Hexcode_Node_Drag",
+            NodeAction.DROP, "SFX_Hexcode_Node_Drop",
+            NodeAction.LINK, "SFX_Hexcode_Node_Link",
+            NodeAction.UNLINK, "SFX_Hexcode_Node_Unlink",
+            NodeAction.DELETE, "SFX_Hexcode_Node_Delete"));
+    @Getter
     private float minEntityScale = 0.001f;
     @Getter
     private float maxEntityScale = 100f;
@@ -212,6 +251,11 @@ public final class HexcodeConfig extends Config {
     @Nonnull
     public static HexcodeConfig get() {
         return Configly.getOrElse(TYPE, HexcodeConfig.class, DEFAULTS);
+    }
+
+    @Nonnull
+    public String nodeSound(@Nonnull NodeAction action) {
+        return nodeSounds.get(action);
     }
 
     public boolean respectsPvp() {

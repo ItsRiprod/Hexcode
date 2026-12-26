@@ -1,0 +1,38 @@
+{
+  "Layers": [
+    {
+      "Files": [
+        "Sounds/Abilities/Ground_Slam/Ability_Ground_Slam_Spike_Erupt_01.ogg",
+        "Sounds/Abilities/Ground_Slam/Ability_Ground_Slam_Spike_Erupt_02.ogg",
+        "Sounds/Abilities/Ground_Slam/Ability_Ground_Slam_Spike_Erupt_03.ogg",
+        "Sounds/Abilities/Ground_Slam/Ability_Ground_Slam_Spike_Erupt_04.ogg"
+      ],
+      "Volume": -4.0,
+      "RandomSettings": {
+        "MinVolume": -1.0,
+        "MinPitch": -0.5,
+        "MaxPitch": 0.5
+      },
+      "RoundRobinHistorySize": 2
+    },
+    {
+      "Files": [
+        "Sounds/NPC/Beasts/Spirit_Root/Spirit_Root_Hurt_01.ogg",
+        "Sounds/NPC/Beasts/Spirit_Root/Spirit_Root_Hurt_02.ogg",
+        "Sounds/NPC/Beasts/Spirit_Root/Spirit_Root_Hurt_03.ogg"
+      ],
+      "StartDelay": 0.02,
+      "Volume": -10.0,
+      "RandomSettings": {
+        "MinVolume": -1.0,
+        "MinPitch": -0.5,
+        "MaxPitch": 0.5
+      },
+      "RoundRobinHistorySize": 1
+    }
+  ],
+  "Volume": -8.8,
+  "MaxInstance": 6,
+  "PreventSoundInterruption": true,
+  "Parent": "SFX_Attn_Moderate"
+}

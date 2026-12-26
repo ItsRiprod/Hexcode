@@ -1,0 +1,8 @@
+{
+  "Start": {
+    "Sound": "SFX_Hexcode_Encryption_Lock"
+  },
+  "End": {
+    "Sound": "SFX_Hexcode_Encryption_Unlock"
+  }
+}

@@ -3,7 +3,9 @@
   "AllowIndefiniteHold": false,
   "Effects": {
     "ItemAnimationId": "CastSpellCharging",
-    "ClearAnimationOnFinish": true
+    "ClearAnimationOnFinish": true,
+    "WorldSoundEventId": "SFX_Hexcode_Staff_Charge",
+    "ClearSoundEventOnFinish": true
   },
   "CancelOnOtherClick": true,
   "Next": {
