@@ -10,6 +10,7 @@ public class GlyphFizzleEvent implements IEvent<Void> {
         VOLATILITY_DEPLETED(BranchEndEvent.Reason.STARVED),
         INSUFFICIENT_MANA(BranchEndEvent.Reason.STARVED),
         HANDLER_FAILED(BranchEndEvent.Reason.ERROR),
+        BLOCKED(BranchEndEvent.Reason.ERROR),
         NOT_IMPLEMENTED(BranchEndEvent.Reason.ERROR),
         MANUALLY_CANCELLED(BranchEndEvent.Reason.NATURAL),
         ERROR(BranchEndEvent.Reason.ERROR),

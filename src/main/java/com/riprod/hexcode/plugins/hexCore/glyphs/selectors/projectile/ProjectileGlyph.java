@@ -28,8 +28,6 @@ import com.hypixel.hytale.server.core.modules.physics.component.Velocity;
 import com.hypixel.hytale.server.core.modules.projectile.ProjectileModule;
 import com.hypixel.hytale.server.core.modules.time.TimeResource;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.riprod.hexcode.api.event.GlyphFizzleEvent;
-import com.riprod.hexcode.api.execution.HexExecuter;
 import com.riprod.hexcode.core.common.effects.component.EffectSlot;
 import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
 import com.riprod.hexcode.core.common.construct.system.HexConstructSpawner;
@@ -99,8 +97,7 @@ public class ProjectileGlyph extends GlyphAsset {
         var bouncesVar = glyph.readSlot(ProjectileGlyphSlots.BOUNCES, hexContext);
 
         if (sourceVar == null) {
-            HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "Cannot determine source position");
+            EffectsUtils.fail(glyph, hexContext, null, "Needs a source to launch from");
             return;
         }
 
@@ -109,8 +106,7 @@ public class ProjectileGlyph extends GlyphAsset {
             spawnPos = sourceVar.position(hexContext.getAccessor());
         }
         if (spawnPos == null) {
-            HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "Cannot determine where to spawn");
+            EffectsUtils.fail(glyph, hexContext, sourceVar, "Cannot launch from this source");
             return;
         }
 
@@ -125,22 +121,19 @@ public class ProjectileGlyph extends GlyphAsset {
         }
 
         if (directionVar == null) {
-            HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "Cannot determine direction");
+            EffectsUtils.fail(glyph, hexContext, sourceVar, "Needs a direction to launch in");
             return;
         }
 
         Vector3d direction = directionVar.direction(hexContext.getAccessor());
         if (direction == null) {
-            HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "Cannot determine direction");
+            EffectsUtils.fail(glyph, hexContext, sourceVar, "Needs a direction to launch in");
             return;
         }
 
         double dirLen = direction.length();
         if (!Double.isFinite(dirLen) || dirLen < 1e-9) {
-            HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "Direction is invalid");
+            EffectsUtils.fail(glyph, hexContext, sourceVar, "The direction has no length");
             return;
         }
         direction = new Vector3d(direction.x / dirLen, direction.y / dirLen, direction.z / dirLen);
@@ -173,8 +166,7 @@ public class ProjectileGlyph extends GlyphAsset {
 
         Model model = HexConstructSpawner.attachModel(holder, hexContext, this);
         if (model == null) {
-            HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "model asset not found");
+            EffectsUtils.fail(glyph, hexContext, sourceVar, "The projectile model is missing");
             return;
         }
 

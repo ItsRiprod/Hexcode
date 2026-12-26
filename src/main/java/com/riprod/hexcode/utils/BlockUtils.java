@@ -50,6 +50,9 @@ import com.hypixel.hytale.server.core.universe.world.chunk.section.BlockSection;
 import com.hypixel.hytale.server.core.universe.world.storage.ChunkStore;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.core.util.FillerBlockUtil;
+import com.riprod.hexcode.core.common.glyphs.variables.BlockVar;
+import com.riprod.hexcode.core.common.glyphs.component.Glyph;
+import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
 import com.riprod.hexcode.core.common.execution.context.HexContext;
 import com.riprod.hexcode.core.common.glyphs.variables.EntityVar;
 import com.riprod.hexcode.core.common.glyphs.variables.HexVar;
@@ -108,15 +111,16 @@ public class BlockUtils {
         int rotationIndex = baseSection.getRotationIndex(source.x, source.y, source.z);
 
         var dest = Vector3dUtil.toVector3i(destination);
-        var isAir = isAir(world, dest);
-        if (isAir)
+        var destSection = BlockAccess.section(world, dest);
+        if (destSection == null || !BlockOperations.testPlaceBlock(world.getChunkStore().getStore(), destSection,
+                dest.x, dest.y, dest.z, blockType, rotationIndex))
             return null;
 
         return new BlockMove(source, dest,
                 blockType, rotationIndex);
     }
 
-    private static void applyMove(World world, BlockMove move) {
+    private static boolean applyMove(World world, BlockMove move) {
         ChunkStore chunkStore = world.getChunkStore();
         Store<ChunkStore> store = chunkStore.getStore();
 
@@ -125,7 +129,7 @@ public class BlockUtils {
         Ref<ChunkStore> dstRef = chunkStore.getChunkSectionReferenceAtBlock(move.dest.x(), move.dest.y(),
                 move.dest.z());
         if (srcRef == null || !srcRef.isValid() || dstRef == null || !dstRef.isValid())
-            return;
+            return false;
 
         BlockComponentSection srcComponents = store.getComponent(srcRef, BlockComponentSection.getComponentType());
         BlockComponentSection dstComponents = store.getComponent(dstRef, BlockComponentSection.getComponentType());
@@ -145,7 +149,7 @@ public class BlockUtils {
                         move.base.x(), move.base.y(), move.base.z(),
                         move.blockType(), move.rotationIndex(), holder);
             }
-            return;
+            return false;
         }
 
         BlockOperations.setBlock(chunkStore, dstRef,
@@ -162,10 +166,13 @@ public class BlockUtils {
         }
 
         markDecoAt(world, move.dest);
+        return true;
     }
 
-    public static boolean rotateBlock(Vector3i target, Rotation3f rotation, World world,
-            CommandBuffer<EntityStore> accessor, Ref<EntityStore> caster, String glyphName) {
+    public static boolean rotateBlock(Vector3i target, Rotation3f rotation, HexContext hexContext, Glyph glyph) {
+        var accessor = hexContext.getAccessor();
+        var world = accessor.getExternalData().getWorld();
+        var caster = hexContext.getRootRef();
 
         int blockId = BlockAccess.blockId(world, target);
         if (blockId == BlockType.EMPTY_ID)
@@ -207,21 +214,30 @@ public class BlockUtils {
                 (cx, cy, cz, cellType, cellRotation, cellFiller) -> cx - FillerBlockUtil.unpackX(cellFiller) == base.x
                         && cy - FillerBlockUtil.unpackY(cellFiller) == base.y
                         && cz - FillerBlockUtil.unpackZ(cellFiller) == base.z);
-        if (!fits)
-            return false;
-
-        if (!HexProtection.canModifyBlock(world, caster, accessor, base, BlockAction.BREAK)
-                || !HexProtection.canModifyBlock(world, caster, accessor, base, BlockAction.PLACE)) {
-            HexProtection.notifyBlocked(caster, accessor, glyphName);
+        if (!fits) {
+            EffectsUtils.fizzle(glyph, hexContext, new BlockVar(base), "This block does not fit that way");
             return false;
         }
 
-        BlockComponentSection baseComponents = store.getComponent(baseRef, BlockComponentSection.getComponentType());
+        if (!HexProtection.canModifyBlock(world, caster, accessor, base, BlockAction.BREAK)
+                || !HexProtection.canModifyBlock(world, caster, accessor, base, BlockAction.PLACE)) {
+            EffectsUtils.fizzle(glyph, hexContext, new BlockVar(base), "This block is protected");
+            return false;
+        }
 
-        Holder<ChunkStore> holder = baseComponents == null ? null
+        return replaceRotated(world, baseRef, base, blockType, oldRotation, newRotation.index());
+    }
+
+    private static boolean replaceRotated(World world, Ref<ChunkStore> baseRef, Vector3i base, BlockType blockType,
+            int oldRotation, int newRotation) {
+        var chunkStore = world.getChunkStore();
+        var store = chunkStore.getStore();
+        var baseComponents = store.getComponent(baseRef, BlockComponentSection.getComponentType());
+
+        var holder = baseComponents == null ? null
                 : BlockEntity.takeBlockEntity(store, baseComponents, base.x, base.y, base.z);
 
-        boolean cleared = BlockOperations.setBlock(chunkStore, baseRef, base.x, base.y, base.z,
+        var cleared = BlockOperations.setBlock(chunkStore, baseRef, base.x, base.y, base.z,
                 BlockType.EMPTY_ID, BlockType.EMPTY,
                 RotationTuple.NONE_INDEX, FillerBlockUtil.NO_FILLER,
                 SetBlockSettings.NO_SEND_PARTICLES | SetBlockSettings.NO_UPDATE_STATE);
@@ -236,13 +252,13 @@ public class BlockUtils {
 
         BlockOperations.setBlock(chunkStore, baseRef, base.x, base.y, base.z,
                 BlockType.getAssetMap().getIndex(blockType.getId()), blockType,
-                newRotation.index(), FillerBlockUtil.NO_FILLER,
+                newRotation, FillerBlockUtil.NO_FILLER,
                 SetBlockSettings.NO_SEND_PARTICLES | SetBlockSettings.NO_UPDATE_STATE
                         | SetBlockSettings.PERFORM_BLOCK_UPDATE);
 
         if (holder != null && baseComponents != null) {
             BlockEntity.setBlockEntity(store, baseRef, baseComponents, base.x, base.y, base.z,
-                    blockType, newRotation.index(), holder);
+                    blockType, newRotation, holder);
         }
         markDecoAt(world, base);
         return true;
@@ -261,12 +277,6 @@ public class BlockUtils {
             return false;
         return FillerBlockUtil.multiCellFootprint(section.get(pos.x, pos.y, pos.z),
                 section.getRotationIndex(pos.x, pos.y, pos.z)) != null;
-    }
-
-    public static boolean isAir(World world, Vector3i pos) {
-
-        var section = BlockAccess.section(world, pos);
-        return section == null ? true : section.get(pos.x, pos.y, pos.z) == BlockType.EMPTY_ID;
     }
 
     public static boolean useLeavesCurrentState(BlockType blockType) {
@@ -323,57 +333,69 @@ public class BlockUtils {
         return true;
     }
 
-    public static void moveToDestination(HexVar var, Vector3d dest, World world, HexContext hexContext,
-            String glyphName) {
+    public static boolean moveToDestination(HexVar var, Vector3d dest, World world, HexContext hexContext,
+            Glyph glyph) {
         CommandBuffer<EntityStore> accessor = hexContext.getAccessor();
         Ref<EntityStore> caster = hexContext.getRootRef();
         if (var instanceof EntityVar entityVar) {
             Ref<EntityStore> entityRef = entityVar.getRef(accessor);
             if (entityRef == null || !entityRef.isValid())
-                return;
+                return false;
 
             if (!HexProtection.canAffectEntity(world, caster, accessor, entityRef)) {
-                HexProtection.notifyBlocked(caster, accessor, glyphName);
-                return;
+                EffectsUtils.fizzle(glyph, hexContext, entityVar, "This target is protected");
+                return false;
             }
 
             if (accessor.getComponent(entityRef, TransformComponent.getComponentType()) == null)
-                return;
+                return false;
 
             accessor.putComponent(entityRef, Teleport.getComponentType(),
                     new Teleport(dest, Rotation3f.NaN));
-        } else if (var.type() == VarType.POSITION || var.type() == VarType.TRANSFORM) {
-            var pos = var.position(accessor);
-            moveBlockGated(Vector3dUtil.toVector3i(pos), dest, world, accessor, caster, glyphName);
+            return true;
         }
+        if (var.type() == VarType.POSITION || var.type() == VarType.TRANSFORM) {
+            var pos = var.position(accessor);
+            return moveBlockGated(Vector3dUtil.toVector3i(pos), dest, world, hexContext, glyph);
+        }
+        EffectsUtils.fizzle(glyph, hexContext, var, "This cannot be moved");
+        return false;
     }
 
-    private static void moveBlockGated(Vector3i source, Vector3d dest, World world,
-            CommandBuffer<EntityStore> accessor, Ref<EntityStore> caster, String glyphName) {
+    private static boolean moveBlockGated(Vector3i source, Vector3d dest, World world,
+            HexContext hexContext, Glyph glyph) {
+        var accessor = hexContext.getAccessor();
+        var caster = hexContext.getRootRef();
         BlockMove move = planMove(world, source, dest);
-        if (move == null)
-            return;
+        if (move == null) {
+            EffectsUtils.fizzle(glyph, hexContext, new BlockVar(source), "This block cannot be moved there");
+            return false;
+        }
 
         if (!HexProtection.canModifyBlock(world, caster, accessor, move.base(), BlockAction.BREAK)
                 || !HexProtection.canModifyBlock(world, caster, accessor, move.dest(), BlockAction.PLACE)) {
-            HexProtection.notifyBlocked(caster, accessor, glyphName);
-            return;
+            EffectsUtils.fizzle(glyph, hexContext, new BlockVar(move.base()), "This block is protected");
+            return false;
         }
-        applyMove(world, move);
+        if (!applyMove(world, move)) {
+            EffectsUtils.fizzle(glyph, hexContext, new BlockVar(source), "This block cannot be moved there");
+            return false;
+        }
+        return true;
     }
 
-    public static void swapPair(HexVar a, HexVar b, World world, HexContext hexContext, String glyphName) {
+    public static boolean swapPair(HexVar a, HexVar b, World world, HexContext hexContext, Glyph glyph) {
         CommandBuffer<EntityStore> accessor = hexContext.getAccessor();
         Ref<EntityStore> caster = hexContext.getRootRef();
         var posA = a.position(accessor);
         var posB = b.position(accessor);
         if (posA == null || posB == null)
-            return;
+            return false;
 
         if (a instanceof EntityVar || b instanceof EntityVar) {
-            moveToDestination(a, posB, world, hexContext, glyphName);
-            moveToDestination(b, posA, world, hexContext, glyphName);
-            return;
+            var movedA = moveToDestination(a, posB, world, hexContext, glyph);
+            var movedB = moveToDestination(b, posA, world, hexContext, glyph);
+            return movedA || movedB;
         }
 
         var blockA = Vector3dUtil.toVector3i(posA);
@@ -382,19 +404,21 @@ public class BlockUtils {
         if (!HexProtection.canModifyBlock(world, caster, accessor, blockA, BlockAction.BREAK)
                 || !HexProtection.canModifyBlock(world, caster, accessor, blockB,
                         BlockAction.BREAK)) {
-            HexProtection.notifyBlocked(caster, accessor, glyphName);
-            return;
+            EffectsUtils.fizzle(glyph, hexContext, a, "This block is protected");
+            return false;
         }
 
         var reader = new SectionReader(world.getChunkStore());
         var cursorA = reader.sectionCursor();
         var cursorB = reader.sectionCursor();
-        if (!cursorA.moveTo(blockA.x, blockA.y, blockA.z) || !cursorB.moveTo(blockB.x, blockB.y, blockB.z))
-            return;
+        if (!cursorA.moveTo(blockA.x, blockA.y, blockA.z) || !cursorB.moveTo(blockB.x, blockB.y, blockB.z)) {
+            EffectsUtils.fizzle(glyph, hexContext, a, "One of these blocks is not loaded");
+            return false;
+        }
 
         if (isMultiCell(world, blockA) || isMultiCell(world, blockB)) {
-            HexProtection.notifyBlocked(caster, accessor, glyphName);
-            return;
+            EffectsUtils.fizzle(glyph, hexContext, a, "Large blocks cannot be swapped");
+            return false;
         }
 
         var selA = new BlockSelection();
@@ -409,6 +433,7 @@ public class BlockUtils {
         selB.setPosition(blockA.x, blockA.y, blockA.z);
         selA.placeNoReturn(world, new Vector3i(), accessor);
         selB.placeNoReturn(world, new Vector3i(), accessor);
+        return true;
     }
 
     public static boolean blockToEntity(BlockAccess.Cursor cursor, Ref<EntityStore> owner,

@@ -41,7 +41,9 @@ public class FortifyGlyph extends GlyphAsset {
     @Override
     public void execute(Glyph glyph, HexContext hexContext) {
         var accessor = hexContext.getAccessor();
-        if (!(glyph.readSlot(FortifyGlyphSlots.TARGET, hexContext) instanceof EntityVar entityVar)) {
+        var targetVar = glyph.readSlot(FortifyGlyphSlots.TARGET, hexContext);
+        if (!(targetVar instanceof EntityVar entityVar)) {
+            EffectsUtils.fizzle(glyph, hexContext, targetVar, "The target must be a creature");
             HexExecuter.continueFromSlot(glyph, Glyph.NEXT_SLOT, hexContext);
             return;
         }

@@ -11,7 +11,7 @@ import com.hypixel.hytale.component.CommandBuffer;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.riprod.hexcode.api.event.GlyphFizzleEvent;
+import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
 import com.riprod.hexcode.api.execution.HexExecuter;
 import com.riprod.hexcode.core.common.construct.system.HexConstructSpawner;
 import com.riprod.hexcode.core.common.execution.context.HexContext;
@@ -52,18 +52,18 @@ public abstract class AbstractTriggerGlyph extends GlyphAsset {
         CommandBuffer<EntityStore> accessor = hexContext.getAccessor();
         Ref<EntityStore> caster = hexContext.getRootRef();
         if (caster == null || !caster.isValid()) {
-            HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED, "trigger has no caster");
+            HexExecuter.endBranch(hexContext);
             return;
         }
 
         Ref<EntityStore> subject = resolveSubject(glyph, hexContext);
         if (subject == null || !subject.isValid()) {
-            HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED, "trigger subject invalid");
+            HexExecuter.endBranch(hexContext);
             return;
         }
         UUIDComponent subjectUuidComp = accessor.getComponent(subject, UUIDComponent.getComponentType());
         if (subjectUuidComp == null) {
-            HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED, "trigger subject has no UUID");
+            EffectsUtils.fail(glyph, hexContext, hexContext.getDefaultVariable(), "This target cannot be watched");
             return;
         }
         UUID subjectUuid = subjectUuidComp.getUuid();
@@ -76,8 +76,8 @@ public abstract class AbstractTriggerGlyph extends GlyphAsset {
 
         TriggerListenerRegistry registry = accessor.getResource(TriggerListenerRegistry.getResourceType());
         if (registry == null) {
-            HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "trigger registry resource missing for key " + triggerKey());
+            EffectsUtils.fail(glyph, hexContext, hexContext.getDefaultVariable(),
+                    "Triggers are not available in this world");
             return;
         }
 

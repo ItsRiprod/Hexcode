@@ -40,9 +40,13 @@ public class ElectrocuteGlyph extends GlyphAsset {
     @Override
     public void execute(Glyph glyph, HexContext hexContext) {
         var accessor = hexContext.getAccessor();
-        var target = glyph.readSlot(ElectrocuteGlyphSlots.TARGET, hexContext) instanceof EntityVar entityVar
-                ? entityVar.getRef(accessor)
-                : null;
+        var targetVar = glyph.readSlot(ElectrocuteGlyphSlots.TARGET, hexContext);
+        if (!(targetVar instanceof EntityVar entityVar)) {
+            EffectsUtils.fizzle(glyph, hexContext, targetVar, "The target must be a creature");
+            HexExecuter.continueFromSlot(glyph, Glyph.NEXT_SLOT, hexContext);
+            return;
+        }
+        var target = entityVar.getRef(accessor);
         if (target == null || !target.isValid()) {
             HexExecuter.continueFromSlot(glyph, Glyph.NEXT_SLOT, hexContext);
             return;
@@ -50,13 +54,14 @@ public class ElectrocuteGlyph extends GlyphAsset {
 
         var caster = hexContext.getRootRef();
         if (!HexProtection.canAffectEntity(accessor.getExternalData().getWorld(), caster, accessor, target)) {
-            HexProtection.notifyBlocked(caster, accessor, getId());
+            EffectsUtils.fizzle(glyph, hexContext, entityVar, "This target is protected");
             HexExecuter.continueFromSlot(glyph, Glyph.NEXT_SLOT, hexContext);
             return;
         }
 
         var owner = caster != null && caster.isValid() ? caster : null;
         if (!ElementStatuses.applyEntity(target, status, duration, owner, accessor)) {
+            EffectsUtils.fizzle(glyph, hexContext, entityVar, "This target is immune");
             HexExecuter.continueFromSlot(glyph, Glyph.NEXT_SLOT, hexContext);
             return;
         }

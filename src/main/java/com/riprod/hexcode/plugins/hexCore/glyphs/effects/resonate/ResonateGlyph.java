@@ -9,7 +9,6 @@ import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.modules.entitystats.EntityStatMap;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.riprod.hexcode.api.event.GlyphFizzleEvent;
 import com.riprod.hexcode.api.execution.HexExecuter;
 import com.riprod.hexcode.core.common.effects.component.EffectSlot;
 import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
@@ -31,8 +30,7 @@ public class ResonateGlyph extends GlyphAsset {
     public void execute(Glyph glyph, HexContext hexContext) {
         HexVar targetVar = glyph.readSlot(ResonateGlyphSlots.TARGET, hexContext);
         if (!(targetVar instanceof EntityVar entityVar)) {
-            HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "Target must be a creature");
+            EffectsUtils.fail(glyph, hexContext, targetVar, "The target must be a creature");
             return;
         }
 
@@ -40,8 +38,7 @@ public class ResonateGlyph extends GlyphAsset {
 
         Ref<EntityStore> ref = entityVar.getRef(accessor);
         if (ref == null || !ref.isValid()) {
-            HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "Target is no longer available");
+            HexExecuter.endBranch(hexContext);
             return;
         }
 
@@ -50,7 +47,7 @@ public class ResonateGlyph extends GlyphAsset {
         if (!targets.isEmpty()) {
             resonateConstruct(glyph, hexContext, targets, ref, accessor);
         } else {
-            resonateEntity(glyph, hexContext, ref, accessor);
+            resonateEntity(glyph, hexContext, entityVar, ref, accessor);
         }
     }
 
@@ -72,16 +69,12 @@ public class ResonateGlyph extends GlyphAsset {
         HexExecuter.endBranch(hexContext);
     }
 
-    private void resonateEntity(Glyph glyph, HexContext hexContext,
+    private void resonateEntity(Glyph glyph, HexContext hexContext, EntityVar target,
             Ref<EntityStore> ref, CommandBuffer<EntityStore> accessor) {
 
         EntityStatMap targetStats = accessor.getComponent(ref, EntityStatMap.getComponentType());
         if (targetStats == null) {
-            Vector3d pos = resolvePosition(ref, accessor);
-            if (pos != null)
-                EffectsUtils.render(EffectSlot.Fizzle, this, hexContext, pos, accessor);
-            HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "Resonate: target has no mana pool");
+            EffectsUtils.fail(glyph, hexContext, target, "Nothing here to resonate with");
             return;
         }
 

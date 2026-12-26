@@ -19,7 +19,6 @@ public final class HexCast {
     private final Ref<EntityStore> rootRef;
     private final Long2ObjectLinkedOpenHashMap<HexContext> liveBranches = new Long2ObjectLinkedOpenHashMap<>();
     private long branchIdSeq = 0L;
-    private boolean fizzleNotified;
     private boolean ended;
     private final CastComponent[] components;
 
@@ -89,14 +88,6 @@ public final class HexCast {
         return ended;
     }
 
-    public boolean claimFizzleNotice() {
-        if (fizzleNotified) {
-            return false;
-        }
-        fizzleNotified = true;
-        return true;
-    }
-
     @Nonnull
     public HexCast copy() {
         var copiedComponents = new CastComponent[components.length];
@@ -106,7 +97,6 @@ public final class HexCast {
         }
         var copy = new HexCast(rootRef, copiedComponents);
         copy.executionId = this.executionId;
-        copy.fizzleNotified = this.fizzleNotified;
         copy.ended = this.ended;
         return copy;
     }

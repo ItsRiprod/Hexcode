@@ -113,6 +113,7 @@ public class GrowthGlyph extends GlyphAsset {
     public void execute(Glyph glyph, HexContext hexContext) {
         HexVar targets = glyph.readSlot(GrowthGlyphSlots.TARGET, hexContext);
         if (targets == null) {
+            EffectsUtils.fizzle(glyph, hexContext, null, "Needs a target");
             HexExecuter.continueFromSlot(glyph, Glyph.NEXT_SLOT, hexContext);
             return;
         }
@@ -131,8 +132,9 @@ public class GrowthGlyph extends GlyphAsset {
         }
 
         if (targets instanceof BlockVar blockVar) {
-            applyToBlock(blockVar, amount, hexContext, accessor);
-
+            applyToBlock(glyph, blockVar, amount, hexContext, accessor);
+        } else {
+            EffectsUtils.fizzle(glyph, hexContext, targets, "The target must be a creature or a block");
         }
 
         HexExecuter.continueFromSlot(glyph, Glyph.NEXT_SLOT, hexContext);
@@ -188,7 +190,7 @@ public class GrowthGlyph extends GlyphAsset {
         LOGGER.atFine().log("growth: applied regen buff for %.1fs to entity", durationSeconds);
     }
 
-    private void applyToBlock(BlockVar blockVar, double amount,
+    private void applyToBlock(Glyph glyph, BlockVar blockVar, double amount,
             HexContext hexContext, CommandBuffer<EntityStore> accessor) {
         Vector3i pos = blockVar.getValue();
         if (pos == null)
@@ -204,7 +206,9 @@ public class GrowthGlyph extends GlyphAsset {
         }
 
         if (isGrassDirtBlock(blockType)) {
-            applyBonemeal(world, pos, amount, hexContext, accessor);
+            applyBonemeal(glyph, blockVar, world, pos, amount, hexContext, accessor);
+        } else {
+            EffectsUtils.fizzle(glyph, hexContext, blockVar, "Nothing here can grow");
         }
     }
 
@@ -291,7 +295,7 @@ public class GrowthGlyph extends GlyphAsset {
         return false;
     }
 
-    private void applyBonemeal(World world, Vector3i pos, double amount,
+    private void applyBonemeal(Glyph glyph, BlockVar blockVar, World world, Vector3i pos, double amount,
             HexContext hexContext, CommandBuffer<EntityStore> accessor) {
         ThreadLocalRandom rng = ThreadLocalRandom.current();
         int attempts = Math.max(attemptsFloor, (int) (amount * attemptsPerAmount));
@@ -345,7 +349,7 @@ public class GrowthGlyph extends GlyphAsset {
         }
 
         if (blocked) {
-            HexProtection.notifyBlocked(caster, accessor, getId());
+            EffectsUtils.fizzle(glyph, hexContext, blockVar, "Some blocks here are protected");
         }
 
         LOGGER.atFine().log("growth: applied bonemeal around %s", pos);

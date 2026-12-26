@@ -8,6 +8,8 @@ import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.server.core.modules.entity.damage.Damage;
 import com.hypixel.hytale.server.core.modules.entity.damage.DamageSystems;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
+import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
+import com.riprod.hexcode.core.common.glyphs.variables.BlockVar;
 import com.riprod.hexcode.core.common.execution.context.HexContext;
 import com.riprod.hexcode.core.common.protection.BlockAction;
 import com.riprod.hexcode.core.common.protection.HexProtection;
@@ -44,7 +46,7 @@ public class UnravelTier extends ElementalTier {
         var blockType = BlockAccess.blockType(world, pos);
 
         if (!HexProtection.isBlockActionAllowed(world, BlockAction.BREAK, blockType)) {
-            HexProtection.notifyBlocked(ctx.getRootRef(), ctx.getAccessor(), "Rend");
+            EffectsUtils.fizzle(null, ctx, new BlockVar(pos), "Unravel cannot affect a protected block");
             return false;
         }
 

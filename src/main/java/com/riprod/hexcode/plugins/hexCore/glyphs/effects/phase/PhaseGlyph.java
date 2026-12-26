@@ -24,7 +24,6 @@ import com.hypixel.hytale.server.core.universe.world.SetBlockSettings;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.ChunkStore;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.riprod.hexcode.api.event.GlyphFizzleEvent;
 import com.riprod.hexcode.api.execution.HexExecuter;
 import com.riprod.hexcode.core.common.construct.system.HexConstructSpawner;
 import com.riprod.hexcode.core.common.effects.component.EffectSlot;
@@ -68,8 +67,7 @@ public class PhaseGlyph extends GlyphAsset {
         HexVar targets = glyph.readSlot(PhaseGlyphSlots.TARGET, hexContext);
         if (targets == null) {
             LOGGER.atWarning().log("Phase: target required");
-            HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "Phase: target required");
+            EffectsUtils.fail(glyph, hexContext, null, "Needs a target block");
             return;
         }
 
@@ -86,8 +84,7 @@ public class PhaseGlyph extends GlyphAsset {
         var rawPos = targets.position(accessor);
         if (rawPos == null) {
             LOGGER.atWarning().log("Phase: target ref unresolved");
-            HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "Phase: target ref unresolved");
+            EffectsUtils.fail(glyph, hexContext, targets, "The target is not a position");
             return;
         }
         Vector3i pos = new Vector3i(MathUtil.floor(rawPos.x()), MathUtil.floor(rawPos.y()), MathUtil.floor(rawPos.z()));
@@ -100,24 +97,21 @@ public class PhaseGlyph extends GlyphAsset {
         int blockId = BlockAccess.blockId(world, pos);
         if (blockId == BlockType.EMPTY_ID) {
             LOGGER.atWarning().log("Phase: target block is empty");
-            HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "Phase: target block is empty");
+            EffectsUtils.fail(glyph, hexContext, targets, "There is no block here");
             return;
         }
 
         BlockType blockType = BlockType.getAssetMap().getAsset(blockId);
         if (blockType == null) {
             LOGGER.atWarning().log("Phase: missing asset BlockType id=%d", blockId);
-            HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "Phase: missing asset BlockType");
+            EffectsUtils.fail(glyph, hexContext, targets, "This block cannot be phased");
             return;
         }
 
         int quality = getBlockQuality(blockType);
         if (quality > intensity) {
             LOGGER.atWarning().log("Phase: block quality %d exceeds intensity %.1f", quality, intensity);
-            HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "Phase: intensity domain error (quality > intensity)");
+            EffectsUtils.fail(glyph, hexContext, targets, "This block needs more intensity");
             return;
         }
 
@@ -126,7 +120,7 @@ public class PhaseGlyph extends GlyphAsset {
 
         Ref<EntityStore> caster = hexContext.getRootRef();
         if (!HexProtection.canModifyBlock(world, caster, accessor, pos, BlockAction.BREAK)) {
-            HexProtection.notifyBlocked(caster, accessor, getId());
+            EffectsUtils.fizzle(glyph, hexContext, targets, "This block is protected");
             HexExecuter.continueFromSlot(glyph, Glyph.NEXT_SLOT, hexContext);
             return;
         }
@@ -145,8 +139,7 @@ public class PhaseGlyph extends GlyphAsset {
         if (!BlockAccess.clearBlock(world, pos, SetBlockSettings.NO_SEND_PARTICLES)) {
             BlockAccess.putBlockEntity(world, pos, blockType, rotationIndex, blockEntity);
             LOGGER.atWarning().log("Phase: could not clear target block");
-            HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "Phase: could not clear target block");
+            EffectsUtils.fail(glyph, hexContext, targets, "This block could not be moved");
             return;
         }
 

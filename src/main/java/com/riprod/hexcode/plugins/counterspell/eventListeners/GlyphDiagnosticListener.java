@@ -37,7 +37,7 @@ public class GlyphDiagnosticListener implements Consumer<GlyphFizzleEvent> {
                             glyphId, event.getReason(), casterStr,
                             detail != null ? detail : "<none>");
         } else {
-            LOGGER.atWarning()
+            (event.getReason() == GlyphFizzleEvent.Reason.BLOCKED ? LOGGER.atFine() : LOGGER.atWarning())
                     .with(LogContext.Key.LOG_SITE_GROUPING_KEY, event.getReason())
                     .atMostEvery(1, TimeUnit.SECONDS)
                     .log("[fizzle] glyph=%s reason=%s caster=%s detail=%s",

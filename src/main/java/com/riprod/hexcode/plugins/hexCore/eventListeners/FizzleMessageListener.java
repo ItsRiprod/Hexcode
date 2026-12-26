@@ -8,7 +8,6 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.core.util.NotificationUtil;
 import com.riprod.hexcode.api.event.GlyphFizzleEvent;
-import com.riprod.hexcode.core.common.execution.cast.HexCast;
 import com.riprod.hexcode.core.common.execution.context.HexContext;
 import com.riprod.hexcode.core.common.glyphs.component.Glyph;
 import com.riprod.hexcode.core.common.glyphs.registry.GlyphAsset;
@@ -19,9 +18,6 @@ public class FizzleMessageListener implements Consumer<GlyphFizzleEvent> {
     public void accept(GlyphFizzleEvent event) {
         HexContext ctx = event.getCtx();
         if (ctx == null || ctx.getAccessor() == null)
-            return;
-        HexCast cast = ctx.cast();
-        if (!cast.claimFizzleNotice())
             return;
         Ref<EntityStore> caster = ctx.getRootRef();
         if (caster == null || !caster.isValid())
@@ -47,7 +43,8 @@ public class FizzleMessageListener implements Consumer<GlyphFizzleEvent> {
         return switch (reason.getReason()) {
             case INSUFFICIENT_MANA -> "Not enough mana!";
             case VOLATILITY_DEPLETED -> "Ran out of volatility!";
-            case HANDLER_FAILED -> reason.getDetail();
+            case HANDLER_FAILED, BLOCKED -> reason.getDetail() != null ? reason.getDetail()
+                    : "Something went wrong inside this glyph.";
             case NOT_IMPLEMENTED -> "Not Implemented!";
             case MANUALLY_CANCELLED -> "Dispelled by Caster.";
             case GLYPH_DISABLED -> "Glyph is disabled.";

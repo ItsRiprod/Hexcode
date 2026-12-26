@@ -24,8 +24,6 @@ import com.hypixel.hytale.server.core.modules.entity.hitboxcollision.HitboxColli
 import com.hypixel.hytale.server.core.modules.entity.hitboxcollision.HitboxCollisionConfig;
 import com.hypixel.hytale.server.core.modules.physics.component.Velocity;
 import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
-import com.riprod.hexcode.api.event.GlyphFizzleEvent;
-import com.riprod.hexcode.api.execution.HexExecuter;
 import com.riprod.hexcode.core.common.effects.component.EffectSlot;
 import com.riprod.hexcode.core.common.construct.system.HexConstructSpawner;
 import com.riprod.hexcode.core.common.execution.context.HexContext;
@@ -141,23 +139,20 @@ public class ConjureGlyph extends GlyphAsset {
                 HexVar anchorVar = glyph.readSlot(ConjureGlyphSlots.ANCHOR, hexContext);
 
                 if (anchorVar == null) {
-                        HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                                        "Anchor is required");
+                        EffectsUtils.fail(glyph, hexContext, null, "Needs an anchor");
                         return;
                 }
                 if (anchorVar instanceof NumberVar anchorNum) {
                         HexVar resolvedVar = hexContext.getVariable(anchorNum.getValue().toString());
                         if (resolvedVar == null) {
-                                HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                                                "Anchor variable is invalid");
+                                EffectsUtils.fail(glyph, hexContext, null, "The anchor variable is empty");
                                 return;
                         }
                         anchorVar = resolvedVar;
                 }
                 Vector3d anchorPos = anchorVar.position(hexContext.getAccessor());
                 if (anchorPos == null) {
-                        HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                                        "Anchor variable is not a valid position");
+                        EffectsUtils.fail(glyph, hexContext, anchorVar, "The anchor is not a position");
                         return;
                 }
 
@@ -165,8 +160,7 @@ public class ConjureGlyph extends GlyphAsset {
                 Vector3d coordsB = coordsBVar.position(hexContext.getAccessor());
 
                 if (coordsA == null || coordsB == null) {
-                        HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                                        "Corner coordinates must be valid positions");
+                        EffectsUtils.fail(glyph, hexContext, anchorVar, "Both corners must be positions");
                         return;
                 }
 

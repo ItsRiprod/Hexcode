@@ -40,22 +40,31 @@ public class BoltGlyph extends GlyphAsset {
     @Override
     public void execute(Glyph glyph, HexContext hexContext) {
         var accessor = hexContext.getAccessor();
-        var target = glyph.readSlot(BoltGlyphSlots.TARGET, hexContext) instanceof EntityVar entityVar
-                ? entityVar.getRef(accessor)
-                : null;
-        if (target != null && target.isValid()) {
-            strike(target, hexContext, accessor);
+        var targetVar = glyph.readSlot(BoltGlyphSlots.TARGET, hexContext);
+        if (targetVar instanceof EntityVar entityVar) {
+            var target = entityVar.getRef(accessor);
+            if (target != null && target.isValid()) {
+                strike(glyph, entityVar, target, hexContext, accessor);
+            }
+        } else {
+            EffectsUtils.fizzle(glyph, hexContext, targetVar, "The target must be a creature");
         }
         HexExecuter.continueFromSlot(glyph, Glyph.NEXT_SLOT, hexContext);
     }
 
-    private void strike(Ref<EntityStore> target, HexContext hexContext, CommandBuffer<EntityStore> accessor) {
+    private void strike(Glyph glyph, EntityVar targetVar, Ref<EntityStore> target, HexContext hexContext,
+            CommandBuffer<EntityStore> accessor) {
         var caster = hexContext.getRootRef();
         var source = caster != null && caster.isValid() ? new Damage.EntitySource(caster) : Damage.NULL_SOURCE;
         var hit = new Damage(source, DamageCause.getAssetMap().getAsset(damageCause), damage);
         DamageSystems.executeDamage(target, accessor, hit);
 
-        var center = hit.isCancelled() ? null : EffectsUtils.entityCenter(target, accessor);
+        if (hit.isCancelled()) {
+            EffectsUtils.fizzle(glyph, hexContext, targetVar, "The target took no damage");
+            return;
+        }
+
+        var center = EffectsUtils.entityCenter(target, accessor);
         if (center != null) {
             EffectsUtils.render(EffectSlot.Entity, this, hexContext, center, accessor);
         }

@@ -18,7 +18,6 @@ import com.hypixel.hytale.server.core.modules.entity.component.ModelComponent;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.modules.entity.player.PlayerSkinComponent;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.riprod.hexcode.api.event.GlyphFizzleEvent;
 import com.riprod.hexcode.api.execution.HexExecuter;
 import com.riprod.hexcode.core.common.effects.component.EffectSlot;
 import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
@@ -62,8 +61,7 @@ public class DisguiseGlyph extends GlyphAsset {
 
         AppearanceLayer disguise = resolveDisguise(glyph, hexContext, accessor);
         if (disguise == null) {
-            HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "Reference must be a creature");
+            EffectsUtils.fail(glyph, hexContext, targetVar, "The disguise must be a creature");
             return;
         }
 
@@ -72,8 +70,7 @@ public class DisguiseGlyph extends GlyphAsset {
                 getSlot(DisguiseGlyphSlots.DURATION)));
 
         if (!(targetVar instanceof EntityVar entityVar)) {
-            HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "Target must be a creature");
+            EffectsUtils.fail(glyph, hexContext, targetVar, "The target must be a creature");
             return;
 
         }
@@ -85,14 +82,13 @@ public class DisguiseGlyph extends GlyphAsset {
             EntityVar targetEntity, AppearanceLayer disguise, float durationSeconds) {
         Ref<EntityStore> targetRef = targetEntity.getRef(accessor);
         if (targetRef == null || !targetRef.isValid()) {
-            HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "Target is no longer available");
+            HexExecuter.endBranch(hexContext);
             return;
         }
 
         Ref<EntityStore> caster = hexContext.getRootRef();
         if (!HexProtection.canAffectEntity(accessor.getExternalData().getWorld(), caster, accessor, targetRef)) {
-            HexProtection.notifyBlocked(caster, accessor, TYPE);
+            EffectsUtils.fizzle(glyph, hexContext, targetEntity, "This target is protected");
             HexExecuter.continueFromSlot(glyph, Glyph.NEXT_SLOT, hexContext);
             return;
         }
@@ -110,8 +106,7 @@ public class DisguiseGlyph extends GlyphAsset {
         var applied = HexAppearanceService.addLayer(accessor, targetRef,
                 state.getConstructId().toString(), disguise);
         if (!applied) {
-            HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "Cannot resolve target model");
+            EffectsUtils.fail(glyph, hexContext, targetEntity, "This target cannot be disguised");
             return;
         }
 

@@ -34,18 +34,23 @@ public class HealthSurgeGlyph extends GlyphAsset {
     @Override
     public void execute(Glyph glyph, HexContext hexContext) {
         var accessor = hexContext.getAccessor();
-        var target = glyph.readSlot(HealthSurgeGlyphSlots.TARGET, hexContext) instanceof EntityVar entityVar
-                ? entityVar.getRef(accessor)
-                : null;
-        if (target != null && target.isValid()) {
-            heal(target, hexContext, accessor);
+        var targetVar = glyph.readSlot(HealthSurgeGlyphSlots.TARGET, hexContext);
+        if (targetVar instanceof EntityVar entityVar) {
+            var target = entityVar.getRef(accessor);
+            if (target != null && target.isValid()) {
+                heal(glyph, entityVar, target, hexContext, accessor);
+            }
+        } else {
+            EffectsUtils.fizzle(glyph, hexContext, targetVar, "The target must be a creature");
         }
         HexExecuter.continueFromSlot(glyph, Glyph.NEXT_SLOT, hexContext);
     }
 
-    private void heal(Ref<EntityStore> target, HexContext hexContext, CommandBuffer<EntityStore> accessor) {
+    private void heal(Glyph glyph, EntityVar targetVar, Ref<EntityStore> target, HexContext hexContext,
+            CommandBuffer<EntityStore> accessor) {
         var stats = accessor.getComponent(target, EntityStatMap.getComponentType());
         if (stats == null) {
+            EffectsUtils.fizzle(glyph, hexContext, targetVar, "This target cannot be healed");
             return;
         }
         stats.addStatValue(DefaultEntityStatTypes.getHealth(), heal);

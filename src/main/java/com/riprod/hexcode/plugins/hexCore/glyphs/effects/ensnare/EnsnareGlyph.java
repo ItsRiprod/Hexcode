@@ -25,8 +25,6 @@ import com.hypixel.hytale.server.core.modules.entity.component.TransformComponen
 import com.hypixel.hytale.server.core.modules.entity.tracker.NetworkId;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.riprod.hexcode.api.event.GlyphFizzleEvent;
-import com.riprod.hexcode.api.execution.HexExecuter;
 import com.riprod.hexcode.core.common.construct.system.HexConstructSpawner;
 import com.riprod.hexcode.core.common.effects.component.EffectSlot;
 import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
@@ -131,10 +129,10 @@ public class EnsnareGlyph extends GlyphAsset {
         double duration = Math.max(0, HexVarUtil.numberOrSlotDefault(
                 glyph.readSlot(EnsnareGlyphSlots.DURATION, hexContext), getSlot(EnsnareGlyphSlots.DURATION)));
 
-        var center = glyph.readSlot(EnsnareGlyphSlots.TARGET, hexContext).position(accessor);
+        var target = glyph.readSlot(EnsnareGlyphSlots.TARGET, hexContext);
+        var center = target != null ? target.position(accessor) : null;
         if (center == null) {
-            HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "Target position required");
+            EffectsUtils.fail(glyph, hexContext, null, "Needs a position");
             return;
         }
 
@@ -144,8 +142,7 @@ public class EnsnareGlyph extends GlyphAsset {
 
         Model spikeModel = HexConstructSpawner.resolveModel(hexContext, this);
         if (spikeModel == null) {
-            HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "Missing model asset");
+            EffectsUtils.fail(glyph, hexContext, target, "The spike model is missing");
             return;
         }
 
@@ -189,8 +186,7 @@ public class EnsnareGlyph extends GlyphAsset {
         }
 
         if (spikes.isEmpty()) {
-            HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "No valid spike positions");
+            EffectsUtils.fail(glyph, hexContext, target, "There is no ground for spikes here");
             return;
         }
 

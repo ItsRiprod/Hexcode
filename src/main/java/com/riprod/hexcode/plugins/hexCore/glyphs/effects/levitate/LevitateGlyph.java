@@ -13,7 +13,6 @@ import com.hypixel.hytale.server.core.asset.type.entityeffect.config.EntityEffec
 import com.hypixel.hytale.server.core.asset.type.entityeffect.config.OverlapBehavior;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.riprod.hexcode.api.event.GlyphFizzleEvent;
 import com.riprod.hexcode.api.execution.HexExecuter;
 import com.riprod.hexcode.core.common.construct.system.HexConstructSpawner;
 import com.riprod.hexcode.core.common.effects.component.EffectSlot;
@@ -63,7 +62,7 @@ public class LevitateGlyph extends GlyphAsset {
     public void execute(Glyph glyph, HexContext hexContext) {
         HexVar targets = glyph.readSlot(LevitateGlyphSlots.TARGET, hexContext);
         if (!(targets instanceof EntityVar entityVar)) {
-
+            EffectsUtils.fizzle(glyph, hexContext, targets, "The target must be a creature");
             HexExecuter.continueFromSlot(glyph, Glyph.NEXT_SLOT, hexContext);
             return;
         }
@@ -71,14 +70,13 @@ public class LevitateGlyph extends GlyphAsset {
         CommandBuffer<EntityStore> accessor = hexContext.getAccessor();
         Ref<EntityStore> ref = entityVar.getRef(accessor);
         if (ref == null || !ref.isValid()) {
-            HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "Target is no longer available");
+            HexExecuter.endBranch(hexContext);
             return;
         }
 
         Ref<EntityStore> caster = hexContext.getRootRef();
         if (!HexProtection.canAffectEntity(accessor.getExternalData().getWorld(), caster, accessor, ref)) {
-            HexProtection.notifyBlocked(caster, accessor, getId());
+            EffectsUtils.fizzle(glyph, hexContext, targets, "This target is protected");
             HexExecuter.continueFromSlot(glyph, Glyph.NEXT_SLOT, hexContext);
             return;
         }
@@ -127,8 +125,7 @@ public class LevitateGlyph extends GlyphAsset {
                 return;
             }
             VfxUtil.removeEffect(accessor, ref, effectId);
-            HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "Cannot apply levitate", e);
+            EffectsUtils.fail(glyph, hexContext, targets, e);
         }
     }
 }

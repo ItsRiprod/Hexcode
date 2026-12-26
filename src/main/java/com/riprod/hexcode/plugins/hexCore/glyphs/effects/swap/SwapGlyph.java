@@ -7,7 +7,6 @@ import com.hypixel.hytale.codec.builder.BuilderCodec;
 import com.hypixel.hytale.logger.HytaleLogger;
 import com.hypixel.hytale.server.core.asset.type.entityeffect.config.EntityEffect;
 import com.hypixel.hytale.server.core.universe.world.World;
-import com.riprod.hexcode.api.event.GlyphFizzleEvent;
 import com.riprod.hexcode.api.execution.HexExecuter;
 import com.riprod.hexcode.core.common.effects.component.EffectSlot;
 import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
@@ -71,8 +70,7 @@ public class SwapGlyph extends GlyphAsset {
             varsB = hexContext.getDefaultVariable();
 
         if (varsA == null || varsB == null) {
-            HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "Both positions are required");
+            EffectsUtils.fail(glyph, hexContext, null, "Needs two things to swap");
             return;
         }
 
@@ -80,13 +78,12 @@ public class SwapGlyph extends GlyphAsset {
 
         Vector3d posA = varsA.position(hexContext.getAccessor());
         Vector3d posB = varsB.position(hexContext.getAccessor());
-        if (posA != null && posB != null) {
+        if (BlockUtils.swapPair(varsA, varsB, world, hexContext, glyph)) {
             EffectsUtils.render(EffectSlot.Hit, this, hexContext, posA, hexContext.getAccessor());
             EffectsUtils.render(EffectSlot.Hit, this, hexContext, posB, hexContext.getAccessor());
+            applyEffect(varsA, hexContext);
+            applyEffect(varsB, hexContext);
         }
-        BlockUtils.swapPair(varsA, varsB, world, hexContext, TYPE);
-        applyEffect(varsA, hexContext);
-        applyEffect(varsB, hexContext);
 
         HexExecuter.continueFromSlot(glyph, Glyph.NEXT_SLOT, hexContext);
     }

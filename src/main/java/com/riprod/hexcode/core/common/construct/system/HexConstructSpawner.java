@@ -24,7 +24,6 @@ import com.hypixel.hytale.server.core.modules.entity.component.TransformComponen
 import com.hypixel.hytale.server.core.modules.entity.tracker.NetworkId;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.riprod.hexcode.api.event.BranchEndEvent;
-import com.riprod.hexcode.api.event.GlyphFizzleEvent;
 import com.riprod.hexcode.core.common.glyphs.registry.GlyphAsset;
 import com.riprod.hexcode.core.common.glyphs.utils.GlyphModelUtil;
 import com.riprod.hexcode.core.common.effects.component.EffectSlot;
@@ -208,9 +207,7 @@ public class HexConstructSpawner {
         }
 
         if (targetRef == null || !targetRef.isValid()) {
-            HexExecuter.fail(triggeringGlyph, hexContext,
-                    GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "construct target ref null/invalid");
+            HexExecuter.endBranch(hexContext);
             return null;
         }
 

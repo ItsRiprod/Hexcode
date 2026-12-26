@@ -11,7 +11,6 @@ import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.server.core.entity.reference.PersistentRef;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.riprod.hexcode.api.event.GlyphFizzleEvent;
 import com.riprod.hexcode.api.execution.HexExecuter;
 import com.riprod.hexcode.core.common.construct.system.HexConstructSpawner;
 import com.riprod.hexcode.core.common.effects.component.EffectSlot;
@@ -47,19 +46,16 @@ public class WardGlyph extends GlyphAsset {
         CommandBuffer<EntityStore> accessor = hexContext.getAccessor();
         Ref<EntityStore> casterRef = hexContext.getRootRef();
         if (casterRef == null || !casterRef.isValid()) {
-            HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "Caster not found");
+            HexExecuter.endBranch(hexContext);
             return;
         }
 
         if (!(glyph.readSlot(WardGlyphSlots.TARGET, hexContext) instanceof EntityVar targetVar)) {
-            HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "A ward target must be defined");
+            EffectsUtils.fail(glyph, hexContext, null, "The target must be a creature");
             return;
         }
         if (!(glyph.readSlot(WardGlyphSlots.DEFERRAL, hexContext) instanceof EntityVar deferralVar)) {
-            HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "A ward deferral target must be defined");
+            EffectsUtils.fail(glyph, hexContext, targetVar, "The deferral must be a creature");
             return;
         }
 
@@ -67,8 +63,7 @@ public class WardGlyph extends GlyphAsset {
         Ref<EntityStore> deferralRef = deferralVar.getRawRef(accessor);
         if (targetRef == null || !targetRef.isValid()
                 || deferralRef == null || !deferralRef.isValid()) {
-            HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "Target or Deferral could not be resolved");
+            HexExecuter.endBranch(hexContext);
             return;
         }
 
@@ -77,8 +72,7 @@ public class WardGlyph extends GlyphAsset {
         PersistentRef deferral = new PersistentRef();
         deferral.setEntity(deferralRef, accessor);
         if (Objects.equals(target.getUuid(), deferral.getUuid())) {
-            HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "Target and Deferral cannot be the same entity");
+            EffectsUtils.fail(glyph, hexContext, targetVar, "The target and deferral must be different");
             return;
         }
 

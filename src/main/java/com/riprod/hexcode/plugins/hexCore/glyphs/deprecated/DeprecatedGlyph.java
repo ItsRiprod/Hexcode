@@ -1,15 +1,11 @@
 package com.riprod.hexcode.plugins.hexCore.glyphs.deprecated;
 
-import com.hypixel.hytale.logger.HytaleLogger;
-import com.riprod.hexcode.api.execution.HexExecuter;
+import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
 import com.riprod.hexcode.core.common.execution.context.HexContext;
 import com.riprod.hexcode.core.common.glyphs.component.Glyph;
 import com.riprod.hexcode.core.common.glyphs.registry.GlyphAsset;
-import com.riprod.hexcode.utils.LogScopes;
 
 public class DeprecatedGlyph extends GlyphAsset {
-    private static final HytaleLogger LOGGER = HytaleLogger.get(LogScopes.GLYPH);
-
     public static final String TYPE = "Deprecated";
 
     public DeprecatedGlyph() {
@@ -18,7 +14,6 @@ public class DeprecatedGlyph extends GlyphAsset {
 
     @Override
     public void execute(Glyph glyph, HexContext hexContext) {
-        LOGGER.atWarning().log("Glyph %s was removed and no longer executes", glyph.getGlyphId());
-        HexExecuter.endBranch(hexContext);
+        EffectsUtils.fail(glyph, hexContext, hexContext.getDefaultVariable(), "This glyph no longer exists");
     }
 }

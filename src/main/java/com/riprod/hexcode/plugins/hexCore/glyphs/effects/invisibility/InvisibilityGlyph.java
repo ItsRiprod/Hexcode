@@ -11,7 +11,6 @@ import com.hypixel.hytale.server.core.asset.type.entityeffect.config.EntityEffec
 import com.hypixel.hytale.server.core.asset.type.entityeffect.config.OverlapBehavior;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.riprod.hexcode.api.event.GlyphFizzleEvent;
 import com.riprod.hexcode.api.execution.HexExecuter;
 import com.riprod.hexcode.core.common.appearance.AppearanceLayer;
 import com.riprod.hexcode.core.common.appearance.HexAppearanceService;
@@ -67,8 +66,7 @@ public class InvisibilityGlyph extends GlyphAsset {
     public void execute(Glyph glyph, HexContext hexContext) {
         HexVar targets = glyph.readSlot(InvisibilityGlyphSlots.TARGET, hexContext);
         if (targets == null) {
-            HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "Target required");
+            EffectsUtils.fail(glyph, hexContext, null, "Needs a target");
             return;
         }
 
@@ -79,6 +77,7 @@ public class InvisibilityGlyph extends GlyphAsset {
         CommandBuffer<EntityStore> accessor = hexContext.getAccessor();
 
         if (!(targets instanceof EntityVar entityVar)) {
+            EffectsUtils.fizzle(glyph, hexContext, targets, "The target must be a creature");
             HexExecuter.continueFromSlot(glyph, Glyph.NEXT_SLOT, hexContext);
             return;
         }

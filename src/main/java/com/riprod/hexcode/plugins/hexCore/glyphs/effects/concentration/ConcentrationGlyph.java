@@ -22,7 +22,6 @@ import com.hypixel.hytale.server.core.modules.entity.tracker.NetworkId;
 import com.hypixel.hytale.server.core.modules.entitystats.EntityStatMap;
 import com.hypixel.hytale.server.core.modules.entitystats.EntityStatValue;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.riprod.hexcode.api.event.GlyphFizzleEvent;
 import com.riprod.hexcode.api.execution.HexExecuter;
 import com.riprod.hexcode.core.common.construct.state.ConstructStateUtil;
 import com.riprod.hexcode.core.common.construct.system.HexConstructSpawner;
@@ -108,8 +107,7 @@ public class ConcentrationGlyph extends GlyphAsset {
     public void execute(Glyph glyph, HexContext hexContext) {
         Ref<EntityStore> casterRef = hexContext.getRootRef();
         if (casterRef == null || !casterRef.isValid()) {
-            HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "Caster not found");
+            HexExecuter.endBranch(hexContext);
             return;
         }
 
@@ -119,8 +117,7 @@ public class ConcentrationGlyph extends GlyphAsset {
                 accessor, casterRef, ConcentrationGlyph.TYPE, ConcentrationState.class);
         boolean pending = HexConstructSpawner.hasPendingApply(accessor, casterRef, ConcentrationGlyph.TYPE);
         if (existing != null || pending) {
-            HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "Already concentrating");
+            EffectsUtils.fail(glyph, hexContext, null, "You are already concentrating");
             return;
         }
 

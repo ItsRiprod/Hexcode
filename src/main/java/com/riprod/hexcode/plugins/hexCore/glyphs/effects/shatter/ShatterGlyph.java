@@ -28,7 +28,6 @@ import com.hypixel.hytale.server.core.modules.physics.component.Velocity;
 import com.hypixel.hytale.server.core.modules.projectile.ProjectileModule;
 import com.hypixel.hytale.server.core.modules.time.TimeResource;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.riprod.hexcode.api.event.GlyphFizzleEvent;
 import com.riprod.hexcode.api.execution.HexExecuter;
 import com.riprod.hexcode.core.common.construct.system.HexConstructSpawner;
 import com.riprod.hexcode.core.common.effects.component.EffectSlot;
@@ -111,8 +110,7 @@ public class ShatterGlyph extends GlyphAsset {
         HexVar gravityVar = glyph.readSlot(ShatterGlyphSlots.GRAVITY, hexContext);
 
         if (sourceVar == null) {
-            HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "no source provided");
+            EffectsUtils.fail(glyph, hexContext, null, "Needs a source to shatter from");
             return;
         }
 
@@ -121,22 +119,19 @@ public class ShatterGlyph extends GlyphAsset {
             spawnPos = sourceVar.position(hexContext.getAccessor());
         }
         if (spawnPos == null) {
-            HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "could not resolve spawn position");
+            EffectsUtils.fail(glyph, hexContext, sourceVar, "Cannot shatter from this source");
             return;
         }
 
         Vector3d centralDir = directionVar.direction(hexContext.getAccessor());
         if (centralDir == null) {
-            HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "could not resolve direction");
+            EffectsUtils.fail(glyph, hexContext, sourceVar, "Needs a direction to shatter in");
             return;
         }
 
         double dirLen = centralDir.length();
         if (!Double.isFinite(dirLen) || dirLen < 1e-9) {
-            HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "direction is degenerate (zero or NaN)");
+            EffectsUtils.fail(glyph, hexContext, sourceVar, "The direction has no length");
             return;
         }
         centralDir = new Vector3d(centralDir.x / dirLen, centralDir.y / dirLen, centralDir.z / dirLen);
@@ -163,8 +158,7 @@ public class ShatterGlyph extends GlyphAsset {
 
         Model model = HexConstructSpawner.resolveModel(hexContext, this);
         if (model == null) {
-            HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "model asset not found");
+            EffectsUtils.fail(glyph, hexContext, sourceVar, "The shard model is missing");
             return;
         }
 

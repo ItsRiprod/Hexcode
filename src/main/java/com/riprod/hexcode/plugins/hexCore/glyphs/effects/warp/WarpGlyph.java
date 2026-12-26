@@ -10,7 +10,6 @@ import com.hypixel.hytale.server.core.asset.type.entityeffect.config.EntityEffec
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.riprod.hexcode.api.event.GlyphFizzleEvent;
 import com.riprod.hexcode.api.execution.HexExecuter;
 import com.riprod.hexcode.core.common.effects.component.EffectSlot;
 import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
@@ -75,20 +74,19 @@ public class WarpGlyph extends GlyphAsset {
             destInput = hexContext.getDefaultVariable();
 
         if (destInput == null) {
-            HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "Destination is required");
+            EffectsUtils.fail(glyph, hexContext, targets, "Needs a destination");
             return;
         }
 
         Vector3d destination = destInput.position(hexContext.getAccessor());
 
         if (destination == null) {
-            HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "Destination is no longer valid");
+            EffectsUtils.fail(glyph, hexContext, targets, "The destination is not a position");
             return;
         }
 
         if (targets == null) {
+            EffectsUtils.fizzle(glyph, hexContext, null, "Needs a target");
             HexExecuter.continueFromSlot(glyph, Glyph.NEXT_SLOT, hexContext);
             return;
         }
@@ -96,9 +94,9 @@ public class WarpGlyph extends GlyphAsset {
         World world = hexContext.getAccessor().getExternalData().getWorld();
 
         Vector3d departurePos = targets.position(hexContext.getAccessor());
-        BlockUtils.moveToDestination(targets, destination, world, hexContext, TYPE);
-        applyEffect(targets, hexContext);
-        if (departurePos != null) {
+        var moved = BlockUtils.moveToDestination(targets, destination, world, hexContext, glyph);
+        if (moved) {
+            applyEffect(targets, hexContext);
             EffectsUtils.render(EffectSlot.Start, this, hexContext, departurePos, hexContext.getAccessor());
             EffectsUtils.render(EffectSlot.End, this, hexContext, destination, hexContext.getAccessor());
         }

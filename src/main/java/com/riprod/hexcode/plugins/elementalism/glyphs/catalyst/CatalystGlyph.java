@@ -2,7 +2,7 @@ package com.riprod.hexcode.plugins.elementalism.glyphs.catalyst;
 
 import javax.annotation.Nullable;
 
-import com.riprod.hexcode.api.event.GlyphFizzleEvent;
+import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
 import com.riprod.hexcode.api.execution.HexExecuter;
 import com.riprod.hexcode.core.common.execution.context.HexContext;
 import com.riprod.hexcode.core.common.glyphs.component.Glyph;
@@ -20,8 +20,7 @@ public class CatalystGlyph extends GlyphAsset {
     public void execute(Glyph glyph, HexContext hexContext) {
         var elementId = resolveElement(glyph, hexContext);
         if (elementId == null) {
-            HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "Element must link a single-shape glyph whose shape names an existing element");
+            EffectsUtils.fail(glyph, hexContext, null, "Link a glyph whose single shape is an element");
             return;
         }
         hexContext.get(ElementalComponent.TYPE).activate(elementId, hexContext);

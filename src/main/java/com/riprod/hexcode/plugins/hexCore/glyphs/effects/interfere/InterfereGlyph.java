@@ -30,21 +30,16 @@ public class InterfereGlyph extends GlyphAsset {
     @Override
     public void execute(Glyph glyph, HexContext hexContext) {
         HexVar targetVar = glyph.readSlot(InterfereGlyphSlots.TARGET, hexContext);
-        if (targetVar == null) {
-            HexExecuter.fail(hexContext);
-            return;
-        }
-
         CommandBuffer<EntityStore> accessor = hexContext.getAccessor();
 
         if (!(targetVar instanceof EntityVar entityVar)) {
-            HexExecuter.fail(hexContext);
+            EffectsUtils.fail(glyph, hexContext, targetVar, "The target must be a creature");
             return;
         }
 
         Ref<EntityStore> ref = entityVar.getRef(accessor);
         if (ref == null || !ref.isValid()) {
-            HexExecuter.fail(hexContext);
+            HexExecuter.endBranch(hexContext);
             return;
         }
 

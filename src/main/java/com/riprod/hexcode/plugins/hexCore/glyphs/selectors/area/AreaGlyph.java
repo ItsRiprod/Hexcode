@@ -16,8 +16,6 @@ import com.hypixel.hytale.component.Holder;
 import com.hypixel.hytale.server.core.modules.debug.DebugUtils;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
-import com.riprod.hexcode.api.event.GlyphFizzleEvent;
-import com.riprod.hexcode.api.execution.HexExecuter;
 import com.riprod.hexcode.core.common.effects.component.EffectSlot;
 import com.riprod.hexcode.core.common.construct.system.HexConstructSpawner;
 import com.riprod.hexcode.core.common.execution.context.HexContext;
@@ -79,8 +77,7 @@ public class AreaGlyph extends GlyphAsset {
         HexVar anchorVar = glyph.readSlot(AreaGlyphSlots.ANCHOR, hexContext);
         Vector3d anchorPos = anchorVar != null ? anchorVar.position(accessor) : null;
         if (anchorPos == null) {
-            HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "Anchor is not a valid position");
+            EffectsUtils.fail(glyph, hexContext, null, "Needs a position to center on");
             return;
         }
 
@@ -89,8 +86,7 @@ public class AreaGlyph extends GlyphAsset {
         Vector3d coordsA = coordsAVar != null ? coordsAVar.position(accessor) : null;
         Vector3d coordsB = coordsBVar != null ? coordsBVar.position(accessor) : null;
         if (coordsA == null || coordsB == null) {
-            HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "Corner coordinates must be valid positions");
+            EffectsUtils.fail(glyph, hexContext, anchorVar, "Both corners must be positions");
             return;
         }
 
@@ -115,15 +111,13 @@ public class AreaGlyph extends GlyphAsset {
                 glyph.readSlot(AreaGlyphSlots.BLOCKS_PER_SECOND, hexContext),
                 getSlot(AreaGlyphSlots.BLOCKS_PER_SECOND));
         if (!(blocksPerSecond > 0)) {
-            HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "BlocksPerSecond must be greater than zero");
+            EffectsUtils.fail(glyph, hexContext, anchorVar, "Speed must be greater than zero");
             return;
         }
 
         double totalBlocks = shape.volume(half);
         if (!(totalBlocks > 0)) {
-            HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "Area has no volume");
+            EffectsUtils.fail(glyph, hexContext, anchorVar, "The area has no volume");
             return;
         }
 

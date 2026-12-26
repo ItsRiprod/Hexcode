@@ -17,7 +17,6 @@ import com.hypixel.hytale.server.core.modules.debug.DebugUtils;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.core.util.TargetUtil;
-import com.riprod.hexcode.api.event.GlyphFizzleEvent;
 import com.riprod.hexcode.api.execution.HexExecuter;
 import com.riprod.hexcode.core.common.effects.component.EffectSlot;
 import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
@@ -75,22 +74,19 @@ public class BeamGlyph extends GlyphAsset {
             rotVar = posVar;
 
         if (posVar == null) {
-            HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "Unable to find source position");
+            EffectsUtils.fail(glyph, hexContext, null, "Needs a source to fire from");
             return;
         }
 
         Vector3d origin = HexVarUtil.resolveEyePosition(posVar, hexContext.getAccessor());
         if (origin == null) {
-            HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "Source entity is invalid");
+            EffectsUtils.fail(glyph, hexContext, posVar, "Cannot fire from this source");
             return;
         }
 
         Vector3d direction = rotVar.direction(hexContext.getAccessor());
         if (direction == null) {
-            HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "Rotation variable is not valid");
+            EffectsUtils.fail(glyph, hexContext, posVar, "Needs a direction to fire in");
             return;
         }
 

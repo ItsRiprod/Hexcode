@@ -19,6 +19,8 @@ import com.hypixel.hytale.server.core.modules.splitvelocity.VelocityConfig;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
+import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
+import com.riprod.hexcode.core.common.glyphs.variables.BlockVar;
 import com.riprod.hexcode.api.execution.HexExecuter;
 import com.riprod.hexcode.core.common.construct.component.HexEffectsComponent;
 import com.riprod.hexcode.core.common.construct.component.HexStatus;
@@ -94,7 +96,7 @@ public class RotationValue extends GlyphAsset {
                 applyToEntity(entityVar, rotVar.getValue(), glyph, hexContext);
             } else if (target.type() == VarType.POSITION || target.type() == VarType.TRANSFORM) {
                 applyToBlock(Vector3dUtil.toVector3i(target.position(hexContext.getAccessor())), rotVar.getValue(),
-                        hexContext);
+                        glyph, hexContext);
             }
         }
 
@@ -113,7 +115,7 @@ public class RotationValue extends GlyphAsset {
         World world = accessor.getExternalData().getWorld();
         Ref<EntityStore> caster = hexContext.getRootRef();
         if (!HexProtection.canAffectEntity(world, caster, accessor, ref)) {
-            HexProtection.notifyBlocked(caster, accessor, getId());
+            EffectsUtils.fizzle(glyph, hexContext, entityVar, "This target is protected");
             return;
         }
 
@@ -199,14 +201,11 @@ public class RotationValue extends GlyphAsset {
                 ChangeVelocityType.Set, new VelocityConfig(), accessor);
     }
 
-    private void applyToBlock(Vector3i pos, Rotation3f rotation, HexContext hexContext) {
+    private void applyToBlock(Vector3i pos, Rotation3f rotation, Glyph glyph, HexContext hexContext) {
         try {
-            CommandBuffer<EntityStore> accessor = hexContext.getAccessor();
-            World world = accessor.getExternalData().getWorld();
-            Ref<EntityStore> caster = hexContext.getRootRef();
-            BlockUtils.rotateBlock(new Vector3i(pos), rotation, world, accessor, caster, getId());
+            BlockUtils.rotateBlock(new Vector3i(pos), rotation, hexContext, glyph);
         } catch (Exception e) {
-            LOGGER.atWarning().log("rotation glyph: could not rotate block: %s", e.getMessage());
+            EffectsUtils.fizzle(glyph, hexContext, new BlockVar(pos), e);
         }
     }
 }

@@ -116,6 +116,17 @@ public class VfxUtil {
     }
   }
 
+  public static void privateSound(String soundId, @Nullable Ref<EntityStore> listener, float volumeModifier,
+      ComponentAccessor<EntityStore> accessor) {
+    var index = SoundEvent.getAssetMap().getIndex(soundId);
+    var player = listener != null && listener.isValid()
+        ? accessor.getComponent(listener, PlayerRef.getComponentType())
+        : null;
+    if (index >= 0 && player != null) {
+      SoundUtil.playSoundEvent2dToPlayer(player, index, SoundCategory.SFX, volumeModifier, 1.0f);
+    }
+  }
+
   public static void effect(String particleId, String soundId, Vector3d pos,
       ComponentAccessor<EntityStore> accessor) {
     particle(particleId, pos, accessor);

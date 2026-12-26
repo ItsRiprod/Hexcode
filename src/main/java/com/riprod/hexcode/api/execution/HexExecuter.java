@@ -107,11 +107,16 @@ public class HexExecuter {
 
     public static void fail(Glyph glyph, HexContext hexContext, GlyphFizzleEvent.Reason reason,
             String detail, Throwable cause) {
-        HytaleServer.get().getEventBus().dispatchFor(GlyphFizzleEvent.class)
-                .dispatch(new GlyphFizzleEvent(glyph, reason, hexContext, detail, cause));
+        fizzle(glyph, hexContext, reason, detail, cause);
         if (hexContext != null) {
             endBranch(hexContext, reason.branchEnd());
         }
+    }
+
+    public static void fizzle(Glyph glyph, HexContext hexContext, GlyphFizzleEvent.Reason reason,
+            String detail, Throwable cause) {
+        HytaleServer.get().getEventBus().dispatchFor(GlyphFizzleEvent.class)
+                .dispatch(new GlyphFizzleEvent(glyph, reason, hexContext, detail, cause));
     }
 
     public static void endBranch(@Nonnull HexContext hexContext) {

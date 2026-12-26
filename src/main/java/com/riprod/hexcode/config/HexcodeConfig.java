@@ -5,6 +5,7 @@ import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
 import com.hypixel.hytale.codec.schema.metadata.ui.UIEditorSectionStart;
 import com.hypixel.hytale.codec.validation.Validators;
+import com.riprod.hexcode.core.common.effects.registry.GlyphEffects;
 import com.riprod.configly.Configly;
 
 import lombok.Getter;
@@ -46,6 +47,13 @@ public final class HexcodeConfig extends Config {
                     (config, b) -> config.allowNametagOverrides = b,
                     config -> config.allowNametagOverrides)
             .documentation("Whether or not glyphs can modify player's nametags")
+            .add()
+            .append(new KeyedCodec<>("FizzleEffects", Codec.STRING),
+                    (config, s) -> config.fizzleEffects = s,
+                    config -> config.fizzleEffects)
+            .documentation("GlyphEffects asset whose Fizzle slot plays when a glyph fails and nothing on the "
+                    + "glyph, staff or element defines its own")
+            .addValidatorLate(() -> GlyphEffects.VALIDATOR_CACHE.getValidator().late())
             .add()
             .append(new KeyedCodec<>("MinEntityScale", Codec.FLOAT),
                     (config, f) -> config.minEntityScale = f,
@@ -165,6 +173,8 @@ public final class HexcodeConfig extends Config {
     private boolean respectPvp = true;
     private boolean respectClaims = true;
     private boolean allowNametagOverrides = true;
+    @Getter
+    private String fizzleEffects = "Glyph_Fail";
     @Getter
     private float minEntityScale = 0.001f;
     @Getter

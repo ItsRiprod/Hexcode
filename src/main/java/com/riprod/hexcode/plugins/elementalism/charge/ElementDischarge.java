@@ -43,6 +43,12 @@ public final class ElementDischarge {
         }
     }
 
+    public static void reclaim(Object2FloatMap<String> charges, HexContext ctx, CommandBuffer<EntityStore> buffer) {
+        for (var entry : charges.object2FloatEntrySet()) {
+            reclaim(ctx, entry.getKey(), entry.getFloatValue(), buffer);
+        }
+    }
+
     private static void discharge(String elementId, float charge, @Nullable Ref<EntityStore> entity,
             @Nullable Vector3i block, HexContext ctx, CommandBuffer<EntityStore> buffer) {
         var element = ElementAsset.getAssetMap().getAsset(elementId);
@@ -55,7 +61,7 @@ public final class ElementDischarge {
         LOGGER.atFine().log("Discharged %.2f %s as tier %s on %s, landed=%s", charge, element.getId(),
                 reached != null ? reached.tier().getId() : "none", entity != null ? entity : block, landed);
         var leftover = landed ? charge - reached.threshold() : charge;
-        reclaim(ctx, element.getId(), leftover * element.getReclaimEfficiency(), buffer);
+        reclaim(ctx, element.getId(), leftover, buffer);
     }
 
     private static boolean land(ElementalTier tier, @Nullable Ref<EntityStore> entity, @Nullable Vector3i block,
@@ -97,7 +103,9 @@ public final class ElementDischarge {
         return landed;
     }
 
-    private static void reclaim(HexContext ctx, String elementId, float amount, CommandBuffer<EntityStore> buffer) {
+    private static void reclaim(HexContext ctx, String elementId, float charge, CommandBuffer<EntityStore> buffer) {
+        var element = ElementAsset.getAssetMap().getAsset(elementId);
+        var amount = element != null ? charge * element.getReclaimEfficiency() : charge;
         if (!(amount > 0f)) {
             return;
         }

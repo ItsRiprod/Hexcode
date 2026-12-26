@@ -19,7 +19,7 @@ import com.hypixel.hytale.server.core.modules.entity.component.TransformComponen
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.ChunkStore;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.riprod.hexcode.api.event.GlyphFizzleEvent;
+import com.riprod.hexcode.core.common.glyphs.variables.BlockVar;
 import com.riprod.hexcode.api.execution.HexExecuter;
 import com.riprod.hexcode.core.common.effects.component.EffectSlot;
 import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
@@ -82,8 +82,7 @@ public class ErodeGlyph extends GlyphAsset {
     public void execute(Glyph glyph, HexContext hexContext) {
         HexVar targets = glyph.readSlot(ErodeGlyphSlots.TARGET, hexContext);
         if (targets == null) {
-            HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "Erode: target required");
+            EffectsUtils.fail(glyph, hexContext, null, "Needs a target");
             return;
         }
 
@@ -111,7 +110,7 @@ public class ErodeGlyph extends GlyphAsset {
                 double amount = HexVarUtil.numberOrSlotDefault(
                         glyph.readSlot(ErodeGlyphSlots.AMOUNT, hexContext),
                         getSlot(ErodeGlyphSlots.AMOUNT));
-                applyToBlocks(pos, amount, hexContext, accessor);
+                applyToBlocks(glyph, pos, amount, hexContext, accessor);
             }
         }
 
@@ -127,7 +126,7 @@ public class ErodeGlyph extends GlyphAsset {
         World world = accessor.getExternalData().getWorld();
         Ref<EntityStore> caster = hexContext.getRootRef();
         if (!HexProtection.canAffectEntity(world, caster, accessor, ref)) {
-            HexProtection.notifyBlocked(caster, accessor, getId());
+            EffectsUtils.fizzle(glyph, hexContext, entityVar, "This target is protected");
             return false;
         }
 
@@ -155,7 +154,7 @@ public class ErodeGlyph extends GlyphAsset {
         return true;
     }
 
-    private void applyToBlocks(Vector3i pos, double amount,
+    private void applyToBlocks(Glyph glyph, Vector3i pos, double amount,
             HexContext hexContext, CommandBuffer<EntityStore> accessor) {
 
         if (pos == null)
@@ -166,7 +165,7 @@ public class ErodeGlyph extends GlyphAsset {
         var blockType = BlockAccess.blockType(world, pos);
 
         if (!HexProtection.isBlockActionAllowed(world, BlockAction.BREAK, blockType)) {
-            HexProtection.notifyBlocked(hexContext.getRootRef(), accessor, getId());
+            EffectsUtils.fizzle(glyph, hexContext, new BlockVar(pos), "This block is protected");
             return;
         }
 

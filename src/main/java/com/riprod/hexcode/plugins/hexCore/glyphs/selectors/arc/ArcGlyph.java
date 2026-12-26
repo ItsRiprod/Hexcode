@@ -20,7 +20,7 @@ import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.modules.entity.component.ModelComponent;
 import com.hypixel.hytale.server.core.modules.entity.component.PersistentModel;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.riprod.hexcode.api.event.GlyphFizzleEvent;
+import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
 import com.riprod.hexcode.api.execution.HexExecuter;
 import com.riprod.hexcode.core.common.construct.system.HexConstructSpawner;
 import com.riprod.hexcode.core.common.execution.context.HexContext;
@@ -66,8 +66,7 @@ public class ArcGlyph extends GlyphAsset {
 
         HexVar targetVar = glyph.readSlot(ArcGlyphSlots.TARGET, hexContext);
         if (targetVar == null) {
-            HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "Target is required");
+            EffectsUtils.fail(glyph, hexContext, null, "Needs a target");
             return;
         }
 
@@ -91,8 +90,7 @@ public class ArcGlyph extends GlyphAsset {
         if (targetVar instanceof EntityVar entityVar) {
             Ref<EntityStore> hostRef = entityVar.getRef(accessor);
             if (hostRef == null || !hostRef.isValid()) {
-                HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                        "Target is invalid");
+                HexExecuter.endBranch(hexContext);
                 return;
             }
             UUIDComponent hostUuid = accessor.getComponent(hostRef, UUIDComponent.getComponentType());
@@ -106,8 +104,7 @@ public class ArcGlyph extends GlyphAsset {
 
         Vector3d origin = targetVar.position(accessor);
         if (origin == null) {
-            HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "Target must be an entity, block, or position");
+            EffectsUtils.fail(glyph, hexContext, targetVar, "The target must be an entity, block or position");
             return;
         }
 

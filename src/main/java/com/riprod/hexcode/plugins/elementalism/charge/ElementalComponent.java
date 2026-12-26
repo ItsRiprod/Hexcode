@@ -165,7 +165,9 @@ public final class ElementalComponent
         if (charges.isEmpty()) {
             return;
         }
-        if (reason != BranchEndEvent.Reason.ERROR) {
+        if (reason == BranchEndEvent.Reason.ERROR) {
+            ElementDischarge.reclaim(charges, ctx, buffer);
+        } else {
             ElementDischarge.discharge(charges, ctx, buffer);
         }
         clear();

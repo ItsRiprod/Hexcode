@@ -23,7 +23,6 @@ import com.hypixel.hytale.server.core.modules.physics.component.Velocity;
 import com.hypixel.hytale.server.core.modules.projectile.ProjectileModule;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.riprod.hexcode.api.event.GlyphFizzleEvent;
 import com.riprod.hexcode.api.execution.HexExecuter;
 import com.riprod.hexcode.core.common.effects.component.EffectSlot;
 import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
@@ -110,9 +109,7 @@ public class DelayGlyph extends GlyphAsset {
         if (entityVar != null) {
             Ref<EntityStore> targetRef = entityVar.getRef(accessor);
             if (targetRef == null || !targetRef.isValid()) {
-                HexExecuter.fail(glyph, hexContext,
-                        GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                        "delay target entity gone");
+                HexExecuter.endBranch(hexContext);
                 return;
             }
             TransformComponent targetTransform = accessor.getComponent(

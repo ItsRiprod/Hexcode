@@ -20,6 +20,14 @@ import com.hypixel.hytale.server.core.asset.type.model.config.ModelParticle;
 import com.hypixel.hytale.server.core.modules.entity.component.BoundingBox;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
+import com.riprod.hexcode.core.common.glyphs.variables.VarType;
+import com.riprod.hexcode.core.common.glyphs.variables.HexVar;
+import com.riprod.hexcode.core.common.glyphs.variables.EntityVar;
+import com.riprod.hexcode.core.common.glyphs.component.Glyph;
+import com.riprod.hexcode.config.HexcodeConfig;
+import com.riprod.hexcode.api.execution.IllegalOperationException;
+import com.riprod.hexcode.api.execution.HexExecuter;
+import com.riprod.hexcode.api.event.GlyphFizzleEvent;
 import com.riprod.hexcode.core.common.effects.component.EffectSlot;
 import com.riprod.hexcode.core.common.effects.component.GlyphEffect;
 import com.riprod.hexcode.core.common.effects.component.SustainState;
@@ -32,6 +40,7 @@ import com.riprod.hexcode.utils.VfxUtil;
 
 public final class EffectsUtils {
 
+    private static final float PRIVATE_FIZZLE_VOLUME = 0.6f;
 
     private EffectsUtils() {
     }
@@ -59,6 +68,88 @@ public final class EffectsUtils {
         if (sound != null) {
             VfxUtil.sound(sound, position, effects.getVolumeOrDefault(), accessor);
         }
+    }
+
+    public static void fizzle(@Nullable Glyph glyph, HexContext ctx, @Nullable HexVar target, String detail) {
+        fizzle(glyph, ctx, target, GlyphFizzleEvent.Reason.BLOCKED, detail, null);
+    }
+
+    public static void fizzle(@Nullable Glyph glyph, HexContext ctx, @Nullable HexVar target, Exception cause) {
+        fizzle(glyph, ctx, target, GlyphFizzleEvent.Reason.HANDLER_FAILED, detail(cause), unexpected(cause));
+    }
+
+    public static void fail(@Nullable Glyph glyph, HexContext ctx, @Nullable HexVar target, String detail) {
+        fail(glyph, ctx, target, GlyphFizzleEvent.Reason.HANDLER_FAILED, detail, null);
+    }
+
+    public static void fail(@Nullable Glyph glyph, HexContext ctx, @Nullable HexVar target, Exception cause) {
+        fail(glyph, ctx, target, GlyphFizzleEvent.Reason.HANDLER_FAILED, detail(cause), unexpected(cause));
+    }
+
+    public static void fail(@Nullable Glyph glyph, HexContext ctx, @Nullable HexVar target,
+            GlyphFizzleEvent.Reason reason, @Nullable String detail) {
+        fail(glyph, ctx, target, reason, detail, null);
+    }
+
+    private static void fail(@Nullable Glyph glyph, HexContext ctx, @Nullable HexVar target,
+            GlyphFizzleEvent.Reason reason, @Nullable String detail, @Nullable Exception cause) {
+        if (!ctx.isLive()) {
+            return;
+        }
+        fizzle(glyph, ctx, target, reason, detail, cause);
+        HexExecuter.endBranch(ctx, reason.branchEnd());
+    }
+
+    private static void fizzle(@Nullable Glyph glyph, HexContext ctx, @Nullable HexVar target,
+            GlyphFizzleEvent.Reason reason, @Nullable String detail, @Nullable Exception cause) {
+        playFizzle(glyph, ctx, target);
+        HexExecuter.fizzle(glyph, ctx, reason, detail, cause);
+    }
+
+    @Nullable
+    private static String detail(Exception cause) {
+        return cause instanceof IllegalOperationException ? cause.getMessage() : null;
+    }
+
+    @Nullable
+    private static Exception unexpected(Exception cause) {
+        return cause instanceof IllegalOperationException ? null : cause;
+    }
+
+    private static void playFizzle(@Nullable Glyph glyph, HexContext ctx, @Nullable HexVar target) {
+        var accessor = ctx.getAccessor();
+        if (accessor == null) {
+            return;
+        }
+        var effects = withFizzle(resolve(GlyphAsset.of(glyph, GlyphAsset.class), ctx));
+        var position = fizzlePosition(ctx, target, accessor);
+        if (position != null) {
+            render(EffectSlot.Fizzle, effects, position, null, 1.0f, null, accessor);
+            return;
+        }
+        var fizzle = effects.get(EffectSlot.Fizzle);
+        if (fizzle != null && fizzle.getSound() != null) {
+            VfxUtil.privateSound(fizzle.getSound(), ctx.getRootRef(),
+                    effects.getVolumeOrDefault() * PRIVATE_FIZZLE_VOLUME, accessor);
+        }
+    }
+
+    private static GlyphEffects withFizzle(GlyphEffects effects) {
+        var fallback = effects.get(EffectSlot.Fizzle) == null
+                ? GlyphEffects.getAssetMap().getAsset(HexcodeConfig.get().getFizzleEffects())
+                : null;
+        return fallback != null ? effects.clone().put(EffectSlot.Fizzle, fallback.get(EffectSlot.Fizzle)) : effects;
+    }
+
+    @Nullable
+    private static Vector3d fizzlePosition(HexContext ctx, @Nullable HexVar target,
+            ComponentAccessor<EntityStore> accessor) {
+        if (target instanceof EntityVar entity) {
+            var ref = entity.getRef(accessor);
+            return ref == null || ref.equals(ctx.getRootRef()) ? null : entityCenter(ref, accessor);
+        }
+        var located = target != null && (target.type() == VarType.POSITION || target.type() == VarType.TRANSFORM);
+        return located ? target.position(accessor) : null;
     }
 
     public static GlyphEffects resolve(@Nullable GlyphAsset glyph, @Nullable HexContext ctx) {

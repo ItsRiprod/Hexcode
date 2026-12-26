@@ -80,9 +80,13 @@ public class RebreathingGlyph extends GlyphAsset {
     @Override
     public void execute(Glyph glyph, HexContext hexContext) {
         var accessor = hexContext.getAccessor();
-        var target = glyph.readSlot(RebreathingGlyphSlots.TARGET, hexContext) instanceof EntityVar entityVar
-                ? entityVar.getRef(accessor)
-                : null;
+        var targetVar = glyph.readSlot(RebreathingGlyphSlots.TARGET, hexContext);
+        if (!(targetVar instanceof EntityVar entityVar)) {
+            EffectsUtils.fizzle(glyph, hexContext, targetVar, "The target must be a creature");
+            HexExecuter.continueFromSlot(glyph, Glyph.NEXT_SLOT, hexContext);
+            return;
+        }
+        var target = entityVar.getRef(accessor);
         if (target == null || !target.isValid()) {
             HexExecuter.continueFromSlot(glyph, Glyph.NEXT_SLOT, hexContext);
             return;
@@ -92,6 +96,7 @@ public class RebreathingGlyph extends GlyphAsset {
         var seconds = duration * (1f + surplus / (surplus + chargeForHalfBonus));
         HexConstructSpawner.abortExisting(accessor, target, TYPE);
         if (!VfxUtil.applyBoundedEffect(hexContext, target, glyph, effectId, seconds, OverlapBehavior.OVERWRITE)) {
+            EffectsUtils.fizzle(glyph, hexContext, entityVar, "This target is immune");
             HexExecuter.continueFromSlot(glyph, Glyph.NEXT_SLOT, hexContext);
             return;
         }

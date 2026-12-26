@@ -4,6 +4,7 @@
   "RespectPvp": true,
   "RespectClaims": true,
   "AllowNametagOverrides": true,
+  "FizzleEffects": "Glyph_Fail",
   "MinEntityScale": 0.001,
   "MaxEntityScale": 100,
   "MaxGlyphsPerTick": 1024,

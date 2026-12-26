@@ -23,7 +23,6 @@ import com.hypixel.hytale.server.core.modules.entity.component.EntityScaleCompon
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.modules.entity.tracker.NetworkId;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.riprod.hexcode.api.event.GlyphFizzleEvent;
 import com.riprod.hexcode.api.execution.HexExecuter;
 import com.riprod.hexcode.core.common.appearance.AppearanceLayer;
 import com.riprod.hexcode.core.common.appearance.HexAppearanceService;
@@ -127,8 +126,7 @@ public class ScaleGlyph extends GlyphAsset {
     public HexVar readValue(Glyph glyph, HexContext hexContext) {
         var targets = glyph.readSlot(ScaleGlyphSlots.TARGET, hexContext);
         if (!(targets instanceof EntityVar entityVar)) {
-            HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "Target must be a creature");
+            EffectsUtils.fail(glyph, hexContext, targets, "The target must be a creature");
             return new NumberVar(1);
         }
 
@@ -136,8 +134,7 @@ public class ScaleGlyph extends GlyphAsset {
         var targetRef = entityVar.getRef(accessor);
 
         if (targetRef == null || !targetRef.isValid()) {
-            HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "Target is no longer available");
+            HexExecuter.endBranch(hexContext);
             return new NumberVar(1);
         }
 
@@ -149,22 +146,20 @@ public class ScaleGlyph extends GlyphAsset {
         HexVar targets = glyph.readSlot(ScaleGlyphSlots.TARGET, hexContext);
         if (!(targets instanceof EntityVar entityVar)) {
 
-            HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "Target must be a creature");
+            EffectsUtils.fail(glyph, hexContext, targets, "The target must be a creature");
             return;
         }
 
         CommandBuffer<EntityStore> accessor = hexContext.getAccessor();
         Ref<EntityStore> targetRef = entityVar.getRef(accessor);
         if (targetRef == null || !targetRef.isValid()) {
-            HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "Target is no longer available");
+            HexExecuter.endBranch(hexContext);
             return;
         }
 
         Ref<EntityStore> caster = hexContext.getRootRef();
         if (!HexProtection.canAffectEntity(accessor.getExternalData().getWorld(), caster, accessor, targetRef)) {
-            HexProtection.notifyBlocked(caster, accessor, TYPE);
+            EffectsUtils.fizzle(glyph, hexContext, targets, "This target is protected");
             HexExecuter.continueFromSlot(glyph, Glyph.NEXT_SLOT, hexContext);
             return;
         }
@@ -190,8 +185,7 @@ public class ScaleGlyph extends GlyphAsset {
             layerApplied = HexAppearanceService.addLayer(accessor, targetRef,
                     state.getConstructId().toString(), AppearanceLayer.ofScale(contribution));
             if (!layerApplied) {
-                HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                        "Cannot resolve target model");
+                EffectsUtils.fail(glyph, hexContext, targets, "This target cannot be resized");
                 return;
             }
 
@@ -237,8 +231,7 @@ public class ScaleGlyph extends GlyphAsset {
             if (layerApplied) {
                 undo(accessor, targetRef, state);
             }
-            HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "Cannot apply scale", e);
+            EffectsUtils.fail(glyph, hexContext, targets, e);
         }
     }
 

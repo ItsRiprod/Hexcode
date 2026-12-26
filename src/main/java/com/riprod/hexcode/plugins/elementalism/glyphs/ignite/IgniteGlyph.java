@@ -66,9 +66,13 @@ public class IgniteGlyph extends GlyphAsset {
     @Override
     public void execute(Glyph glyph, HexContext hexContext) {
         var accessor = hexContext.getAccessor();
-        var target = glyph.readSlot(IgniteGlyphSlots.TARGET, hexContext) instanceof EntityVar entityVar
-                ? entityVar.getRef(accessor)
-                : null;
+        var targetVar = glyph.readSlot(IgniteGlyphSlots.TARGET, hexContext);
+        if (!(targetVar instanceof EntityVar entityVar)) {
+            EffectsUtils.fizzle(glyph, hexContext, targetVar, "The target must be a creature");
+            HexExecuter.continueFromSlot(glyph, Glyph.NEXT_SLOT, hexContext);
+            return;
+        }
+        var target = entityVar.getRef(accessor);
         if (target == null || !target.isValid()) {
             HexExecuter.continueFromSlot(glyph, Glyph.NEXT_SLOT, hexContext);
             return;
@@ -76,7 +80,7 @@ public class IgniteGlyph extends GlyphAsset {
 
         var caster = hexContext.getRootRef();
         if (!HexProtection.canAffectEntity(accessor.getExternalData().getWorld(), caster, accessor, target)) {
-            HexProtection.notifyBlocked(caster, accessor, getId());
+            EffectsUtils.fizzle(glyph, hexContext, entityVar, "This target is protected");
             HexExecuter.continueFromSlot(glyph, Glyph.NEXT_SLOT, hexContext);
             return;
         }
@@ -84,6 +88,7 @@ public class IgniteGlyph extends GlyphAsset {
         var surplus = hexContext.get(ElementalComponent.TYPE).popSurplus(element);
         var seconds = duration * (1f + surplus / (surplus + chargeForHalfBonus));
         if (!ignite(target, seconds, hexContext, accessor)) {
+            EffectsUtils.fizzle(glyph, hexContext, entityVar, "The target could not be ignited");
             HexExecuter.continueFromSlot(glyph, Glyph.NEXT_SLOT, hexContext);
             return;
         }

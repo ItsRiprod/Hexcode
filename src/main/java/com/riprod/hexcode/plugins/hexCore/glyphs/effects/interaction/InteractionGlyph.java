@@ -33,7 +33,7 @@ import com.hypixel.hytale.server.core.universe.world.chunk.BlockOperations;
 import com.hypixel.hytale.server.core.universe.world.storage.ChunkGrid;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.core.util.UUIDUtil;
-import com.riprod.hexcode.api.event.GlyphFizzleEvent;
+import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
 import com.riprod.hexcode.api.execution.HexExecuter;
 import com.riprod.hexcode.core.common.execution.context.HexContext;
 import com.riprod.hexcode.core.common.glyphs.component.Glyph;
@@ -99,8 +99,7 @@ public class InteractionGlyph extends GlyphAsset {
         CommandBuffer<EntityStore> accessor = hexContext.getAccessor();
         RootInteraction root = resolveRootInteraction();
         if (root == null) {
-            HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "interaction: root interaction missing or unresolvable: " + rootInteractionId);
+            EffectsUtils.fail(glyph, hexContext, null, "The interaction is missing");
             return;
         }
 
@@ -121,16 +120,15 @@ public class InteractionGlyph extends GlyphAsset {
             sourceRef = casterRef;
         }
         if (sourceRef == null || !sourceRef.isValid()) {
-            HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "interaction: no source or caster entity to run from");
+            HexExecuter.endBranch(hexContext);
             return;
         }
 
         InteractionManager manager = accessor.getComponent(sourceRef,
                 InteractionModule.get().getInteractionManagerComponent());
         if (manager == null) {
-            HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "interaction: source entity has no interaction manager");
+            EffectsUtils.fail(glyph, hexContext, hexContext.getDefaultVariable(),
+                    "The source cannot interact with things");
             return;
         }
 
@@ -146,8 +144,7 @@ public class InteractionGlyph extends GlyphAsset {
         if (target instanceof EntityVar entityVar) {
             Ref<EntityStore> ref = entityVar.getRef(accessor);
             if (ref == null || !ref.isValid()) {
-                HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                        "interaction: target entity is gone");
+                HexExecuter.endBranch(hexContext);
                 return;
             }
             targetRef = ref;
@@ -230,8 +227,7 @@ public class InteractionGlyph extends GlyphAsset {
 
         if (useRules
                 && !manager.applyRules(interactionContext, chain.getChainData(), type, root)) {
-            HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "interaction: rules rejected chain for " + rootInteractionId);
+            EffectsUtils.fail(glyph, hexContext, target, "The interaction was refused");
             return;
         }
 

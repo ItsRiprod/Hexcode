@@ -8,7 +8,6 @@ import com.hypixel.hytale.protocol.ChangeVelocityType;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.modules.splitvelocity.VelocityConfig;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.riprod.hexcode.api.event.GlyphFizzleEvent;
 import com.riprod.hexcode.api.execution.HexExecuter;
 import com.riprod.hexcode.core.common.effects.component.EffectSlot;
 import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
@@ -45,22 +44,20 @@ public class ForceGlyph extends GlyphAsset {
         HexVar targets = glyph.readSlot(ForceGlyphSlots.TARGET, hexContext);
         if (!(targets instanceof EntityVar entityVar)) {
 
-            HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "Target must be an Entity");
+            EffectsUtils.fail(glyph, hexContext, targets, "The target must be an entity");
             return;
         }
 
         Ref<EntityStore> ref = entityVar.getRef(hexContext.getAccessor());
         if (ref == null || !ref.isValid()) {
-            HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "Target is invalid");
+            HexExecuter.endBranch(hexContext);
             return;
         }
 
         Ref<EntityStore> caster = hexContext.getRootRef();
         if (!HexProtection.canAffectEntity(hexContext.getAccessor().getExternalData().getWorld(),
                 caster, hexContext.getAccessor(), ref)) {
-            HexProtection.notifyBlocked(caster, hexContext.getAccessor(), getId());
+            EffectsUtils.fizzle(glyph, hexContext, targets, "This target is protected");
             HexExecuter.continueFromSlot(glyph, Glyph.NEXT_SLOT, hexContext);
             return;
         }

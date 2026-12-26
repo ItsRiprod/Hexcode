@@ -52,22 +52,27 @@ public class SnapGlyph extends GlyphAsset {
     @Override
     public void execute(Glyph glyph, HexContext hexContext) {
         var accessor = hexContext.getAccessor();
-        var target = glyph.readSlot(SnapGlyphSlots.TARGET, hexContext) instanceof EntityVar entityVar
-                ? entityVar.getRef(accessor)
-                : null;
-        if (target != null && target.isValid()) {
-            strike(target, hexContext, accessor);
+        var targetVar = glyph.readSlot(SnapGlyphSlots.TARGET, hexContext);
+        if (targetVar instanceof EntityVar entityVar) {
+            var target = entityVar.getRef(accessor);
+            if (target != null && target.isValid()) {
+                strike(glyph, entityVar, target, hexContext, accessor);
+            }
+        } else {
+            EffectsUtils.fizzle(glyph, hexContext, targetVar, "The target must be a creature");
         }
         HexExecuter.continueFromSlot(glyph, Glyph.NEXT_SLOT, hexContext);
     }
 
-    private void strike(Ref<EntityStore> target, HexContext hexContext, CommandBuffer<EntityStore> accessor) {
+    private void strike(Glyph glyph, EntityVar targetVar, Ref<EntityStore> target, HexContext hexContext,
+            CommandBuffer<EntityStore> accessor) {
         var caster = hexContext.getRootRef();
         var owner = caster != null && caster.isValid() ? caster : null;
         var hit = new Damage(owner != null ? new Damage.EntitySource(owner) : Damage.NULL_SOURCE,
                 DamageCause.getAssetMap().getAsset(damageCause), damage);
         DamageSystems.executeDamage(target, accessor, hit);
         if (hit.isCancelled()) {
+            EffectsUtils.fizzle(glyph, hexContext, targetVar, "The target took no damage");
             return;
         }
 

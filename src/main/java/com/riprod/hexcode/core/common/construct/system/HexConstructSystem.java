@@ -16,9 +16,10 @@ import com.hypixel.hytale.component.system.tick.EntityTickingSystem;
 import com.hypixel.hytale.logger.HytaleLogger;
 import com.hypixel.hytale.server.core.modules.entity.component.ModelComponent;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
+import com.hypixel.hytale.server.core.entity.UUIDComponent;
+import com.riprod.hexcode.core.common.glyphs.variables.EntityVar;
 import com.riprod.hexcode.api.event.BranchEndEvent;
 import com.riprod.hexcode.api.execution.HexExecuter;
-import com.riprod.hexcode.api.execution.IllegalOperationException;
 import com.riprod.hexcode.core.common.construct.component.ConstructTickContext;
 import com.riprod.hexcode.core.common.construct.component.HexEffectsComponent;
 import com.riprod.hexcode.core.common.construct.component.HexStatus;
@@ -65,23 +66,23 @@ public class HexConstructSystem extends EntityTickingSystem<EntityStore> {
                 ConstructHandler<?> handler = ConstructRegistry.get(status.getHandlerId());
 
                 if (handler == null) {
-                    LOGGER.atSevere().log("no construct handler for: %s", status.getHandlerId());
                     construct.removeEffect(effectId);
                     final HexStatus<?> s = status;
                     if (deferred == null) deferred = new ArrayList<>(2);
-                    deferred.add(() -> abort(null, s, ctx, BranchEndEvent.Reason.ERROR));
+                    deferred.add(() -> fail(null, s, ctx, new IllegalStateException(
+                            "no construct handler for " + s.getHandlerId())));
                     continue;
                 }
 
                 boolean ended;
                 try {
-                    ended = tickEffect(effectId, handler, status, ctx, dt);
-                } catch (IllegalOperationException e) {
+                    ended = tickEffect(handler, status, ctx, dt);
+                } catch (Exception e) {
                     construct.removeEffect(effectId);
                     final ConstructHandler<?> h = handler;
                     final HexStatus<?> s = status;
                     if (deferred == null) deferred = new ArrayList<>(2);
-                    deferred.add(() -> abort(h, s, ctx, BranchEndEvent.Reason.ERROR));
+                    deferred.add(() -> fail(h, s, ctx, e));
                     continue;
                 }
                 if (ended) {
@@ -122,40 +123,33 @@ public class HexConstructSystem extends EntityTickingSystem<EntityStore> {
     }
 
     @SuppressWarnings({"unchecked", "rawtypes"})
-    private boolean tickEffect(UUID effectId, ConstructHandler<?> handler, HexStatus<?> status,
+    private boolean tickEffect(ConstructHandler<?> handler, HexStatus<?> status,
             ConstructTickContext ctx, float dt) {
-        try {
-            bindAccessor(status, ctx);
-            ConstructHandler raw = handler;
-            HexStatus rawStatus = status;
-            var hexContext = status.getHexContext();
+        bindAccessor(status, ctx);
+        var raw = (ConstructHandler) handler;
+        var rawStatus = (HexStatus) status;
+        var hexContext = status.getHexContext();
 
-            if (!status.hasFiredImmediate()) {
-                if (hexContext.attach(status.getConstructId(), ctx.getEntityRef())) {
-                    HexComponentRegistry.dispatchAttach(ctx.getEntityRef(), status.getTriggeringGlyph(),
-                            hexContext, ctx.getBuffer());
-                }
-                Object initial = raw.createInitialState(rawStatus, ctx);
-                if (initial instanceof ConstructState cs) {
-                    rawStatus.setState(cs);
-                }
-                startSustain(status, ctx);
-                raw.onFirstTick(rawStatus, ctx);
-                status.markImmediateFired();
-                return false;
+        if (!status.hasFiredImmediate()) {
+            if (hexContext.attach(status.getConstructId(), ctx.getEntityRef())) {
+                HexComponentRegistry.dispatchAttach(ctx.getEntityRef(), status.getTriggeringGlyph(),
+                        hexContext, ctx.getBuffer());
             }
-            sustain(status, ctx, dt);
-            var ended = raw.onTick(dt, rawStatus, ctx);
-            if (!ended && hexContext.isAttachedTo(status.getConstructId())) {
-                HexComponentRegistry.dispatchTick(dt, ctx.getEntityRef(), hexContext, ctx.getBuffer());
+            var initial = raw.createInitialState(rawStatus, ctx);
+            if (initial instanceof ConstructState cs) {
+                rawStatus.setState(cs);
             }
-            return ended;
-        } catch (IllegalOperationException e) {
-            throw e;
-        } catch (Exception e) {
-            LOGGER.atSevere().withCause(e).log("error ticking construct effect %s: %s", effectId, e);
+            startSustain(status, ctx);
+            raw.onFirstTick(rawStatus, ctx);
+            status.markImmediateFired();
             return false;
         }
+        sustain(status, ctx, dt);
+        var ended = raw.onTick(dt, rawStatus, ctx);
+        if (!ended && hexContext.isAttachedTo(status.getConstructId())) {
+            HexComponentRegistry.dispatchTick(dt, ctx.getEntityRef(), hexContext, ctx.getBuffer());
+        }
+        return ended;
     }
 
     @SuppressWarnings({"unchecked", "rawtypes"})
@@ -171,11 +165,25 @@ public class HexConstructSystem extends EntityTickingSystem<EntityStore> {
             HexStatus rawStatus = status;
             raw.onEnd(rawStatus, ctx);
         } catch (Exception e) {
-            LOGGER.atWarning().log("construct handler onEnd failed: %s", e.getMessage());
+            EffectsUtils.fizzle(status.getTriggeringGlyph(), hexContext, host(ctx), e);
             if (owned) {
                 HexExecuter.endBranch(hexContext, BranchEndEvent.Reason.ERROR);
             }
         }
+    }
+
+    private static void fail(@Nullable ConstructHandler<?> handler, HexStatus<?> status, ConstructTickContext ctx,
+            Exception cause) {
+        bindAccessor(status, ctx);
+        EffectsUtils.fizzle(status.getTriggeringGlyph(), status.getHexContext(), host(ctx), cause);
+        abort(handler, status, ctx, BranchEndEvent.Reason.ERROR);
+    }
+
+    @Nullable
+    private static EntityVar host(ConstructTickContext ctx) {
+        var ref = ctx.getEntityRef();
+        var uuid = ref.isValid() ? ctx.getBuffer().getComponent(ref, UUIDComponent.getComponentType()) : null;
+        return uuid != null ? new EntityVar(uuid.getUuid(), ref) : null;
     }
 
     @SuppressWarnings({"unchecked", "rawtypes"})

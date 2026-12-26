@@ -7,7 +7,6 @@ import org.joml.Vector3i;
 import com.hypixel.hytale.component.CommandBuffer;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.logger.HytaleLogger;
-import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.asset.type.blocktype.config.BlockType;
 import com.hypixel.hytale.server.core.asset.type.blocktype.config.RotationTuple;
 import com.hypixel.hytale.server.core.asset.type.environment.config.Environment;
@@ -21,10 +20,8 @@ import com.hypixel.hytale.server.core.modules.entity.damage.Damage;
 import com.hypixel.hytale.server.core.modules.entity.damage.DamageCause;
 import com.hypixel.hytale.server.core.modules.entity.damage.DamageSystems;
 import com.hypixel.hytale.server.core.modules.entity.damage.DeathComponent;
-import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.core.util.NotificationUtil;
 import com.riprod.hexcode.config.HexcodeConfig;
 import com.riprod.hexcode.utils.BlockAccess;
 import com.riprod.hexcode.utils.LogScopes;
@@ -34,7 +31,6 @@ public final class HexProtection {
     private static final HytaleLogger LOGGER = HytaleLogger.get(LogScopes.PROTECT);
 
     public static final String PROBE_CAUSE_ID = "Hex_Protection_Probe";
-    private static final String BLOCKED_NOTIFICATION = "server.hexcode.notifications.glyphBlocked";
 
     private HexProtection() {
     }
@@ -135,22 +131,6 @@ public final class HexProtection {
         }
 
         return !probe.isCancelled();
-    }
-
-    public static void notifyBlocked(Ref<EntityStore> casterRef, CommandBuffer<EntityStore> accessor,
-            String glyphDisplayName) {
-        LOGGER.atFine().atMostEvery(5, TimeUnit.SECONDS)
-                .log("Blocked %s in a protected area", glyphDisplayName);
-
-        if (casterRef == null || !casterRef.isValid()) {
-            return;
-        }
-        PlayerRef pr = accessor.getComponent(casterRef, PlayerRef.getComponentType());
-        if (pr == null) {
-            return;
-        }
-        Message notification = Message.translation(BLOCKED_NOTIFICATION).param("glyphName", glyphDisplayName);
-        NotificationUtil.sendNotification(pr.getPacketHandler(), notification);
     }
 
     private static boolean isDamageImmune(CommandBuffer<EntityStore> accessor, Ref<EntityStore> targetRef) {

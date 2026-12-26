@@ -14,7 +14,6 @@ import com.hypixel.hytale.server.core.asset.type.item.config.Item;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.riprod.hexcode.api.event.GlyphFizzleEvent;
 import com.riprod.hexcode.api.execution.HexExecuter;
 import com.riprod.hexcode.api.imbuement.ImbuedBlockActivator;
 import com.riprod.hexcode.core.common.effects.component.EffectSlot;
@@ -49,8 +48,7 @@ public class InteractGlyph extends GlyphAsset {
     public void execute(Glyph glyph, HexContext hexContext) {
         HexVar target = glyph.readSlot(InteractGlyphSlots.TARGET, hexContext);
         if (target == null) {
-            HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "Target required");
+            EffectsUtils.fail(glyph, hexContext, null, "Needs a target");
             return;
         }
 
@@ -69,8 +67,7 @@ public class InteractGlyph extends GlyphAsset {
             return;
         }
 
-        HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                "Target must be an Entity or Block");
+        EffectsUtils.fail(glyph, hexContext, target, "The target must be an entity or a block");
 
     }
 

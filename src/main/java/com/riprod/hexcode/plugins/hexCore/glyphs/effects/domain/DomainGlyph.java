@@ -76,22 +76,19 @@ public class DomainGlyph extends GlyphAsset {
     public void execute(Glyph glyph, HexContext hexContext) {
         Ref<EntityStore> casterRef = hexContext.getRootRef();
         if (casterRef == null || !casterRef.isValid()) {
-            HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "Caster not found");
+            HexExecuter.endBranch(hexContext);
             return;
         }
 
         HexVar targetVar = glyph.readSlot(DomainGlyphSlots.TARGET, hexContext);
         if (targetVar == null) {
-            HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "Target required");
+            EffectsUtils.fail(glyph, hexContext, null, "Needs a target");
             return;
         }
 
         Vector3d anchorPos = targetVar.position(hexContext.getAccessor());
         if (anchorPos == null) {
-            HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "Target position invalid");
+            EffectsUtils.fail(glyph, hexContext, targetVar, "The target is not a position");
             return;
         }
 

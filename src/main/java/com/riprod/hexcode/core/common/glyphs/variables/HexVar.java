@@ -10,6 +10,7 @@ import com.hypixel.hytale.component.ComponentAccessor;
 import com.hypixel.hytale.math.vector.Rotation3f;
 import com.hypixel.hytale.math.vector.Transform;
 import com.hypixel.hytale.math.vector.Vector3dUtil;
+import com.riprod.hexcode.api.execution.IllegalOperationException;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 
 public abstract class HexVar {
@@ -30,12 +31,16 @@ public abstract class HexVar {
 
     @Nonnull
     public Vector3d position(ComponentAccessor<EntityStore> accessor) {
-        throw new UnsupportedOperationException(getClass().getSimpleName() + " cannot convert to Position");
+        throw new IllegalOperationException(typeName() + " cannot be used as a position");
     }
 
     @Nonnull
     public Rotation3f rotation(ComponentAccessor<EntityStore> accessor) {
-        throw new UnsupportedOperationException(getClass().getSimpleName() + " cannot convert to Rotation");
+        throw new IllegalOperationException(typeName() + " cannot be used as a rotation");
+    }
+
+    private String typeName() {
+        return getClass().getSimpleName().replace("Var", "");
     }
 
     public Transform transform(ComponentAccessor<EntityStore> accessor) {

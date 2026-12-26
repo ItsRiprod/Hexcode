@@ -16,7 +16,7 @@ import com.hypixel.hytale.server.core.modules.entitystats.EntityStatMap;
 import com.hypixel.hytale.server.core.modules.entitystats.EntityStatValue;
 import com.hypixel.hytale.server.core.modules.entitystats.asset.DefaultEntityStatTypes;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.riprod.hexcode.api.event.GlyphFizzleEvent;
+import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
 import com.riprod.hexcode.api.execution.HexExecuter;
 import com.riprod.hexcode.core.common.construct.system.HexConstructSpawner;
 import com.riprod.hexcode.core.common.execution.context.HexContext;
@@ -80,9 +80,7 @@ public class DrainGlyph extends GlyphAsset {
     public void execute(Glyph glyph, HexContext hexContext) {
         HexVar targetVar = glyph.readSlot(DrainGlyphSlots.TARGET, hexContext);
         if (!(targetVar instanceof EntityVar entityVar)) {
-            HexExecuter.fail(glyph, hexContext,
-                    GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "Target required");
+            EffectsUtils.fail(glyph, hexContext, targetVar, "The target must be a creature");
             return;
         }
 
@@ -90,15 +88,13 @@ public class DrainGlyph extends GlyphAsset {
 
         Ref<EntityStore> targetRef = entityVar.getRef(accessor);
         if (targetRef == null || !targetRef.isValid()) {
-            HexExecuter.fail(glyph, hexContext,
-                    GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "Target entity not found");
+            HexExecuter.endBranch(hexContext);
             return;
         }
 
         Ref<EntityStore> drainCaster = hexContext.getRootRef();
         if (!HexProtection.canAffectEntity(accessor.getExternalData().getWorld(), drainCaster, accessor, targetRef)) {
-            HexProtection.notifyBlocked(drainCaster, accessor, getId());
+            EffectsUtils.fizzle(glyph, hexContext, targetVar, "This target is protected");
             HexExecuter.continueFromSlot(glyph, Glyph.NEXT_SLOT, hexContext);
             return;
         }
@@ -127,6 +123,7 @@ public class DrainGlyph extends GlyphAsset {
                     hexContext.getRootRef(), UUIDComponent.getComponentType());
             if (srcUuid == null || casterUuid == null
                     || !srcUuid.getUuid().equals(casterUuid.getUuid())) {
+                EffectsUtils.fizzle(glyph, hexContext, targetVar, "You can only drain your own health");
                 HexExecuter.continueFromSlot(glyph, Glyph.NEXT_SLOT, hexContext);
                 return;
             }
@@ -143,25 +140,19 @@ public class DrainGlyph extends GlyphAsset {
         float rate = conversionRate(sourceStatIndex);
 
         if (drainPercent <= 0) {
-            HexExecuter.fail(glyph, hexContext,
-                    GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "Drain Percent must be greater than 0");
+            EffectsUtils.fail(glyph, hexContext, targetVar, "The drain amount must be greater than zero");
             return;
         }
 
         EntityStatMap statMap = hexContext.getAccessor().getComponent(targetRef, EntityStatMap.getComponentType());
         if (statMap == null) {
-            HexExecuter.fail(glyph, hexContext,
-                    GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "Target has no stats");
+            EffectsUtils.fail(glyph, hexContext, targetVar, "This target has nothing to drain");
             return;
         }
 
         EntityStatValue sourceStat = statMap.get(sourceStatIndex);
         if (sourceStat == null) {
-            HexExecuter.fail(glyph, hexContext,
-                    GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "Source stat not found on target");
+            EffectsUtils.fail(glyph, hexContext, targetVar, "This target has nothing to drain");
             return;
         }
 
@@ -170,6 +161,7 @@ public class DrainGlyph extends GlyphAsset {
         if (sourceStatIndex == DefaultEntityStatTypes.getHealth()) {
             float maxDrainable = sourceStat.get() - hpFloor;
             if (maxDrainable <= 0) {
+                EffectsUtils.fizzle(glyph, hexContext, targetVar, "This target has nothing left to drain");
                 HexExecuter.continueFromSlot(glyph, Glyph.NEXT_SLOT, hexContext);
                 return;
             }
@@ -179,9 +171,7 @@ public class DrainGlyph extends GlyphAsset {
         }
 
         if (totalDrainAmount <= 0) {
-            HexExecuter.fail(glyph, hexContext,
-                    GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "Calculated drain amount is zero or negative");
+            EffectsUtils.fail(glyph, hexContext, targetVar, "This target has nothing left to drain");
             return;
         }
 

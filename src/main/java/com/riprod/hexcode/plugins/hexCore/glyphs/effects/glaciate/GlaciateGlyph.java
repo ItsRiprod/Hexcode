@@ -25,8 +25,6 @@ import com.hypixel.hytale.server.core.modules.entity.hitboxcollision.HitboxColli
 import com.hypixel.hytale.server.core.modules.entity.hitboxcollision.HitboxCollisionConfig;
 import com.hypixel.hytale.server.core.modules.physics.component.Velocity;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.riprod.hexcode.api.event.GlyphFizzleEvent;
-import com.riprod.hexcode.api.execution.HexExecuter;
 import com.riprod.hexcode.core.common.construct.system.HexConstructSpawner;
 import com.riprod.hexcode.core.common.effects.component.EffectSlot;
 import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
@@ -85,15 +83,13 @@ public class GlaciateGlyph extends GlyphAsset {
         public void execute(Glyph glyph, HexContext hexContext) {
                 HexVar targetVar = glyph.readSlot(GlaciateGlyphSlots.TARGET, hexContext);
                 if (targetVar == null) {
-                        HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                                        "No target provided");
+                        EffectsUtils.fail(glyph, hexContext, null, "Needs a target");
                         return;
                 }
 
                 Vector3d targetPos = targetVar.position(hexContext.getAccessor());
                 if (targetPos == null) {
-                        HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                                        "Could not resolve target position");
+                        EffectsUtils.fail(glyph, hexContext, targetVar, "The target is not a position");
                         return;
                 }
 
@@ -110,8 +106,7 @@ public class GlaciateGlyph extends GlyphAsset {
 
                 ModelAsset modelAsset = ModelAsset.getAssetMap().getAsset(iceModelId);
                 if (modelAsset == null) {
-                        HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                                        "Model asset not found: " + iceModelId);
+                        EffectsUtils.fail(glyph, hexContext, targetVar, "The ice model is missing");
                         return;
                 }
 

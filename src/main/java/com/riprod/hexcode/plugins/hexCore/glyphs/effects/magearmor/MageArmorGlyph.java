@@ -9,7 +9,7 @@ import com.hypixel.hytale.component.CommandBuffer;
 import com.hypixel.hytale.server.core.asset.type.entityeffect.config.EntityEffect;
 import com.hypixel.hytale.server.core.asset.type.entityeffect.config.OverlapBehavior;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.riprod.hexcode.api.event.GlyphFizzleEvent;
+import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
 import com.riprod.hexcode.api.execution.HexExecuter;
 import com.riprod.hexcode.core.common.construct.system.HexConstructSpawner;
 import com.riprod.hexcode.core.common.execution.context.HexContext;
@@ -40,12 +40,14 @@ public class MageArmorGlyph extends GlyphAsset {
     public void execute(Glyph glyph, HexContext hexContext) {
         CommandBuffer<EntityStore> accessor = hexContext.getAccessor();
 
-        var target = glyph.readSlot(MageArmorGlyphSlots.TARGET, hexContext) instanceof EntityVar entityVar
-                ? entityVar.getRef(accessor)
-                : null;
+        var targetVar = glyph.readSlot(MageArmorGlyphSlots.TARGET, hexContext);
+        if (!(targetVar instanceof EntityVar entityVar)) {
+            EffectsUtils.fail(glyph, hexContext, targetVar, "The target must be a creature");
+            return;
+        }
+        var target = entityVar.getRef(accessor);
         if (target == null || !target.isValid()) {
-            HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "Mage Armor must target an entity");
+            HexExecuter.endBranch(hexContext);
             return;
         }
 

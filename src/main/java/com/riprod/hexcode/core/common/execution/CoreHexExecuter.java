@@ -6,11 +6,10 @@ import com.hypixel.hytale.component.CommandBuffer;
 import com.hypixel.hytale.logger.HytaleLogger;
 import com.hypixel.hytale.server.core.HytaleServer;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.riprod.hexcode.api.event.BranchEndEvent;
+import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
 import com.riprod.hexcode.api.event.GlyphEvent;
 import com.riprod.hexcode.api.event.GlyphFizzleEvent;
 import com.riprod.hexcode.api.execution.HexExecuter;
-import com.riprod.hexcode.api.execution.IllegalOperationException;
 import com.riprod.hexcode.core.common.execution.cast.HexComponentRegistry;
 import com.riprod.hexcode.core.common.execution.context.HexContext;
 import com.riprod.hexcode.core.common.execution.resource.HexExecutionQueue;
@@ -113,16 +112,19 @@ public class CoreHexExecuter {
         Glyph nextNode = hexContext.getGlyph(nodeId);
 
         if (nextNode == null) {
-            HexExecuter.fail(null, hexContext, GlyphFizzleEvent.Reason.ERROR, "unresolved node: " + nodeId);
+            EffectsUtils.fail(null, hexContext, hexContext.getDefaultVariable(), GlyphFizzleEvent.Reason.ERROR,
+                    "unresolved node: " + nodeId);
             return;
         }
         GlyphAsset asset = GlyphAsset.getAssetMap().getAsset(nextNode.getGlyphId());
         if (asset == null) {
-            HexExecuter.fail(nextNode, hexContext, GlyphFizzleEvent.Reason.NOT_IMPLEMENTED);
+            EffectsUtils.fail(nextNode, hexContext, hexContext.getDefaultVariable(),
+                    GlyphFizzleEvent.Reason.NOT_IMPLEMENTED, null);
             return;
         }
         if (!asset.isEnabled()) {
-            HexExecuter.fail(nextNode, hexContext, GlyphFizzleEvent.Reason.GLYPH_DISABLED);
+            EffectsUtils.fail(nextNode, hexContext, hexContext.getDefaultVariable(),
+                    GlyphFizzleEvent.Reason.GLYPH_DISABLED, null);
             return;
         }
         GlyphEvent event = new GlyphEvent(nextNode, asset, hexContext);
@@ -135,10 +137,8 @@ public class CoreHexExecuter {
         }
         try {
             asset.execute(nextNode, hexContext);
-        } catch (IllegalOperationException e) {
-            HexExecuter.endBranch(hexContext, BranchEndEvent.Reason.ERROR);
         } catch (Exception e) {
-            HexExecuter.fail(nextNode, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED, e);
+            EffectsUtils.fail(nextNode, hexContext, hexContext.getDefaultVariable(), e);
         }
     }
 }

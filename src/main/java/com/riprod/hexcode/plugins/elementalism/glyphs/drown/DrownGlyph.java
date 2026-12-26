@@ -76,24 +76,32 @@ public class DrownGlyph extends GlyphAsset {
     @Override
     public void execute(Glyph glyph, HexContext hexContext) {
         var accessor = hexContext.getAccessor();
-        var target = glyph.readSlot(DrownGlyphSlots.TARGET, hexContext) instanceof EntityVar entityVar
-                ? entityVar.getRef(accessor)
-                : null;
-        if (target != null && target.isValid()) {
-            strike(target, hexContext, accessor);
+        var targetVar = glyph.readSlot(DrownGlyphSlots.TARGET, hexContext);
+        if (targetVar instanceof EntityVar entityVar) {
+            var target = entityVar.getRef(accessor);
+            if (target != null && target.isValid()) {
+                strike(glyph, entityVar, target, hexContext, accessor);
+            }
+        } else {
+            EffectsUtils.fizzle(glyph, hexContext, targetVar, "The target must be a creature");
         }
         HexExecuter.continueFromSlot(glyph, Glyph.NEXT_SLOT, hexContext);
     }
 
-    private void strike(Ref<EntityStore> target, HexContext hexContext, CommandBuffer<EntityStore> accessor) {
+    private void strike(Glyph glyph, EntityVar targetVar, Ref<EntityStore> target, HexContext hexContext,
+            CommandBuffer<EntityStore> accessor) {
         var incoming = Objects.requireNonNull(ElementTierIndex.getTier(tier), "Drown tier is not loaded");
         var surplus = hexContext.get(ElementalComponent.TYPE).popSurplus(element);
         var boost = 1f + surplus / (surplus + chargeForHalfBonus);
 
         var composites = CompositeResolver.resolveEntity(target, incoming, hexContext, accessor);
         var landed = !composites.fired().isEmpty();
-        if (composites.incomingApplies()) {
-            landed |= soak(target, damage * boost, hexContext, accessor);
+        if (!composites.incomingApplies()) {
+            EffectsUtils.fizzle(glyph, hexContext, targetVar, "Another element on the target cancelled this");
+        } else if (soak(target, damage * boost, hexContext, accessor)) {
+            landed = true;
+        } else {
+            EffectsUtils.fizzle(glyph, hexContext, targetVar, "The target took no damage");
         }
 
         var center = landed ? EffectsUtils.entityCenter(target, accessor) : null;

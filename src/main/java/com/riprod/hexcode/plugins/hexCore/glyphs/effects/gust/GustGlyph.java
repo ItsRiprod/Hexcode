@@ -12,7 +12,6 @@ import com.hypixel.hytale.server.core.entity.ExplosionUtils;
 import com.hypixel.hytale.server.core.modules.entity.damage.Damage;
 import com.hypixel.hytale.server.core.modules.interaction.interaction.config.server.combat.RadialKnockback;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.riprod.hexcode.api.event.GlyphFizzleEvent;
 import com.riprod.hexcode.api.execution.HexExecuter;
 import com.riprod.hexcode.core.common.effects.component.EffectSlot;
 import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
@@ -76,8 +75,7 @@ public class GustGlyph extends GlyphAsset {
                 glyph.readSlot(GustGlyphSlots.MAGNITUDE, hexContext), getSlot(GustGlyphSlots.MAGNITUDE));
 
         if (centerVar == null) {
-            HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "Center required");
+            EffectsUtils.fail(glyph, hexContext, null, "Needs a position to center on");
             return;
         }
 
@@ -86,8 +84,7 @@ public class GustGlyph extends GlyphAsset {
             center = hexContext.getDefaultVariable().position(hexContext.getAccessor());
         }
         if (center == null) {
-            HexExecuter.fail(glyph, hexContext, GlyphFizzleEvent.Reason.HANDLER_FAILED,
-                    "Center ref unresolved");
+            EffectsUtils.fail(glyph, hexContext, centerVar, "The center is not a position");
             return;
         }
 

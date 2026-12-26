@@ -18,7 +18,6 @@ hexcode.notifications.castTimeout=You are timed out from casting for {seconds}s
 hexcode.notifications.castDisabled=Spellcasting is currently disabled
 hexcode.notifications.glyphDisabled={glyphName} won't work on this server! (disabled by config)
 hexcode.notifications.glyphDeprecated={glyphName} is deprecated.
-hexcode.notifications.glyphBlocked={glyphName} Blocked
 
 hexcode.assetEditor.buttons.regenerateGlyphIcon=Regenerate Icon
 hexcode.assetEditor.messages.glyphIcon.regenerated=Regenerated the icon for {id}

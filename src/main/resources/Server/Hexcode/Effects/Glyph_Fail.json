@@ -1,0 +1,10 @@
+{
+  "Fizzle": {
+    "Particles": [
+      {
+        "SystemId": "Glyph_Fail"
+      }
+    ],
+    "Sound": "SFX_Glyph_Fail"
+  }
+}
