@@ -8,6 +8,7 @@ import java.util.List;
 
 import com.hypixel.hytale.builtin.beam.AttachedBeam;
 import com.hypixel.hytale.builtin.beam.BeamComponent;
+import com.hypixel.hytale.builtin.mounts.MountedComponent;
 import com.hypixel.hytale.component.CommandBuffer;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.logger.HytaleLogger;
@@ -72,6 +73,8 @@ public class GlyphNodeHandler extends BaseNodeHandler {
         HexcasterCraftingComponent.getComponentType());
     if (craftingComp == null)
       return InteractionState.Failed;
+    if (accessor.getComponent(node, MountedComponent.getComponentType()) != null)
+      return InteractionState.Failed;
 
     Ref<EntityStore> headAnchor = CraftingDragHandler.startDrag(accessor, playerRef, node);
     craftingComp.setHeadAnchorRef(accessor, headAnchor);
@@ -131,7 +134,7 @@ public class GlyphNodeHandler extends BaseNodeHandler {
 
     glyphComp.setOffset(dropOffset);
     glyphComp.setRotation(playerRotation);
-    clearExpandedIfMatches(accessor, playerRef, nodeRef);
+    closeGlyph(accessor, playerRef, nodeRef);
     return InteractionState.Finished;
   }
 
@@ -145,11 +148,12 @@ public class GlyphNodeHandler extends BaseNodeHandler {
     HexcasterCraftingComponent craftingComp = accessor.getComponent(playerRef,
         HexcasterCraftingComponent.getComponentType());
 
-    Ref<EntityStore> previouslyExpanded = craftingComp != null ? craftingComp.getExpandedGlyphRef() : null;
-    boolean clickedIsExpanded = previouslyExpanded != null && previouslyExpanded.equals(nodeRef);
-
     resetGlyphTransform(accessor, nodeRef, playerRef, glyphComp);
-    setExpandedGlyph(accessor, craftingComp, clickedIsExpanded ? null : nodeRef);
+    if (glyphComp.areSlotsVisible()) {
+      closeGlyph(accessor, playerRef, nodeRef);
+    } else {
+      setExpandedGlyph(accessor, craftingComp, nodeRef);
+    }
     return InteractionState.Finished;
   }
 
@@ -269,13 +273,13 @@ public class GlyphNodeHandler extends BaseNodeHandler {
       hexComp.removeChildGlyph(glyphId);
     }
 
-    clearExpandedIfMatches(accessor, playerRef, nodeRef);
+    closeGlyph(accessor, playerRef, nodeRef);
     HexEntities.despawnGlyph(accessor, nodeRef);
     LOGGER.atFine().log("glyph node: deleted glyph %s", glyphId);
     return InteractionState.Finished;
   }
 
-  private static void clearExpandedIfMatches(CommandBuffer<EntityStore> accessor,
+  private static void closeGlyph(CommandBuffer<EntityStore> accessor,
       Ref<EntityStore> playerRef, Ref<EntityStore> nodeRef) {
     if (playerRef == null)
       return;
@@ -283,13 +287,11 @@ public class GlyphNodeHandler extends BaseNodeHandler {
         HexcasterCraftingComponent.getComponentType());
     if (craftingComp == null)
       return;
-    Ref<EntityStore> expanded = craftingComp.getExpandedGlyphRef();
-    if (expanded != null && expanded.equals(nodeRef)) {
+    if (nodeRef.equals(craftingComp.getExpandedGlyphRef()))
       craftingComp.setExpandedGlyphRef(null);
-      GlyphComponent glyphComp = accessor.getComponent(nodeRef, GlyphComponent.getComponentType());
-      if (glyphComp != null)
-        collapseSlots(accessor, nodeRef, glyphComp);
-    }
+    var glyphComp = accessor.getComponent(nodeRef, GlyphComponent.getComponentType());
+    if (glyphComp != null && glyphComp.areSlotsVisible())
+      collapseSlots(accessor, nodeRef, glyphComp);
   }
 
   public Ref<EntityStore> spawnNode(CommandBuffer<EntityStore> accessor, Ref<EntityStore> parentRef,
@@ -341,7 +343,7 @@ public class GlyphNodeHandler extends BaseNodeHandler {
       hexComp.removeChildGlyph(glyphComp.getId());
     }
 
-    clearExpandedIfMatches(accessor, playerRef, nodeRef);
+    closeGlyph(accessor, playerRef, nodeRef);
     HexEntities.despawnGlyph(accessor, nodeRef);
   }
 

@@ -12,7 +12,6 @@ import com.hypixel.hytale.builtin.asseteditor.event.AssetEditorRequestDataSetEve
 import com.hypixel.hytale.builtin.asseteditor.event.AssetEditorSelectAssetEvent;
 import com.hypixel.hytale.builtin.beam.asset.Beam;
 import com.hypixel.hytale.component.Ref;
-import com.hypixel.hytale.component.spatial.KDTree;
 import com.hypixel.hytale.event.EventPriority;
 import com.hypixel.hytale.event.EventRegistry;
 import com.hypixel.hytale.server.core.asset.HytaleAssetStore;
@@ -97,7 +96,6 @@ import com.riprod.hexcode.core.common.hexes.component.HexComponent;
 import com.riprod.hexcode.core.common.effects.registry.GlyphEffects;
 import com.riprod.hexcode.core.common.hexes.saved.SavedHexAsset;
 import com.riprod.hexcode.core.common.hover.component.HoverableComponent;
-import com.riprod.hexcode.core.common.hover.system.HoverableSpatialSystem;
 import com.riprod.hexcode.core.common.imbuement.asset.EssenceAsset;
 import com.riprod.hexcode.core.common.imbuement.asset.ImbuementProfileAsset;
 import com.riprod.hexcode.core.common.imbuement.block.ImbuedBlockBreakHandler;
@@ -347,10 +345,6 @@ public class HexCore {
         plugin.getEventRegistry().register(EventPriority.LATE, LoadAssetEvent.class, e -> {
             GlyphIconStore.generateMissing(plugin.getManifest());
         });
-
-        var hoverableSpatialResourceType = entityStoreRegistry
-                .registerSpatialResource(() -> new KDTree<>(Ref::isValid));
-        entityStoreRegistry.registerSystem(new HoverableSpatialSystem(hoverableSpatialResourceType));
 
         var resourceType = entityStoreRegistry.registerResource(
                 HexCacheResource.class, HexCacheResource::new);

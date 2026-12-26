@@ -15,6 +15,7 @@ import com.hypixel.hytale.logger.HytaleLogger;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.riprod.hexcode.core.common.context.ContextTransitionService;
 import com.riprod.hexcode.core.common.pedestal.component.PedestalBlockComponent;
+import com.riprod.hexcode.core.common.pedestal.session.SessionUtils;
 import com.riprod.hexcode.core.common.pedestal.utils.PedestalBlockUtil;
 import com.riprod.hexcode.plugins.hexCore.contexts.crafting.component.CraftingState;
 import com.riprod.hexcode.plugins.hexCore.pedestals.PedestalSceneHover;
@@ -51,7 +52,13 @@ public class CraftingTickSystem extends EntityTickingSystem<EntityStore> {
                 return;
             }
 
-            PedestalSceneHover.tick(buffer, dt, player, pedestal);
+            var session = SessionUtils.resolveSession(pedestal, buffer);
+            if (session == null) {
+                ContextTransitionService.exit(buffer, player, CraftingState.CONTEXT_ID);
+                return;
+            }
+
+            PedestalSceneHover.tick(buffer, dt, player, pedestal, session);
         } catch (Exception e) {
             LOGGER.atSevere().withCause(e).log("[hexcode] crafting tick failed");
         }

@@ -1,5 +1,6 @@
 package com.riprod.hexcode.utils;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import javax.annotation.Nullable;
@@ -30,51 +31,37 @@ public class TargetFilter {
 
     @Nullable
     public static Ref<EntityStore> getSmallestTarget(Ref<EntityStore> looker,
-            List<Ref<EntityStore>> candidates, ComponentAccessor<EntityStore> accessor) {
+            List<Ref<EntityStore>> candidates, ComponentAccessor<EntityStore> accessor, double maxRange) {
 
         Transform look = TargetUtil.getLook(looker, accessor);
-        return getSmallestTarget(look.getPosition(), look.getDirection(), candidates, accessor, Double.MAX_VALUE);
+        return getSmallestTarget(look.getPosition(), look.getDirection(), candidates, accessor, maxRange);
     }
 
     @Nullable
     public static Ref<EntityStore> getSmallestTarget(Vector3d rayStart, Vector3d rayDir,
             List<Ref<EntityStore>> candidates, ComponentAccessor<EntityStore> accessor, double maxRange) {
 
-        double firstTMax = Double.MAX_VALUE;
+        var hit = new Vector2d();
+        var hits = new ArrayList<Ref<EntityStore>>();
         double firstTMin = Double.MAX_VALUE;
+        double firstTMax = 0;
 
-        for (int i = 0; i < candidates.size(); i++) {
-            Ref<EntityStore> ref = candidates.get(i);
-            if (ref == null || !ref.isValid()) {
+        for (var ref : candidates) {
+            if (!rayIntersect(ref, rayStart, rayDir, accessor, hit) || hit.x > maxRange) {
                 continue;
             }
-
-            double tMin = rayEntryDistance(ref, rayStart, rayDir, accessor);
-            if (tMin < 0 || tMin > maxRange) {
-                continue;
+            hits.add(ref);
+            if (hit.x < firstTMin) {
+                firstTMin = hit.x;
+                firstTMax = hit.y;
             }
-
-            if (tMin < firstTMin) {
-                firstTMin = tMin;
-                firstTMax = rayExitDistance(ref, rayStart, rayDir, accessor);
-            }
-        }
-
-        if (firstTMin == Double.MAX_VALUE) {
-            return null;
         }
 
         Ref<EntityStore> best = null;
         double bestVolume = Double.MAX_VALUE;
 
-        for (int i = 0; i < candidates.size(); i++) {
-            Ref<EntityStore> ref = candidates.get(i);
-            if (ref == null || !ref.isValid()) {
-                continue;
-            }
-
-            double tMin = rayEntryDistance(ref, rayStart, rayDir, accessor);
-            if (tMin < 0 || tMin > firstTMax || tMin > maxRange) {
+        for (var ref : hits) {
+            if (!rayIntersect(ref, rayStart, rayDir, accessor, hit) || hit.x > firstTMax) {
                 continue;
             }
 
@@ -88,32 +75,20 @@ public class TargetFilter {
         return best;
     }
 
-    private static double rayEntryDistance(Ref<EntityStore> ref, Vector3d rayStart,
-            Vector3d rayDir, ComponentAccessor<EntityStore> accessor) {
-        Vector2d minMax = rayIntersect(ref, rayStart, rayDir, accessor);
-        return minMax != null ? minMax.x : -1;
-    }
-
-    private static double rayExitDistance(Ref<EntityStore> ref, Vector3d rayStart,
-            Vector3d rayDir, ComponentAccessor<EntityStore> accessor) {
-        Vector2d minMax = rayIntersect(ref, rayStart, rayDir, accessor);
-        return minMax != null ? minMax.y : -1;
-    }
-
-    @Nullable
-    private static Vector2d rayIntersect(Ref<EntityStore> ref, Vector3d rayStart,
-            Vector3d rayDir, ComponentAccessor<EntityStore> accessor) {
+    private static boolean rayIntersect(@Nullable Ref<EntityStore> ref, Vector3d rayStart, Vector3d rayDir,
+            ComponentAccessor<EntityStore> accessor, Vector2d hit) {
+        if (ref == null || !ref.isValid()) {
+            return false;
+        }
         TransformComponent transform = accessor.getComponent(ref, TransformComponent.getComponentType());
         BoundingBox bb = accessor.getComponent(ref, BoundingBox.getComponentType());
         if (transform == null || bb == null) {
-            return null;
+            return false;
         }
 
         Vector3d pos = transform.getPosition();
-        Vector2d minMax = new Vector2d();
-        boolean hit = CollisionMath.intersectRayAABB(
-                rayStart, rayDir, pos.x, pos.y, pos.z, bb.getBoundingBox(), minMax);
-        return hit ? minMax : null;
+        return CollisionMath.intersectRayAABB(
+                rayStart, rayDir, pos.x, pos.y, pos.z, bb.getBoundingBox(), hit);
     }
 
     private static double boundingVolume(Ref<EntityStore> ref,
