@@ -1,3 +1,18 @@
+# [v0.12.2]
+
+- Added T4 glyphs back
+All T4 glyphs are now back! They are reduced in functionality and are generally a bad mana-to-dps ratio
+
+Charging an element will slightly enhance the element.
+
+- Added an effect for when a glyph encounters an error
+- Added sound effects to all of the pedestals and obelisks
+
+And then ofc there are fixes:
+- fixed a bug with multiple sessions interfering with one another
+- fixed a bug with Variable conversions
+- fixed various other bugs relating to math and glyphs
+
 # [v0.12.1]
 
 V8 Compatibility release
