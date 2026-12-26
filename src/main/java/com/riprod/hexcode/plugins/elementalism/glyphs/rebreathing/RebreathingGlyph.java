@@ -39,7 +39,7 @@ public class RebreathingGlyph extends GlyphAsset {
     private float statusDuration = 1.5f;
     private String effectId = "Hexcode_Rebreathing";
     private float duration = 10f;
-    private float surplusHalf = 40f;
+    private float chargeForHalfBonus = 40f;
 
     public static final BuilderCodec<RebreathingGlyph> CODEC = BuilderCodec
             .builder(RebreathingGlyph.class, RebreathingGlyph::new, GlyphAsset.ABSTRACT_CODEC)
@@ -70,10 +70,10 @@ public class RebreathingGlyph extends GlyphAsset {
                     (c, v) -> c.duration = v, c -> c.duration)
             .addValidator(Validators.greaterThan(0.0f))
             .add()
-            .append(new KeyedCodec<>("SurplusHalf", Codec.FLOAT, true),
-                    (c, v) -> c.surplusHalf = v, c -> c.surplusHalf)
+            .append(new KeyedCodec<>("ChargeForHalfBonus", Codec.FLOAT, true),
+                    (c, v) -> c.chargeForHalfBonus = v, c -> c.chargeForHalfBonus)
             .addValidator(Validators.greaterThan(0.0f))
-            .documentation("Surplus charge at which the duration bonus reaches half of its limit of double duration")
+            .documentation("Charge above the last reached tier that gives half of the maximum bonus, which is double duration")
             .add()
             .build();
 
@@ -89,7 +89,7 @@ public class RebreathingGlyph extends GlyphAsset {
         }
 
         var surplus = hexContext.get(ElementalComponent.TYPE).popSurplus(element);
-        var seconds = duration * (1f + surplus / (surplus + surplusHalf));
+        var seconds = duration * (1f + surplus / (surplus + chargeForHalfBonus));
         HexConstructSpawner.abortExisting(accessor, target, TYPE);
         if (!VfxUtil.applyBoundedEffect(hexContext, target, glyph, effectId, seconds, OverlapBehavior.OVERWRITE)) {
             HexExecuter.continueFromSlot(glyph, Glyph.NEXT_SLOT, hexContext);

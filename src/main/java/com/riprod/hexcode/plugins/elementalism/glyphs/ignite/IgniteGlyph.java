@@ -34,7 +34,7 @@ public class IgniteGlyph extends GlyphAsset {
     private String tier = "Ignite";
     private String status = "Burning";
     private float duration = 2.2f;
-    private float surplusHalf = 40f;
+    private float chargeForHalfBonus = 40f;
 
     public static final BuilderCodec<IgniteGlyph> CODEC = BuilderCodec
             .builder(IgniteGlyph.class, IgniteGlyph::new, GlyphAsset.ABSTRACT_CODEC)
@@ -56,10 +56,10 @@ public class IgniteGlyph extends GlyphAsset {
                     (c, v) -> c.duration = v, c -> c.duration)
             .addValidator(Validators.greaterThan(0.0f))
             .add()
-            .append(new KeyedCodec<>("SurplusHalf", Codec.FLOAT, true),
-                    (c, v) -> c.surplusHalf = v, c -> c.surplusHalf)
+            .append(new KeyedCodec<>("ChargeForHalfBonus", Codec.FLOAT, true),
+                    (c, v) -> c.chargeForHalfBonus = v, c -> c.chargeForHalfBonus)
             .addValidator(Validators.greaterThan(0.0f))
-            .documentation("Surplus charge at which the duration bonus reaches half of its limit of double duration")
+            .documentation("Charge above the last reached tier that gives half of the maximum bonus, which is double duration")
             .add()
             .build();
 
@@ -82,7 +82,7 @@ public class IgniteGlyph extends GlyphAsset {
         }
 
         var surplus = hexContext.get(ElementalComponent.TYPE).popSurplus(element);
-        var seconds = duration * (1f + surplus / (surplus + surplusHalf));
+        var seconds = duration * (1f + surplus / (surplus + chargeForHalfBonus));
         if (!ignite(target, seconds, hexContext, accessor)) {
             HexExecuter.continueFromSlot(glyph, Glyph.NEXT_SLOT, hexContext);
             return;

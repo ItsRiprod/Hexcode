@@ -29,13 +29,6 @@
       "Label": "hexcode.glyphs.Drown.Next.name",
       "Description": "hexcode.glyphs.Drown.Next.description"
     },
-    "ResourceLimit": {
-      "Type": "Input",
-      "Parent": "Input",
-      "Label": "hexcode.glyphs.Drown.ResourceLimit.name",
-      "Description": "hexcode.glyphs.Drown.ResourceLimit.description",
-      "DefaultValue": -1
-    },
     "Target": {
       "Type": "Input",
       "Parent": "Input",
@@ -53,5 +46,5 @@
   "Damage": 3,
   "Status": "Wet",
   "StatusDuration": 2.2,
-  "SurplusHalf": 40
+  "ChargeForHalfBonus": 40
 }

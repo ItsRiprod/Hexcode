@@ -29,13 +29,6 @@
       "Label": "hexcode.glyphs.Rebreathing.Next.name",
       "Description": "hexcode.glyphs.Rebreathing.Next.description"
     },
-    "ResourceLimit": {
-      "Type": "Input",
-      "Parent": "Input",
-      "Label": "hexcode.glyphs.Rebreathing.ResourceLimit.name",
-      "Description": "hexcode.glyphs.Rebreathing.ResourceLimit.description",
-      "DefaultValue": -1
-    },
     "Immediate": {
       "Type": "Next",
       "Parent": "Next",
@@ -59,5 +52,5 @@
   "StatusDuration": 1.5,
   "Effect": "Hexcode_Rebreathing",
   "Duration": 10,
-  "SurplusHalf": 40
+  "ChargeForHalfBonus": 40
 }

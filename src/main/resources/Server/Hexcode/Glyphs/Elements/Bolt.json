@@ -38,13 +38,6 @@
       "Label": "hexcode.glyphs.Bolt.Next.name",
       "Description": "hexcode.glyphs.Bolt.Next.description"
     },
-    "ResourceLimit": {
-      "Type": "Input",
-      "Parent": "Input",
-      "Label": "hexcode.glyphs.Bolt.ResourceLimit.name",
-      "Description": "hexcode.glyphs.Bolt.ResourceLimit.description",
-      "DefaultValue": -1
-    },
     "Target": {
       "Type": "Input",
       "Parent": "Input",

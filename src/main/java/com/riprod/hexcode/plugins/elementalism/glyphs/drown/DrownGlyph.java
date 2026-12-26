@@ -36,7 +36,7 @@ public class DrownGlyph extends GlyphAsset {
     private float damage = 3f;
     private String status = "Wet";
     private float statusDuration = 2.2f;
-    private float surplusHalf = 40f;
+    private float chargeForHalfBonus = 40f;
 
     public static final BuilderCodec<DrownGlyph> CODEC = BuilderCodec
             .builder(DrownGlyph.class, DrownGlyph::new, GlyphAsset.ABSTRACT_CODEC)
@@ -66,10 +66,10 @@ public class DrownGlyph extends GlyphAsset {
                     (c, v) -> c.statusDuration = v, c -> c.statusDuration)
             .addValidator(Validators.greaterThan(0.0f))
             .add()
-            .append(new KeyedCodec<>("SurplusHalf", Codec.FLOAT, true),
-                    (c, v) -> c.surplusHalf = v, c -> c.surplusHalf)
+            .append(new KeyedCodec<>("ChargeForHalfBonus", Codec.FLOAT, true),
+                    (c, v) -> c.chargeForHalfBonus = v, c -> c.chargeForHalfBonus)
             .addValidator(Validators.greaterThan(0.0f))
-            .documentation("Surplus charge at which the damage bonus reaches half of its limit of double damage")
+            .documentation("Charge above the last reached tier that gives half of the maximum bonus, which is double damage")
             .add()
             .build();
 
@@ -88,7 +88,7 @@ public class DrownGlyph extends GlyphAsset {
     private void strike(Ref<EntityStore> target, HexContext hexContext, CommandBuffer<EntityStore> accessor) {
         var incoming = Objects.requireNonNull(ElementTierIndex.getTier(tier), "Drown tier is not loaded");
         var surplus = hexContext.get(ElementalComponent.TYPE).popSurplus(element);
-        var boost = 1f + surplus / (surplus + surplusHalf);
+        var boost = 1f + surplus / (surplus + chargeForHalfBonus);
 
         var composites = CompositeResolver.resolveEntity(target, incoming, hexContext, accessor);
         var landed = !composites.fired().isEmpty();
