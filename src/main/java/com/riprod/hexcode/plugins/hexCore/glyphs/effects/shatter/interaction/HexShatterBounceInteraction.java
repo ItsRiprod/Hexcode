@@ -3,11 +3,8 @@ package com.riprod.hexcode.plugins.hexCore.glyphs.effects.shatter.interaction;
 import javax.annotation.Nonnull;
 
 import com.hypixel.hytale.codec.builder.BuilderCodec;
-import com.hypixel.hytale.component.CommandBuffer;
-import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.logger.HytaleLogger;
 import org.joml.Vector3d;
-import org.joml.Vector4d;
 import com.hypixel.hytale.protocol.InteractionState;
 import com.hypixel.hytale.protocol.InteractionType;
 import com.hypixel.hytale.protocol.WaitForDataFrom;
@@ -16,8 +13,6 @@ import com.hypixel.hytale.server.core.modules.interaction.interaction.CooldownHa
 import com.hypixel.hytale.server.core.modules.interaction.interaction.config.Interaction;
 import com.hypixel.hytale.server.core.modules.interaction.interaction.config.SimpleInteraction;
 import com.hypixel.hytale.server.core.modules.interaction.interaction.config.data.Collector;
-import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.riprod.hexcode.core.common.execution.context.HexContext;
 import com.riprod.hexcode.core.common.glyphs.registry.GlyphAsset;
 import com.riprod.hexcode.plugins.hexCore.glyphs.effects.shatter.ShatterGlyph;
 import com.riprod.hexcode.plugins.hexCore.glyphs.effects.shatter.component.ShatterState;
@@ -42,19 +37,19 @@ public class HexShatterBounceInteraction extends SimpleInteraction {
                 return;
             }
 
-            CommandBuffer<EntityStore> buffer = ctx.getCommandBuffer();
-            Ref<EntityStore> shardRef = ctx.getEntity();
+            var buffer = ctx.getCommandBuffer();
+            var shardRef = ctx.getEntity();
             if (buffer == null || shardRef == null || !shardRef.isValid()) {
                 ctx.getState().state = InteractionState.Finished;
                 return;
             }
 
-            ShatterState state = buffer.getComponent(shardRef, ShatterState.getComponentType());
-            HexContext hexContext = state != null ? state.getHexContext() : null;
+            var state = buffer.getComponent(shardRef, ShatterState.getComponentType());
+            var hexContext = state != null ? state.getHexContext() : null;
 
-            Vector4d hitLocation = ctx.getMetaStore().getMetaObject(Interaction.HIT_LOCATION);
-            if (hitLocation != null && hexContext != null) {
-                Vector3d hitPos = new Vector3d(hitLocation.x, hitLocation.y, hitLocation.z);
+            var hitLocation = ctx.getMetaStore().getMetaObject(Interaction.HIT_LOCATION);
+            if (hitLocation != null && hexContext != null && state != null) {
+                var hitPos = new Vector3d(hitLocation.x, hitLocation.y, hitLocation.z);
                 var asset = GlyphAsset.of(state.getTriggeringGlyph(), ShatterGlyph.class);
                 ShatterGlyph.renderShardHit(asset, hitPos, hexContext, buffer);
             }

@@ -5,7 +5,7 @@
     "Hit": {
       "Particles": [
         {
-          "SystemId": "Plant_Health_Tier1"
+          "SystemId": "Potion_Health_Heal"
         }
       ],
       "Sound": "SFX_Deployable_Totem_Heal_Spawn"
@@ -38,13 +38,6 @@
       "Parent": "Next",
       "Label": "hexcode.glyphs.HealthSurge.Next.name",
       "Description": "hexcode.glyphs.HealthSurge.Next.description"
-    },
-    "ResourceLimit": {
-      "Type": "Input",
-      "Parent": "Input",
-      "Label": "hexcode.glyphs.HealthSurge.ResourceLimit.name",
-      "Description": "hexcode.glyphs.HealthSurge.ResourceLimit.description",
-      "DefaultValue": -1
     },
     "Target": {
       "Type": "Input",
