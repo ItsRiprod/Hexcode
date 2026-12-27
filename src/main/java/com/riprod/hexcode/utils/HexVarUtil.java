@@ -5,8 +5,10 @@ import javax.annotation.Nullable;
 
 import com.hypixel.hytale.component.ComponentAccessor;
 import com.hypixel.hytale.math.vector.Rotation3f;
+import com.hypixel.hytale.math.vector.Vector3dUtil;
 
 import org.joml.Vector3d;
+import org.joml.Vector3i;
 
 import com.hypixel.hytale.server.core.modules.entity.component.HeadRotation;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
@@ -15,10 +17,22 @@ import com.hypixel.hytale.server.core.util.TargetUtil;
 import com.riprod.hexcode.core.common.glyphs.registry.SlotConfig;
 import com.riprod.hexcode.core.common.glyphs.variables.EntityVar;
 import com.riprod.hexcode.core.common.glyphs.variables.HexVar;
+import com.riprod.hexcode.core.common.glyphs.variables.VarType;
 
 public class HexVarUtil {
 
+    public static final String NONE = "[none]";
+
     private HexVarUtil() {
+    }
+
+    @Nonnull
+    public static String valueText(@Nullable HexVar value) {
+        if (value == null)
+            return NONE;
+        var described = value.describe();
+        var split = described.indexOf(": ");
+        return split >= 0 ? described.substring(split + 2) : described;
     }
 
     public static Double numberOrDefault(@Nullable HexVar var, Double defaultValue) {
@@ -50,6 +64,15 @@ public class HexVarUtil {
         }
         if (var == null) return new Vector3d();
         return var.position(accessor);
+    }
+
+    @Nullable
+    public static Vector3i blockPosition(@Nullable HexVar var, @Nonnull ComponentAccessor<EntityStore> accessor) {
+        if (var == null || !var.isFinite() || var.type() == VarType.ROTATION) {
+            return null;
+        }
+        var position = var.position(accessor);
+        return position != null ? Vector3dUtil.toVector3i(position) : null;
     }
 
     public static double axis(Rotation3f pos, int axis) {

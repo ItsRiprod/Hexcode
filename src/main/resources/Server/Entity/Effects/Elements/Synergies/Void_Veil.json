@@ -1,0 +1,62 @@
+{
+  "Duration": 6,
+  "Infinite": false,
+  "Debuff": false,
+  "OverlapBehavior": "Extend",
+  "DamageResistance": {
+    "Elemental": [
+      {
+        "Amount": 0.25,
+        "CalculationType": "Percent"
+      }
+    ],
+    "Fire": [
+      {
+        "Amount": 0.25,
+        "CalculationType": "Percent"
+      }
+    ],
+    "Water": [
+      {
+        "Amount": 0.25,
+        "CalculationType": "Percent"
+      }
+    ],
+    "Ice": [
+      {
+        "Amount": 0.25,
+        "CalculationType": "Percent"
+      }
+    ],
+    "Lightning": [
+      {
+        "Amount": 0.25,
+        "CalculationType": "Percent"
+      }
+    ],
+    "Earth": [
+      {
+        "Amount": 0.25,
+        "CalculationType": "Percent"
+      }
+    ],
+    "Wind": [
+      {
+        "Amount": 0.25,
+        "CalculationType": "Percent"
+      }
+    ]
+  },
+  "StatusEffectIcon": "UI/Custom/Pages/Memories/glyphs/Ward.png",
+  "ApplicationEffects": {
+    "EntityBottomTint": "#1A0526",
+    "EntityTopTint": "#8319B6",
+    "Particles": [
+      {
+        "SystemId": "Void_Bolt",
+        "TargetEntityPart": "Entity",
+        "TargetNodeName": "Pelvis"
+      }
+    ]
+  }
+}

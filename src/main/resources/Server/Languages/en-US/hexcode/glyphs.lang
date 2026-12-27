@@ -108,6 +108,8 @@ Delay.immediate.name=Immediate
 Delay.immediate.description=Fires immediately, carrying the spawned delay entity
 Delay.Next.name=Next
 Delay.Next.description=The next glyph in the execution chain
+Delay.debug.timed=Delay {seconds}s
+Delay.debug.awaiting=Delay until its duration slot is set
 
 Divide.name=Divide
 Divide.description=Divides one value by another
@@ -571,9 +573,9 @@ Arc.Next.name=Next
 Arc.Next.description=The next glyph in the execution chain
 
 Interact.name=Interact
-Interact.description=Remotely triggers a block interaction, such as a door, lever, or mechanism
+Interact.description=Uses a block or creature for you, such as a door, lever, trader or mount
 Interact.target.name=Target
-Interact.target.description=Variable containing the block or entity to interact with
+Interact.target.description=The block, position or creature to interact with
 Interact.Next.name=Next
 Interact.Next.description=The next glyph in the execution chain
 

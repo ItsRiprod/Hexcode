@@ -1,16 +1,14 @@
 {
+  "DamageCalculatorCooldown": 1,
+  "DamageCalculator": {
+    "BaseDamage": {
+      "Ice": 2
+    }
+  },
   "OverlapBehavior": "Overwrite",
   "Infinite": false,
   "Debuff": true,
   "Duration": 5,
-  "DamageResistance": {
-    "Fire": [
-      {
-        "Amount": -1.0,
-        "CalculationType": "Percent"
-      }
-    ]
-  },
   "Parent": "Freeze",
   "StatusEffectIcon": "UI/Custom/Pages/Memories/glyphs/Freeze.png",
   "ApplicationEffects": {
@@ -24,7 +22,24 @@
       "DisableCrouch": false,
       "DisableForward": false
     },
-    "HorizontalSpeedMultiplier": 0.3,
+    "HorizontalSpeedMultiplier": 0.5,
     "MouseSensitivityAdjustmentTarget": 0.544
-  }
+  },
+  "ApplyConditions": [
+    {
+      "Id": "LogicCondition",
+      "Conditions": [
+        {
+          "Id": "IsPlayer",
+          "Inverse": true
+        },
+        {
+          "Id": "CheckPlayerGameMode",
+          "GameMode": "Adventure",
+          "Inverse": false
+        }
+      ],
+      "Operator": "Or"
+    }
+  ]
 }

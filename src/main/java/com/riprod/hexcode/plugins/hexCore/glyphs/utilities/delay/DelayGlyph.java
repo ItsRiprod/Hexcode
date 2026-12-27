@@ -3,6 +3,9 @@ package com.riprod.hexcode.plugins.hexCore.glyphs.utilities.delay;
 import java.util.ArrayList;
 import java.util.List;
 
+import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
+
 import org.joml.Vector3d;
 
 import com.hypixel.hytale.codec.Codec;
@@ -15,6 +18,7 @@ import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.logger.HytaleLogger;
 import com.hypixel.hytale.math.shape.Box;
 import com.hypixel.hytale.math.vector.Rotation3f;
+import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.asset.type.model.config.Model;
 import com.hypixel.hytale.server.core.modules.entity.component.BoundingBox;
 import com.hypixel.hytale.server.core.modules.entity.component.HeadRotation;
@@ -70,6 +74,16 @@ public class DelayGlyph extends GlyphAsset {
         return HexVarUtil.numberOrSlotDefault(
                 glyph.readSlot(DelayGlyphSlots.DURATION, hexContext),
                 getSlot(DelayGlyphSlots.DURATION)).floatValue();
+    }
+
+    @Nonnull
+    @Override
+    public Message debug(Glyph glyph, HexContext hexContext, @Nullable HexVar value) {
+        var seconds = readDuration(glyph, hexContext);
+        return seconds < 0f
+                ? Message.translation("hexcode.glyphs.Delay.debug.awaiting")
+                : Message.translation("hexcode.glyphs.Delay.debug.timed")
+                        .param("seconds", String.format("%.1f", seconds));
     }
 
     @Override

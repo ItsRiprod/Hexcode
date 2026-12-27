@@ -78,8 +78,7 @@ public class WarpGlyph extends GlyphAsset {
             return;
         }
 
-        Vector3d destination = destInput.position(hexContext.getAccessor());
-
+        var destination = destInput.position(hexContext.getAccessor());
         if (destination == null) {
             EffectsUtils.fail(glyph, hexContext, targets, "The destination is not a position");
             return;

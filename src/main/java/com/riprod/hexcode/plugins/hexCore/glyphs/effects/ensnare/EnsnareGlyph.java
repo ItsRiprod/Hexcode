@@ -130,15 +130,12 @@ public class EnsnareGlyph extends GlyphAsset {
                 glyph.readSlot(EnsnareGlyphSlots.DURATION, hexContext), getSlot(EnsnareGlyphSlots.DURATION)));
 
         var target = glyph.readSlot(EnsnareGlyphSlots.TARGET, hexContext);
-        var center = target != null ? target.position(accessor) : null;
-        if (center == null) {
+        var centerBlock = HexVarUtil.blockPosition(target, accessor);
+        if (centerBlock == null) {
             EffectsUtils.fail(glyph, hexContext, null, "Needs a position");
             return;
         }
-
-        int centerBlockX = (int) Math.floor(center.x);
-        int centerBlockY = (int) Math.floor(center.y);
-        int centerBlockZ = (int) Math.floor(center.z);
+        var center = target.position(accessor);
 
         Model spikeModel = HexConstructSpawner.resolveModel(hexContext, this);
         if (spikeModel == null) {
@@ -148,7 +145,7 @@ public class EnsnareGlyph extends GlyphAsset {
 
         List<SpikeEntry> spikes = new ArrayList<>();
         int intRadius = (int) Math.ceil(radius);
-        long seed = centerBlockX * 73856093L ^ centerBlockZ * 19349663L ^ centerBlockY * 83492791L;
+        var seed = centerBlock.x * 73856093L ^ centerBlock.z * 19349663L ^ centerBlock.y * 83492791L;
 
         var cursor = new BlockAccess.Cursor(world);
 
@@ -161,14 +158,14 @@ public class EnsnareGlyph extends GlyphAsset {
                 if ((hash % 100) >= (long) (density * 100))
                     continue;
 
-                int worldX = centerBlockX + dx;
-                int worldZ = centerBlockZ + dz;
+                var worldX = centerBlock.x + dx;
+                var worldZ = centerBlock.z + dz;
 
-                var spikeWorldPos = new Vector3i(worldX, centerBlockY, worldZ);
+                var spikeWorldPos = new Vector3i(worldX, centerBlock.y, worldZ);
                 int groundY = findGround(cursor, spikeWorldPos);
                 if (groundY < 0)
                     continue;
-                if (Math.abs(groundY - centerBlockY) > heightTolerance)
+                if (Math.abs(groundY - centerBlock.y) > heightTolerance)
                     continue;
 
                 Vector3d spikePos = new Vector3d(0.5, 1, 0.5).add(spikeWorldPos.x, spikeWorldPos.y, spikeWorldPos.z);

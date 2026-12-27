@@ -1,14 +1,18 @@
 {
-  "Type": "Water",
   "Name": "server.hexcode.elementalism.water.name",
   "Description": "server.hexcode.elementalism.water.description",
   "Lore": "server.hexcode.elementalism.water.lore",
   "ReclaimEfficiency": 0.75,
-  "Base": 2,
-  "Fall": 8,
-  "Rise": 5,
+  "DrainPerSecond": 1.0,
+  "ChargeRate": {
+    "Type": "HostFall",
+    "Level": 2,
+    "Fall": 8,
+    "Rise": 5,
+    "FullSpeed": 30
+  },
   "BranchEfficiency": {
-    "Type": "Asymptotic",
+    "Type": "LiveBranches",
     "Base": 1.0,
     "Limit": 0.8,
     "Rate": 0.8
@@ -52,20 +56,25 @@
       "Tint": "None"
     }
   },
-  "Tiers": {
+  "Stages": {
     "10": {
-      "Type": "Douse",
+      "Type": "Status",
       "Id": "Douse",
       "Name": "server.hexcode.elementalism.douse.name",
       "Description": "server.hexcode.elementalism.douse.description",
       "Lore": "server.hexcode.elementalism.douse.lore",
       "Status": "Wet",
       "Duration": 11,
-      "Radius": 2,
-      "HydrateDuration": 300,
+      "Block": [
+        {
+          "Type": "Soak",
+          "Radius": 2,
+          "HydrateDuration": 300
+        }
+      ],
       "Effects": {
         "Reach": {
-          "Sound": "SFX_Hexcode_Water_Tier_1"
+          "Sound": "SFX_Hexcode_Water_Stage_1"
         },
         "Start": {
           "Particles": [
@@ -102,24 +111,32 @@
       }
     },
     "50": {
-      "Type": "Geyser",
-      "Id": "Geyser",
-      "Name": "server.hexcode.elementalism.geyser.name",
-      "Description": "server.hexcode.elementalism.geyser.description",
-      "Lore": "server.hexcode.elementalism.geyser.lore",
-      "Radius": 1.5,
-      "Height": 4,
-      "Knockback": {
-        "Type": "Radial",
-        "Force": 0,
-        "VelocityY": 28,
-        "VelocityType": "Set"
-      },
+      "Type": "Strike",
+      "Id": "Torrent",
+      "Name": "server.hexcode.elementalism.torrent.name",
+      "Description": "server.hexcode.elementalism.torrent.description",
+      "Lore": "server.hexcode.elementalism.torrent.lore",
+      "Damage": 22,
+      "DamageCause": "Water",
+      "Block": [
+        {
+          "Type": "Soak",
+          "Radius": 3,
+          "HydrateDuration": 300
+        },
+        {
+          "Type": "Break",
+          "BlockDamage": 1,
+          "ItemTool": {
+            "Specs": []
+          }
+        }
+      ],
       "Effects": {
         "PrimaryColor": "#2FA8D8",
         "SecondaryColor": "#C9F2FF",
         "Reach": {
-          "Sound": "SFX_Hexcode_Water_Tier_2"
+          "Sound": "SFX_Hexcode_Water_Stage_2"
         },
         "Start": {
           "Particles": [
@@ -150,7 +167,7 @@
         "Hit": {
           "Particles": [
             {
-              "SystemId": "Geyser_Hit"
+              "SystemId": "Water_Beam_Splash"
             }
           ],
           "Sound": "SFX_Water_MoveIn",
@@ -159,39 +176,53 @@
       }
     },
     "100": {
-      "Type": "TidalWave",
+      "Type": "Blast",
       "Id": "TidalWave",
       "Name": "server.hexcode.elementalism.tidalwave.name",
       "Description": "server.hexcode.elementalism.tidalwave.description",
       "Lore": "server.hexcode.elementalism.tidalwave.lore",
-      "Radius": 4,
-      "Damage": 20,
-      "DamageCause": "Water",
-      "Wave": {
+      "Explosion": {
         "DamageEntities": true,
-        "EntityDamage": 20,
+        "DamageBlocks": false,
+        "DetonateExplosiveBlocks": false,
+        "EntityDamage": 34,
         "EntityDamageCause": "Water",
         "EntityDamageRadius": 10,
-        "EntityDamageFalloff": 0.25,
-        "Knockback": {
-          "Type": "Radial",
-          "VelocityConfig": {
-            "AirResistance": 0.97,
-            "AirResistanceMax": 0.96,
-            "GroundResistance": 0.94,
-            "GroundResistanceMax": 0.3,
-            "Threshold": 3.0
-          },
-          "Force": 12,
-          "VelocityY": 3,
-          "VelocityType": "Set"
-        }
+        "EntityDamageFalloff": 0.25
       },
+      "Knockback": {
+        "Type": "Radial",
+        "VelocityConfig": {
+          "AirResistance": 0.97,
+          "AirResistanceMax": 0.96,
+          "GroundResistance": 0.94,
+          "GroundResistanceMax": 0.3,
+          "Threshold": 3.0
+        },
+        "Force": 12,
+        "VelocityY": 3,
+        "VelocityType": "Set"
+      },
+      "Block": [
+        {
+          "Type": "Soak",
+          "Radius": 4,
+          "HydrateDuration": 300
+        },
+        {
+          "Type": "Break",
+          "Radius": 4,
+          "BlockDamage": 1,
+          "ItemTool": {
+            "Specs": []
+          }
+        }
+      ],
       "Effects": {
         "PrimaryColor": "#1E5FA8",
         "SecondaryColor": "#E8F7FF",
         "Reach": {
-          "Sound": "SFX_Hexcode_Water_Tier_3"
+          "Sound": "SFX_Hexcode_Water_Stage_3"
         },
         "Start": {
           "Particles": [

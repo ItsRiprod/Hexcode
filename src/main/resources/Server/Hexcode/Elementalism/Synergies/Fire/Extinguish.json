@@ -1,0 +1,49 @@
+{
+  "Existing": {
+    "Only": [
+      "Burning"
+    ]
+  },
+  "Incoming": {
+    "Only": [
+      "Douse",
+      "TidalWave"
+    ]
+  },
+  "Entity": {
+    "Existing": "Remove",
+    "Effects": {
+      "Entity": {
+        "Particles": [
+          {
+            "SystemId": "Douse_Hit"
+          },
+          {
+            "SystemId": "Halt_Crystallize",
+            "Scale": 1.5
+          }
+        ],
+        "Sound": "SFX_Goblin_Flamethrower_Extinguish",
+        "Tint": "None"
+      }
+    }
+  },
+  "Block": {
+    "Existing": "Remove",
+    "Effects": {
+      "Block": {
+        "Particles": [
+          {
+            "SystemId": "Douse_Hit"
+          },
+          {
+            "SystemId": "Halt_Crystallize",
+            "Scale": 1.5
+          }
+        ],
+        "Sound": "SFX_Goblin_Flamethrower_Extinguish",
+        "Tint": "None"
+      }
+    }
+  }
+}

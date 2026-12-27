@@ -6,7 +6,7 @@ import com.riprod.hexcode.api.execution.HexExecuter;
 import com.riprod.hexcode.core.common.construct.component.ConstructTickContext;
 import com.riprod.hexcode.core.common.construct.component.HexStatus;
 import com.riprod.hexcode.core.common.construct.handler.ConstructHandler;
-import com.riprod.hexcode.plugins.elementalism.status.ElementStatuses;
+import com.riprod.hexcode.plugins.elementalism.utils.StatusUtils;
 
 public class FreezeConstructHandler implements ConstructHandler<FreezeState> {
 
@@ -16,7 +16,7 @@ public class FreezeConstructHandler implements ConstructHandler<FreezeState> {
         if (state == null || state.isExpired()) {
             return true;
         }
-        if (!ElementStatuses.hasEntity(ctx.getEntityRef(), state.getStatusId(), ctx.getBuffer())) {
+        if (!StatusUtils.hasEntity(ctx.getEntityRef(), state.getStatusId(), ctx.getBuffer())) {
             return true;
         }
         state.tick(dt);

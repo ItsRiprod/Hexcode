@@ -1,32 +1,40 @@
 package com.riprod.hexcode.plugins.elementalism.glyphs.bolt;
 
+import java.util.Objects;
+
 import com.hypixel.hytale.codec.Codec;
 import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
 import com.hypixel.hytale.codec.validation.Validators;
 import com.hypixel.hytale.component.CommandBuffer;
 import com.hypixel.hytale.component.Ref;
-import com.hypixel.hytale.server.core.modules.entity.damage.Damage;
 import com.hypixel.hytale.server.core.modules.entity.damage.DamageCause;
-import com.hypixel.hytale.server.core.modules.entity.damage.DamageSystems;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.riprod.hexcode.api.execution.HexExecuter;
-import com.riprod.hexcode.core.common.effects.component.EffectSlot;
 import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
 import com.riprod.hexcode.core.common.execution.context.HexContext;
 import com.riprod.hexcode.core.common.glyphs.component.Glyph;
 import com.riprod.hexcode.core.common.glyphs.registry.GlyphAsset;
 import com.riprod.hexcode.core.common.glyphs.variables.EntityVar;
+import com.riprod.hexcode.plugins.elementalism.components.assets.ElementStageIndex;
+import com.riprod.hexcode.plugins.elementalism.utils.LandingUtils;
 
 public class BoltGlyph extends GlyphAsset {
 
     public static final String TYPE = "Bolt";
 
+    private String stage;
     private String damageCause = "Lightning";
     private float damage = 5f;
 
     public static final BuilderCodec<BoltGlyph> CODEC = BuilderCodec
             .builder(BoltGlyph.class, BoltGlyph::new, GlyphAsset.ABSTRACT_CODEC)
+            .append(new KeyedCodec<>("Stage", Codec.STRING, true),
+                    (c, v) -> c.stage = v, c -> c.stage)
+            .addValidator(Validators.nonNull())
+            .addValidatorLate(() -> ElementStageIndex.VALIDATOR_CACHE.getValidator().late())
+            .documentation("Stage the hit counts as for synergies")
+            .add()
             .append(new KeyedCodec<>("DamageCause", DamageCause.CHILD_ASSET_CODEC, true),
                     (c, v) -> c.damageCause = v, c -> c.damageCause)
             .addValidatorLate(() -> DamageCause.VALIDATOR_CACHE.getValidator().late())
@@ -54,19 +62,12 @@ public class BoltGlyph extends GlyphAsset {
 
     private void strike(Glyph glyph, EntityVar targetVar, Ref<EntityStore> target, HexContext hexContext,
             CommandBuffer<EntityStore> accessor) {
-        var caster = hexContext.getRootRef();
-        var source = caster != null && caster.isValid() ? new Damage.EntitySource(caster) : Damage.NULL_SOURCE;
-        var hit = new Damage(source, DamageCause.getAssetMap().getAsset(damageCause), damage);
-        DamageSystems.executeDamage(target, accessor, hit);
-
-        if (hit.isCancelled()) {
+        var incoming = Objects.requireNonNull(ElementStageIndex.getStage(stage), "Bolt stage is not loaded");
+        var landing = LandingUtils.onEntity(incoming, target, hexContext.getRootRef(), accessor,
+                EffectsUtils.resolve(this, hexContext),
+                strength -> LandingUtils.strike(target, damageCause, damage * strength, hexContext, accessor));
+        if (!landing.landed()) {
             EffectsUtils.fizzle(glyph, hexContext, targetVar, "The target took no damage");
-            return;
-        }
-
-        var center = EffectsUtils.entityCenter(target, accessor);
-        if (center != null) {
-            EffectsUtils.render(EffectSlot.Entity, this, hexContext, center, accessor);
         }
     }
 }

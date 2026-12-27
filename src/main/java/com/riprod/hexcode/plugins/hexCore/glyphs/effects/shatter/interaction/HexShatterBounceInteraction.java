@@ -15,7 +15,7 @@ import com.hypixel.hytale.server.core.modules.interaction.interaction.config.Sim
 import com.hypixel.hytale.server.core.modules.interaction.interaction.config.data.Collector;
 import com.riprod.hexcode.core.common.glyphs.registry.GlyphAsset;
 import com.riprod.hexcode.plugins.hexCore.glyphs.effects.shatter.ShatterGlyph;
-import com.riprod.hexcode.plugins.hexCore.glyphs.effects.shatter.component.ShatterState;
+import com.riprod.hexcode.plugins.hexCore.glyphs.selectors.projectile.component.ProjectileState;
 
 public class HexShatterBounceInteraction extends SimpleInteraction {
     private static final HytaleLogger LOGGER = HytaleLogger.forEnclosingClass();
@@ -44,7 +44,7 @@ public class HexShatterBounceInteraction extends SimpleInteraction {
                 return;
             }
 
-            var state = buffer.getComponent(shardRef, ShatterState.getComponentType());
+            var state = buffer.getComponent(shardRef, ProjectileState.getComponentType());
             var hexContext = state != null ? state.getHexContext() : null;
 
             var hitLocation = ctx.getMetaStore().getMetaObject(Interaction.HIT_LOCATION);

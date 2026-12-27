@@ -1,0 +1,31 @@
+{
+  "Existing": {
+    "Only": [
+      "Slow"
+    ]
+  },
+  "Incoming": {
+    "Only": [
+      "Scorch",
+      "Explosion"
+    ]
+  },
+  "Entity": {
+    "Existing": "Remove",
+    "Strength": 2,
+    "Effects": {
+      "Entity": {
+        "Particles": [
+          {
+            "SystemId": "Scorch_Hit"
+          },
+          {
+            "SystemId": "Freeze_Impact"
+          }
+        ],
+        "Sound": "SFX_Ice_Break",
+        "Tint": "None"
+      }
+    }
+  }
+}

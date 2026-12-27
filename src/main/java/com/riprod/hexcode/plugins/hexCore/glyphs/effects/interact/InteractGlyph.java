@@ -1,18 +1,10 @@
 package com.riprod.hexcode.plugins.hexCore.glyphs.effects.interact;
 
-import javax.annotation.Nullable;
-
 import org.joml.Vector3i;
 
-import com.hypixel.hytale.assetstore.codec.ContainedAssetCodec;
-import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
 import com.hypixel.hytale.component.CommandBuffer;
-import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.logger.HytaleLogger;
-import com.hypixel.hytale.server.core.asset.type.item.config.Item;
-import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
-import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.riprod.hexcode.api.execution.HexExecuter;
 import com.riprod.hexcode.api.imbuement.ImbuedBlockActivator;
@@ -24,91 +16,76 @@ import com.riprod.hexcode.core.common.glyphs.registry.GlyphAsset;
 import com.riprod.hexcode.core.common.glyphs.variables.BlockVar;
 import com.riprod.hexcode.core.common.glyphs.variables.EntityVar;
 import com.riprod.hexcode.core.common.glyphs.variables.HexVar;
-import com.riprod.hexcode.utils.BlockUtils;
+import com.riprod.hexcode.utils.HexVarUtil;
 import com.riprod.hexcode.utils.LogScopes;
+import com.riprod.hexcode.utils.UseInteractionUtils;
 
 public class InteractGlyph extends GlyphAsset {
     private static final HytaleLogger LOGGER = HytaleLogger.get(LogScopes.GLYPH);
 
     public static final String TYPE = "Interact";
 
-    @Nullable
-    private String reachProxyItem;
-
     public static final BuilderCodec<InteractGlyph> CODEC = BuilderCodec
             .builder(InteractGlyph.class, InteractGlyph::new, GlyphAsset.ABSTRACT_CODEC)
-            .append(new KeyedCodec<>("ReachProxyItem",
-                    new ContainedAssetCodec<>(Item.class, Item.CODEC), true),
-                    (c, v) -> c.reachProxyItem = v, c -> c.reachProxyItem)
-            .addValidatorLate(() -> Item.VALIDATOR_CACHE.getValidator().late())
-            .add()
             .build();
 
     @Override
     public void execute(Glyph glyph, HexContext hexContext) {
-        HexVar target = glyph.readSlot(InteractGlyphSlots.TARGET, hexContext);
+        var target = glyph.readSlot(InteractGlyphSlots.TARGET, hexContext);
         if (target == null) {
             EffectsUtils.fail(glyph, hexContext, null, "Needs a target");
             return;
         }
 
-        CommandBuffer<EntityStore> accessor = hexContext.getAccessor();
-        World world = accessor.getExternalData().getWorld();
-
-        if (target instanceof EntityVar entityVar) {
-            handleEntityTarget(entityVar, accessor, hexContext);
-            HexExecuter.continueFromSlot(glyph, Glyph.NEXT_SLOT, hexContext);
-            return;
+        var accessor = hexContext.getAccessor();
+        if (target instanceof EntityVar entity) {
+            useEntity(glyph, entity, hexContext, accessor);
+        } else {
+            var block = HexVarUtil.blockPosition(target, accessor);
+            if (block == null) {
+                EffectsUtils.fail(glyph, hexContext, target, "The target must be an entity or a place");
+                return;
+            }
+            useBlock(glyph, block, hexContext, accessor);
         }
-
-        if (target instanceof BlockVar blockVar) {
-            handleBlockTarget(glyph, hexContext, blockVar, accessor, world);
-            HexExecuter.continueFromSlot(glyph, Glyph.NEXT_SLOT, hexContext);
-            return;
-        }
-
-        EffectsUtils.fail(glyph, hexContext, target, "The target must be an entity or a block");
-
+        HexExecuter.continueFromSlot(glyph, Glyph.NEXT_SLOT, hexContext);
     }
 
-    private void handleEntityTarget(EntityVar entityVar, CommandBuffer<EntityStore> accessor,
+    private void useEntity(Glyph glyph, EntityVar entity, HexContext hexContext, CommandBuffer<EntityStore> accessor) {
+        var position = entity.position(accessor);
+        if (position == null) {
+            return;
+        }
+        EffectsUtils.render(EffectSlot.Entity, this, hexContext, position, accessor);
+        var outcome = UseInteractionUtils.useEntity(accessor, hexContext.getRootRef(), entity.getRef(accessor));
+        fizzleOn(outcome, glyph, entity, hexContext);
+        LOGGER.atFine().log("interact: used %s (outcome=%s)", entity.describe(), outcome);
+    }
+
+    private void useBlock(Glyph glyph, Vector3i block, HexContext hexContext, CommandBuffer<EntityStore> accessor) {
+        EffectsUtils.render(EffectSlot.Block, this, hexContext, EffectsUtils.blockCenter(block), accessor);
+
+        var output = new BlockVar(block);
+        var world = accessor.getExternalData().getWorld();
+        var activation = ImbuedBlockActivator.tryConsume(world, block, hexContext.getRootRef(), accessor);
+        if (!activation.isReady()) {
+            var outcome = UseInteractionUtils.useBlock(accessor, hexContext.getRootRef(), world, block, null);
+            fizzleOn(outcome, glyph, output, hexContext);
+            LOGGER.atFine().log("interact: used %s (outcome=%s)", output.describe(), outcome);
+        }
+
+        glyph.writeOutput(output, hexContext);
+    }
+
+    private static void fizzleOn(UseInteractionUtils.Outcome outcome, Glyph glyph, HexVar target,
             HexContext hexContext) {
-
-        Ref<EntityStore> targetRef = entityVar.getRef(accessor);
-        if (targetRef == null || !targetRef.isValid()) {
-            LOGGER.atWarning().log("interact: entity target ref invalid");
-            return;
+        var reason = switch (outcome) {
+            case TOO_FAR -> "This is too far away to use";
+            case REFUSED -> "This cannot be used here";
+            case STARTED, UNAVAILABLE -> null;
+        };
+        if (reason != null) {
+            EffectsUtils.fizzle(glyph, hexContext, target, reason);
         }
-
-        TransformComponent targetTc = accessor.getComponent(targetRef, TransformComponent.getComponentType());
-        if (targetTc == null) {
-            LOGGER.atWarning().log("interact: target has no transform");
-            return;
-        }
-
-        EffectsUtils.render(EffectSlot.Entity, this, hexContext, targetTc.getPosition(), accessor);
-    }
-
-    private void handleBlockTarget(Glyph glyph, HexContext hexContext, BlockVar blockVar,
-            CommandBuffer<EntityStore> accessor, World world) {
-
-        Vector3i blockPos = blockVar.getValue();
-        if (blockPos == null) {
-            LOGGER.atWarning().log("interact: block target position is null");
-            return;
-        }
-
-        EffectsUtils.render(EffectSlot.Block, this, hexContext, EffectsUtils.blockCenter(blockPos), accessor);
-
-        ImbuedBlockActivator.ActivationOutcome outcome = ImbuedBlockActivator.tryConsume(world, blockPos,
-                hexContext.getRootRef(), accessor);
-        if (!outcome.isReady()) {
-            BlockUtils.triggerUseInteraction(accessor, hexContext.getRootRef(), world, blockPos, null);
-        }
-
-        glyph.writeOutput(new BlockVar(blockPos), hexContext);
-
-        LOGGER.atFine().log("interact: hit block at %d %d %d (activation=%s)",
-                blockPos.x, blockPos.y, blockPos.z, outcome.getStatus());
     }
 }

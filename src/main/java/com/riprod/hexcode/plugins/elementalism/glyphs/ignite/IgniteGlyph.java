@@ -7,31 +7,27 @@ import com.hypixel.hytale.codec.Codec;
 import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
 import com.hypixel.hytale.codec.validation.Validators;
-import com.hypixel.hytale.component.CommandBuffer;
-import com.hypixel.hytale.component.Ref;
-import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.riprod.hexcode.api.execution.HexExecuter;
 import com.riprod.hexcode.core.common.construct.system.HexConstructSpawner;
-import com.riprod.hexcode.core.common.effects.component.EffectSlot;
 import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
 import com.riprod.hexcode.core.common.execution.context.HexContext;
 import com.riprod.hexcode.core.common.glyphs.component.Glyph;
 import com.riprod.hexcode.core.common.glyphs.registry.GlyphAsset;
 import com.riprod.hexcode.core.common.glyphs.variables.EntityVar;
 import com.riprod.hexcode.core.common.protection.HexProtection;
-import com.riprod.hexcode.plugins.elementalism.charge.ElementalComponent;
-import com.riprod.hexcode.plugins.elementalism.composite.CompositeResolver;
-import com.riprod.hexcode.plugins.elementalism.element.ElementAsset;
-import com.riprod.hexcode.plugins.elementalism.element.ElementTierIndex;
-import com.riprod.hexcode.plugins.elementalism.status.ElementStatuses;
-import com.riprod.hexcode.plugins.elementalism.status.StatusAsset;
+import com.riprod.hexcode.plugins.elementalism.components.assets.ElementAsset;
+import com.riprod.hexcode.plugins.elementalism.components.assets.ElementStageIndex;
+import com.riprod.hexcode.plugins.elementalism.components.assets.StatusAsset;
+import com.riprod.hexcode.plugins.elementalism.components.hexes.ElementalComponent;
+import com.riprod.hexcode.plugins.elementalism.utils.LandingUtils;
+import com.riprod.hexcode.plugins.elementalism.utils.StatusUtils;
 
 public class IgniteGlyph extends GlyphAsset {
 
     public static final String TYPE = "Ignite";
 
     private String element = "Fire";
-    private String tier = "Ignite";
+    private String stage;
     private String status = "Burning";
     private float duration = 2.2f;
     private float chargeForHalfBonus = 40f;
@@ -43,10 +39,11 @@ public class IgniteGlyph extends GlyphAsset {
             .addValidatorLate(() -> ElementAsset.VALIDATOR_CACHE.getValidator().late())
             .documentation("Element whose surplus charge lengthens the burn")
             .add()
-            .append(new KeyedCodec<>("Tier", Codec.STRING, true),
-                    (c, v) -> c.tier = v, c -> c.tier)
-            .addValidatorLate(() -> ElementTierIndex.VALIDATOR_CACHE.getValidator().late())
-            .documentation("Tier the burn counts as for composites")
+            .append(new KeyedCodec<>("Stage", Codec.STRING, true),
+                    (c, v) -> c.stage = v, c -> c.stage)
+            .addValidator(Validators.nonNull())
+            .addValidatorLate(() -> ElementStageIndex.VALIDATOR_CACHE.getValidator().late())
+            .documentation("Stage the burn counts as for synergies")
             .add()
             .append(new KeyedCodec<>("Status", Codec.STRING, true),
                     (c, v) -> c.status = v, c -> c.status)
@@ -59,7 +56,7 @@ public class IgniteGlyph extends GlyphAsset {
             .append(new KeyedCodec<>("ChargeForHalfBonus", Codec.FLOAT, true),
                     (c, v) -> c.chargeForHalfBonus = v, c -> c.chargeForHalfBonus)
             .addValidator(Validators.greaterThan(0.0f))
-            .documentation("Charge above the last reached tier that gives half of the maximum bonus, which is double duration")
+            .documentation("Charge above the last reached stage that gives half of the maximum bonus, which is double duration")
             .add()
             .build();
 
@@ -87,15 +84,21 @@ public class IgniteGlyph extends GlyphAsset {
 
         var surplus = hexContext.get(ElementalComponent.TYPE).popSurplus(element);
         var seconds = duration * (1f + surplus / (surplus + chargeForHalfBonus));
-        if (!ignite(target, seconds, hexContext, accessor)) {
-            EffectsUtils.fizzle(glyph, hexContext, entityVar, "The target could not be ignited");
+        var owner = caster.isValid() ? caster : null;
+        var incoming = Objects.requireNonNull(ElementStageIndex.getStage(stage), "Ignite stage is not loaded");
+        var landing = LandingUtils.onEntity(incoming, target, owner, accessor,
+                strength -> StatusUtils.applyEntity(target, status, seconds * strength, owner, accessor));
+        if (!landing.struck()) {
+            if (!landing.landed()) {
+                EffectsUtils.fizzle(glyph, hexContext, entityVar, "The target could not be ignited");
+            }
             HexExecuter.continueFromSlot(glyph, Glyph.NEXT_SLOT, hexContext);
             return;
         }
 
         HexConstructSpawner.abortExisting(accessor, target, TYPE);
         if (HexConstructSpawner.applyWithState(accessor, target, hexContext, glyph, TYPE,
-                new IgniteState(seconds, status, glyph.getNextLinks())) == null) {
+                new IgniteState(seconds * landing.strength(), status, glyph.getNextLinks())) == null) {
             return;
         }
 
@@ -103,22 +106,5 @@ public class IgniteGlyph extends GlyphAsset {
             HexExecuter.continueExecution(
                     Arrays.asList(glyph.getSlot(IgniteGlyphSlots.IMMEDIATE).getLinks()), hexContext.branch());
         }
-    }
-
-    private boolean ignite(Ref<EntityStore> target, float seconds, HexContext hexContext,
-            CommandBuffer<EntityStore> accessor) {
-        var incoming = Objects.requireNonNull(ElementTierIndex.getTier(tier), "Ignite tier is not loaded");
-        var caster = hexContext.getRootRef();
-        var owner = caster != null && caster.isValid() ? caster : null;
-
-        var composites = CompositeResolver.resolveEntity(target, incoming, hexContext, accessor);
-        var applied = composites.incomingApplies()
-                && ElementStatuses.applyEntity(target, status, seconds, owner, accessor);
-
-        var center = applied || !composites.fired().isEmpty() ? EffectsUtils.entityCenter(target, accessor) : null;
-        if (center != null) {
-            EffectsUtils.render(EffectSlot.Entity, composites.landing(incoming), center, null, 1.0f, null, accessor);
-        }
-        return applied;
     }
 }

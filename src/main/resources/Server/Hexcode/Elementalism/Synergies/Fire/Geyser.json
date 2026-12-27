@@ -1,0 +1,40 @@
+{
+  "Existing": {
+    "Only": [
+      "Burning"
+    ]
+  },
+  "Incoming": {
+    "Only": [
+      "Torrent"
+    ]
+  },
+  "Entity": {
+    "Existing": "Remove",
+    "Actions": [
+      {
+        "Type": "Knockback",
+        "Knockback": {
+          "Type": "Radial",
+          "Force": 0,
+          "VelocityY": 28,
+          "VelocityType": "Set"
+        }
+      }
+    ],
+    "Effects": {
+      "Entity": {
+        "Particles": [
+          {
+            "SystemId": "Geyser_Hit"
+          }
+        ],
+        "Sound": "SFX_Water_MoveIn",
+        "Tint": "None"
+      }
+    }
+  },
+  "Block": {
+    "Existing": "Remove"
+  }
+}

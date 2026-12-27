@@ -1,0 +1,35 @@
+{
+  "Existing": {
+    "Only": [
+      "Decay"
+    ]
+  },
+  "Incoming": {
+    "Only": [
+      "Rend"
+    ]
+  },
+  "Block": {
+    "Existing": "Remove",
+    "Incoming": "Remove",
+    "Actions": [
+      {
+        "Type": "BlockToItem"
+      }
+    ],
+    "Effects": {
+      "Block": {
+        "Particles": [
+          {
+            "SystemId": "Void_Impact"
+          },
+          {
+            "SystemId": "Hexcode_Drain_Complete"
+          }
+        ],
+        "Sound": "SFX_Crystal_Break",
+        "Tint": "None"
+      }
+    }
+  }
+}

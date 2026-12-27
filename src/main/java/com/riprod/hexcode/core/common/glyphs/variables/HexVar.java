@@ -1,6 +1,7 @@
 package com.riprod.hexcode.core.common.glyphs.variables;
 
 import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
 
 import org.joml.Vector3d;
 
@@ -29,9 +30,9 @@ public abstract class HexVar {
         return true;
     }
 
-    @Nonnull
+    @Nullable
     public Vector3d position(ComponentAccessor<EntityStore> accessor) {
-        throw new IllegalOperationException(typeName() + " cannot be used as a position");
+        return null;
     }
 
     @Nonnull
@@ -39,12 +40,12 @@ public abstract class HexVar {
         throw new IllegalOperationException(typeName() + " cannot be used as a rotation");
     }
 
-    private String typeName() {
+    public String typeName() {
         return getClass().getSimpleName().replace("Var", "");
     }
 
     public Transform transform(ComponentAccessor<EntityStore> accessor) {
-        return new Transform(position(accessor), rotation(accessor));
+        return new Transform(IllegalOperationException.requirePosition(this, accessor), rotation(accessor));
     }
 
     public Vector3d direction(ComponentAccessor<EntityStore> accessor) {

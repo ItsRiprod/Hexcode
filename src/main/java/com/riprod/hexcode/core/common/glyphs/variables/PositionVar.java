@@ -1,6 +1,7 @@
 package com.riprod.hexcode.core.common.glyphs.variables;
 
 import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
 
 import org.joml.Vector3d;
 
@@ -53,9 +54,9 @@ public final class PositionVar extends HexVar {
     }
 
     @Override
-    @Nonnull
+    @Nullable
     public Vector3d position(ComponentAccessor<EntityStore> accessor) {
-        return new Vector3d(position);
+        return position == null ? null : new Vector3d(position);
     }
 
     @Override

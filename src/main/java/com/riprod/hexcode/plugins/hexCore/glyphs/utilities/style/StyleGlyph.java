@@ -1,5 +1,7 @@
 package com.riprod.hexcode.plugins.hexCore.glyphs.utilities.style;
 
+import static com.riprod.hexcode.api.execution.IllegalOperationException.requirePosition;
+
 import com.riprod.hexcode.api.execution.HexExecuter;
 import com.riprod.hexcode.core.common.execution.context.HexContext;
 import com.riprod.hexcode.core.common.glyphs.component.Glyph;
@@ -14,9 +16,9 @@ public class StyleGlyph extends GlyphAsset {
 
     private double[] resolveRgba(Glyph glyph, HexContext hexContext) {
         var buf = hexContext.getAccessor();
-        var r = glyph.readSlot(StyleGlyphSlots.R, hexContext, NumberVar::new).position(buf).x;
-        var g = glyph.readSlot(StyleGlyphSlots.G, hexContext, NumberVar::new).position(buf).y;
-        var b = glyph.readSlot(StyleGlyphSlots.B, hexContext, NumberVar::new).position(buf).z;
+        var r = requirePosition(glyph.readSlot(StyleGlyphSlots.R, hexContext, NumberVar::new), buf).x;
+        var g = requirePosition(glyph.readSlot(StyleGlyphSlots.G, hexContext, NumberVar::new), buf).y;
+        var b = requirePosition(glyph.readSlot(StyleGlyphSlots.B, hexContext, NumberVar::new), buf).z;
         var a = glyph.readSlot(StyleGlyphSlots.A, hexContext, NumberVar::new).scalar();
 
         return new double[] {

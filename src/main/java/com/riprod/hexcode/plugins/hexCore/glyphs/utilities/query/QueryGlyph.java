@@ -1,5 +1,7 @@
 package com.riprod.hexcode.plugins.hexCore.glyphs.utilities.query;
 
+import static com.riprod.hexcode.api.execution.IllegalOperationException.requirePosition;
+
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.server.core.modules.entitystats.EntityStatMap;
 import com.hypixel.hytale.server.core.modules.entitystats.EntityStatValue;
@@ -65,7 +67,7 @@ public class QueryGlyph extends GlyphAsset {
         // positions, blocks and colors all reach their three channels through
         // toPosition;
         // numbers short-circuit inside the helper and ignore the axis
-        return new NumberVar(HexVarUtil.axis(value.position(accessor), trilean + 1));
+        return new NumberVar(HexVarUtil.axis(requirePosition(value, accessor), trilean + 1));
     }
 
     private static int readTrilean(Glyph glyph, HexContext hexContext) {

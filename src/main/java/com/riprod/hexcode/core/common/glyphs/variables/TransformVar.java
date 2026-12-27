@@ -7,6 +7,7 @@ import com.hypixel.hytale.math.vector.Rotation3f;
 import com.hypixel.hytale.math.vector.Transform;
 
 import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
 
 import org.joml.Vector3d;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
@@ -53,9 +54,9 @@ public final class TransformVar extends HexVar {
     }
 
     @Override
-    @Nonnull
+    @Nullable
     public Vector3d position(ComponentAccessor<EntityStore> accessor) {
-        return new Vector3d(transform.getPosition());
+        return transform == null ? null : new Vector3d(transform.getPosition());
     }
 
     @Override

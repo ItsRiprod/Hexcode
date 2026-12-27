@@ -47,7 +47,7 @@
     "DrainPerSecond": 0.2
   },
   "Element": "Water",
-  "Tier": "Douse",
+  "Stage": "Douse",
   "Status": "Wet",
   "StatusDuration": 1.5,
   "Effect": "Hexcode_Rebreathing",

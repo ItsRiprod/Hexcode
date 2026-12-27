@@ -79,10 +79,7 @@ public class GustGlyph extends GlyphAsset {
             return;
         }
 
-        Vector3d center = centerVar.position(hexContext.getAccessor());
-        if (center == null) {
-            center = hexContext.getDefaultVariable().position(hexContext.getAccessor());
-        }
+        var center = centerVar.position(hexContext.getAccessor());
         if (center == null) {
             EffectsUtils.fail(glyph, hexContext, centerVar, "The center is not a position");
             return;

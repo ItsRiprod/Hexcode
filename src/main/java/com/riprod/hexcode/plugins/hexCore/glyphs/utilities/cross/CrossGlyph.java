@@ -1,5 +1,7 @@
 package com.riprod.hexcode.plugins.hexCore.glyphs.utilities.cross;
 
+import static com.riprod.hexcode.api.execution.IllegalOperationException.requirePosition;
+
 import javax.annotation.Nullable;
 
 import org.joml.Vector3d;
@@ -26,8 +28,8 @@ public class CrossGlyph extends GlyphAsset {
             return v == null ? w : v;
         }
 
-        var vecV = v.position(hexContext.getAccessor());
-        var vecW = w.position(hexContext.getAccessor());
+        var vecV = requirePosition(v, hexContext.getAccessor());
+        var vecW = requirePosition(w, hexContext.getAccessor());
 
         var cross = new Vector3d(vecV).cross(vecW);
 

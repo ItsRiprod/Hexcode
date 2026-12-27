@@ -1,5 +1,6 @@
 package com.riprod.hexcode.core.common.execution.cast;
 
+import java.util.List;
 import java.util.UUID;
 
 import javax.annotation.Nonnull;
@@ -69,6 +70,11 @@ public final class HexCast {
 
     public int getActiveBranchCount() {
         return liveBranches.size();
+    }
+
+    @Nonnull
+    public List<HexContext> liveBranches() {
+        return List.copyOf(liveBranches.values());
     }
 
     @Nullable

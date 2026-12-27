@@ -4,9 +4,7 @@ import java.util.Arrays;
 
 import javax.annotation.Nullable;
 
-import org.joml.Vector3d;
 import org.joml.Vector3f;
-import org.joml.Vector3i;
 
 import com.hypixel.hytale.builtin.mounts.MountedComponent;
 import com.hypixel.hytale.codec.Codec;
@@ -15,10 +13,8 @@ import com.hypixel.hytale.codec.builder.BuilderCodec;
 import com.hypixel.hytale.component.AddReason;
 import com.hypixel.hytale.component.CommandBuffer;
 import com.hypixel.hytale.component.Ref;
-import com.hypixel.hytale.math.util.MathUtil;
 import com.hypixel.hytale.protocol.ColorLight;
 import com.hypixel.hytale.server.core.modules.entity.component.DynamicLight;
-import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.riprod.hexcode.api.execution.HexExecuter;
 import com.riprod.hexcode.core.common.construct.state.ConstructStateUtil;
@@ -76,8 +72,10 @@ public class IlluminateGlyph extends GlyphAsset {
         }
 
         var targetRef = targetSlot instanceof EntityVar entityVar ? entityVar.getRef(accessor) : null;
-        var position = targetSlot instanceof EntityVar ? null : targetSlot.position(accessor);
-        if (position == null && (targetRef == null || !targetRef.isValid())) {
+        if (targetSlot.position(accessor) == null) {
+            if (!(targetSlot instanceof EntityVar)) {
+                EffectsUtils.fizzle(glyph, hexContext, targetSlot, "The target must be an entity or a place");
+            }
             finish(glyph, hexContext);
             return;
         }
@@ -85,7 +83,7 @@ public class IlluminateGlyph extends GlyphAsset {
         // blocks can't be lit, and mode -1 wants a separate entity
         if (targetRef != null && mode >= 0) {
             glowEntity(glyph, hexContext, targetRef, light, boxColor, seconds, showBox);
-        } else if (!spawnLight(glyph, hexContext, targetRef, position, light, boxColor, seconds, showBox)) {
+        } else if (!spawnLight(glyph, hexContext, targetSlot, targetRef, light, boxColor, seconds, showBox)) {
             return;
         }
 
@@ -108,14 +106,11 @@ public class IlluminateGlyph extends GlyphAsset {
         }
     }
 
-    private boolean spawnLight(Glyph glyph, HexContext hexContext, @Nullable Ref<EntityStore> mountTo,
-            @Nullable Vector3d position, ColorLight light, Vector3f boxColor, float seconds, boolean showBox) {
+    private boolean spawnLight(Glyph glyph, HexContext hexContext, HexVar target,
+            @Nullable Ref<EntityStore> mountTo, ColorLight light, Vector3f boxColor, float seconds, boolean showBox) {
         var accessor = hexContext.getAccessor();
-        var blockPos = position != null
-                ? new Vector3i(MathUtil.floor(position.x() - 0.5), MathUtil.floor(position.y() - 0.5),
-                        MathUtil.floor(position.z() - 0.5))
-                : null;
-        var spawnPos = position != null ? position : entityPosition(accessor, mountTo);
+        var blockPos = mountTo == null ? HexVarUtil.blockPosition(target, accessor) : null;
+        var spawnPos = target.position(accessor);
         var state = new IlluminateState(seconds, showBox, true,
                 GlowUtil.nextVolumeId(), boxColor, glyph.getNextLinks(), blockPos, null);
         // the construct goes into the holder because a fresh ref is not valid yet
@@ -132,11 +127,6 @@ public class IlluminateGlyph extends GlyphAsset {
         accessor.addEntity(holder, AddReason.SPAWN);
         EffectsUtils.render(EffectSlot.Start, this, hexContext, spawnPos, accessor);
         return true;
-    }
-
-    private static Vector3d entityPosition(CommandBuffer<EntityStore> accessor, Ref<EntityStore> ref) {
-        var transform = accessor.getComponent(ref, TransformComponent.getComponentType());
-        return transform != null ? new Vector3d(transform.getPosition()) : new Vector3d();
     }
 
     private static ColorLight resolvePreviousLight(CommandBuffer<EntityStore> accessor, Ref<EntityStore> targetRef) {

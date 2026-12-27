@@ -1,0 +1,17 @@
+{
+  "Duration": 6,
+  "Infinite": false,
+  "Debuff": false,
+  "OverlapBehavior": "Extend",
+  "StatusEffectIcon": "UI/Custom/Pages/Memories/glyphs/Electrocute.png",
+  "ApplicationEffects": {
+    "HorizontalSpeedMultiplier": 1.5,
+    "Particles": [
+      {
+        "SystemId": "Energy_Bolt",
+        "TargetEntityPart": "Entity",
+        "TargetNodeName": "Pelvis"
+      }
+    ]
+  }
+}

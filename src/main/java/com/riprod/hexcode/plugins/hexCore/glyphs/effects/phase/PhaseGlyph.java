@@ -2,7 +2,6 @@ package com.riprod.hexcode.plugins.hexCore.glyphs.effects.phase;
 
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.List;
 
 import javax.annotation.Nullable;
 
@@ -13,16 +12,12 @@ import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
 import com.hypixel.hytale.component.AddReason;
 import com.hypixel.hytale.component.CommandBuffer;
-import com.hypixel.hytale.component.Holder;
-import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.logger.HytaleLogger;
-import com.hypixel.hytale.math.util.MathUtil;
 import com.hypixel.hytale.server.core.asset.type.blocktype.config.BlockGathering;
 import com.hypixel.hytale.server.core.asset.type.blocktype.config.BlockType;
 import com.hypixel.hytale.server.core.modules.entity.damage.DamageCause;
 import com.hypixel.hytale.server.core.universe.world.SetBlockSettings;
 import com.hypixel.hytale.server.core.universe.world.World;
-import com.hypixel.hytale.server.core.universe.world.storage.ChunkStore;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.riprod.hexcode.api.execution.HexExecuter;
 import com.riprod.hexcode.core.common.construct.system.HexConstructSpawner;
@@ -31,13 +26,13 @@ import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
 import com.riprod.hexcode.core.common.execution.context.HexContext;
 import com.riprod.hexcode.core.common.execution.impact.Impact;
 import com.riprod.hexcode.core.common.glyphs.component.Glyph;
-import com.riprod.hexcode.core.common.glyphs.component.Slot;
 import com.riprod.hexcode.core.common.glyphs.registry.GlyphAsset;
 import com.riprod.hexcode.core.common.glyphs.variables.BlockVar;
 import com.riprod.hexcode.core.common.glyphs.variables.HexVar;
 import com.riprod.hexcode.core.common.protection.BlockAction;
 import com.riprod.hexcode.core.common.protection.HexProtection;
 import com.riprod.hexcode.utils.BlockAccess;
+import com.riprod.hexcode.utils.BlockUtils;
 import com.riprod.hexcode.utils.HexVarUtil;
 import com.riprod.hexcode.utils.LogScopes;
 
@@ -81,13 +76,12 @@ public class PhaseGlyph extends GlyphAsset {
         CommandBuffer<EntityStore> accessor = hexContext.getAccessor();
         World world = accessor.getExternalData().getWorld();
 
-        var rawPos = targets.position(accessor);
-        if (rawPos == null) {
+        var pos = HexVarUtil.blockPosition(targets, accessor);
+        if (pos == null) {
             LOGGER.atWarning().log("Phase: target ref unresolved");
             EffectsUtils.fail(glyph, hexContext, targets, "The target is not a position");
             return;
         }
-        Vector3i pos = new Vector3i(MathUtil.floor(rawPos.x()), MathUtil.floor(rawPos.y()), MathUtil.floor(rawPos.z()));
 
         Vector3i base = BlockAccess.resolveBase(world, pos);
         if (base != null) {
@@ -98,6 +92,11 @@ public class PhaseGlyph extends GlyphAsset {
         if (blockId == BlockType.EMPTY_ID) {
             LOGGER.atWarning().log("Phase: target block is empty");
             EffectsUtils.fail(glyph, hexContext, targets, "There is no block here");
+            return;
+        }
+
+        if (!BlockUtils.canMove(pos, accessor)) {
+            EffectsUtils.fail(glyph, hexContext, targets, "This block cannot be phased");
             return;
         }
 
@@ -115,18 +114,23 @@ public class PhaseGlyph extends GlyphAsset {
             return;
         }
 
-        String typeId = blockType.getId();
-        int rotationIndex = BlockAccess.rotationIndex(world, pos);
-
-        Ref<EntityStore> caster = hexContext.getRootRef();
-        if (!HexProtection.canModifyBlock(world, caster, accessor, pos, BlockAction.BREAK)) {
+        if (!HexProtection.canModifyBlock(world, hexContext.getRootRef(), accessor, pos, BlockAction.BREAK)) {
             EffectsUtils.fizzle(glyph, hexContext, targets, "This block is protected");
             HexExecuter.continueFromSlot(glyph, Glyph.NEXT_SLOT, hexContext);
             return;
         }
 
-        Vector3d blockCenter = new Vector3d(pos.x + 0.5, pos.y + 0.5, pos.z + 0.5);
-        Holder<EntityStore> holder = HexConstructSpawner.createWithState(
+        phaseOut(glyph, hexContext, targets, pos, blockType, (float) duration);
+    }
+
+    private void phaseOut(Glyph glyph, HexContext hexContext, HexVar targets, Vector3i pos, BlockType blockType,
+            float duration) {
+        var accessor = hexContext.getAccessor();
+        var world = accessor.getExternalData().getWorld();
+        var rotationIndex = BlockAccess.rotationIndex(world, pos);
+
+        var blockCenter = new Vector3d(pos.x + 0.5, pos.y + 0.5, pos.z + 0.5);
+        var holder = HexConstructSpawner.createWithState(
                 accessor, hexContext, glyph, PhaseGlyph.TYPE, blockCenter,
                 new PhaseState(glyph.getNextLinks(), crushDamageImpact,
                         damageCauseId));
@@ -134,7 +138,7 @@ public class PhaseGlyph extends GlyphAsset {
             return;
         }
 
-        Holder<ChunkStore> blockEntity = BlockAccess.takeBlockEntity(world, pos);
+        var blockEntity = BlockAccess.takeBlockEntity(world, pos);
 
         if (!BlockAccess.clearBlock(world, pos, SetBlockSettings.NO_SEND_PARTICLES)) {
             BlockAccess.putBlockEntity(world, pos, blockType, rotationIndex, blockEntity);
@@ -143,21 +147,21 @@ public class PhaseGlyph extends GlyphAsset {
             return;
         }
 
-        List<PhasedBlock> phasedBlocks = new ArrayList<>();
-        phasedBlocks.add(new PhasedBlock(pos, typeId, rotationIndex, blockEntity));
+        var phasedBlocks = new ArrayList<PhasedBlock>();
+        phasedBlocks.add(new PhasedBlock(pos, blockType.getId(), rotationIndex, blockEntity));
 
         EffectsUtils.render(EffectSlot.Start, this, hexContext, blockCenter, accessor);
 
         glyph.writeOutput(new BlockVar(pos), hexContext);
 
         holder.addComponent(PhaseComponent.getComponentType(),
-                new PhaseComponent(phasedBlocks, (float) duration));
+                new PhaseComponent(phasedBlocks, duration));
 
-        Ref<EntityStore> phaseRef = accessor.addEntity(holder, AddReason.SPAWN);
+        var phaseRef = accessor.addEntity(holder, AddReason.SPAWN);
 
-        Slot immediate = glyph.getSlot(PhaseGlyphSlots.IMMEDIATE);
+        var immediate = glyph.getSlot(PhaseGlyphSlots.IMMEDIATE);
         if (immediate != null && immediate.getLinks().length > 0) {
-            HexContext immediateCtx = hexContext.branch();
+            var immediateCtx = hexContext.branch();
             HexExecuter.continueExecution(Arrays.asList(immediate.getLinks()), immediateCtx);
         }
 

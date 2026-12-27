@@ -150,7 +150,7 @@ public class ConjureGlyph extends GlyphAsset {
                         }
                         anchorVar = resolvedVar;
                 }
-                Vector3d anchorPos = anchorVar.position(hexContext.getAccessor());
+                var anchorPos = anchorVar.position(hexContext.getAccessor());
                 if (anchorPos == null) {
                         EffectsUtils.fail(glyph, hexContext, anchorVar, "The anchor is not a position");
                         return;

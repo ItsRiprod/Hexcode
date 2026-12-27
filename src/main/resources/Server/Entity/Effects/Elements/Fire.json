@@ -9,20 +9,6 @@
   "Infinite": false,
   "Debuff": true,
   "Duration": 5,
-  "DamageResistance": {
-    "Ice": [
-      {
-        "Amount": 0.5,
-        "CalculationType": "Percent"
-      }
-    ],
-    "Water": [
-      {
-        "Amount": -1.0,
-        "CalculationType": "Percent"
-      }
-    ]
-  },
   "ApplyConditions": [
     {
       "Id": "InFluid",

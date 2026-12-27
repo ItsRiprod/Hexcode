@@ -1,0 +1,34 @@
+{
+  "Layers": [
+    {
+      "Files": [
+        "Sounds/Environments/Emitters/Void/Emit_Void_Whisper_09.ogg"
+      ],
+      "Volume": 0.0,
+      "RandomSettings": {
+        "MinVolume": -1.0,
+        "MinPitch": -0.5,
+        "MaxPitch": 0.5
+      }
+    },
+    {
+      "Files": [
+        "Sounds/Abilities/Wind_Strike/Ability_Wind_Strike_Imbue_01.ogg",
+        "Sounds/Abilities/Wind_Strike/Ability_Wind_Strike_Imbue_02.ogg",
+        "Sounds/Abilities/Wind_Strike/Ability_Wind_Strike_Imbue_03.ogg"
+      ],
+      "StartDelay": 0.06,
+      "Volume": -16.0,
+      "RandomSettings": {
+        "MinVolume": -1.0,
+        "MinPitch": -0.5,
+        "MaxPitch": 0.5
+      },
+      "RoundRobinHistorySize": 1
+    }
+  ],
+  "Volume": -2.9,
+  "MaxInstance": 3,
+  "PreventSoundInterruption": true,
+  "Parent": "SFX_Attn_Quiet"
+}

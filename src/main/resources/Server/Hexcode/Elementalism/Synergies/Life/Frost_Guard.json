@@ -1,0 +1,36 @@
+{
+  "Existing": {
+    "Only": [
+      "Regrowth"
+    ]
+  },
+  "Incoming": {
+    "Only": [
+      "Slow"
+    ]
+  },
+  "Entity": {
+    "Incoming": "Remove",
+    "Actions": [
+      {
+        "Type": "ApplyStatus",
+        "Status": "Frost_Guard",
+        "Duration": 6
+      }
+    ],
+    "Effects": {
+      "Entity": {
+        "Particles": [
+          {
+            "SystemId": "Freeze_Snow"
+          },
+          {
+            "SystemId": "Hexcode_Grow_Effect"
+          }
+        ],
+        "Sound": "SFX_Ice_Build",
+        "Tint": "None"
+      }
+    }
+  }
+}

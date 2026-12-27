@@ -1,13 +1,16 @@
 {
-  "Type": "Fire",
   "Name": "server.hexcode.elementalism.fire.name",
   "Description": "server.hexcode.elementalism.fire.description",
   "Lore": "server.hexcode.elementalism.fire.lore",
   "ReclaimEfficiency": 0.75,
-  "Start": 30,
-  "Slope": 4.5,
+  "DrainPerSecond": 1.0,
+  "ChargeRate": {
+    "Type": "ActiveTime",
+    "Start": 30,
+    "Slope": 4.5
+  },
   "BranchEfficiency": {
-    "Type": "Asymptotic",
+    "Type": "LiveBranches",
     "Base": 1.0,
     "Limit": 0.2,
     "Rate": 0.625
@@ -51,21 +54,26 @@
       "Tint": "None"
     }
   },
-  "Tiers": {
+  "Stages": {
     "5": {
-      "Type": "Ignite",
+      "Type": "Status",
       "Id": "Ignite",
       "Name": "server.hexcode.elementalism.ignite.name",
       "Description": "server.hexcode.elementalism.ignite.description",
       "Lore": "server.hexcode.elementalism.ignite.lore",
       "Status": "Burning",
-      "Duration": 5,
-      "Fluid": "Fire",
-      "FluidLevel": 1,
-      "UnlitState": "Off",
+      "Duration": 5.1,
+      "Block": [
+        {
+          "Type": "Light",
+          "Fluid": "Fire",
+          "FluidLevel": 1,
+          "UnlitState": "Off"
+        }
+      ],
       "Effects": {
         "Reach": {
-          "Sound": "SFX_Hexcode_Fire_Tier_1"
+          "Sound": "SFX_Hexcode_Fire_Stage_1"
         },
         "Start": {
           "Particles": [
@@ -102,19 +110,24 @@
       }
     },
     "50": {
-      "Type": "Scorch",
+      "Type": "Strike",
       "Id": "Scorch",
       "Name": "server.hexcode.elementalism.scorch.name",
       "Description": "server.hexcode.elementalism.scorch.description",
       "Lore": "server.hexcode.elementalism.scorch.lore",
-      "Damage": 18,
+      "Damage": 25,
       "DamageCause": "Fire",
-      "BlockDamage": 0.5,
+      "Block": [
+        {
+          "Type": "Break",
+          "BlockDamage": 0.5
+        }
+      ],
       "Effects": {
         "PrimaryColor": "#FFC23A",
         "SecondaryColor": "#FFF1C9",
         "Reach": {
-          "Sound": "SFX_Hexcode_Fire_Tier_2"
+          "Sound": "SFX_Hexcode_Fire_Stage_2"
         },
         "Start": {
           "Particles": [
@@ -154,7 +167,7 @@
       }
     },
     "90": {
-      "Type": "Explosion",
+      "Type": "Blast",
       "Id": "Explosion",
       "Name": "server.hexcode.elementalism.explosion.name",
       "Description": "server.hexcode.elementalism.explosion.description",
@@ -170,19 +183,6 @@
         "BlockDamageRadius": 3,
         "BlockDamageFalloff": 1.0,
         "BlockDropChance": 0.4,
-        "Knockback": {
-          "Type": "Radial",
-          "VelocityConfig": {
-            "AirResistance": 0.97,
-            "AirResistanceMax": 0.96,
-            "GroundResistance": 0.94,
-            "GroundResistanceMax": 0.3,
-            "Threshold": 3.0
-          },
-          "Force": 6,
-          "VelocityY": 4,
-          "VelocityType": "Set"
-        },
         "ItemTool": {
           "Specs": [
             {
@@ -194,21 +194,34 @@
               "GatherType": "Soils"
             },
             {
-              "Power": 1.5,
+              "Power": 1.6,
               "GatherType": "Woods"
             },
             {
-              "Power": 1,
+              "Power": 1.4,
               "GatherType": "Rocks"
             }
           ]
         }
       },
+      "Knockback": {
+        "Type": "Radial",
+        "VelocityConfig": {
+          "AirResistance": 0.97,
+          "AirResistanceMax": 0.96,
+          "GroundResistance": 0.94,
+          "GroundResistanceMax": 0.3,
+          "Threshold": 3.0
+        },
+        "Force": 6,
+        "VelocityY": 4,
+        "VelocityType": "Set"
+      },
       "Effects": {
         "PrimaryColor": "#802012",
         "SecondaryColor": "#7e7058",
         "Reach": {
-          "Sound": "SFX_Hexcode_Fire_Tier_3"
+          "Sound": "SFX_Hexcode_Fire_Stage_3"
         },
         "Start": {
           "Particles": [

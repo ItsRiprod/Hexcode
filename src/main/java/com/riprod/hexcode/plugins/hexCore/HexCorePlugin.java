@@ -121,11 +121,9 @@ import com.riprod.hexcode.plugins.hexCore.glyphs.effects.resonate.ResonateGlyph;
 import com.riprod.hexcode.plugins.hexCore.glyphs.effects.scale.ScaleGlyph;
 import com.riprod.hexcode.plugins.hexCore.glyphs.effects.scale.handler.ScaleConstructHandler;
 import com.riprod.hexcode.plugins.hexCore.glyphs.effects.shatter.ShatterGlyph;
-import com.riprod.hexcode.plugins.hexCore.glyphs.effects.shatter.component.ShatterState;
 import com.riprod.hexcode.plugins.hexCore.glyphs.effects.shatter.interaction.HexShatterBounceInteraction;
 import com.riprod.hexcode.plugins.hexCore.glyphs.effects.shatter.interaction.HexShatterHitInteraction;
 import com.riprod.hexcode.plugins.hexCore.glyphs.effects.shatter.interaction.HexShatterMissInteraction;
-import com.riprod.hexcode.plugins.hexCore.glyphs.effects.shatter.system.ShatterTeardownSystem;
 import com.riprod.hexcode.plugins.hexCore.glyphs.effects.swap.SwapGlyph;
 import com.riprod.hexcode.plugins.hexCore.glyphs.effects.terraform.TerraformGlyph;
 import com.riprod.hexcode.plugins.hexCore.glyphs.effects.ward.WardConstructHandler;
@@ -472,10 +470,6 @@ public class HexCorePlugin {
                                 .registerComponent(GlaciateComponent.class, GlaciateComponent::new);
                 GlaciateComponent.setComponentType(glaciateComponentType);
 
-                var shatterStateType = entityStoreRegistry
-                                .registerComponent(ShatterState.class, ShatterState::new);
-                ShatterState.setComponentType(shatterStateType);
-
                 var domainZoneComponentType = entityStoreRegistry
                                 .registerComponent(DomainZoneComponent.class, DomainZoneComponent::new);
                 DomainZoneComponent.setComponentType(domainZoneComponentType);
@@ -522,7 +516,6 @@ public class HexCorePlugin {
                 entityStoreRegistry.registerSystem(new MagicHealthDamageSystem());
 
                 entityStoreRegistry.registerSystem(new InvisibilityDamageSystem());
-                entityStoreRegistry.registerSystem(new ShatterTeardownSystem());
 
                 entityStoreRegistry.registerSystem(new ContextForceExitSystem.OnDeath());
                 entityStoreRegistry.registerSystem(new ContextForceExitSystem.OnUnload());
@@ -589,6 +582,7 @@ public class HexCorePlugin {
                 ConstructRegistry.register(EnsnareGlyph.TYPE, new EnsnareConstructHandler());
                 ConstructRegistry.register(MageArmorGlyph.TYPE, new MageArmorConstructHandler());
                 ConstructRegistry.register(ProjectileGlyph.TYPE, new ProjectileConstructHandler());
+                ConstructRegistry.register(ShatterGlyph.TYPE, new ProjectileConstructHandler());
                 ConstructRegistry.register(GrowthGlyph.TYPE, new GrowthConstructHandler());
                 ConstructRegistry.register(IlluminateGlyph.TYPE, new IlluminateConstructHandler());
                 ConstructRegistry.register(RotationValue.TYPE, new RotationConstructHandler());

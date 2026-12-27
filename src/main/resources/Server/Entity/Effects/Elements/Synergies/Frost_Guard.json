@@ -1,0 +1,44 @@
+{
+  "Duration": 6,
+  "Infinite": false,
+  "Debuff": false,
+  "OverlapBehavior": "Extend",
+  "DamageResistance": {
+    "Physical": [
+      {
+        "Amount": 0.25,
+        "CalculationType": "Percent"
+      }
+    ],
+    "Slashing": [
+      {
+        "Amount": 0.25,
+        "CalculationType": "Percent"
+      }
+    ],
+    "Bludgeoning": [
+      {
+        "Amount": 0.25,
+        "CalculationType": "Percent"
+      }
+    ],
+    "Crush": [
+      {
+        "Amount": 0.25,
+        "CalculationType": "Percent"
+      }
+    ]
+  },
+  "StatusEffectIcon": "UI/Custom/Pages/Memories/glyphs/Glaciate.png",
+  "ApplicationEffects": {
+    "EntityBottomTint": "#1B4A7A",
+    "EntityTopTint": "#80ECFF",
+    "Particles": [
+      {
+        "SystemId": "Weapon_Frost_Mist",
+        "TargetEntityPart": "Entity",
+        "TargetNodeName": "Pelvis"
+      }
+    ]
+  }
+}

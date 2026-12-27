@@ -50,6 +50,7 @@
     "InstantCost": 30,
     "DrainPerSecond": 0
   },
+  "Stage": "Slow",
   "DamageCause": "Ice",
   "Damage": 4,
   "Status": "Slow",

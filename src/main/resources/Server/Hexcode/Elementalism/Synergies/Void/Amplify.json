@@ -1,0 +1,30 @@
+{
+  "Existing": {
+    "Only": [
+      "Decay"
+    ]
+  },
+  "Incoming": {
+    "Except": [
+      "Decay"
+    ]
+  },
+  "Entity": {
+    "Existing": "Remove",
+    "Strength": 1.5,
+    "Effects": {
+      "Entity": {
+        "Particles": [
+          {
+            "SystemId": "Void_Impact"
+          },
+          {
+            "SystemId": "Gust_Small"
+          }
+        ],
+        "Sound": "SFX_Avatar_Powers_Enable",
+        "Tint": "Primary"
+      }
+    }
+  }
+}

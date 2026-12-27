@@ -1,0 +1,36 @@
+{
+  "Existing": {
+    "Only": [
+      "Regrowth"
+    ]
+  },
+  "Incoming": {
+    "Only": [
+      "Charge"
+    ]
+  },
+  "Entity": {
+    "Incoming": "Remove",
+    "Actions": [
+      {
+        "Type": "ApplyStatus",
+        "Status": "Quickened",
+        "Duration": 6
+      }
+    ],
+    "Effects": {
+      "Entity": {
+        "Particles": [
+          {
+            "SystemId": "Bolt_Hit"
+          },
+          {
+            "SystemId": "Hexcode_Grow_Effect"
+          }
+        ],
+        "Sound": "SFX_Hexcode_Electrocute_Hit",
+        "Tint": "None"
+      }
+    }
+  }
+}

@@ -1,5 +1,7 @@
 package com.riprod.hexcode.plugins.hexCore.glyphs.utilities.position;
 
+import static com.riprod.hexcode.api.execution.IllegalOperationException.requirePosition;
+
 import org.joml.Vector3d;
 
 import com.riprod.hexcode.api.execution.HexExecuter;
@@ -20,7 +22,7 @@ public class PositionValue extends GlyphAsset {
         var accessor = hexContext.getAccessor();
 
         return new PositionVar(
-                new Vector3d(xVar.position(accessor).x, yVar.position(accessor).y, zVar.position(accessor).z));
+                new Vector3d(requirePosition(xVar, accessor).x, requirePosition(yVar, accessor).y, requirePosition(zVar, accessor).z));
     }
 
     @Override

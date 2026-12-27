@@ -14,19 +14,18 @@ import com.hypixel.hytale.server.core.asset.type.entityeffect.config.OverlapBeha
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.riprod.hexcode.api.execution.HexExecuter;
 import com.riprod.hexcode.core.common.construct.system.HexConstructSpawner;
-import com.riprod.hexcode.core.common.effects.component.EffectSlot;
 import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
 import com.riprod.hexcode.core.common.execution.context.HexContext;
 import com.riprod.hexcode.core.common.glyphs.component.Glyph;
 import com.riprod.hexcode.core.common.glyphs.registry.GlyphAsset;
 import com.riprod.hexcode.core.common.glyphs.variables.EntityVar;
 import com.riprod.hexcode.core.common.protection.HexProtection;
-import com.riprod.hexcode.plugins.elementalism.charge.ElementalComponent;
-import com.riprod.hexcode.plugins.elementalism.composite.CompositeResolver;
-import com.riprod.hexcode.plugins.elementalism.element.ElementAsset;
-import com.riprod.hexcode.plugins.elementalism.element.ElementTierIndex;
-import com.riprod.hexcode.plugins.elementalism.status.ElementStatuses;
-import com.riprod.hexcode.plugins.elementalism.status.StatusAsset;
+import com.riprod.hexcode.plugins.elementalism.components.assets.ElementAsset;
+import com.riprod.hexcode.plugins.elementalism.components.assets.ElementStageIndex;
+import com.riprod.hexcode.plugins.elementalism.components.assets.StatusAsset;
+import com.riprod.hexcode.plugins.elementalism.components.hexes.ElementalComponent;
+import com.riprod.hexcode.plugins.elementalism.utils.LandingUtils;
+import com.riprod.hexcode.plugins.elementalism.utils.StatusUtils;
 import com.riprod.hexcode.utils.VfxUtil;
 
 public class RebreathingGlyph extends GlyphAsset {
@@ -34,7 +33,7 @@ public class RebreathingGlyph extends GlyphAsset {
     public static final String TYPE = "Rebreathing";
 
     private String element = "Water";
-    private String tier = "Douse";
+    private String stage;
     private String status = "Wet";
     private float statusDuration = 1.5f;
     private String effectId = "Hexcode_Rebreathing";
@@ -48,10 +47,11 @@ public class RebreathingGlyph extends GlyphAsset {
             .addValidatorLate(() -> ElementAsset.VALIDATOR_CACHE.getValidator().late())
             .documentation("Element whose surplus charge lengthens the breath")
             .add()
-            .append(new KeyedCodec<>("Tier", Codec.STRING, true),
-                    (c, v) -> c.tier = v, c -> c.tier)
-            .addValidatorLate(() -> ElementTierIndex.VALIDATOR_CACHE.getValidator().late())
-            .documentation("Tier the soak counts as for composites")
+            .append(new KeyedCodec<>("Stage", Codec.STRING, true),
+                    (c, v) -> c.stage = v, c -> c.stage)
+            .addValidator(Validators.nonNull())
+            .addValidatorLate(() -> ElementStageIndex.VALIDATOR_CACHE.getValidator().late())
+            .documentation("Stage the soak counts as for synergies")
             .add()
             .append(new KeyedCodec<>("Status", Codec.STRING, true),
                     (c, v) -> c.status = v, c -> c.status)
@@ -73,7 +73,7 @@ public class RebreathingGlyph extends GlyphAsset {
             .append(new KeyedCodec<>("ChargeForHalfBonus", Codec.FLOAT, true),
                     (c, v) -> c.chargeForHalfBonus = v, c -> c.chargeForHalfBonus)
             .addValidator(Validators.greaterThan(0.0f))
-            .documentation("Charge above the last reached tier that gives half of the maximum bonus, which is double duration")
+            .documentation("Charge above the last reached stage that gives half of the maximum bonus, which is double duration")
             .add()
             .build();
 
@@ -93,14 +93,13 @@ public class RebreathingGlyph extends GlyphAsset {
         }
 
         var surplus = hexContext.get(ElementalComponent.TYPE).popSurplus(element);
-        var seconds = duration * (1f + surplus / (surplus + chargeForHalfBonus));
+        var seconds = duration * (1f + surplus / (surplus + chargeForHalfBonus)) * soak(target, hexContext, accessor);
         HexConstructSpawner.abortExisting(accessor, target, TYPE);
         if (!VfxUtil.applyBoundedEffect(hexContext, target, glyph, effectId, seconds, OverlapBehavior.OVERWRITE)) {
             EffectsUtils.fizzle(glyph, hexContext, entityVar, "This target is immune");
             HexExecuter.continueFromSlot(glyph, Glyph.NEXT_SLOT, hexContext);
             return;
         }
-        soak(target, hexContext, accessor);
 
         if (HexConstructSpawner.applyWithState(accessor, target, hexContext, glyph, TYPE,
                 new RebreathingState(seconds, effectId, glyph.getNextLinks())) == null) {
@@ -114,20 +113,14 @@ public class RebreathingGlyph extends GlyphAsset {
         }
     }
 
-    private void soak(Ref<EntityStore> target, HexContext hexContext, CommandBuffer<EntityStore> accessor) {
+    private float soak(Ref<EntityStore> target, HexContext hexContext, CommandBuffer<EntityStore> accessor) {
         var caster = hexContext.getRootRef();
         if (!HexProtection.canAffectEntity(accessor.getExternalData().getWorld(), caster, accessor, target)) {
-            return;
+            return 1f;
         }
-        var incoming = Objects.requireNonNull(ElementTierIndex.getTier(tier), "Rebreathing tier is not loaded");
-        var composites = CompositeResolver.resolveEntity(target, incoming, hexContext, accessor);
-        if (composites.incomingApplies()) {
-            var owner = caster != null && caster.isValid() ? caster : null;
-            ElementStatuses.applyEntity(target, status, statusDuration, owner, accessor);
-        }
-        var center = EffectsUtils.entityCenter(target, accessor);
-        if (center != null) {
-            EffectsUtils.render(EffectSlot.Entity, composites.landing(incoming), center, null, 1.0f, null, accessor);
-        }
+        var incoming = Objects.requireNonNull(ElementStageIndex.getStage(stage), "Rebreathing stage is not loaded");
+        var owner = caster.isValid() ? caster : null;
+        return LandingUtils.onEntity(incoming, target, owner, accessor,
+                strength -> StatusUtils.applyEntity(target, status, statusDuration, owner, accessor)).strength();
     }
 }

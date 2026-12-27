@@ -1,0 +1,38 @@
+{
+  "Existing": {
+    "Only": [
+      "Slow"
+    ]
+  },
+  "Incoming": {
+    "Only": [
+      "Snap",
+      "Permafrost"
+    ]
+  },
+  "Entity": {
+    "Existing": "Remove",
+    "Actions": [
+      {
+        "Type": "ApplyStatus",
+        "Status": "Brittle",
+        "Duration": 4
+      }
+    ],
+    "Effects": {
+      "Entity": {
+        "Particles": [
+          {
+            "SystemId": "Freeze_Impact",
+            "Scale": 1.3
+          },
+          {
+            "SystemId": "Freeze_Snow"
+          }
+        ],
+        "Sound": "SFX_Crystal_Hit",
+        "Tint": "None"
+      }
+    }
+  }
+}

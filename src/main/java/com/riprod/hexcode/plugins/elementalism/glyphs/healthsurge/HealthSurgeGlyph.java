@@ -1,5 +1,7 @@
 package com.riprod.hexcode.plugins.elementalism.glyphs.healthsurge;
 
+import java.util.Objects;
+
 import com.hypixel.hytale.codec.Codec;
 import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
@@ -10,21 +12,29 @@ import com.hypixel.hytale.server.core.modules.entitystats.EntityStatMap;
 import com.hypixel.hytale.server.core.modules.entitystats.asset.DefaultEntityStatTypes;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.riprod.hexcode.api.execution.HexExecuter;
-import com.riprod.hexcode.core.common.effects.component.EffectSlot;
 import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
 import com.riprod.hexcode.core.common.execution.context.HexContext;
 import com.riprod.hexcode.core.common.glyphs.component.Glyph;
 import com.riprod.hexcode.core.common.glyphs.registry.GlyphAsset;
 import com.riprod.hexcode.core.common.glyphs.variables.EntityVar;
+import com.riprod.hexcode.plugins.elementalism.components.assets.ElementStageIndex;
+import com.riprod.hexcode.plugins.elementalism.utils.LandingUtils;
 
 public class HealthSurgeGlyph extends GlyphAsset {
 
     public static final String TYPE = "HealthSurge";
 
+    private String stage;
     private float heal = 6f;
 
     public static final BuilderCodec<HealthSurgeGlyph> CODEC = BuilderCodec
             .builder(HealthSurgeGlyph.class, HealthSurgeGlyph::new, GlyphAsset.ABSTRACT_CODEC)
+            .append(new KeyedCodec<>("Stage", Codec.STRING, true),
+                    (c, v) -> c.stage = v, c -> c.stage)
+            .addValidator(Validators.nonNull())
+            .addValidatorLate(() -> ElementStageIndex.VALIDATOR_CACHE.getValidator().late())
+            .documentation("Stage the heal counts as for synergies")
+            .add()
             .append(new KeyedCodec<>("Heal", Codec.FLOAT, true),
                     (c, v) -> c.heal = v, c -> c.heal)
             .addValidator(Validators.greaterThanOrEqual(0.0f))
@@ -53,10 +63,11 @@ public class HealthSurgeGlyph extends GlyphAsset {
             EffectsUtils.fizzle(glyph, hexContext, targetVar, "This target cannot be healed");
             return;
         }
-        stats.addStatValue(DefaultEntityStatTypes.getHealth(), heal);
-        var center = EffectsUtils.entityCenter(target, accessor);
-        if (center != null) {
-            EffectsUtils.render(EffectSlot.Entity, this, hexContext, center, accessor);
-        }
+        var incoming = Objects.requireNonNull(ElementStageIndex.getStage(stage), "HealthSurge stage is not loaded");
+        LandingUtils.onEntity(incoming, target, hexContext.getRootRef(), accessor,
+                EffectsUtils.resolve(this, hexContext), strength -> {
+                    stats.addStatValue(DefaultEntityStatTypes.getHealth(), heal * strength);
+                    return true;
+                });
     }
 }

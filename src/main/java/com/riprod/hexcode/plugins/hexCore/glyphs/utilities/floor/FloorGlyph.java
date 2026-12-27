@@ -1,5 +1,7 @@
 package com.riprod.hexcode.plugins.hexCore.glyphs.utilities.floor;
 
+import static com.riprod.hexcode.api.execution.IllegalOperationException.requirePosition;
+
 import org.joml.Vector3d;
 
 import com.hypixel.hytale.component.ComponentAccessor;
@@ -35,7 +37,7 @@ public class FloorGlyph extends GlyphAsset {
 
         return switch (baseType) {
             case POSITION -> {
-                var vect = a.position(buf);
+                var vect = requirePosition(a, buf);
                 yield new PositionVar(new Vector3d(op(vect.x), op(vect.y), op(vect.z)));
             }
             case ROTATION -> {

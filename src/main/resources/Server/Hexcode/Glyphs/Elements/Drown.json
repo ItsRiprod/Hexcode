@@ -41,7 +41,7 @@
     "DrainPerSecond": 0
   },
   "Element": "Water",
-  "Tier": "Douse",
+  "Stage": "Douse",
   "DamageCause": "Water",
   "Damage": 3,
   "Status": "Wet",

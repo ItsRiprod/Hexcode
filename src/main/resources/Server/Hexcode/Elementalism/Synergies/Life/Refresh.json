@@ -1,0 +1,36 @@
+{
+  "Existing": {
+    "Only": [
+      "Regrowth"
+    ]
+  },
+  "Incoming": {
+    "Only": [
+      "Douse"
+    ]
+  },
+  "Entity": {
+    "Incoming": "Remove",
+    "Actions": [
+      {
+        "Type": "ApplyStatus",
+        "Status": "Refreshed",
+        "Duration": 6
+      }
+    ],
+    "Effects": {
+      "Entity": {
+        "Particles": [
+          {
+            "SystemId": "Douse_Hit"
+          },
+          {
+            "SystemId": "Hexcode_Grow_Effect"
+          }
+        ],
+        "Sound": "SFX_Tool_Watering_Can_Water",
+        "Tint": "None"
+      }
+    }
+  }
+}

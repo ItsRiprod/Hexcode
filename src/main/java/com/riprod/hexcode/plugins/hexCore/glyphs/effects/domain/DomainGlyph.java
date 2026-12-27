@@ -86,7 +86,7 @@ public class DomainGlyph extends GlyphAsset {
             return;
         }
 
-        Vector3d anchorPos = targetVar.position(hexContext.getAccessor());
+        var anchorPos = targetVar.position(hexContext.getAccessor());
         if (anchorPos == null) {
             EffectsUtils.fail(glyph, hexContext, targetVar, "The target is not a position");
             return;

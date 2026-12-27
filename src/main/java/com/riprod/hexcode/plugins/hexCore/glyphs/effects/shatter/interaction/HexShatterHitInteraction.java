@@ -23,6 +23,7 @@ import com.hypixel.hytale.server.core.modules.interaction.interaction.config.Sim
 import com.hypixel.hytale.server.core.modules.interaction.interaction.config.data.Collector;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.riprod.hexcode.api.execution.HexExecuter;
+import com.riprod.hexcode.core.common.construct.system.HexConstructSpawner;
 import com.riprod.hexcode.core.common.execution.context.HexContext;
 import com.riprod.hexcode.core.common.glyphs.component.Glyph;
 import com.riprod.hexcode.core.common.glyphs.registry.GlyphAsset;
@@ -31,7 +32,7 @@ import com.riprod.hexcode.core.common.glyphs.variables.EntityVar;
 import com.riprod.hexcode.core.common.glyphs.variables.HexVar;
 import com.riprod.hexcode.core.common.glyphs.variables.PositionVar;
 import com.riprod.hexcode.plugins.hexCore.glyphs.effects.shatter.ShatterGlyph;
-import com.riprod.hexcode.plugins.hexCore.glyphs.effects.shatter.component.ShatterState;
+import com.riprod.hexcode.plugins.hexCore.glyphs.selectors.projectile.component.ProjectileState;
 
 public class HexShatterHitInteraction extends SimpleInteraction {
     private static final HytaleLogger LOGGER = HytaleLogger.forEnclosingClass();
@@ -47,7 +48,7 @@ public class HexShatterHitInteraction extends SimpleInteraction {
     @Override
     protected void tick0(boolean firstRun, float time, @Nonnull InteractionType type,
             @Nonnull InteractionContext ctx, @Nonnull CooldownHandler cooldown) {
-        ShatterState consumed = null;
+        ProjectileState consumed = null;
         try {
             if (!firstRun) {
                 ctx.getState().state = InteractionState.Finished;
@@ -61,9 +62,10 @@ public class HexShatterHitInteraction extends SimpleInteraction {
                 return;
             }
 
-            ShatterState state = buffer.getComponent(shardRef, ShatterState.getComponentType());
+            var state = buffer.getComponent(shardRef, ProjectileState.getComponentType());
             HexContext hexContext = state != null ? state.getHexContext() : null;
-            if (state == null || hexContext == null || !state.tryConsume()) {
+            if (state == null || hexContext == null
+                    || HexConstructSpawner.detachExisting(buffer, shardRef, ShatterGlyph.TYPE).isEmpty()) {
                 ctx.getState().state = InteractionState.Finished;
                 return;
             }
@@ -120,7 +122,7 @@ public class HexShatterHitInteraction extends SimpleInteraction {
         }
     }
 
-    private static void abandon(ShatterState consumed, InteractionContext ctx) {
+    private static void abandon(ProjectileState consumed, InteractionContext ctx) {
         if (consumed == null) return;
         var buffer = ctx.getCommandBuffer();
         var hexContext = consumed.getHexContext();

@@ -1,0 +1,226 @@
+{
+  "Name": "server.hexcode.elementalism.ice.name",
+  "Description": "server.hexcode.elementalism.ice.description",
+  "Lore": "server.hexcode.elementalism.ice.lore",
+  "ReclaimEfficiency": 0.75,
+  "DrainPerSecond": 1.0,
+  "ChargeRate": {
+    "Type": "HostSpeed",
+    "Still": 14,
+    "Moving": 2,
+    "FullSpeed": 20
+  },
+  "BranchEfficiency": {
+    "Type": "LiveBranches",
+    "Base": 1.0,
+    "Limit": 0.5,
+    "Rate": 0.7
+  },
+  "Effects": {
+    "Parent": "Essence_Ice",
+    "Model": "Drain_Bolt",
+    "Start": {
+      "Particles": [
+        {
+          "SystemId": "Projectile_Launch"
+        }
+      ],
+      "Sound": "SFX_Staff_Ice_Shoot"
+    },
+    "Sustain": {
+      "Particles": [
+        {
+          "SystemId": "Water_Sustain"
+        }
+      ],
+      "Light": 2,
+      "Pulse": [
+        {
+          "SystemId": "Freeze_Snow",
+          "Scale": 0.4
+        }
+      ],
+      "Interval": 1.0,
+      "Tint": "Secondary"
+    },
+    "Hit": {
+      "Particles": [
+        {
+          "SystemId": "Projectile_Hit"
+        }
+      ],
+      "Sound": "SFX_Ice_Bolt_Death",
+      "Tint": "Secondary"
+    },
+    "End": {
+      "Particles": [
+        {
+          "SystemId": "Projectile_Miss"
+        }
+      ]
+    }
+  },
+  "Stages": {
+    "15": {
+      "Type": "Status",
+      "Id": "Slow",
+      "Name": "server.hexcode.elementalism.slow.name",
+      "Description": "server.hexcode.elementalism.slow.description",
+      "Lore": "server.hexcode.elementalism.slow.lore",
+      "Status": "Slow",
+      "Duration": 5.1,
+      "Block": [
+        {
+          "Type": "Frost",
+          "Snow": [
+            "Soil_Snow_Half"
+          ]
+        }
+      ],
+      "Effects": {
+        "Reach": {
+          "Sound": "SFX_Ice_Hit"
+        },
+        "Sustain": {
+          "Particles": [
+            {
+              "SystemId": "Douse_Sustain"
+            }
+          ],
+          "Light": 4,
+          "Pulse": [
+            {
+              "SystemId": "Freeze_Snow",
+              "Scale": 0.5
+            }
+          ],
+          "Interval": 1.0,
+          "Tint": "Secondary"
+        },
+        "Hit": {
+          "Particles": [
+            {
+              "SystemId": "Freeze_Snow"
+            }
+          ],
+          "Sound": "SFX_Arrow_Frost_Hit",
+          "Tint": "None"
+        }
+      }
+    },
+    "50": {
+      "Type": "Strike",
+      "Id": "Snap",
+      "Name": "server.hexcode.elementalism.snap.name",
+      "Description": "server.hexcode.elementalism.snap.description",
+      "Lore": "server.hexcode.elementalism.snap.lore",
+      "Damage": 24,
+      "DamageCause": "Ice",
+      "Block": [
+        {
+          "Type": "Break",
+          "BlockDamage": 0.5,
+          "Shatters": [
+            "Ice"
+          ]
+        }
+      ],
+      "Effects": {
+        "Reach": {
+          "Sound": "SFX_Crystal_Hit"
+        },
+        "Sustain": {
+          "Particles": [
+            {
+              "SystemId": "Geyser_Sustain",
+              "Scale": 1.2
+            }
+          ],
+          "Light": 6,
+          "Pulse": [
+            {
+              "SystemId": "Freeze_Snow",
+              "Scale": 0.7
+            }
+          ],
+          "Interval": 0.8,
+          "Tint": "Secondary"
+        },
+        "Hit": {
+          "Particles": [
+            {
+              "SystemId": "Freeze_Impact"
+            }
+          ],
+          "Sound": "SFX_Ice_Break",
+          "Tint": "None"
+        }
+      }
+    },
+    "100": {
+      "Type": "Blast",
+      "Id": "Permafrost",
+      "Name": "server.hexcode.elementalism.permafrost.name",
+      "Description": "server.hexcode.elementalism.permafrost.description",
+      "Lore": "server.hexcode.elementalism.permafrost.lore",
+      "Explosion": {
+        "DamageEntities": true,
+        "DamageBlocks": false,
+        "DetonateExplosiveBlocks": false,
+        "EntityDamage": 36,
+        "EntityDamageCause": "Ice",
+        "EntityDamageRadius": 5,
+        "EntityDamageFalloff": 0.5
+      },
+      "Status": "Slow",
+      "Duration": 5.1,
+      "Block": [
+        {
+          "Type": "Frost",
+          "Radius": 4,
+          "Ice": "Hexcode_Frozen_Water",
+          "Fluids": [
+            "Water_Source",
+            "Water"
+          ],
+          "Duration": 20,
+          "Status": "Slow"
+        }
+      ],
+      "Effects": {
+        "Reach": {
+          "Sound": "SFX_Ice_Break"
+        },
+        "Sustain": {
+          "Particles": [
+            {
+              "SystemId": "TidalWave_Sustain",
+              "Scale": 1.2
+            }
+          ],
+          "Light": 8,
+          "Pulse": [
+            {
+              "SystemId": "Freeze_Snow",
+              "Scale": 0.9
+            }
+          ],
+          "Interval": 0.6,
+          "Tint": "Secondary"
+        },
+        "Hit": {
+          "Particles": [
+            {
+              "SystemId": "Glaciate_Impact"
+            },
+            {
+              "SystemId": "Freeze_Snow"
+            }
+          ],
+          "Sound": "SFX_Ice_Build",
+          "Tint": "None"
+        }
+      }
+    }
+  }
+}

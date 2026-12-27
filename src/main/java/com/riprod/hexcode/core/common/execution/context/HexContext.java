@@ -43,6 +43,7 @@ public class HexContext {
     private final transient long branchId;
     @Nullable private transient UUID holder;
     @Nullable private transient Ref<EntityStore> host;
+    private transient boolean interrupted;
 
     public HexContext(@Nonnull HexCast cast, @Nonnull CastComponent[] components,
             CommandBuffer<EntityStore> accessor) {
@@ -55,6 +56,7 @@ public class HexContext {
 
     private HexContext(@Nonnull HexContext parent) {
         this.cast = parent.cast;
+        this.interrupted = parent.interrupted;
         this.accessor = parent.accessor;
         this.components = new CastComponent[parent.components.length];
         for (int i = 0; i < components.length; i++) {
@@ -81,6 +83,14 @@ public class HexContext {
 
     public boolean isLive() {
         return cast.isBranchLive(branchId);
+    }
+
+    public void interrupt() {
+        interrupted = true;
+    }
+
+    public boolean isInterrupted() {
+        return interrupted;
     }
 
     @Nullable

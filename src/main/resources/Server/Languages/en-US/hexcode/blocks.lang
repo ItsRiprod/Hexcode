@@ -1,3 +1,5 @@
+Hexcode_Frozen_Water.name=Frozen Water
+Hexcode_Frozen_Water.description=<color is="#aaaaaa">Water frozen by a hex. It turns back when it thaws or breaks.</color>
 Hexcode_Pedestal_Fire.name=Fire Pedestal
 Hexcode_Pedestal_Fire.description=<color is="#aaaaaa">Crafting station for hexcode spells.\nPlace a hex book to begin.</color>\n\n<color is="#aaaaaa">Supports <b>5</b> obelisks within <b>10</b> blocks\nCrafting radius <b>30</b> blocks</color>
 Hexcode_Pedestal_Arcane.name=Ice Pedestal

@@ -87,7 +87,7 @@ public class GlaciateGlyph extends GlyphAsset {
                         return;
                 }
 
-                Vector3d targetPos = targetVar.position(hexContext.getAccessor());
+                var targetPos = targetVar.position(hexContext.getAccessor());
                 if (targetPos == null) {
                         EffectsUtils.fail(glyph, hexContext, targetVar, "The target is not a position");
                         return;

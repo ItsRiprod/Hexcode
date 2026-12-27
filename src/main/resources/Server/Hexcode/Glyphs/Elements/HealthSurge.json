@@ -50,5 +50,6 @@
     "InstantCost": 30,
     "DrainPerSecond": 0
   },
+  "Stage": "Regrowth",
   "Heal": 6
 }

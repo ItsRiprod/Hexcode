@@ -7,7 +7,9 @@ import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.component.system.WorldEventSystem;
 import com.hypixel.hytale.logger.HytaleLogger;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
+import com.riprod.hexcode.api.event.BranchEndEvent;
 import com.riprod.hexcode.api.event.HexQueueDrainEvent;
+import com.riprod.hexcode.api.execution.HexExecuter;
 import com.riprod.hexcode.config.HexcodeConfig;
 import com.riprod.hexcode.core.common.execution.CoreHexExecuter;
 import com.riprod.hexcode.core.common.execution.cast.component.GlyphBudgetComponent;
@@ -52,6 +54,11 @@ public class HexQueueDrainEventSystem extends WorldEventSystem<EntityStore, HexQ
                 HexContext ctx = item.ctx();
                 HexCast cast = ctx.cast();
                 if (cast.isEnded()) {
+                    continue;
+                }
+                if (ctx.isInterrupted()) {
+                    ctx.UpdateAccessor(buffer);
+                    HexExecuter.endBranch(ctx, BranchEndEvent.Reason.INTERRUPTED);
                     continue;
                 }
                 GlyphBudgetComponent budget = ctx.get(GlyphBudgetComponent.TYPE);

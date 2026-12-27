@@ -1,0 +1,22 @@
+{
+  "Duration": 6,
+  "Infinite": false,
+  "Debuff": false,
+  "OverlapBehavior": "Extend",
+  "StatModifiers": {
+    "Mana": 5
+  },
+  "DamageCalculatorCooldown": 1,
+  "StatusEffectIcon": "UI/Custom/Pages/Memories/glyphs/Rebreathing.png",
+  "ApplicationEffects": {
+    "EntityBottomTint": "#0B2A4A",
+    "EntityTopTint": "#3C8CDC",
+    "Particles": [
+      {
+        "SystemId": "Water_Bolt",
+        "TargetEntityPart": "Entity",
+        "TargetNodeName": "Pelvis"
+      }
+    ]
+  }
+}

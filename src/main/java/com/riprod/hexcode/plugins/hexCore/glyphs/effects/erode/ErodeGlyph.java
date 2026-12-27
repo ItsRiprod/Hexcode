@@ -11,13 +11,11 @@ import com.hypixel.hytale.codec.builder.BuilderCodec;
 import com.hypixel.hytale.component.CommandBuffer;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.logger.HytaleLogger;
-import com.hypixel.hytale.math.vector.Vector3dUtil;
 import com.hypixel.hytale.server.core.asset.type.entityeffect.config.EntityEffect;
 import com.hypixel.hytale.server.core.asset.type.entityeffect.config.OverlapBehavior;
 import com.hypixel.hytale.server.core.entity.ExplosionConfig;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.universe.world.World;
-import com.hypixel.hytale.server.core.universe.world.storage.ChunkStore;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.riprod.hexcode.core.common.glyphs.variables.BlockVar;
 import com.riprod.hexcode.api.execution.HexExecuter;
@@ -105,12 +103,14 @@ public class ErodeGlyph extends GlyphAsset {
                 return;
             }
         } else {
-            var pos = Vector3dUtil.toVector3i(targets.position(accessor));
+            var pos = HexVarUtil.blockPosition(targets, accessor);
             if (pos != null) {
                 double amount = HexVarUtil.numberOrSlotDefault(
                         glyph.readSlot(ErodeGlyphSlots.AMOUNT, hexContext),
                         getSlot(ErodeGlyphSlots.AMOUNT));
                 applyToBlocks(glyph, pos, amount, hexContext, accessor);
+            } else {
+                EffectsUtils.fizzle(glyph, hexContext, targets, "The target must be an entity or a place");
             }
         }
 
@@ -157,29 +157,22 @@ public class ErodeGlyph extends GlyphAsset {
     private void applyToBlocks(Glyph glyph, Vector3i pos, double amount,
             HexContext hexContext, CommandBuffer<EntityStore> accessor) {
 
-        if (pos == null)
-            return;
-
         World world = accessor.getExternalData().getWorld();
 
-        var blockType = BlockAccess.blockType(world, pos);
-
-        if (!HexProtection.isBlockActionAllowed(world, BlockAction.BREAK, blockType)) {
+        if (!HexProtection.canModifyBlock(world, hexContext.getRootRef(), accessor, pos, BlockAction.BREAK)) {
             EffectsUtils.fizzle(glyph, hexContext, new BlockVar(pos), "This block is protected");
             return;
         }
 
-
-        ChunkStore chunkStore = world.getChunkStore();
-        var chunkSection = chunkStore.getChunkSectionReferenceAtBlock(pos.x, pos.y, pos.z);
-        if (chunkSection == null || !chunkSection.isValid())
-            return;
-
-        float damageScale = (float) (amount * blockDamageScale);
-
         var cursor = new BlockAccess.Cursor(world);
         cursor.set(pos);
-        BlockUtils.damageBlock(cursor, hexContext.getRootRef(), accessor, damageScale);
+        if (cursor.sectionRef() == null)
+            return;
+
+        if (!BlockUtils.damageBlock(cursor, hexContext.getRootRef(), accessor, (float) (amount * blockDamageScale))) {
+            EffectsUtils.fizzle(glyph, hexContext, new BlockVar(pos), "This block cannot be damaged");
+            return;
+        }
         EffectsUtils.render(EffectSlot.Block, this, hexContext, EffectsUtils.blockCenter(pos), accessor);
     }
 }

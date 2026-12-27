@@ -56,6 +56,6 @@
     "InstantCost": 30,
     "DrainPerSecond": 0.2
   },
-  "Status": "Charge",
+  "Status": "Galvanized",
   "Duration": 3.2
 }

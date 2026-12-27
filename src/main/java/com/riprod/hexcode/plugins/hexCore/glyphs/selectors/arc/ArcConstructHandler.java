@@ -22,14 +22,10 @@ import com.riprod.hexcode.core.common.execution.impact.Impact;
 import com.riprod.hexcode.core.common.glyphs.registry.GlyphAsset;
 import com.riprod.hexcode.core.common.glyphs.variables.EntityVar;
 import com.riprod.hexcode.plugins.hexCore.glyphs.selectors.arc.utils.ArcUtils;
-import com.riprod.hexcode.utils.VfxUtil;
 
 public class ArcConstructHandler implements ConstructHandler<ArcState> {
 
     private static final HytaleLogger LOGGER = HytaleLogger.forEnclosingClass();
-    private static final float BEAM_THICKNESS = 0.15f;
-    private static final float BEAM_DURATION = 0.5f;
-    private static final int PARTICLES_PER_ARC = 8;
 
     @Override
     public void onFirstTick(HexStatus<ArcState> status, ConstructTickContext ctx) {
@@ -78,11 +74,11 @@ public class ArcConstructHandler implements ConstructHandler<ArcState> {
         HexContext hexContext = status.getHexContext();
 
         Ref<EntityStore> target = ArcUtils.getNextArcTarget(
-                origin, state.getRange(), state.getVisited(), buffer);
+                origin, state.getRange(), state.getVisited(), ref -> true, buffer);
         if (target == null && state.hasHitThisCycle()) {
             state.resetCycle();
             target = ArcUtils.getNextArcTarget(
-                    origin, state.getRange(), state.getVisited(), buffer);
+                    origin, state.getRange(), state.getVisited(), ref -> true, buffer);
         }
         if (target == null) {
             return false;
@@ -102,12 +98,7 @@ public class ArcConstructHandler implements ConstructHandler<ArcState> {
         Glyph triggeringGlyph = status.getTriggeringGlyph();
         var asset = GlyphAsset.of(triggeringGlyph, ArcGlyph.class);
         var effects = EffectsUtils.resolve(asset, hexContext);
-        VfxUtil.line(buffer, origin, targetPos, VfxUtil.resolvePrimaryColor(effects), BEAM_THICKNESS, BEAM_DURATION, 0,
-                VfxUtil.resolveAlpha(effects));
-        for (var i = 0; i < PARTICLES_PER_ARC; i++) {
-            var point = new Vector3d(origin).lerp(targetPos, (double) i / PARTICLES_PER_ARC);
-            EffectsUtils.render(EffectSlot.Path, effects, point, null, 1.0f, null, buffer);
-        }
+        ArcUtils.draw(origin, targetPos, effects, buffer);
         EffectsUtils.render(EffectSlot.Hit, effects, targetPos, null, 1.0f, null, buffer);
 
         if (triggeringGlyph != null && targetUuid != null) {

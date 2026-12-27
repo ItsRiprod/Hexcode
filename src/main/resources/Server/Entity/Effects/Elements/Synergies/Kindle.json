@@ -1,0 +1,26 @@
+{
+  "Duration": 6,
+  "Infinite": false,
+  "Debuff": false,
+  "OverlapBehavior": "Extend",
+  "OutgoingDamage": {
+    "Physical": [
+      {
+        "Amount": 0.25,
+        "CalculationType": "Percent"
+      }
+    ]
+  },
+  "StatusEffectIcon": "UI/Custom/Pages/Memories/glyphs/Ignite.png",
+  "ApplicationEffects": {
+    "EntityBottomTint": "#5A1A05",
+    "EntityTopTint": "#FF6A1A",
+    "Particles": [
+      {
+        "SystemId": "Fire_Bolt",
+        "TargetEntityPart": "Entity",
+        "TargetNodeName": "Pelvis"
+      }
+    ]
+  }
+}

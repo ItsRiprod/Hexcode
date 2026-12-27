@@ -1,5 +1,7 @@
 package com.riprod.hexcode.plugins.hexCore.glyphs.utilities.multiply;
 
+import static com.riprod.hexcode.api.execution.IllegalOperationException.requirePosition;
+
 import com.hypixel.hytale.component.ComponentAccessor;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.riprod.hexcode.api.execution.HexExecuter;
@@ -27,8 +29,8 @@ public class MultiplyGlyph extends GlyphAsset {
 
         return switch (baseType) {
             case POSITION -> {
-                var vect = a.position(buf);
-                var vb = b.position(buf);
+                var vect = requirePosition(a, buf);
+                var vb = requirePosition(b, buf);
                 yield new PositionVar(vect.mul(vb));
             }
             case ROTATION -> {

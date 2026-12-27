@@ -1,0 +1,252 @@
+{
+  "Name": "server.hexcode.elementalism.life.name",
+  "Description": "server.hexcode.elementalism.life.description",
+  "Lore": "server.hexcode.elementalism.life.lore",
+  "ReclaimEfficiency": 0.75,
+  "DrainPerSecond": 1.0,
+  "ChargeRate": {
+    "Type": "LivingHost",
+    "Living": 14,
+    "Other": 2
+  },
+  "BranchEfficiency": {
+    "Type": "LiveBranches",
+    "Base": 1.0,
+    "Limit": 0.5,
+    "Rate": 0.7
+  },
+  "Effects": {
+    "Parent": "Essence_Life",
+    "Model": "Identity_Bolt",
+    "Start": {
+      "Particles": [
+        {
+          "SystemId": "Projectile_Launch"
+        }
+      ],
+      "Sound": "SFX_Crops_Grow"
+    },
+    "Sustain": {
+      "Particles": [
+        {
+          "SystemId": "Water_Sustain"
+        }
+      ],
+      "Light": 2,
+      "Pulse": [
+        {
+          "SystemId": "Hexcode_Grow_Effect",
+          "Scale": 0.4
+        }
+      ],
+      "Interval": 1.0
+    },
+    "Hit": {
+      "Particles": [
+        {
+          "SystemId": "Projectile_Hit"
+        }
+      ],
+      "Sound": "SFX_Deployable_Totem_Heal_Despawn",
+      "Tint": "Secondary"
+    },
+    "End": {
+      "Particles": [
+        {
+          "SystemId": "Projectile_Miss"
+        }
+      ]
+    }
+  },
+  "Stages": {
+    "15": {
+      "Type": "Status",
+      "Id": "Regrowth",
+      "Name": "server.hexcode.elementalism.regrowth.name",
+      "Description": "server.hexcode.elementalism.regrowth.description",
+      "Lore": "server.hexcode.elementalism.regrowth.lore",
+      "Status": "Regrowth",
+      "Duration": 5.1,
+      "Helpful": true,
+      "Block": [
+        {
+          "Type": "Grow",
+          "CropStages": 1
+        },
+        {
+          "Type": "Repair",
+          "Amount": 0.5
+        }
+      ],
+      "Effects": {
+        "Reach": {
+          "Sound": "SFX_Crops_Grow"
+        },
+        "Sustain": {
+          "Particles": [
+            {
+              "SystemId": "Identity_Bolt",
+              "Scale": 1.5
+            },
+            {
+              "SystemId": "Douse_Sustain"
+            }
+          ],
+          "Light": 4,
+          "Pulse": [
+            {
+              "SystemId": "Hexcode_Grow_Effect",
+              "Scale": 0.5
+            }
+          ],
+          "Interval": 1.6
+        },
+        "Hit": {
+          "Particles": [
+            {
+              "SystemId": "Potion_Health_Heal"
+            },
+            {
+              "SystemId": "Hexcode_Grow_Effect"
+            }
+          ],
+          "Sound": "SFX_Crops_Grow",
+          "Tint": "None"
+        }
+      }
+    },
+    "45": {
+      "Type": "Heal",
+      "Id": "Mend",
+      "Name": "server.hexcode.elementalism.mend.name",
+      "Description": "server.hexcode.elementalism.mend.description",
+      "Lore": "server.hexcode.elementalism.mend.lore",
+      "Heal": 30,
+      "Block": [
+        {
+          "Type": "Repair",
+          "Amount": 1,
+          "ClearFragility": true
+        }
+      ],
+      "Effects": {
+        "Reach": {
+          "Sound": "SFX_Crops_Grow_Stage_Complete"
+        },
+        "Sustain": {
+          "Particles": [
+            {
+              "SystemId": "Identity_Bolt",
+              "Scale": 1.8
+            },
+            {
+              "SystemId": "Geyser_Sustain",
+              "Scale": 1.2
+            }
+          ],
+          "Light": 6,
+          "Pulse": [
+            {
+              "SystemId": "Hexcode_Grow_Effect",
+              "Scale": 0.7
+            }
+          ],
+          "Interval": 1.3
+        },
+        "Hit": {
+          "Particles": [
+            {
+              "SystemId": "Potion_Health_Implosion"
+            }
+          ],
+          "Sound": "SFX_Deployable_Totem_Heal_Spawn",
+          "Tint": "None"
+        }
+      }
+    },
+    "100": {
+      "Type": "Heal",
+      "Id": "Bloom",
+      "Name": "server.hexcode.elementalism.bloom.name",
+      "Description": "server.hexcode.elementalism.bloom.description",
+      "Lore": "server.hexcode.elementalism.bloom.lore",
+      "Heal": 40,
+      "Radius": 6,
+      "Cleanse": {
+        "Debuffs": true,
+        "Effects": [
+          "Stun",
+          "Slow",
+          "Root",
+          "Freeze"
+        ]
+      },
+      "Block": [
+        {
+          "Type": "Grow",
+          "CropStages": 1,
+          "Radius": 4,
+          "Vegetation": [
+            "Plant_Grass_Lush_Short",
+            "Plant_Grass_Lush",
+            "Plant_Grass_Lush_Tall",
+            "Plant_Flower_Common_Lime",
+            "Plant_Fern",
+            "Plant_Flower_Common_Blue",
+            "Plant_Flower_Common_Pink"
+          ],
+          "VegetationChance": 0.35,
+          "Ground": [
+            "Soil_Grass"
+          ]
+        },
+        {
+          "Type": "Repair",
+          "Amount": 1,
+          "Radius": 4
+        }
+      ],
+      "Effects": {
+        "Reach": {
+          "Sound": "SFX_Deployable_Totem_Heal_Spawn"
+        },
+        "Sustain": {
+          "Particles": [
+            {
+              "SystemId": "Identity_Bolt",
+              "Scale": 2.2
+            },
+            {
+              "SystemId": "Geyser_Sustain",
+              "Scale": 1.6
+            },
+            {
+              "SystemId": "Douse_Sustain",
+              "Scale": 1.6
+            }
+          ],
+          "Light": 8,
+          "Pulse": [
+            {
+              "SystemId": "Hexcode_Grow_Effect",
+              "Scale": 0.9
+            }
+          ],
+          "Interval": 1.0
+        },
+        "Hit": {
+          "Particles": [
+            {
+              "SystemId": "Potion_Health_Heal"
+            },
+            {
+              "SystemId": "Hexcode_Grow_Effect"
+            }
+          ],
+          "Sound": "SFX_Crops_Grow_Stage_Complete",
+          "Tint": "None"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "TranslationProperties": {
+    "Name": "hexcode.blocks.Hexcode_Frozen_Water.name",
+    "Description": "hexcode.blocks.Hexcode_Frozen_Water.description"
+  },
+  "Icon": "Icons/ItemsGenerated/Rock_Ice.png",
+  "Categories": [],
+  "Quality": "Technical",
+  "PlayerAnimationsId": "Block",
+  "BlockType": {
+    "Material": "Solid",
+    "DrawType": "Cube",
+    "Group": "Ice",
+    "Gathering": {
+      "Breaking": {
+        "DropList": "Empty",
+        "GatherType": "Rocks"
+      }
+    },
+    "BlockParticleSetId": "Ice",
+    "Textures": [
+      {
+        "All": "BlockTextures/Rock_Ice.png",
+        "Weight": 1
+      }
+    ],
+    "BlockSoundSetId": "Ice",
+    "PhysicalMaterialId": "Ice",
+    "MovementSettings": {
+      "HorizontalSpeedMultiplier": 1,
+      "Drag": 0.99,
+      "Friction": 0.025,
+      "JumpForceMultiplier": 1
+    },
+    "TransitionTexture": "BlockTextures/Transition_Rock_Ice2.png",
+    "TransitionToGroups": [
+      "Stone",
+      "Grass",
+      "Sand",
+      "Dirt",
+      "Ice",
+      "Gravel"
+    ],
+    "ParticleColor": "#d8fffe",
+    "TransitionToTag": "Fluid=Water",
+    "CubeShadingMode": "Standard",
+    "Opacity": "Solid",
+    "TextureComputedColor": "#D0EBF9"
+  },
+  "IconProperties": {
+    "Scale": 0.58823,
+    "Rotation": [
+      22.5,
+      45.0,
+      22.5
+    ],
+    "Translation": [
+      0.0,
+      -13.5
+    ]
+  },
+  "ItemSoundSetId": "ISS_Blocks_Stone"
+}

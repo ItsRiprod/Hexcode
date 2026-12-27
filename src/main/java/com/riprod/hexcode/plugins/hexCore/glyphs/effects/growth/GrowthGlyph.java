@@ -1,36 +1,22 @@
 package com.riprod.hexcode.plugins.hexCore.glyphs.effects.growth;
 
-import java.time.Instant;
 import java.util.Arrays;
 import java.util.concurrent.ThreadLocalRandom;
 
 import org.joml.Vector3i;
 
-import com.hypixel.hytale.builtin.adventure.farming.states.FarmingBlock;
 import com.hypixel.hytale.codec.Codec;
 import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
 import com.hypixel.hytale.component.CommandBuffer;
 import com.hypixel.hytale.component.Ref;
-import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.logger.HytaleLogger;
-import com.hypixel.hytale.math.util.ChunkUtil;
 import com.hypixel.hytale.server.core.asset.type.blocktype.config.BlockType;
-import com.hypixel.hytale.server.core.asset.type.blocktype.config.RotationTuple;
-import com.hypixel.hytale.server.core.asset.type.blocktype.config.farming.FarmingData;
-import com.hypixel.hytale.server.core.asset.type.blocktype.config.farming.FarmingStageData;
 import com.hypixel.hytale.server.core.asset.type.entityeffect.config.EntityEffect;
 import com.hypixel.hytale.server.core.asset.type.entityeffect.config.OverlapBehavior;
 import com.hypixel.hytale.server.core.entity.effect.EffectControllerComponent;
-import com.hypixel.hytale.server.core.modules.block.BlockEntity;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
-import com.hypixel.hytale.server.core.modules.time.WorldTimeResource;
-import com.hypixel.hytale.server.core.universe.world.SetBlockSettings;
 import com.hypixel.hytale.server.core.universe.world.World;
-import com.hypixel.hytale.server.core.universe.world.chunk.BlockOperations;
-import com.hypixel.hytale.server.core.universe.world.chunk.section.BlockComponentSection;
-import com.hypixel.hytale.server.core.universe.world.chunk.section.BlockSection;
-import com.hypixel.hytale.server.core.universe.world.storage.ChunkStore;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.riprod.hexcode.api.execution.HexExecuter;
 import com.riprod.hexcode.core.common.effects.component.EffectSlot;
@@ -43,8 +29,7 @@ import com.riprod.hexcode.core.common.glyphs.registry.GlyphAsset;
 import com.riprod.hexcode.core.common.glyphs.variables.BlockVar;
 import com.riprod.hexcode.core.common.glyphs.variables.EntityVar;
 import com.riprod.hexcode.core.common.glyphs.variables.HexVar;
-import com.riprod.hexcode.core.common.protection.BlockAction;
-import com.riprod.hexcode.core.common.protection.HexProtection;
+import com.riprod.hexcode.plugins.hexCore.glyphs.effects.growth.utils.GrowthUtils;
 import com.riprod.hexcode.utils.BlockAccess;
 import com.riprod.hexcode.utils.HexVarUtil;
 import com.riprod.hexcode.utils.LogScopes;
@@ -131,8 +116,9 @@ public class GrowthGlyph extends GlyphAsset {
             return;
         }
 
-        if (targets instanceof BlockVar blockVar) {
-            applyToBlock(glyph, blockVar, amount, hexContext, accessor);
+        var block = HexVarUtil.blockPosition(targets, accessor);
+        if (block != null) {
+            applyToBlock(glyph, block, amount, hexContext, accessor);
         } else {
             EffectsUtils.fizzle(glyph, hexContext, targets, "The target must be a creature or a block");
         }
@@ -190,112 +176,31 @@ public class GrowthGlyph extends GlyphAsset {
         LOGGER.atFine().log("growth: applied regen buff for %.1fs to entity", durationSeconds);
     }
 
-    private void applyToBlock(Glyph glyph, BlockVar blockVar, double amount,
+    private void applyToBlock(Glyph glyph, Vector3i pos, double amount,
             HexContext hexContext, CommandBuffer<EntityStore> accessor) {
-        Vector3i pos = blockVar.getValue();
-        if (pos == null)
-            return;
-
         World world = accessor.getExternalData().getWorld();
         BlockType blockType = BlockAccess.blockType(world, pos);
         if (blockType == null)
             return;
 
-        if (tryAdvanceGrowth(world, pos, blockType, amount, hexContext, accessor)) {
-            return;
-        }
-
-        if (isGrassDirtBlock(blockType)) {
-            applyBonemeal(glyph, blockVar, world, pos, amount, hexContext, accessor);
-        } else {
-            EffectsUtils.fizzle(glyph, hexContext, blockVar, "Nothing here can grow");
+        var stages = Math.max(1, (int) (amount / stagesReferenceAmount));
+        switch (GrowthUtils.advanceCrop(world, pos, stages, hexContext.getRootRef(), accessor)) {
+            case GREW -> EffectsUtils.render(EffectSlot.Block, this, hexContext, EffectsUtils.blockCenter(pos),
+                    accessor);
+            case PROTECTED -> EffectsUtils.fizzle(glyph, hexContext, new BlockVar(pos), "This block is protected");
+            case MATURE -> {
+            }
+            case UNSUITABLE -> {
+                if (GrowthUtils.isGround(blockType, grassDirtPrefixes)) {
+                    applyBonemeal(glyph, world, pos, amount, hexContext, accessor);
+                } else {
+                    EffectsUtils.fizzle(glyph, hexContext, new BlockVar(pos), "Nothing here can grow");
+                }
+            }
         }
     }
 
-    private boolean tryAdvanceGrowth(World world, Vector3i pos, BlockType blockType,
-            double amount, HexContext hexContext, CommandBuffer<EntityStore> accessor) {
-        FarmingData farmingConfig = blockType.getFarming();
-        if (farmingConfig == null || farmingConfig.getStages() == null)
-            return false;
-
-        Ref<ChunkStore> sectionRef = BlockAccess.sectionRef(world, pos);
-        if (sectionRef == null)
-            return false;
-
-        Store<ChunkStore> chunkStore = world.getChunkStore().getStore();
-        BlockSection blockSection = chunkStore.getComponent(sectionRef, BlockSection.getComponentType());
-        BlockComponentSection blockComponentSection = chunkStore.getComponent(
-                sectionRef, BlockComponentSection.getComponentType());
-        if (blockSection == null || blockComponentSection == null)
-            return false;
-
-        int blockIndex = ChunkUtil.indexBlock(pos.x, pos.y, pos.z);
-        Ref<ChunkStore> blockRef = blockComponentSection.getBlockReference(blockIndex);
-        if ((blockRef == null || !blockRef.isValid())
-                && BlockEntity.declaresComponent(blockType, FarmingBlock.getComponentType())) {
-            blockRef = BlockEntity.ensureBlockEntity(chunkStore, sectionRef, blockComponentSection,
-                    pos.x, pos.y, pos.z, blockType, blockSection.getFiller(blockIndex));
-        }
-        if (blockRef == null || !blockRef.isValid())
-            return false;
-
-        FarmingBlock farmingBlock = chunkStore.getComponent(blockRef, FarmingBlock.getComponentType());
-        if (farmingBlock == null)
-            return false;
-
-        String stageSetName = farmingBlock.getCurrentStageSet();
-        FarmingStageData[] stages = farmingConfig.getStages().get(stageSetName);
-        if (stages == null || stages.length == 0)
-            return false;
-
-        int currentStage = (int) farmingBlock.getGrowthProgress();
-        if (currentStage >= stages.length)
-            currentStage = stages.length - 1;
-
-        int stagesToAdvance = Math.max(1, (int) (amount / stagesReferenceAmount));
-        int newStage = Math.min(currentStage + stagesToAdvance, stages.length - 1);
-
-        if (newStage <= currentStage)
-            return true;
-
-        WorldTimeResource worldTimeResource = world.getEntityStore().getStore()
-                .getResource(WorldTimeResource.getResourceType());
-        Instant now = worldTimeResource.getGameTime();
-
-        FarmingStageData previousStage = (currentStage >= 0 && currentStage < stages.length)
-                ? stages[currentStage]
-                : null;
-
-        farmingBlock.setGrowthProgress(newStage);
-        farmingBlock.setExecutions(0);
-        farmingBlock.setGeneration(farmingBlock.getGeneration() + 1);
-        farmingBlock.setLastTickGameTime(now);
-        blockComponentSection.markBlockNeedsSaving(blockIndex);
-
-        blockSection.scheduleTick(blockIndex, now);
-        stages[newStage].apply(chunkStore, sectionRef, blockRef,
-                ChunkUtil.localCoordinate(pos.x), ChunkUtil.localCoordinate(pos.y),
-                ChunkUtil.localCoordinate(pos.z), previousStage);
-        blockSection.setTicking(pos.x, pos.y, pos.z, true);
-
-        EffectsUtils.render(EffectSlot.Block, this, hexContext, EffectsUtils.blockCenter(pos), accessor);
-
-        LOGGER.atFine().log("growth: advanced crop at %s from stage %d to %d", pos, currentStage, newStage);
-        return true;
-    }
-
-    private boolean isGrassDirtBlock(BlockType blockType) {
-        String id = blockType.getId();
-        if (id == null)
-            return false;
-        for (String prefix : grassDirtPrefixes) {
-            if (id.startsWith(prefix))
-                return true;
-        }
-        return false;
-    }
-
-    private void applyBonemeal(Glyph glyph, BlockVar blockVar, World world, Vector3i pos, double amount,
+    private void applyBonemeal(Glyph glyph, World world, Vector3i pos, double amount,
             HexContext hexContext, CommandBuffer<EntityStore> accessor) {
         ThreadLocalRandom rng = ThreadLocalRandom.current();
         int attempts = Math.max(attemptsFloor, (int) (amount * attemptsPerAmount));
@@ -316,40 +221,19 @@ public class GrowthGlyph extends GlyphAsset {
             if (cursor.blockId(base) == BlockType.EMPTY_ID)
                 continue;
 
-            if (cursor.blockId(block) != BlockType.EMPTY_ID)
-                continue;
-
             if (rng.nextFloat() > bonemealChance)
                 continue;
 
-            if (!HexProtection.canModifyBlock(world, caster, accessor,
-                    block, BlockAction.PLACE)) {
+            var outcome = GrowthUtils.plant(cursor, block, vegetationBlocks, caster, accessor);
+            if (outcome == GrowthUtils.Outcome.PROTECTED) {
                 blocked = true;
-                continue;
+            } else if (outcome == GrowthUtils.Outcome.GREW) {
+                EffectsUtils.render(EffectSlot.Block, this, hexContext, EffectsUtils.blockCenter(block), accessor);
             }
-
-            String vegetation = vegetationBlocks[rng.nextInt(vegetationBlocks.length)];
-            BlockType vegetationType = BlockType.getAssetMap().getAsset(vegetation);
-            if (vegetationType == null)
-                continue;
-
-            var vegetationBlockSection = cursor.section(block);
-            if (vegetationBlockSection == null)
-                continue;
-
-            if (!BlockOperations.testPlaceBlock(cursor.chunkStore().getStore(), vegetationBlockSection,
-                    block.x, block.y, block.z, vegetationType, RotationTuple.NONE_INDEX)) {
-                continue;
-            }
-
-            BlockAccess.setBlock(cursor, block, vegetationType,
-                    RotationTuple.NONE_INDEX, SetBlockSettings.PERFORM_BLOCK_UPDATE);
-
-            EffectsUtils.render(EffectSlot.Block, this, hexContext, EffectsUtils.blockCenter(block), accessor);
         }
 
         if (blocked) {
-            EffectsUtils.fizzle(glyph, hexContext, blockVar, "Some blocks here are protected");
+            EffectsUtils.fizzle(glyph, hexContext, new BlockVar(pos), "Some blocks here are protected");
         }
 
         LOGGER.atFine().log("growth: applied bonemeal around %s", pos);

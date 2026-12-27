@@ -1,5 +1,7 @@
 package com.riprod.hexcode.plugins.hexCore.glyphs.utilities.subtract;
 
+import static com.riprod.hexcode.api.execution.IllegalOperationException.requirePosition;
+
 import com.hypixel.hytale.component.ComponentAccessor;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.riprod.hexcode.api.execution.HexExecuter;
@@ -32,8 +34,8 @@ public class SubtractGlyph extends GlyphAsset {
 
         return switch (baseType) {
             case POSITION -> {
-                var vect = a.position(buf);
-                var vb = b.position(buf);
+                var vect = requirePosition(a, buf);
+                var vb = requirePosition(b, buf);
                 yield new PositionVar(vect.sub(vb)); // if A = 0, then (0,0,0) - (bx,by,bz) = -b
             }
             case ROTATION -> {

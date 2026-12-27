@@ -41,7 +41,7 @@
     "DrainPerSecond": 0
   },
   "Element": "Fire",
-  "Tier": "Ignite",
+  "Stage": "Ignite",
   "DamageCause": "Fire",
   "Damage": 3,
   "Status": "Burning",

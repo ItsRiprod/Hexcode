@@ -1,0 +1,36 @@
+{
+  "Existing": {
+    "Only": [
+      "Regrowth"
+    ]
+  },
+  "Incoming": {
+    "Only": [
+      "Ignite"
+    ]
+  },
+  "Entity": {
+    "Incoming": "Remove",
+    "Actions": [
+      {
+        "Type": "ApplyStatus",
+        "Status": "Kindled",
+        "Duration": 6
+      }
+    ],
+    "Effects": {
+      "Entity": {
+        "Particles": [
+          {
+            "SystemId": "Ignite_Hit"
+          },
+          {
+            "SystemId": "Hexcode_Grow_Effect"
+          }
+        ],
+        "Sound": "SFX_Staff_Fire_Shoot",
+        "Tint": "None"
+      }
+    }
+  }
+}

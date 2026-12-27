@@ -1,0 +1,36 @@
+{
+  "Existing": {
+    "Only": [
+      "Regrowth"
+    ]
+  },
+  "Incoming": {
+    "Only": [
+      "Decay"
+    ]
+  },
+  "Entity": {
+    "Incoming": "Remove",
+    "Actions": [
+      {
+        "Type": "ApplyStatus",
+        "Status": "Void_Veil",
+        "Duration": 6
+      }
+    ],
+    "Effects": {
+      "Entity": {
+        "Particles": [
+          {
+            "SystemId": "Hexcode_Drain_Channel"
+          },
+          {
+            "SystemId": "Hexcode_Grow_Effect"
+          }
+        ],
+        "Sound": "SFX_Hexcode_Mage_Armor",
+        "Tint": "None"
+      }
+    }
+  }
+}

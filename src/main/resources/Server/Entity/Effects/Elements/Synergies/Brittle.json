@@ -1,0 +1,54 @@
+{
+  "Duration": 4,
+  "Infinite": false,
+  "Debuff": true,
+  "OverlapBehavior": "Extend",
+  "DamageResistance": {
+    "Physical": [
+      {
+        "Amount": -0.5,
+        "CalculationType": "Percent"
+      }
+    ],
+    "Slashing": [
+      {
+        "Amount": -0.5,
+        "CalculationType": "Percent"
+      }
+    ],
+    "Bludgeoning": [
+      {
+        "Amount": -0.5,
+        "CalculationType": "Percent"
+      }
+    ],
+    "Crush": [
+      {
+        "Amount": -0.5,
+        "CalculationType": "Percent"
+      }
+    ]
+  },
+  "StatusEffectIcon": "UI/Custom/Pages/Memories/glyphs/Shatter.png",
+  "ApplicationEffects": {
+    "EntityBottomTint": "#2A5C8A",
+    "EntityTopTint": "#C9F2FF"
+  },
+  "ApplyConditions": [
+    {
+      "Id": "LogicCondition",
+      "Conditions": [
+        {
+          "Id": "IsPlayer",
+          "Inverse": true
+        },
+        {
+          "Id": "CheckPlayerGameMode",
+          "GameMode": "Adventure",
+          "Inverse": false
+        }
+      ],
+      "Operator": "Or"
+    }
+  ]
+}

@@ -2,7 +2,7 @@
   "DamageCalculatorCooldown": 1,
   "DamageCalculator": {
     "BaseDamage": {
-      "Lightning": 1
+      "Lightning": 3
     }
   },
   "OverlapBehavior": "Overwrite",
@@ -11,7 +11,6 @@
   "Duration": 3,
   "StatusEffectIcon": "UI/Custom/Pages/Memories/glyphs/Electrocute.png",
   "ApplicationEffects": {
-    "HorizontalSpeedMultiplier": 1.5,
     "Particles": [
       {
         "SystemId": "Bolt_Hit",
@@ -20,5 +19,22 @@
     ],
     "ScreenEffect": "ScreenEffects/Daggers.png",
     "ModelVFXId": "Elemental_Lightning"
-  }
+  },
+  "ApplyConditions": [
+    {
+      "Id": "LogicCondition",
+      "Conditions": [
+        {
+          "Id": "IsPlayer",
+          "Inverse": true
+        },
+        {
+          "Id": "CheckPlayerGameMode",
+          "GameMode": "Adventure",
+          "Inverse": false
+        }
+      ],
+      "Operator": "Or"
+    }
+  ]
 }

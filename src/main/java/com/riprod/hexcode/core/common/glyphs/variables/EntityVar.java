@@ -77,17 +77,14 @@ public final class EntityVar extends HexVar {
     }
 
     @Override
-    @Nonnull
+    @Nullable
     public Vector3d position(ComponentAccessor<EntityStore> accessor) {
-        var entityRef = getRef(accessor);
-        if (entityRef == null || !entityRef.isValid()) {
-            return new Vector3d(0);
+        var entityRef = HexRefs.live(getRef(accessor), accessor);
+        if (entityRef == null) {
+            return null;
         }
-        var tc = accessor.getComponent(entityRef, TransformComponent.getComponentType());
-        if (tc == null)
-            return new Vector3d(0);
-        var pos = new Vector3d(tc.getPosition());
-        return pos;
+        var transform = accessor.getComponent(entityRef, TransformComponent.getComponentType());
+        return transform != null ? new Vector3d(transform.getPosition()) : null;
     }
 
     @Override

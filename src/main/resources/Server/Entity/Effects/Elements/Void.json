@@ -1,0 +1,41 @@
+{
+  "DamageCalculatorCooldown": 2,
+  "DamageCalculator": {
+    "BaseDamage": {
+      "Void": 4
+    }
+  },
+  "Duration": 8.1,
+  "Infinite": false,
+  "Debuff": true,
+  "OverlapBehavior": "Extend",
+  "StatusEffectIcon": "UI/Custom/Pages/Memories/glyphs/Drain.png",
+  "ApplicationEffects": {
+    "EntityBottomTint": "#1A0526",
+    "EntityTopTint": "#8319B6",
+    "Particles": [
+      {
+        "SystemId": "Void_Bolt",
+        "TargetEntityPart": "Entity",
+        "TargetNodeName": "Pelvis"
+      }
+    ]
+  },
+  "ApplyConditions": [
+    {
+      "Id": "LogicCondition",
+      "Conditions": [
+        {
+          "Id": "IsPlayer",
+          "Inverse": true
+        },
+        {
+          "Id": "CheckPlayerGameMode",
+          "GameMode": "Adventure",
+          "Inverse": false
+        }
+      ],
+      "Operator": "Or"
+    }
+  ]
+}

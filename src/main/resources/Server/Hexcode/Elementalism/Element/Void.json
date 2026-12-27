@@ -1,0 +1,221 @@
+{
+  "Name": "server.hexcode.elementalism.void.name",
+  "Description": "server.hexcode.elementalism.void.description",
+  "Lore": "server.hexcode.elementalism.void.lore",
+  "ReclaimEfficiency": 0.75,
+  "DrainPerSecond": 0.2,
+  "Collapse": true,
+  "ChargeRate": {
+    "Type": "LiveBranches",
+    "Base": 4,
+    "Limit": 20,
+    "Rate": 0.6
+  },
+  "Effects": {
+    "Parent": "Essence_Void",
+    "Model": "Void_Bolt",
+    "Start": {
+      "Particles": [
+        {
+          "SystemId": "Projectile_Launch"
+        }
+      ],
+      "Sound": "SFX_Avatar_Powers_Enable"
+    },
+    "Sustain": {
+      "Particles": [
+        {
+          "SystemId": "Fire_Sustain"
+        }
+      ],
+      "Light": 2,
+      "Pulse": [
+        {
+          "SystemId": "Hexcode_Drain_Channel",
+          "Scale": 0.4
+        }
+      ],
+      "Interval": 1.0
+    },
+    "Hit": {
+      "Particles": [
+        {
+          "SystemId": "Projectile_Hit"
+        }
+      ],
+      "Sound": "SFX_Skeleton_Mage_Spellbook_Impact",
+      "Tint": "Secondary"
+    },
+    "End": {
+      "Particles": [
+        {
+          "SystemId": "Projectile_Miss"
+        }
+      ]
+    }
+  },
+  "Stages": {
+    "15": {
+      "Type": "Status",
+      "Id": "Decay",
+      "Name": "server.hexcode.elementalism.decay.name",
+      "Description": "server.hexcode.elementalism.decay.description",
+      "Lore": "server.hexcode.elementalism.decay.lore",
+      "Status": "Decay",
+      "Duration": 8.1,
+      "Block": [
+        {
+          "Type": "Break",
+          "BlockDamage": 0.25
+        }
+      ],
+      "Effects": {
+        "Reach": {
+          "Sound": "SFX_Hexcode_Void_Stage_1"
+        },
+        "Sustain": {
+          "Particles": [
+            {
+              "SystemId": "Void_Bolt",
+              "Scale": 1.4
+            },
+            {
+              "SystemId": "Douse_Sustain"
+            }
+          ],
+          "Light": 4,
+          "Pulse": [
+            {
+              "SystemId": "Hexcode_Drain_Channel",
+              "Scale": 0.5
+            }
+          ],
+          "Interval": 0.9
+        },
+        "Hit": {
+          "Particles": [
+            {
+              "SystemId": "Hexcode_Drain_Channel"
+            }
+          ],
+          "Sound": "SFX_Avatar_Powers_Disable"
+        }
+      }
+    },
+    "50": {
+      "Type": "Strike",
+      "Id": "Rend",
+      "Name": "server.hexcode.elementalism.rend.name",
+      "Description": "server.hexcode.elementalism.rend.description",
+      "Lore": "server.hexcode.elementalism.rend.lore",
+      "Damage": 24,
+      "DamageCause": "Void",
+      "Block": [
+        {
+          "Type": "Break",
+          "BlockDamage": 0.75
+        }
+      ],
+      "Effects": {
+        "Reach": {
+          "Sound": "SFX_Avatar_Powers_Enable"
+        },
+        "Sustain": {
+          "Particles": [
+            {
+              "SystemId": "Void_Bolt",
+              "Scale": 1.8
+            },
+            {
+              "SystemId": "Ignite_Sustain",
+              "Scale": 1.2
+            }
+          ],
+          "Light": 6,
+          "Pulse": [
+            {
+              "SystemId": "Hexcode_Drain_Channel",
+              "Scale": 0.7
+            }
+          ],
+          "Interval": 0.7
+        },
+        "Hit": {
+          "Particles": [
+            {
+              "SystemId": "Hexcode_Drain_Complete"
+            }
+          ],
+          "Sound": "SFX_Crystal_Break",
+          "Tint": "None"
+        }
+      }
+    },
+    "100": {
+      "Type": "Converge",
+      "Id": "Converge",
+      "Name": "server.hexcode.elementalism.converge.name",
+      "Description": "server.hexcode.elementalism.converge.description",
+      "Lore": "server.hexcode.elementalism.converge.lore",
+      "Explosion": {
+        "DamageEntities": true,
+        "DamageBlocks": false,
+        "DetonateExplosiveBlocks": false,
+        "EntityDamage": 36,
+        "EntityDamageCause": "Void",
+        "EntityDamageRadius": 8,
+        "EntityDamageFalloff": 0.25
+      },
+      "Knockback": {
+        "Type": "Radial",
+        "Angle": 180,
+        "VelocityConfig": {
+          "AirResistance": 0.97,
+          "AirResistanceMax": 0.96,
+          "GroundResistance": 0.94,
+          "GroundResistanceMax": 0.3,
+          "Threshold": 3.0
+        },
+        "Force": 20,
+        "VelocityY": 7,
+        "VelocityType": "Set"
+      },
+      "CrushDamage": 3,
+      "PullItems": true,
+      "Effects": {
+        "Reach": {
+          "Sound": "SFX_Deployable_Totem_Slowing_Spawn"
+        },
+        "Sustain": {
+          "Particles": [
+            {
+              "SystemId": "Void_Bolt",
+              "Scale": 2.2
+            },
+            {
+              "SystemId": "Scorch_Sustain",
+              "Scale": 1.4
+            }
+          ],
+          "Light": 8,
+          "Pulse": [
+            {
+              "SystemId": "Hexcode_Drain_Channel",
+              "Scale": 0.9
+            }
+          ],
+          "Interval": 0.5
+        },
+        "Hit": {
+          "Particles": [
+            {
+              "SystemId": "Phase_Crush"
+            }
+          ],
+          "Sound": "SFX_Portal_Neutral_Open",
+          "Tint": "None"
+        }
+      }
+    }
+  }
+}

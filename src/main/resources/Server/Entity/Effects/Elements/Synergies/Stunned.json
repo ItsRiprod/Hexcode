@@ -1,0 +1,30 @@
+{
+  "Parent": "Stun",
+  "Duration": 1.5,
+  "Infinite": false,
+  "Debuff": true,
+  "OverlapBehavior": "Extend",
+  "StatusEffectIcon": "UI/Custom/Pages/Memories/glyphs/Halt.png",
+  "ApplicationEffects": {
+    "HorizontalSpeedMultiplier": 0.0,
+    "EntityBottomTint": "#4A3F0B",
+    "EntityTopTint": "#FFF454"
+  },
+  "ApplyConditions": [
+    {
+      "Id": "LogicCondition",
+      "Conditions": [
+        {
+          "Id": "IsPlayer",
+          "Inverse": true
+        },
+        {
+          "Id": "CheckPlayerGameMode",
+          "GameMode": "Adventure",
+          "Inverse": false
+        }
+      ],
+      "Operator": "Or"
+    }
+  ]
+}

@@ -1,5 +1,10 @@
 package com.riprod.hexcode.utils;
 
+import java.util.ArrayList;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Set;
+
 import javax.annotation.Nullable;
 
 import org.joml.Vector3d;
@@ -11,12 +16,11 @@ import com.hypixel.hytale.component.ComponentAccessor;
 import com.hypixel.hytale.component.Holder;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
-import com.hypixel.hytale.logger.HytaleLogger;
+import com.hypixel.hytale.math.block.BlockSphereUtil;
 import com.hypixel.hytale.math.shape.Box;
 import com.hypixel.hytale.math.vector.Rotation3f;
 import com.hypixel.hytale.math.vector.Vector3dUtil;
 import com.hypixel.hytale.math.vector.Vector3iUtil;
-import com.hypixel.hytale.protocol.BlockPosition;
 import com.hypixel.hytale.protocol.InteractionType;
 import com.hypixel.hytale.server.core.asset.type.blockhitbox.BlockBoundingBoxes;
 import com.hypixel.hytale.server.core.asset.type.blocktype.config.BlockType;
@@ -34,8 +38,6 @@ import com.hypixel.hytale.server.core.modules.entity.component.TransformComponen
 import com.hypixel.hytale.server.core.modules.entity.item.ItemComponent;
 import com.hypixel.hytale.server.core.modules.entity.teleport.Teleport;
 import com.hypixel.hytale.server.core.modules.interaction.BlockHarvestUtils;
-import com.hypixel.hytale.server.core.modules.interaction.InteractionModule;
-import com.hypixel.hytale.server.core.modules.interaction.interaction.config.Interaction;
 import com.hypixel.hytale.server.core.modules.interaction.interaction.config.RootInteraction;
 import com.hypixel.hytale.server.core.modules.interaction.interaction.config.client.ChangeStateInteraction;
 import com.hypixel.hytale.server.core.modules.interaction.interaction.config.data.SingleCollector;
@@ -50,19 +52,17 @@ import com.hypixel.hytale.server.core.universe.world.chunk.section.BlockSection;
 import com.hypixel.hytale.server.core.universe.world.storage.ChunkStore;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.core.util.FillerBlockUtil;
+import com.riprod.hexcode.api.event.BlockMoveEvent;
 import com.riprod.hexcode.core.common.glyphs.variables.BlockVar;
 import com.riprod.hexcode.core.common.glyphs.component.Glyph;
 import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
 import com.riprod.hexcode.core.common.execution.context.HexContext;
 import com.riprod.hexcode.core.common.glyphs.variables.EntityVar;
 import com.riprod.hexcode.core.common.glyphs.variables.HexVar;
-import com.riprod.hexcode.core.common.glyphs.variables.VarType;
 import com.riprod.hexcode.core.common.protection.BlockAction;
 import com.riprod.hexcode.core.common.protection.HexProtection;
 
 public class BlockUtils {
-
-    private static final HytaleLogger LOGGER = HytaleLogger.get(LogScopes.GLYPH);
 
     public static Box resolveBlockDisplayBox(World world, Vector3i blockPos) {
         BlockSection blockSection = BlockAccess.section(world, blockPos);
@@ -279,6 +279,12 @@ public class BlockUtils {
                 section.getRotationIndex(pos.x, pos.y, pos.z)) != null;
     }
 
+    public static boolean canMove(Vector3i block, ComponentAccessor<EntityStore> accessor) {
+        var event = new BlockMoveEvent(block);
+        accessor.invoke(event);
+        return !event.isCancelled();
+    }
+
     public static boolean useLeavesCurrentState(BlockType blockType) {
         var state = blockType.getCurrentInteractionState();
         var interactionId = blockType.getInteractions().get(InteractionType.Use);
@@ -299,49 +305,17 @@ public class BlockUtils {
         return collector.getResult() != null;
     }
 
-    public static boolean triggerUseInteraction(CommandBuffer<EntityStore> accessor, Ref<EntityStore> casterRef,
-            World world, Vector3i blockPos, @Nullable Runnable onCompletion) {
-        if (casterRef == null || !casterRef.isValid()) {
-            return false;
-        }
-        var manager = accessor.getComponent(casterRef, InteractionModule.get().getInteractionManagerComponent());
-        if (manager == null) {
-            LOGGER.atFine().log("no interaction manager on caster, skipping block interaction");
-            return false;
-        }
-        var blockType = BlockAccess.blockType(world, blockPos);
-        if (blockType == null || blockType.isUnknown()) {
-            return false;
-        }
-        var interactionId = blockType.getInteractions().get(InteractionType.Use);
-        if (interactionId == null) {
-            return false;
-        }
-        var rootInteraction = RootInteraction.getAssetMap().getAsset(interactionId);
-        if (rootInteraction == null) {
-            return false;
-        }
-        var ctx = InteractionContext.forInteraction(manager, casterRef, InteractionType.Use, accessor);
-        var block = new BlockPosition(blockPos.x, blockPos.y, blockPos.z);
-        ctx.getMetaStore().putMetaObject(Interaction.TARGET_BLOCK,
-                BlockOperations.resolveBaseBlockPosition(world.getChunkStore(), block));
-        ctx.getMetaStore().putMetaObject(Interaction.TARGET_BLOCK_RAW, block);
-
-        var chain = manager.initChain(InteractionType.Use, ctx, rootInteraction, false);
-        chain.setOnCompletion(onCompletion);
-        manager.queueExecuteChain(chain);
-        return true;
-    }
-
     public static boolean moveToDestination(HexVar var, Vector3d dest, World world, HexContext hexContext,
             Glyph glyph) {
         CommandBuffer<EntityStore> accessor = hexContext.getAccessor();
         Ref<EntityStore> caster = hexContext.getRootRef();
+        var block = HexVarUtil.blockPosition(var, accessor);
+        if (block == null) {
+            EffectsUtils.fizzle(glyph, hexContext, var, "This cannot be moved");
+            return false;
+        }
         if (var instanceof EntityVar entityVar) {
-            Ref<EntityStore> entityRef = entityVar.getRef(accessor);
-            if (entityRef == null || !entityRef.isValid())
-                return false;
-
+            var entityRef = entityVar.getRef(accessor);
             if (!HexProtection.canAffectEntity(world, caster, accessor, entityRef)) {
                 EffectsUtils.fizzle(glyph, hexContext, entityVar, "This target is protected");
                 return false;
@@ -354,18 +328,17 @@ public class BlockUtils {
                     new Teleport(dest, Rotation3f.NaN));
             return true;
         }
-        if (var.type() == VarType.POSITION || var.type() == VarType.TRANSFORM) {
-            var pos = var.position(accessor);
-            return moveBlockGated(Vector3dUtil.toVector3i(pos), dest, world, hexContext, glyph);
-        }
-        EffectsUtils.fizzle(glyph, hexContext, var, "This cannot be moved");
-        return false;
+        return moveBlockGated(block, dest, world, hexContext, glyph);
     }
 
     private static boolean moveBlockGated(Vector3i source, Vector3d dest, World world,
             HexContext hexContext, Glyph glyph) {
         var accessor = hexContext.getAccessor();
         var caster = hexContext.getRootRef();
+        if (!canMove(source, accessor)) {
+            EffectsUtils.fizzle(glyph, hexContext, new BlockVar(source), "This cannot be moved");
+            return false;
+        }
         BlockMove move = planMove(world, source, dest);
         if (move == null) {
             EffectsUtils.fizzle(glyph, hexContext, new BlockVar(source), "This block cannot be moved there");
@@ -387,19 +360,26 @@ public class BlockUtils {
     public static boolean swapPair(HexVar a, HexVar b, World world, HexContext hexContext, Glyph glyph) {
         CommandBuffer<EntityStore> accessor = hexContext.getAccessor();
         Ref<EntityStore> caster = hexContext.getRootRef();
-        var posA = a.position(accessor);
-        var posB = b.position(accessor);
-        if (posA == null || posB == null)
+        var blockA = HexVarUtil.blockPosition(a, accessor);
+        var blockB = HexVarUtil.blockPosition(b, accessor);
+        if (blockA == null || blockB == null) {
+            EffectsUtils.fizzle(glyph, hexContext, blockA == null ? a : b, "This cannot be moved");
             return false;
+        }
+
+        var stuckA = !(a instanceof EntityVar) && !canMove(blockA, accessor);
+        if (stuckA || !(b instanceof EntityVar) && !canMove(blockB, accessor)) {
+            EffectsUtils.fizzle(glyph, hexContext, stuckA ? a : b, "This cannot be moved");
+            return false;
+        }
 
         if (a instanceof EntityVar || b instanceof EntityVar) {
+            var posA = a.position(accessor);
+            var posB = b.position(accessor);
             var movedA = moveToDestination(a, posB, world, hexContext, glyph);
             var movedB = moveToDestination(b, posA, world, hexContext, glyph);
             return movedA || movedB;
         }
-
-        var blockA = Vector3dUtil.toVector3i(posA);
-        var blockB = Vector3dUtil.toVector3i(posB);
 
         if (!HexProtection.canModifyBlock(world, caster, accessor, blockA, BlockAction.BREAK)
                 || !HexProtection.canModifyBlock(world, caster, accessor, blockB,
@@ -436,63 +416,98 @@ public class BlockUtils {
         return true;
     }
 
-    public static boolean blockToEntity(BlockAccess.Cursor cursor, Ref<EntityStore> owner,
+    public static List<Vector3i> sphere(Vector3i center, float radius) {
+        var cells = new ArrayList<Vector3i>();
+        if (radius <= 0f) {
+            cells.add(new Vector3i(center));
+            return cells;
+        }
+        BlockSphereUtil.forEachBlockExact(center.x, center.y, center.z, radius, cells, (x, y, z, out) -> {
+            if (center.distanceSquared(x, y, z) <= radius * radius) {
+                out.add(new Vector3i(x, y, z));
+            }
+            return true;
+        });
+        return cells;
+    }
+
+    public static Set<Vector3i> blocksInSphere(World world, Vector3i center, float radius) {
+        var blocks = new LinkedHashSet<Vector3i>();
+        for (var cell : sphere(center, radius)) {
+            if (BlockAccess.blockId(world, cell) != BlockType.EMPTY_ID) {
+                blocks.add(BlockAccess.resolveBase(world, cell));
+            }
+        }
+        return blocks;
+    }
+
+    public static boolean isBreakable(@Nullable BlockType blockType) {
+        var gathering = blockType != null ? blockType.getGathering() : null;
+        return gathering != null && (gathering.getBreaking() != null || gathering.isSoft());
+    }
+
+    public static boolean blockToEntity(BlockAccess.Cursor cursor, @Nullable Ref<EntityStore> owner,
             ComponentAccessor<EntityStore> accessor) {
-        var store = cursor.chunkStore();
         var blockType = cursor.blockType();
-        var gathering = blockType.getGathering();
-        final var breaking = gathering.getBreaking();
-        final var itemId = breaking.getItemId();
-
-        var chunkStore = store.getStore();
-        BlockHarvestUtils.performBlockBreak(cursor.get(), blockType, null, 0, itemId, null,
-                SetBlockSettings.NONE, owner, owner, cursor.sectionRef(), accessor, chunkStore);
-
-        var blockAssetId = blockType.getId();
-        var itemStack = new ItemStack(blockAssetId, 1, null);
-        var holder = ItemComponent.generateItemDrop(accessor, itemStack, Vector3iUtil.toVector3d(cursor.get()),
-                new Rotation3f(), 0, 0, 0);
-        if (holder == null)
+        var item = isBreakable(blockType) ? blockType.getItem() : null;
+        if (item == null) {
             return false;
-        var ref = accessor.addEntity(holder, AddReason.SPAWN);
-        return ref.isValid();
+        }
+        var blockId = cursor.blockId();
+        var instigator = HexRefs.live(owner, accessor);
+        BlockHarvestUtils.performBlockBreak(new Vector3i(cursor.get()), blockType, null, 0, null, null,
+                SetBlockSettings.NONE, instigator, instigator, cursor.sectionRef(), accessor, cursor.chunkStore().getStore());
+        if (cursor.blockId() == blockId) {
+            return false;
+        }
+
+        var holder = ItemComponent.generateItemDrop(accessor, new ItemStack(item.getId(), 1),
+                Vector3iUtil.toVector3d(cursor.get()).add(0.5, 0, 0.5), new Rotation3f(), 0, 0, 0);
+        if (holder == null) {
+            return false;
+        }
+        accessor.addEntity(holder, AddReason.SPAWN);
+        return true;
     }
 
-    public static boolean damageBlock(BlockAccess.Cursor cursor, Ref<EntityStore> owner,
-            ComponentAccessor<EntityStore> accessor,
-            float damage) {
-        return damageBlock(cursor, owner, null, accessor, damage);
-    }
+    public static boolean damageBlock(BlockAccess.Cursor cursor, @Nullable Ref<EntityStore> owner,
+            ComponentAccessor<EntityStore> accessor, float damage) {
+        var blockType = cursor.blockType();
+        if (!isBreakable(blockType)) {
+            return false;
+        }
+        var chunkStore = cursor.chunkStore().getStore();
+        var position = cursor.get();
+        var blockHealthSection = chunkStore.getComponent(cursor.sectionRef(), BlockHealthSection.getComponentType());
+        var health = blockHealthSection.getHealth(position.x, position.y, position.z);
 
-    public static boolean damageBlock(BlockAccess.Cursor cursor, Ref<EntityStore> owner, Ref<EntityStore> vessel,
-            ComponentAccessor<EntityStore> accessor,
-            float damage) {
-        // perform damage
-        var store = cursor.chunkStore();
-        var chunkStore = store.getStore();
-        var blockHealthSection = chunkStore.getComponent(cursor.sectionRef(),
-                BlockHealthSection.getComponentType());
-        var health = blockHealthSection.getHealth(cursor.get().x, cursor.get().y, cursor.get().z);
-        final var timeResource = accessor.getResource(TimeResource.getResourceType());
+        var event = new DamageBlockEvent(cursor.chunkStore(), null, position, blockType, health, damage);
+        var instigator = HexRefs.live(owner, accessor);
+        if (instigator != null) {
+            accessor.invoke(instigator, event);
+        } else {
+            accessor.invoke(event);
+        }
+        if (event.isCancelled()) {
+            return false;
+        }
 
-        final var blockType = cursor.blockType();
-
-        final var event = new DamageBlockEvent(store, null, cursor.get(), blockType, health, damage);
-        accessor.invoke(event);
-
-        final float remainingHealth = blockHealthSection.damage(cursor.get().x, cursor.get().y, cursor.get().z,
-                event.getDamage(), timeResource.getNow());
-
-        // actually break if destroyed
+        var remainingHealth = blockHealthSection.damage(position.x, position.y, position.z, event.getDamage(),
+                accessor.getResource(TimeResource.getResourceType()).getNow());
         if (BlockHealth.isDestroyed(remainingHealth)) {
-            var gathering = blockType.getGathering();
-            final var breaking = gathering.getBreaking();
-            final var dropList = breaking.getDropListId();
-            final var itemId = breaking.getItemId();
-            var dropQuantity = breaking.getQuantity();
-            BlockHarvestUtils.performBlockBreak(cursor.get(), blockType, null, dropQuantity, itemId, dropList,
-                    SetBlockSettings.NONE, owner, vessel, cursor.sectionRef(), accessor, chunkStore);
+            destroy(cursor, blockType, instigator, accessor);
         }
         return true;
+    }
+
+    private static void destroy(BlockAccess.Cursor cursor, BlockType blockType, @Nullable Ref<EntityStore> instigator,
+            ComponentAccessor<EntityStore> accessor) {
+        var breaking = blockType.getGathering().getBreaking();
+        var soft = blockType.getGathering().getSoft();
+        BlockHarvestUtils.performBlockBreak(cursor.get(), blockType, null,
+                breaking != null ? breaking.getQuantity() : 1,
+                breaking != null ? breaking.getItemId() : soft.getItemId(),
+                breaking != null ? breaking.getDropListId() : soft.getDropListId(),
+                SetBlockSettings.NONE, instigator, null, cursor.sectionRef(), accessor, cursor.chunkStore().getStore());
     }
 }

@@ -1,0 +1,222 @@
+{
+  "Name": "server.hexcode.elementalism.lightning.name",
+  "Description": "server.hexcode.elementalism.lightning.description",
+  "Lore": "server.hexcode.elementalism.lightning.lore",
+  "ReclaimEfficiency": 0.75,
+  "DrainPerSecond": 1.0,
+  "ChargeRate": {
+    "Type": "HostSpeed",
+    "Still": 2,
+    "Moving": 24,
+    "FullSpeed": 20
+  },
+  "BranchEfficiency": {
+    "Type": "LiveBranches",
+    "Base": 1.0,
+    "Limit": 0.5,
+    "Rate": 0.7
+  },
+  "Effects": {
+    "Parent": "Essence_Lightning",
+    "Model": "Energy_Bolt",
+    "Start": {
+      "Particles": [
+        {
+          "SystemId": "Projectile_Launch"
+        }
+      ],
+      "Sound": "SFX_Arc_Shock"
+    },
+    "Sustain": {
+      "Particles": [
+        {
+          "SystemId": "Water_Sustain"
+        }
+      ],
+      "Light": 2,
+      "Pulse": [
+        {
+          "SystemId": "Bolt_Hit",
+          "Scale": 0.3
+        }
+      ],
+      "Interval": 1.0
+    },
+    "Hit": {
+      "Particles": [
+        {
+          "SystemId": "Projectile_Hit"
+        }
+      ],
+      "Sound": "SFX_Arc_Impact",
+      "Tint": "Secondary"
+    },
+    "End": {
+      "Particles": [
+        {
+          "SystemId": "Projectile_Miss"
+        }
+      ]
+    }
+  },
+  "Stages": {
+    "15": {
+      "Type": "Status",
+      "Id": "Charge",
+      "Name": "server.hexcode.elementalism.charge.name",
+      "Description": "server.hexcode.elementalism.charge.description",
+      "Lore": "server.hexcode.elementalism.charge.lore",
+      "Status": "Charge",
+      "Duration": 4.1,
+      "Block": [
+        {
+          "Type": "Grow",
+          "CropStages": 1
+        }
+      ],
+      "Effects": {
+        "Reach": {
+          "Sound": "SFX_Hexcode_Bolt_Hit"
+        },
+        "Sustain": {
+          "Particles": [
+            {
+              "SystemId": "Energy_Bolt",
+              "Scale": 1.5
+            },
+            {
+              "SystemId": "Douse_Sustain"
+            }
+          ],
+          "Light": 4,
+          "Pulse": [
+            {
+              "SystemId": "Bolt_Hit",
+              "Scale": 0.4
+            }
+          ],
+          "Interval": 0.8
+        },
+        "Hit": {
+          "Particles": [
+            {
+              "SystemId": "Bolt_Hit"
+            }
+          ],
+          "Sound": "SFX_Hexcode_Electrocute_Hit",
+          "Tint": "None"
+        }
+      }
+    },
+    "50": {
+      "Type": "Strike",
+      "Id": "Electrocute",
+      "Name": "server.hexcode.elementalism.electrocute.name",
+      "Description": "server.hexcode.elementalism.electrocute.description",
+      "Lore": "server.hexcode.elementalism.electrocute.lore",
+      "Damage": 26,
+      "DamageCause": "Lightning",
+      "Block": [
+        {
+          "Type": "Use"
+        }
+      ],
+      "Effects": {
+        "Reach": {
+          "Sound": "SFX_Hexcode_Electrocute_Hit"
+        },
+        "Sustain": {
+          "Particles": [
+            {
+              "SystemId": "Energy_Bolt",
+              "Scale": 2
+            },
+            {
+              "SystemId": "Water_Sustain",
+              "Scale": 1.4
+            }
+          ],
+          "Light": 6,
+          "Pulse": [
+            {
+              "SystemId": "Bolt_Hit",
+              "Scale": 0.6
+            }
+          ],
+          "Interval": 0.6
+        },
+        "Hit": {
+          "Particles": [
+            {
+              "SystemId": "Bolt_Hit"
+            }
+          ],
+          "Sound": "SFX_Hexcode_Bolt_Hit",
+          "Tint": "None"
+        }
+      }
+    },
+    "100": {
+      "Type": "Chain",
+      "Id": "Burst",
+      "Name": "server.hexcode.elementalism.burst.name",
+      "Description": "server.hexcode.elementalism.burst.description",
+      "Lore": "server.hexcode.elementalism.burst.lore",
+      "Damage": 36,
+      "DamageCause": "Lightning",
+      "Range": 6,
+      "Jumps": 4,
+      "JumpFalloff": 0.75,
+      "Block": [
+        {
+          "Type": "Break",
+          "Radius": 1.5,
+          "BlockDamage": 0.5
+        }
+      ],
+      "Effects": {
+        "Reach": {
+          "Sound": "SFX_Arc_Shock"
+        },
+        "Sustain": {
+          "Particles": [
+            {
+              "SystemId": "Energy_Bolt",
+              "Scale": 2.4
+            },
+            {
+              "SystemId": "Douse_Sustain",
+              "Scale": 1.6
+            }
+          ],
+          "Light": 8,
+          "Pulse": [
+            {
+              "SystemId": "Bolt_Hit",
+              "Scale": 0.8
+            }
+          ],
+          "Interval": 0.45
+        },
+        "Hit": {
+          "Particles": [
+            {
+              "SystemId": "Bolt_Hit"
+            }
+          ],
+          "Sound": "SFX_Hexcode_Bolt_Hit",
+          "Tint": "None"
+        },
+        "Path": {
+          "Particles": [
+            {
+              "SystemId": "Bolt_Hit",
+              "Scale": 0.3
+            }
+          ],
+          "Tint": "None"
+        }
+      }
+    }
+  }
+}

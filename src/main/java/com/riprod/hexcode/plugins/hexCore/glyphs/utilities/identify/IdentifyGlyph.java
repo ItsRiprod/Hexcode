@@ -1,11 +1,11 @@
 package com.riprod.hexcode.plugins.hexCore.glyphs.utilities.identify;
 
-import org.joml.Vector3d;
+import javax.annotation.Nullable;
+
 import org.joml.Vector3i;
 
 import com.hypixel.hytale.component.CommandBuffer;
 import com.hypixel.hytale.component.Ref;
-import com.hypixel.hytale.math.vector.Vector3dUtil;
 import com.hypixel.hytale.server.core.asset.type.blocktype.config.BlockType;
 import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.universe.world.World;
@@ -19,6 +19,7 @@ import com.riprod.hexcode.core.common.glyphs.variables.EntityVar;
 import com.riprod.hexcode.core.common.glyphs.variables.HexVar;
 import com.riprod.hexcode.core.common.glyphs.variables.NumberVar;
 import com.riprod.hexcode.utils.BlockAccess;
+import com.riprod.hexcode.utils.HexVarUtil;
 
 public class IdentifyGlyph extends GlyphAsset {
 
@@ -61,7 +62,7 @@ public class IdentifyGlyph extends GlyphAsset {
 
         return switch (baseType) {
             case POSITION, TRANSFORM -> {
-                yield compareBlocks(a.position(accessor), b.position(accessor), accessor);
+                yield compareBlocks(HexVarUtil.blockPosition(a, accessor), HexVarUtil.blockPosition(b, accessor), accessor);
             }
             case ROTATION, NUMBER -> {
                 yield a.equalTo(b) ? 0 : 1;
@@ -70,10 +71,10 @@ public class IdentifyGlyph extends GlyphAsset {
         };
     }
 
-    private int compareBlocks(Vector3d a, Vector3d b, CommandBuffer<EntityStore> accessor) {
+    private int compareBlocks(@Nullable Vector3i a, @Nullable Vector3i b, CommandBuffer<EntityStore> accessor) {
         World world = accessor.getExternalData().getWorld();
-        Integer idA = blockId(world, Vector3dUtil.toVector3i(a));
-        Integer idB = blockId(world, Vector3dUtil.toVector3i(b));
+        var idA = blockId(world, a);
+        var idB = blockId(world, b);
         boolean airA = idA == null || idA == BlockType.EMPTY_ID;
         boolean airB = idB == null || idB == BlockType.EMPTY_ID;
         if (airA && airB)

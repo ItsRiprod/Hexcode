@@ -1,5 +1,7 @@
 package com.riprod.hexcode.plugins.hexCore.glyphs.utilities.root;
 
+import static com.riprod.hexcode.api.execution.IllegalOperationException.requirePosition;
+
 import org.joml.Vector3d;
 
 import com.hypixel.hytale.component.ComponentAccessor;
@@ -32,8 +34,8 @@ public class RootGlyph extends GlyphAsset {
 
         return switch (baseType) {
             case POSITION -> {
-                var vect = a.position(buf);
-                var vb = b.position(buf);
+                var vect = requirePosition(a, buf);
+                var vb = requirePosition(b, buf);
                 yield new PositionVar(new Vector3d(op(vect.x, vb.x), op(vect.y, vb.y), op(vect.z, vb.z)));
             }
             case ROTATION -> {

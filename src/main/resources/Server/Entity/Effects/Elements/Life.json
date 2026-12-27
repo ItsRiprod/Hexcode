@@ -1,0 +1,20 @@
+{
+  "StatModifiers": {
+    "Health": 3
+  },
+  "DamageCalculatorCooldown": 1,
+  "Duration": 5.1,
+  "Infinite": false,
+  "Debuff": false,
+  "OverlapBehavior": "Extend",
+  "StatusEffectIcon": "UI/Custom/Pages/Memories/glyphs/HealthSurge.png",
+  "ApplicationEffects": {
+    "Particles": [
+      {
+        "SystemId": "Potion_Health_Heal",
+        "TargetEntityPart": "Entity",
+        "TargetNodeName": "Pelvis"
+      }
+    ]
+  }
+}

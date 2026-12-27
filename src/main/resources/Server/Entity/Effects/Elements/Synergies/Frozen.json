@@ -1,0 +1,28 @@
+{
+  "Parent": "Freeze",
+  "Duration": 2,
+  "Infinite": false,
+  "Debuff": true,
+  "OverlapBehavior": "Extend",
+  "StatusEffectIcon": "UI/Custom/Pages/Memories/glyphs/Freeze.png",
+  "ApplicationEffects": {
+    "HorizontalSpeedMultiplier": 0.0
+  },
+  "ApplyConditions": [
+    {
+      "Id": "LogicCondition",
+      "Conditions": [
+        {
+          "Id": "IsPlayer",
+          "Inverse": true
+        },
+        {
+          "Id": "CheckPlayerGameMode",
+          "GameMode": "Adventure",
+          "Inverse": false
+        }
+      ],
+      "Operator": "Or"
+    }
+  ]
+}

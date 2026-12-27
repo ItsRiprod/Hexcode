@@ -1,5 +1,7 @@
 package com.riprod.hexcode.plugins.hexCore.glyphs.utilities.dot;
 
+import static com.riprod.hexcode.api.execution.IllegalOperationException.requirePosition;
+
 import javax.annotation.Nullable;
 
 import com.hypixel.hytale.logger.HytaleLogger;
@@ -27,8 +29,8 @@ public class DotGlyph extends GlyphAsset {
             return new NumberVar(v == null ? w.scalar() : v.scalar());
         }
 
-        var vecV = v.position(hexContext.getAccessor());
-        var vecW = w.position(hexContext.getAccessor());
+        var vecV = requirePosition(v, hexContext.getAccessor());
+        var vecW = requirePosition(w, hexContext.getAccessor());
 
         var dot = vecV.dot(vecW);
 

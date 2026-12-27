@@ -21,11 +21,12 @@ import com.hypixel.hytale.server.core.modules.interaction.interaction.config.Sim
 import com.hypixel.hytale.server.core.modules.interaction.interaction.config.data.Collector;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.riprod.hexcode.api.execution.HexExecuter;
+import com.riprod.hexcode.core.common.construct.system.HexConstructSpawner;
 import com.riprod.hexcode.core.common.glyphs.registry.GlyphAsset;
 import com.riprod.hexcode.core.common.glyphs.variables.BlockVar;
 import com.riprod.hexcode.core.common.glyphs.variables.PositionVar;
 import com.riprod.hexcode.plugins.hexCore.glyphs.effects.shatter.ShatterGlyph;
-import com.riprod.hexcode.plugins.hexCore.glyphs.effects.shatter.component.ShatterState;
+import com.riprod.hexcode.plugins.hexCore.glyphs.selectors.projectile.component.ProjectileState;
 
 public class HexShatterMissInteraction extends SimpleInteraction {
     private static final HytaleLogger LOGGER = HytaleLogger.forEnclosingClass();
@@ -41,7 +42,7 @@ public class HexShatterMissInteraction extends SimpleInteraction {
     @Override
     protected void tick0(boolean firstRun, float time, @Nonnull InteractionType type,
             @Nonnull InteractionContext ctx, @Nonnull CooldownHandler cooldown) {
-        ShatterState consumed = null;
+        ProjectileState consumed = null;
         try {
             if (!firstRun) {
                 ctx.getState().state = InteractionState.Finished;
@@ -55,8 +56,9 @@ public class HexShatterMissInteraction extends SimpleInteraction {
                 return;
             }
 
-            ShatterState state = buffer.getComponent(shardRef, ShatterState.getComponentType());
-            if (state == null || state.getHexContext() == null || !state.tryConsume()) {
+            var state = buffer.getComponent(shardRef, ProjectileState.getComponentType());
+            if (state == null || state.getHexContext() == null
+                    || HexConstructSpawner.detachExisting(buffer, shardRef, ShatterGlyph.TYPE).isEmpty()) {
                 ctx.getState().state = InteractionState.Finished;
                 return;
             }
@@ -106,7 +108,7 @@ public class HexShatterMissInteraction extends SimpleInteraction {
         }
     }
 
-    private static void abandon(ShatterState consumed, InteractionContext ctx) {
+    private static void abandon(ProjectileState consumed, InteractionContext ctx) {
         if (consumed == null) return;
         var buffer = ctx.getCommandBuffer();
         var hexContext = consumed.getHexContext();

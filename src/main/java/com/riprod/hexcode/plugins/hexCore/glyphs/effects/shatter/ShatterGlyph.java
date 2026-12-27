@@ -13,16 +13,14 @@ import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
 import com.hypixel.hytale.component.AddReason;
 import com.hypixel.hytale.component.ComponentAccessor;
-import com.hypixel.hytale.component.Holder;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.math.vector.Rotation3f;
 import com.hypixel.hytale.protocol.InteractionType;
-import com.hypixel.hytale.server.core.asset.type.model.config.Model;
+import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.modules.entity.DespawnComponent;
 import com.hypixel.hytale.server.core.modules.entity.component.BoundingBox;
 import com.hypixel.hytale.server.core.modules.entity.component.HeadRotation;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
-import com.hypixel.hytale.server.core.modules.entity.tracker.NetworkId;
 import com.hypixel.hytale.server.core.modules.interaction.Interactions;
 import com.hypixel.hytale.server.core.modules.physics.component.Velocity;
 import com.hypixel.hytale.server.core.modules.projectile.ProjectileModule;
@@ -37,8 +35,7 @@ import com.riprod.hexcode.core.common.glyphs.component.Glyph;
 import com.riprod.hexcode.core.common.glyphs.registry.GlyphAsset;
 import com.riprod.hexcode.core.common.glyphs.variables.EntityVar;
 import com.riprod.hexcode.core.common.glyphs.variables.HexVar;
-import com.riprod.hexcode.core.common.protection.HexcodeComponent;
-import com.riprod.hexcode.plugins.hexCore.glyphs.effects.shatter.component.ShatterState;
+import com.riprod.hexcode.plugins.hexCore.glyphs.selectors.projectile.component.ProjectileState;
 import com.riprod.hexcode.utils.HexVarUtil;
 import com.riprod.hexcode.utils.VfxUtil;
 
@@ -156,16 +153,14 @@ public class ShatterGlyph extends GlyphAsset {
 
         List<Vector3d> shardDirections = computeConeDirections(centralDir, count, spread);
 
-        Model model = HexConstructSpawner.resolveModel(hexContext, this);
-        if (model == null) {
+        if (HexConstructSpawner.resolveModel(hexContext, this) == null) {
             EffectsUtils.fail(glyph, hexContext, sourceVar, "The shard model is missing");
             return;
         }
 
         for (Vector3d dir : shardDirections) {
             Vector3d shardSpawn = new Vector3d(spawnPos).add(new Vector3d(dir).mul(1.0));
-            spawnShard(hexContext, glyph, parent, shardSpawn, dir, speed, gravity, model,
-                    shardTtl);
+            spawnShard(hexContext, glyph, parent, shardSpawn, dir, speed, gravity, shardTtl);
         }
 
         EffectsUtils.render(EffectSlot.Start, this, hexContext, spawnPos, centralDir, hexContext.getAccessor());
@@ -175,24 +170,22 @@ public class ShatterGlyph extends GlyphAsset {
 
     private void spawnShard(HexContext hexContext, Glyph glyph, Ref<EntityStore> parent,
             Vector3d position, Vector3d direction,
-            double speed, double gravity, Model model, Duration shardTtl) {
+            double speed, double gravity, Duration shardTtl) {
 
-        HexContext branched = hexContext.branch();
+        var branched = hexContext.branch();
+        var holder = HexConstructSpawner.create(hexContext.getAccessor(), branched, glyph, TYPE, position);
+        if (holder == null) {
+            return;
+        }
 
         Rotation3f rotation = Rotation3f.lookAt(direction);
 
-        Holder<EntityStore> holder = EntityStore.REGISTRY.newHolder();
-        holder.addComponent(HexcodeComponent.getComponentType(), new HexcodeComponent());
-
-        holder.addComponent(TransformComponent.getComponentType(),
+        holder.putComponent(TransformComponent.getComponentType(),
                 new TransformComponent(new Vector3d(position), rotation));
         holder.addComponent(HeadRotation.getComponentType(), new HeadRotation(rotation));
 
-        HexConstructSpawner.applyModel(holder, branched, model);
+        var model = HexConstructSpawner.attachModel(holder, branched, this);
         holder.addComponent(BoundingBox.getComponentType(), new BoundingBox(model.getBoundingBox()));
-
-        holder.addComponent(NetworkId.getComponentType(),
-                new NetworkId(hexContext.getAccessor().getExternalData().takeNextNetworkId()));
 
         holder.ensureComponent(ProjectileModule.get().getProjectileComponentType());
         holder.addComponent(Velocity.getComponentType(), new Velocity());
@@ -208,11 +201,13 @@ public class ShatterGlyph extends GlyphAsset {
                 new DespawnComponent(hexContext.getAccessor()
                         .getResource(TimeResource.getResourceType()).getNow().plus(shardTtl)));
 
-        holder.addComponent(ShatterState.getComponentType(),
-                new ShatterState(branched, glyph));
+        holder.addComponent(ProjectileState.getComponentType(),
+                new ProjectileState(branched, glyph));
 
         Ref<EntityStore> shardRef = hexContext.getAccessor().addEntity(holder, AddReason.SPAWN);
         branched.addDependency(shardRef);
+        branched.setDefaultVariable(new EntityVar(
+                holder.getComponent(UUIDComponent.getComponentType()).getUuid(), shardRef));
     }
 
     private List<Vector3d> computeConeDirections(Vector3d center, int count, double spread) {

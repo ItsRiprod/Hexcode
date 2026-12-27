@@ -1,0 +1,37 @@
+{
+  "Parent": "Quicken",
+  "Duration": 3,
+  "DamageCalculatorCooldown": 1,
+  "DamageCalculator": {
+    "BaseDamage": {
+      "Lightning": 1
+    }
+  },
+  "ApplicationEffects": {
+    "Particles": [
+      {
+        "SystemId": "Bolt_Hit",
+        "TargetEntityPart": "Entity"
+      }
+    ],
+    "ScreenEffect": "ScreenEffects/Daggers.png",
+    "ModelVFXId": "Elemental_Lightning"
+  },
+  "ApplyConditions": [
+    {
+      "Id": "LogicCondition",
+      "Conditions": [
+        {
+          "Id": "IsPlayer",
+          "Inverse": true
+        },
+        {
+          "Id": "CheckPlayerGameMode",
+          "GameMode": "Adventure",
+          "Inverse": false
+        }
+      ],
+      "Operator": "Or"
+    }
+  ]
+}

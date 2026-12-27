@@ -1,5 +1,7 @@
 package com.riprod.hexcode.plugins.hexCore.glyphs.utilities.add;
 
+import static com.riprod.hexcode.api.execution.IllegalOperationException.requirePosition;
+
 import com.hypixel.hytale.component.ComponentAccessor;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.riprod.hexcode.api.execution.HexExecuter;
@@ -30,7 +32,7 @@ public class AddGlyph extends GlyphAsset {
         var baseType = glyph.hasLinks(AddGlyphSlots.A) ? a.type() : b.type();
 
         return switch (baseType) {
-            case POSITION -> new PositionVar(a.position(buf).add(b.position(buf)));
+            case POSITION -> new PositionVar(requirePosition(a, buf).add(requirePosition(b, buf)));
             case ROTATION -> new RotationVar(a.rotation(buf).add(b.rotation(buf)));
             case NUMBER -> new NumberVar(a.scalar() + b.scalar());
             case TRANSFORM -> {

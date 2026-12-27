@@ -1,0 +1,15 @@
+{
+  "Hidden": false,
+  "EffectId": "Life",
+  "Effects": {
+    "PrimaryColor": "#6CB839",
+    "Sustain": {
+      "Pulse": [
+        {
+          "SystemId": "Hexcode_Grow_Effect"
+        }
+      ],
+      "Interval": 2.0
+    }
+  }
+}

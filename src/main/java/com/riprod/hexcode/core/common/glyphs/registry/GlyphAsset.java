@@ -32,6 +32,7 @@ import com.hypixel.hytale.codec.schema.metadata.ui.UIEditorPreview;
 import com.hypixel.hytale.codec.schema.metadata.ui.UIEditorSectionStart;
 import com.hypixel.hytale.codec.schema.metadata.ui.UISidebarButtons;
 import com.hypixel.hytale.codec.validation.ValidatorCache;
+import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.asset.type.model.config.ModelAsset;
 import com.riprod.hexcode.core.common.drawing.registry.ShapeAsset;
 import com.riprod.hexcode.core.common.execution.context.HexContext;
@@ -43,6 +44,7 @@ import com.riprod.hexcode.core.common.glyphs.utils.GlyphCostUtil;
 import com.riprod.hexcode.core.common.glyphs.variables.HexVar;
 import com.riprod.hexcode.core.common.effects.registry.GlyphEffects;
 import com.riprod.hexcode.core.common.node.NodeConfig;
+import com.riprod.hexcode.utils.HexVarUtil;
 
 import lombok.Getter;
 
@@ -102,6 +104,11 @@ public abstract class GlyphAsset implements JsonAssetWithMap<String, DefaultAsse
     /** Invoked whenever the value of the glyph is read */
     public HexVar readValue(Glyph glyph, HexContext hexContext) {
         return hexContext.getOwnVariable(glyph.getId());
+    }
+
+    @Nonnull
+    public Message debug(Glyph glyph, HexContext hexContext, @Nullable HexVar value) {
+        return Message.raw(HexVarUtil.valueText(value));
     }
 
     @Nullable

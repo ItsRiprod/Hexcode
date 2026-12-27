@@ -21,7 +21,7 @@ import com.riprod.hexcode.command.hex.HexInspectCommand;
 import com.riprod.hexcode.command.hex.HexSaveCommand;
 import com.riprod.hexcode.command.hex.HexSerializeCommand;
 import com.riprod.hexcode.command.hex.HexTestRoundtripCommand;
-import com.riprod.hexcode.plugins.elementalism.command.CompositeCommand;
+import com.riprod.hexcode.plugins.elementalism.commands.SynergyCommand;
 import com.riprod.hexcode.plugins.hextreme.command.HexPageCommand;
 import com.hypixel.hytale.logger.HytaleLogger;
 import com.riprod.hexcode.utils.LogScopes;
@@ -51,7 +51,7 @@ public class HexcodeCommand extends AbstractPlayerCommand {
         addSubCommand(new HexResumeCommand());
         addSubCommand(new HexTimeoutCommand());
         addSubCommand(new HexLogCommand());
-        addSubCommand(new CompositeCommand());
+        addSubCommand(new SynergyCommand());
     }
 
     @Override
@@ -79,6 +79,6 @@ public class HexcodeCommand extends AbstractPlayerCommand {
         ctx.sendMessage(Message.raw("/hexcode reset - Force reset hexcode state"));
         ctx.sendMessage(Message.raw("/hexcode testvisual --radius=<r> - Send a trigger-volume sphere at your position"));
         ctx.sendMessage(Message.raw("/hexcode log <scope|all|list> --level=<level> - Read or set hexcode log scope levels"));
-        ctx.sendMessage(Message.raw("/hexcode composite <compositeId> --tier=<tierId> - Play a composite's effects on the entity or block you are looking at"));
+        ctx.sendMessage(Message.raw("/hexcode synergy <synergyId> --stage=<stageId> - Play a synergy's effects on the entity or block you are looking at"));
     }
 }

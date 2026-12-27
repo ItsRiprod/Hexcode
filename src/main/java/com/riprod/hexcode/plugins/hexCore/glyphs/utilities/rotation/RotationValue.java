@@ -33,11 +33,11 @@ import com.riprod.hexcode.core.common.glyphs.variables.EntityVar;
 import com.riprod.hexcode.core.common.glyphs.variables.HexVar;
 import com.riprod.hexcode.core.common.glyphs.variables.NumberVar;
 import com.riprod.hexcode.core.common.glyphs.variables.RotationVar;
-import com.riprod.hexcode.core.common.glyphs.variables.VarType;
 import com.riprod.hexcode.core.common.protection.HexProtection;
 import com.riprod.hexcode.plugins.hexCore.glyphs.utilities.rotation.components.RotationState;
 import com.riprod.hexcode.plugins.hexCore.glyphs.utilities.rotation.utils.RotationUtils;
 import com.riprod.hexcode.utils.BlockUtils;
+import com.riprod.hexcode.utils.HexVarUtil;
 import com.riprod.hexcode.utils.VelocityUtil;
 
 public class RotationValue extends GlyphAsset {
@@ -94,9 +94,13 @@ public class RotationValue extends GlyphAsset {
         if (target != null && result instanceof RotationVar rotVar && rotVar.getValue() != null) {
             if (target instanceof EntityVar entityVar) {
                 applyToEntity(entityVar, rotVar.getValue(), glyph, hexContext);
-            } else if (target.type() == VarType.POSITION || target.type() == VarType.TRANSFORM) {
-                applyToBlock(Vector3dUtil.toVector3i(target.position(hexContext.getAccessor())), rotVar.getValue(),
-                        glyph, hexContext);
+            } else {
+                var block = HexVarUtil.blockPosition(target, hexContext.getAccessor());
+                if (block != null) {
+                    applyToBlock(block, rotVar.getValue(), glyph, hexContext);
+                } else {
+                    EffectsUtils.fizzle(glyph, hexContext, target, "The target must be an entity or a place");
+                }
             }
         }
 

@@ -94,9 +94,10 @@ public class HexConstructSystem extends EntityTickingSystem<EntityStore> {
                     continue;
                 }
 
-                boolean killRequested = status.isKillRequested();
-                boolean budgetDepleted = status.getHexContext() != null
-                        && status.getHexContext().volatility().getCurrent() <= 0;
+                var hexContext = status.getHexContext();
+                var killRequested = status.isKillRequested()
+                        || hexContext.isInterrupted() && hexContext.isAttachedTo(status.getConstructId());
+                var budgetDepleted = hexContext.volatility().getCurrent() <= 0;
                 if (killRequested || budgetDepleted) {
                     LOGGER.atFine().log("construct '%s' terminated (%s)",
                             status.getHandlerId(),

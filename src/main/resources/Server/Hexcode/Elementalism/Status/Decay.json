@@ -1,0 +1,15 @@
+{
+  "Hidden": false,
+  "EffectId": "Void",
+  "Effects": {
+    "PrimaryColor": "#8319B6",
+    "Sustain": {
+      "Pulse": [
+        {
+          "SystemId": "Hexcode_Drain_Channel"
+        }
+      ],
+      "Interval": 1.0
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "Existing": {
+    "Only": [
+      "Burning"
+    ]
+  },
+  "Incoming": {
+    "Only": [
+      "Snap",
+      "Permafrost"
+    ]
+  },
+  "Entity": {
+    "Existing": "Remove",
+    "Strength": 2,
+    "Effects": {
+      "Entity": {
+        "Particles": [
+          {
+            "SystemId": "Freeze_Impact"
+          },
+          {
+            "SystemId": "Scorch_Hit"
+          }
+        ],
+        "Sound": "SFX_Ice_Break",
+        "Tint": "None"
+      }
+    }
+  }
+}

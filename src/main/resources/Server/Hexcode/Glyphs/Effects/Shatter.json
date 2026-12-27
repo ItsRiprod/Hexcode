@@ -93,7 +93,7 @@
   },
   "Volatility": {
     "InstantCost": 3,
-    "DrainPerSecond": 0.1
+    "DrainPerSecond": 0.0
   },
   "DefaultCount": 5,
   "DefaultSpread": 0.5235987755982988,

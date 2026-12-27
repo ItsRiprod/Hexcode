@@ -2,6 +2,7 @@ package com.riprod.hexcode.plugins.hexCore.glyphs.utilities.debug;
 
 import java.util.Map;
 
+import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 import com.hypixel.hytale.component.Ref;
@@ -25,6 +26,9 @@ import com.riprod.hexcode.utils.LogScopes;
 public class DebugGlyph extends GlyphAsset {
     private static final HytaleLogger LOGGER = HytaleLogger.get(LogScopes.GLYPH);
     public static final String TYPE = "Debug";
+
+    private record Resolved(@Nullable HexVar value, @Nonnull Message text) {
+    }
 
     @Override
     public HexVar readValue(Glyph glyph, HexContext hexContext) {
@@ -103,8 +107,8 @@ public class DebugGlyph extends GlyphAsset {
                 continue;
 
             GlyphAsset linkedAsset = GlyphAsset.getAssetMap().getAsset(linked.getGlyphId());
-            send(pr, Message.translation("hexcode.debugGlyph.notification.value")
-                    .param("value", valueText(resolveLink(linked, hexContext))),
+            send(pr, markup(Message.translation("hexcode.debugGlyph.notification.value")
+                    .param("value", resolve(linked, hexContext).text())),
                     linkedAsset != null ? linkedAsset.getIcon() : null);
         }
     }
@@ -129,15 +133,16 @@ public class DebugGlyph extends GlyphAsset {
             if (linked == null)
                 continue;
 
-            HexVar value = resolveLink(linked, hexContext);
+            var resolved = resolve(linked, hexContext);
+            var value = resolved.value();
 
             Message line = markup(Message.translation("hexcode.debugGlyph.slots.line")
                     .param("index", index)
-                    .param("value", valueText(value))
+                    .param("value", resolved.text())
                     .param("glyph", linked.getGlyphId())
                     .param("accuracy", String.format("%.2f", linked.getVolatility()))
                     .param("speed", String.format("%.2f", linked.getEfficiency()))
-                    .param("metadata", typeLabel(value)));
+                    .param("metadata", value == null ? HexVarUtil.NONE : value.typeName()));
 
             if (index > 0)
                 composite.insert("\n");
@@ -162,7 +167,7 @@ public class DebugGlyph extends GlyphAsset {
 
             Message line = markup(Message.translation("hexcode.debugGlyph.slots.gis")
                     .param("index", entry.getKey())
-                    .param("value", valueText(value))
+                    .param("value", HexVarUtil.valueText(value))
                     .param("glyph", glyph)
                     .param("metadata", gisMetadata(value, defaultVar)));
 
@@ -174,13 +179,15 @@ public class DebugGlyph extends GlyphAsset {
         return index == 0 ? null : composite;
     }
 
-    private static HexVar resolveLink(Glyph linked, HexContext hexContext) {
+    @Nonnull
+    private static Resolved resolve(Glyph linked, HexContext hexContext) {
         var linkedAsset = GlyphAsset.getAssetMap().getAsset(linked.getGlyphId());
         if (linkedAsset == null || hexContext.isResolving(linked.getId()))
-            return null;
+            return new Resolved(null, Message.raw(HexVarUtil.NONE));
         hexContext.pushResolving(linked.getId());
         try {
-            return linkedAsset.readValue(linked, hexContext);
+            var value = linkedAsset.readValue(linked, hexContext);
+            return new Resolved(value, linkedAsset.debug(linked, hexContext, value));
         } finally {
             hexContext.popResolving();
         }
@@ -195,22 +202,8 @@ public class DebugGlyph extends GlyphAsset {
         return String.format("%.1f / %.1f", tracker.getCurrent(), tracker.getInitial());
     }
 
-    private static String valueText(HexVar value) {
-        if (value == null)
-            return "[none]";
-        String described = value.describe();
-        int split = described.indexOf(": ");
-        return split >= 0 ? described.substring(split + 2) : described;
-    }
-
-    private static String typeLabel(HexVar value) {
-        if (value == null)
-            return "[none]";
-        return value.getClass().getSimpleName().replace("Var", "");
-    }
-
     private static String gisMetadata(HexVar value, HexVar defaultVar) {
-        String label = typeLabel(value);
+        var label = value.typeName();
         return value == defaultVar ? label + " *" : label;
     }
 

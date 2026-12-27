@@ -1,3 +1,39 @@
+# [v0.12.3]
+- Added 4 other elementalism assets
+    - Fire: Ignite -> Scorch -> Explosion
+    - Water: Douse -> Torrent -> Tidal
+    - Lightning: Charge -> Electrocute -> Burst
+    - Ice: Slow -> Snap -> Permafrost
+    - Life: Regrowth -> Mend -> Bloom
+    - Void: Decay -> Rend -> Converge
+- Standardized elementalism tier categories
+    - Tier 1 = Over Time
+    - Tier 2 = Instant Burst
+    - Tier 3 = AOE Burst
+- Added elemental interactions
+    - Extinguish
+    - Geyser
+    - Thermal Shock
+    - Steam
+    - Conduct
+    - Deep Freeze
+    - Orverload
+    - Brittle
+    - Amplify
+    - Unravel
+- Added more sound events across the board
+- Fixed various animations
+- Fixed various bugs with type coercion (interact works after beam now)
+- Fixed an unexpected end of glyph with Erode on partial blocks
+- Glyph Tweaks:
+    - Interact: fixed so it works on positions - like after a Beam.
+    - Debug: each glyph can write its own message - so Catalyst and Debug have custom messages now
+    - Beam: can hit creatures when fired from a position, not just from an entity
+    - Illuminate: its light handling was reworked
+    - Targeting: Growth, Rotation, Identify, Ensnare and Interaction accept any value that has a position - not just blocks/entities
+    - Missing targets: a removed target now counts as having no position, instead of sending the spell to 0, 0, 0
+    - Shatter: shards now charge elements like projectiles
+
 # [v0.12.2]
 
 - Added T4 glyphs back

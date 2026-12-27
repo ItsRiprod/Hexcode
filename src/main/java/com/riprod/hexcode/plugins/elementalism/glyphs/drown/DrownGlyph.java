@@ -8,30 +8,26 @@ import com.hypixel.hytale.codec.builder.BuilderCodec;
 import com.hypixel.hytale.codec.validation.Validators;
 import com.hypixel.hytale.component.CommandBuffer;
 import com.hypixel.hytale.component.Ref;
-import com.hypixel.hytale.server.core.modules.entity.damage.Damage;
 import com.hypixel.hytale.server.core.modules.entity.damage.DamageCause;
-import com.hypixel.hytale.server.core.modules.entity.damage.DamageSystems;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.riprod.hexcode.api.execution.HexExecuter;
-import com.riprod.hexcode.core.common.effects.component.EffectSlot;
 import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
 import com.riprod.hexcode.core.common.execution.context.HexContext;
 import com.riprod.hexcode.core.common.glyphs.component.Glyph;
 import com.riprod.hexcode.core.common.glyphs.registry.GlyphAsset;
 import com.riprod.hexcode.core.common.glyphs.variables.EntityVar;
-import com.riprod.hexcode.plugins.elementalism.charge.ElementalComponent;
-import com.riprod.hexcode.plugins.elementalism.composite.CompositeResolver;
-import com.riprod.hexcode.plugins.elementalism.element.ElementAsset;
-import com.riprod.hexcode.plugins.elementalism.element.ElementTierIndex;
-import com.riprod.hexcode.plugins.elementalism.status.ElementStatuses;
-import com.riprod.hexcode.plugins.elementalism.status.StatusAsset;
+import com.riprod.hexcode.plugins.elementalism.components.assets.ElementAsset;
+import com.riprod.hexcode.plugins.elementalism.components.assets.ElementStageIndex;
+import com.riprod.hexcode.plugins.elementalism.components.assets.StatusAsset;
+import com.riprod.hexcode.plugins.elementalism.components.hexes.ElementalComponent;
+import com.riprod.hexcode.plugins.elementalism.utils.LandingUtils;
 
 public class DrownGlyph extends GlyphAsset {
 
     public static final String TYPE = "Drown";
 
     private String element = "Water";
-    private String tier = "Douse";
+    private String stage;
     private String damageCause = "Water";
     private float damage = 3f;
     private String status = "Wet";
@@ -45,10 +41,11 @@ public class DrownGlyph extends GlyphAsset {
             .addValidatorLate(() -> ElementAsset.VALIDATOR_CACHE.getValidator().late())
             .documentation("Element whose surplus charge strengthens the hit")
             .add()
-            .append(new KeyedCodec<>("Tier", Codec.STRING, true),
-                    (c, v) -> c.tier = v, c -> c.tier)
-            .addValidatorLate(() -> ElementTierIndex.VALIDATOR_CACHE.getValidator().late())
-            .documentation("Tier the hit counts as for composites")
+            .append(new KeyedCodec<>("Stage", Codec.STRING, true),
+                    (c, v) -> c.stage = v, c -> c.stage)
+            .addValidator(Validators.nonNull())
+            .addValidatorLate(() -> ElementStageIndex.VALIDATOR_CACHE.getValidator().late())
+            .documentation("Stage the hit counts as for synergies")
             .add()
             .append(new KeyedCodec<>("DamageCause", DamageCause.CHILD_ASSET_CODEC, true),
                     (c, v) -> c.damageCause = v, c -> c.damageCause)
@@ -69,7 +66,7 @@ public class DrownGlyph extends GlyphAsset {
             .append(new KeyedCodec<>("ChargeForHalfBonus", Codec.FLOAT, true),
                     (c, v) -> c.chargeForHalfBonus = v, c -> c.chargeForHalfBonus)
             .addValidator(Validators.greaterThan(0.0f))
-            .documentation("Charge above the last reached tier that gives half of the maximum bonus, which is double damage")
+            .documentation("Charge above the last reached stage that gives half of the maximum bonus, which is double damage")
             .add()
             .build();
 
@@ -90,37 +87,15 @@ public class DrownGlyph extends GlyphAsset {
 
     private void strike(Glyph glyph, EntityVar targetVar, Ref<EntityStore> target, HexContext hexContext,
             CommandBuffer<EntityStore> accessor) {
-        var incoming = Objects.requireNonNull(ElementTierIndex.getTier(tier), "Drown tier is not loaded");
+        var incoming = Objects.requireNonNull(ElementStageIndex.getStage(stage), "Drown stage is not loaded");
         var surplus = hexContext.get(ElementalComponent.TYPE).popSurplus(element);
         var boost = 1f + surplus / (surplus + chargeForHalfBonus);
 
-        var composites = CompositeResolver.resolveEntity(target, incoming, hexContext, accessor);
-        var landed = !composites.fired().isEmpty();
-        if (!composites.incomingApplies()) {
-            EffectsUtils.fizzle(glyph, hexContext, targetVar, "Another element on the target cancelled this");
-        } else if (soak(target, damage * boost, hexContext, accessor)) {
-            landed = true;
-        } else {
+        var landing = LandingUtils.onEntity(incoming, target, hexContext.getRootRef(), accessor,
+                strength -> LandingUtils.strike(target, damageCause, damage * boost * strength, status,
+                        statusDuration, hexContext, accessor));
+        if (!landing.landed()) {
             EffectsUtils.fizzle(glyph, hexContext, targetVar, "The target took no damage");
         }
-
-        var center = landed ? EffectsUtils.entityCenter(target, accessor) : null;
-        if (center != null) {
-            EffectsUtils.render(EffectSlot.Entity, composites.landing(incoming), center, null, 1.0f, null, accessor);
-        }
-    }
-
-    private boolean soak(Ref<EntityStore> target, float amount, HexContext hexContext,
-            CommandBuffer<EntityStore> accessor) {
-        var caster = hexContext.getRootRef();
-        var owner = caster != null && caster.isValid() ? caster : null;
-        var hit = new Damage(owner != null ? new Damage.EntitySource(owner) : Damage.NULL_SOURCE,
-                DamageCause.getAssetMap().getAsset(damageCause), amount);
-        DamageSystems.executeDamage(target, accessor, hit);
-        if (hit.isCancelled()) {
-            return false;
-        }
-        ElementStatuses.applyEntity(target, status, statusDuration, owner, accessor);
-        return true;
     }
 }

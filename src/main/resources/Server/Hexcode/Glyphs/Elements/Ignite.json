@@ -47,7 +47,7 @@
     "DrainPerSecond": 0.2
   },
   "Element": "Fire",
-  "Tier": "Ignite",
+  "Stage": "Ignite",
   "Status": "Burning",
   "Duration": 2.2,
   "ChargeForHalfBonus": 40

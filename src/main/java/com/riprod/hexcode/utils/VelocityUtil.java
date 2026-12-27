@@ -7,7 +7,6 @@ import com.hypixel.hytale.component.ComponentAccessor;
 import com.hypixel.hytale.component.Ref;
 import org.joml.Vector3d;
 import com.hypixel.hytale.protocol.ChangeVelocityType;
-import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.entity.knockback.KnockbackComponent;
 import com.hypixel.hytale.server.core.modules.entity.component.HeadRotation;
 import com.hypixel.hytale.server.core.modules.physics.component.Velocity;
@@ -28,11 +27,8 @@ public class VelocityUtil {
     }
 
     public static Vector3d currentVelocity(Ref<EntityStore> ref, ComponentAccessor<EntityStore> buffer) {
-        Velocity vel = buffer.getComponent(ref, Velocity.getComponentType());
-        if (vel == null) return new Vector3d();
-        boolean player = buffer.getComponent(ref, Player.getComponentType()) != null;
-        Vector3d source = player ? vel.getClientVelocity() : vel.getVelocity();
-        return source == null ? new Vector3d() : new Vector3d(source);
+        var vel = buffer.getComponent(ref, Velocity.getComponentType());
+        return vel != null ? new Vector3d(vel.getVelocity()) : new Vector3d();
     }
 
     public static void applyVelocity(Ref<EntityStore> ref, Vector3d velocity,

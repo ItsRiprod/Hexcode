@@ -1,0 +1,33 @@
+{
+  "Existing": {
+    "Only": [
+      "Wet"
+    ]
+  },
+  "Incoming": {
+    "Only": [
+      "Scorch",
+      "Explosion"
+    ]
+  },
+  "Entity": {
+    "Existing": "Remove",
+    "Strength": 0.5,
+    "Effects": {
+      "Entity": {
+        "Particles": [
+          {
+            "SystemId": "Halt_Crystallize",
+            "Scale": 2.5
+          },
+          {
+            "SystemId": "Water_Fizzle",
+            "Scale": 1.5
+          }
+        ],
+        "Sound": "SFX_Goblin_Flamethrower_Extinguish",
+        "Tint": "None"
+      }
+    }
+  }
+}

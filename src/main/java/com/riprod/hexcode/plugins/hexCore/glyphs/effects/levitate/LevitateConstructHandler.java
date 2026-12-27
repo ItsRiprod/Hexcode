@@ -58,7 +58,7 @@ public class LevitateConstructHandler implements ConstructHandler<LevitateState>
             Velocity vel = buffer.getComponent(target, Velocity.getComponentType());
             if (vel == null)
                 return;
-            double currentVy = VelocityUtil.currentVelocity(target, buffer).y;
+            var currentVy = vel.getClientVelocity().y;
             if (currentVy >= targetVy)
                 return;
             double delta = Math.min(targetVy - currentVy, asset.getMaxCatchAccel() * dt);

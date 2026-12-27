@@ -1,7 +1,6 @@
 package com.riprod.hexcode.plugins.hexCore.glyphs.selectors.beam;
 
 import java.util.ArrayList;
-import java.util.List;
 
 import org.joml.Vector3d;
 
@@ -78,7 +77,7 @@ public class BeamGlyph extends GlyphAsset {
             return;
         }
 
-        Vector3d origin = HexVarUtil.resolveEyePosition(posVar, hexContext.getAccessor());
+        var origin = HexVarUtil.resolveEyePosition(posVar, hexContext.getAccessor());
         if (origin == null) {
             EffectsUtils.fail(glyph, hexContext, posVar, "Cannot fire from this source");
             return;
@@ -117,21 +116,18 @@ public class BeamGlyph extends GlyphAsset {
             blockHitDist = new Vector3d(origin).sub(blockHitLocation).length();
         }
 
-        if (!passive && posVar instanceof EntityVar sourceEntityVar) {
-
-            Ref<EntityStore> sourceRef = sourceEntityVar.getRef(hexContext.getAccessor());
-            if (sourceRef != null && sourceRef.isValid()) {
-                List<Ref<EntityStore>> candidates = new ArrayList<>(
-                        TargetUtil.getAllEntitiesInSphere(origin, beamLength, hexContext.getAccessor()));
-                candidates.removeIf(ref -> ref == null || ref.equals(sourceRef)
-                        || !TargetFilter.isSelectable(ref, hexContext.getAccessor()));
-                entityHit = TargetFilter.getSmallestTarget(origin, new Vector3d(direction).normalize(),
-                        candidates, hexContext.getAccessor(), beamLength);
-                if (entityHit != null) {
-                    Vector3d entityPos = hexContext.getAccessor().getComponent(entityHit,
-                            TransformComponent.getComponentType()).getPosition();
-                    entityHitDist = new Vector3d(origin).sub(entityPos).length();
-                }
+        if (!passive) {
+            var sourceRef = posVar instanceof EntityVar source ? source.getRef(hexContext.getAccessor()) : null;
+            var candidates = new ArrayList<>(
+                    TargetUtil.getAllEntitiesInSphere(origin, beamLength, hexContext.getAccessor()));
+            candidates.removeIf(ref -> !TargetFilter.isSelectable(ref, hexContext.getAccessor())
+                    || ref.equals(sourceRef));
+            entityHit = TargetFilter.getSmallestTarget(origin, new Vector3d(direction).normalize(),
+                    candidates, hexContext.getAccessor(), beamLength);
+            if (entityHit != null) {
+                var entityPos = hexContext.getAccessor().getComponent(entityHit,
+                        TransformComponent.getComponentType()).getPosition();
+                entityHitDist = new Vector3d(origin).sub(entityPos).length();
             }
         }
 

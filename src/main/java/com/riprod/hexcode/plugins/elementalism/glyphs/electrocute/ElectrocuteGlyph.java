@@ -15,14 +15,14 @@ import com.riprod.hexcode.core.common.glyphs.component.Glyph;
 import com.riprod.hexcode.core.common.glyphs.registry.GlyphAsset;
 import com.riprod.hexcode.core.common.glyphs.variables.EntityVar;
 import com.riprod.hexcode.core.common.protection.HexProtection;
-import com.riprod.hexcode.plugins.elementalism.status.ElementStatuses;
-import com.riprod.hexcode.plugins.elementalism.status.StatusAsset;
+import com.riprod.hexcode.plugins.elementalism.components.assets.StatusAsset;
+import com.riprod.hexcode.plugins.elementalism.utils.StatusUtils;
 
 public class ElectrocuteGlyph extends GlyphAsset {
 
     public static final String TYPE = "Electrocute";
 
-    private String status = "Charge";
+    private String status = "Galvanized";
     private float duration = 3.2f;
 
     public static final BuilderCodec<ElectrocuteGlyph> CODEC = BuilderCodec
@@ -60,7 +60,7 @@ public class ElectrocuteGlyph extends GlyphAsset {
         }
 
         var owner = caster != null && caster.isValid() ? caster : null;
-        if (!ElementStatuses.applyEntity(target, status, duration, owner, accessor)) {
+        if (!StatusUtils.applyEntity(target, status, duration, owner, accessor)) {
             EffectsUtils.fizzle(glyph, hexContext, entityVar, "This target is immune");
             HexExecuter.continueFromSlot(glyph, Glyph.NEXT_SLOT, hexContext);
             return;

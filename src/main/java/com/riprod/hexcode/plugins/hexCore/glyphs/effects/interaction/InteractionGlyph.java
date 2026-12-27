@@ -5,8 +5,6 @@ import java.util.Map;
 
 import javax.annotation.Nullable;
 
-import org.joml.Vector3d;
-import org.joml.Vector3i;
 import org.joml.Vector4d;
 
 import com.hypixel.hytale.codec.Codec;
@@ -17,7 +15,6 @@ import com.hypixel.hytale.codec.codecs.map.MapCodec;
 import com.hypixel.hytale.component.CommandBuffer;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.logger.HytaleLogger;
-import com.hypixel.hytale.math.util.MathUtil;
 import com.hypixel.hytale.protocol.BlockPosition;
 import com.hypixel.hytale.protocol.InteractionChainData;
 import com.hypixel.hytale.protocol.InteractionType;
@@ -38,11 +35,10 @@ import com.riprod.hexcode.api.execution.HexExecuter;
 import com.riprod.hexcode.core.common.execution.context.HexContext;
 import com.riprod.hexcode.core.common.glyphs.component.Glyph;
 import com.riprod.hexcode.core.common.glyphs.registry.GlyphAsset;
-import com.riprod.hexcode.core.common.glyphs.variables.BlockVar;
 import com.riprod.hexcode.core.common.glyphs.variables.EntityVar;
 import com.riprod.hexcode.core.common.glyphs.variables.HexVar;
-import com.riprod.hexcode.core.common.glyphs.variables.PositionVar;
 import com.riprod.hexcode.utils.BlockUtils;
+import com.riprod.hexcode.utils.HexVarUtil;
 import com.riprod.hexcode.utils.LogScopes;
 
 public class InteractionGlyph extends GlyphAsset {
@@ -151,21 +147,13 @@ public class InteractionGlyph extends GlyphAsset {
             NetworkId networkId = accessor.getComponent(targetRef, NetworkId.getComponentType());
             targetNetworkId = networkId != null ? networkId.getId() : Entity.UNASSIGNED_ID;
             resultVar = target;
-        } else if (target instanceof BlockVar blockVar && blockVar.getValue() != null) {
-            Vector3i pos = blockVar.getValue();
-            targetBlock = new BlockPosition(pos.x, pos.y, pos.z);
-            targetHit = new Vector4d(pos.x + 0.5, pos.y + 0.5, pos.z + 0.5, 1);
-            resultVar = target;
-        } else if (target instanceof PositionVar positionVar && positionVar.getValue() != null) {
-            Vector3d pos = positionVar.getValue();
-            targetHit = new Vector4d(pos.x, pos.y, pos.z, 1);
-            var position = positionVar.position(accessor);
-            if (position != null) {
-                Vector3i b = new Vector3i(MathUtil.floor(position.x()), MathUtil.floor(position.y()),
-                        MathUtil.floor(position.z()));
-                targetBlock = new BlockPosition(b.x, b.y, b.z);
+        } else {
+            var block = HexVarUtil.blockPosition(target, accessor);
+            if (block != null) {
+                targetBlock = new BlockPosition(block.x, block.y, block.z);
+                targetHit = new Vector4d(target.position(accessor), 1);
+                resultVar = target;
             }
-            resultVar = target;
         }
 
         InteractionType type = interactionType;

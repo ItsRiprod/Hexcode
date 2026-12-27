@@ -1,0 +1,42 @@
+{
+  "Existing": {
+    "Only": [
+      "Charge"
+    ]
+  },
+  "Incoming": {
+    "Only": [
+      "Electrocute",
+      "Burst"
+    ]
+  },
+  "Entity": {
+    "Existing": "Remove",
+    "Actions": [
+      {
+        "Type": "ApplyStatus",
+        "Status": "Stunned",
+        "Duration": 1.5
+      },
+      {
+        "Type": "ApplyStatus",
+        "Status": "Staggered",
+        "Duration": 1.5
+      }
+    ],
+    "Effects": {
+      "Entity": {
+        "Particles": [
+          {
+            "SystemId": "Energy_Impact"
+          },
+          {
+            "SystemId": "Bolt_Hit"
+          }
+        ],
+        "Sound": "SFX_Hexcode_Bolt_Hit",
+        "Tint": "None"
+      }
+    }
+  }
+}

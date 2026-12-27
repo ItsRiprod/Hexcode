@@ -1,5 +1,7 @@
 package com.riprod.hexcode.core.common.glyphs.variables;
 
+import javax.annotation.Nullable;
+
 import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
 import com.hypixel.hytale.component.ComponentAccessor;
@@ -43,9 +45,10 @@ public final class BlockVar extends HexVar {
     }
 
     @Override
+    @Nullable
     public Vector3d position(ComponentAccessor<EntityStore> accessor) {
         if (position == null)
-            return new Vector3d(0, 0, 0);
+            return null;
         return new Vector3d(position.x + 0.5, position.y + 0.5, position.z + 0.5);
     }
 

@@ -1,5 +1,7 @@
 package com.riprod.hexcode.plugins.hexCore.glyphs.utilities.color;
 
+import static com.riprod.hexcode.api.execution.IllegalOperationException.requirePosition;
+
 import com.hypixel.hytale.protocol.Color;
 import com.riprod.hexcode.api.execution.HexExecuter;
 import com.riprod.hexcode.core.common.execution.context.HexContext;
@@ -17,9 +19,9 @@ public class ColorGlyph extends GlyphAsset {
 
     private double[] resolveRgba(Glyph glyph, HexContext hexContext) {
         var buf = hexContext.getAccessor();
-        var r = glyph.readSlot(ColorGlyphSlots.R, hexContext, NumberVar::new).position(buf).x;
-        var g = glyph.readSlot(ColorGlyphSlots.G, hexContext, NumberVar::new).position(buf).y;
-        var b = glyph.readSlot(ColorGlyphSlots.B, hexContext, NumberVar::new).position(buf).z;
+        var r = requirePosition(glyph.readSlot(ColorGlyphSlots.R, hexContext, NumberVar::new), buf).x;
+        var g = requirePosition(glyph.readSlot(ColorGlyphSlots.G, hexContext, NumberVar::new), buf).y;
+        var b = requirePosition(glyph.readSlot(ColorGlyphSlots.B, hexContext, NumberVar::new), buf).z;
         var a = glyph.readSlot(ColorGlyphSlots.A, hexContext, NumberVar::new).scalar();
 
         return new double[] {
