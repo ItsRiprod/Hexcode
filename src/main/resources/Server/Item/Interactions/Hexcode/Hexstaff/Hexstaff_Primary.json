@@ -13,13 +13,17 @@
     }
   },
   "Failed": {
-    "Type": "Replace",
-    "Var": "CastSpell",
-    "DefaultOk": true,
-    "DefaultValue": {
-      "Interactions": [
-        "CastSpell_Default"
-      ]
+    "Type": "Simple",
+    "RunTime": 0.05,
+    "Next": {
+      "Type": "Replace",
+      "Var": "CastSpell",
+      "DefaultOk": true,
+      "DefaultValue": {
+        "Interactions": [
+          "CastSpell_Default"
+        ]
+      }
     }
   }
 }
