@@ -41,9 +41,8 @@ hexcode.commands.resume.desc=Resume spellcasting for a player or the whole world
 hexcode.commands.resume.player.desc=Player to resume (omit to clear the world-wide gate)
 hexcode.commands.resume.world.desc=World to resume (defaults to your world; ignored when --player is given)
 
-hexcode.elementalism.debug.element=<color is="{color}">{name}</color>
-hexcode.elementalism.debug.staged={element}: {stage} {charge}, {branches, plural, one {1 branch} other {{branches} branches}}
-hexcode.elementalism.debug.unstaged={element}: {charge}, {branches, plural, one {1 branch} other {{branches} branches}}
+hexcode.elementalism.debug.charge=<color is="{color}">{charge} {name}</color>
+hexcode.elementalism.debug.branches={charge}, {branches} branches
 hexcode.elementalism.fire.name=Fire
 hexcode.elementalism.fire.description=Charges fast while it is fresh, then burns itself out. Hold it too long and the charge is lost
 hexcode.elementalism.fire.lore=Every flame is hungriest when it is young

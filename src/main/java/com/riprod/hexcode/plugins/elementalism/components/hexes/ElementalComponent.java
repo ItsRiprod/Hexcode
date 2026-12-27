@@ -96,11 +96,6 @@ public final class ElementalComponent
         return Object2FloatMaps.unmodifiable(charge.amounts);
     }
 
-    @Nullable
-    public String active() {
-        return active;
-    }
-
     public float popSurplus(@Nonnull String elementId) {
         var element = ElementAsset.getAssetMap().getAsset(elementId);
         if (element == null) {
