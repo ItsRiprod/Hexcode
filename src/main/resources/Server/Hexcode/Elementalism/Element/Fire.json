@@ -174,7 +174,7 @@
       "Lore": "server.hexcode.elementalism.explosion.lore",
       "Explosion": {
         "DamageEntities": true,
-        "DamageBlocks": true,
+        "DamageBlocks": false,
         "DetonateExplosiveBlocks": true,
         "EntityDamage": 60,
         "EntityDamageRadius": 4,

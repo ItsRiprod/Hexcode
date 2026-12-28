@@ -14,7 +14,7 @@
       "Parent": "Boolean",
       "Label": "hexcode.glyphs.Slot.Mode.name",
       "Description": "hexcode.glyphs.Slot.Mode.description",
-      "DefaultValue": -1,
+      "DefaultValue": 1,
       "NegativeLabel": "hexcode.glyphs.Slot.Mode.next.name",
       "NegativeDescription": "hexcode.glyphs.Slot.Mode.next.description",
       "NeutralLabel": "hexcode.glyphs.Slot.Mode.trilean.name",
