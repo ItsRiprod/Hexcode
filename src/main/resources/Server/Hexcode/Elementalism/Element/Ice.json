@@ -116,15 +116,6 @@
       "Lore": "server.hexcode.elementalism.snap.lore",
       "Damage": 24,
       "DamageCause": "Ice",
-      "Block": [
-        {
-          "Type": "Break",
-          "BlockDamage": 0.5,
-          "Shatters": [
-            "Ice"
-          ]
-        }
-      ],
       "Effects": {
         "Reach": {
           "Sound": "SFX_Crystal_Hit"
@@ -174,19 +165,6 @@
       },
       "Status": "Slow",
       "Duration": 5.1,
-      "Block": [
-        {
-          "Type": "Frost",
-          "Radius": 4,
-          "Ice": "Hexcode_Frozen_Water",
-          "Fluids": [
-            "Water_Source",
-            "Water"
-          ],
-          "Duration": 20,
-          "Status": "Slow"
-        }
-      ],
       "Effects": {
         "Reach": {
           "Sound": "SFX_Ice_Break"

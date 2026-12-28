@@ -54,7 +54,7 @@ public final class BlockStatusEntry {
         return this.sustain;
     }
 
-    public void thawInto(String fluidId, byte level) {
+    private void thawInto(String fluidId, byte level) {
         this.thawFluid = fluidId;
         this.thawLevel = level;
     }

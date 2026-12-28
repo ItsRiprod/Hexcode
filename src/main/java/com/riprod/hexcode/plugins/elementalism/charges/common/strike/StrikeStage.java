@@ -29,7 +29,7 @@ public class StrikeStage extends ElementalStage {
 
     @Override
     public boolean supportsBlock() {
-        return !this.block.isEmpty();
+        return true;
     }
 
     @Override

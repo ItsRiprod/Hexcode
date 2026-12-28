@@ -36,7 +36,7 @@ public class StatusStage extends ElementalStage {
 
     @Override
     public boolean supportsBlock() {
-        return !this.block.isEmpty();
+        return true;
     }
 
     @Override
@@ -55,6 +55,9 @@ public class StatusStage extends ElementalStage {
     public boolean applyBlock(Vector3i block, HexContext ctx, CommandBuffer<EntityStore> buffer) {
         var world = buffer.getExternalData().getWorld();
         var position = new Vector3i(block);
+        if (this.block.isEmpty()) {
+            return StatusUtils.applyBlock(world, position, this.status, this.duration);
+        }
         return StageBlock.applyAll(this.block, position, ctx, buffer,
                 () -> StatusUtils.applyBlock(world, position, this.status, this.duration));
     }
@@ -80,7 +83,7 @@ public class StatusStage extends ElementalStage {
                 .addValidator(Validators.nonNull())
                 .addValidator(StatusAsset.VALIDATOR_CACHE.getValidator())
                 .addValidator(VISIBLE_STATUS)
-                .documentation("Status applied by this stage. Hidden statuses are rejected")
+                .documentation("Status applied by this stage.")
                 .add()
                 .<Float>append(new KeyedCodec<>("Duration", Codec.FLOAT),
                         (t, v) -> t.duration = v, t -> t.duration)

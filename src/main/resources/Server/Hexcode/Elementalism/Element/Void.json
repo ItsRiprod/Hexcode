@@ -63,12 +63,6 @@
       "Lore": "server.hexcode.elementalism.decay.lore",
       "Status": "Decay",
       "Duration": 8.1,
-      "Block": [
-        {
-          "Type": "Break",
-          "BlockDamage": 0.25
-        }
-      ],
       "Effects": {
         "Reach": {
           "Sound": "SFX_Hexcode_Void_Stage_1"
@@ -110,12 +104,6 @@
       "Lore": "server.hexcode.elementalism.rend.lore",
       "Damage": 24,
       "DamageCause": "Void",
-      "Block": [
-        {
-          "Type": "Break",
-          "BlockDamage": 0.75
-        }
-      ],
       "Effects": {
         "Reach": {
           "Sound": "SFX_Avatar_Powers_Enable"

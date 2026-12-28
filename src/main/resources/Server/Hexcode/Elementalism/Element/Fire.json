@@ -117,12 +117,6 @@
       "Lore": "server.hexcode.elementalism.scorch.lore",
       "Damage": 25,
       "DamageCause": "Fire",
-      "Block": [
-        {
-          "Type": "Break",
-          "BlockDamage": 0.5
-        }
-      ],
       "Effects": {
         "PrimaryColor": "#FFC23A",
         "SecondaryColor": "#FFF1C9",

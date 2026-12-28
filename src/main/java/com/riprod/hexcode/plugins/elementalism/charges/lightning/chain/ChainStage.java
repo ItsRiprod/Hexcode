@@ -36,11 +36,6 @@ public class ChainStage extends StrikeStage {
     private float jumpFalloff = 0.75f;
 
     @Override
-    public boolean supportsBlock() {
-        return true;
-    }
-
-    @Override
     public boolean isArea() {
         return true;
     }

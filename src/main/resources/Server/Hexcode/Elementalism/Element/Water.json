@@ -123,13 +123,6 @@
           "Type": "Soak",
           "Radius": 3,
           "HydrateDuration": 300
-        },
-        {
-          "Type": "Break",
-          "BlockDamage": 1,
-          "ItemTool": {
-            "Specs": []
-          }
         }
       ],
       "Effects": {
@@ -208,14 +201,6 @@
           "Type": "Soak",
           "Radius": 4,
           "HydrateDuration": 300
-        },
-        {
-          "Type": "Break",
-          "Radius": 4,
-          "BlockDamage": 1,
-          "ItemTool": {
-            "Specs": []
-          }
         }
       ],
       "Effects": {

@@ -167,13 +167,6 @@
       "Range": 6,
       "Jumps": 4,
       "JumpFalloff": 0.75,
-      "Block": [
-        {
-          "Type": "Break",
-          "Radius": 1.5,
-          "BlockDamage": 0.5
-        }
-      ],
       "Effects": {
         "Reach": {
           "Sound": "SFX_Arc_Shock"
