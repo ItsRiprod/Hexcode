@@ -1,3 +1,14 @@
+# [v0.12.4]
++ Added "Radius" slot to area to make it easier to use
++ Collapsed projectile and area slots into folders
++ Added the ability to use folders in Components
++ Fixed several bugs
++ Prevented Fire from destorying blocks at tier 3
++ Fixed an accumulation bug
++ Fixed an off-by-one-tick bug with Delay when doing advanced timings (applied to all constructs)
++ Various other small improvements and QOL fixes
++ Greatly improved performance while crafting by preventing a tree rebuild every tick
+
 # [v0.12.3]
 - Added 4 other elementalism assets
     - Fire: Ignite -> Scorch -> Explosion
@@ -56,49 +67,6 @@ V8 Compatibility release
 NOTE: Elementalism is DELAYED until the rest of the elements are in. Change `IsEnabled` to true on the Catalyst glyph to use the two currently implemented elements (fire and water)
 
 # [v0.12.0]
-
-## Elementalism Is Here
-
-6 new ways of generating elemental stats
-
-**FIRE**
-- Charges over time - extinguishes if charged too long
-- Deals
-1. Catches on fire
-2. Scorches
-3. Explodes
-**ICE**
-- Charges over time, charges faster when moving slower
-- Deals
-1. A - placeholder
-2. B - placeholder
-3. C - placeholder
-**WATER**
-- Charges over time, charges faster when moving down
-- Deals
-1. A - placeholder
-2. B - placeholder
-3. C - placeholder
-**LIGHTNING**
-- Charges over time, charges faster when moving faster
-- Deals
-1. A - placeholder
-2. B - placeholder
-3. C - placeholder
-**LIFE**
-- Charges over time, charges faster when on an entity
-- Deals
-1. A - placeholder
-2. B - placeholder
-3. C - placeholder
-**VOID**
-- Charges over time, charges faster when there are more branches
-- Deals
-1. A - placeholder
-2. B - placeholder
-3. C - placeholder
-
-## Bugfixes / changes
 
 Lots of very low technical changes. Things nobody will see nor notice but increases reliability and maintainability.
 
