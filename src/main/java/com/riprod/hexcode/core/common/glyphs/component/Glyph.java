@@ -209,18 +209,9 @@ public class Glyph {
         return slot == null || slot.getLinks().length == 0 ? List.of() : Arrays.asList(slot.getLinks());
     }
 
-    @Nullable
-    private static Function<Glyph, SlotSchema> portSchemaSynthesizer;
-
-    public static void registerPortSchemaSynthesizer(Function<Glyph, SlotSchema> synthesizer) {
-        portSchemaSynthesizer = synthesizer;
-    }
-
     public SlotSchema slotSchema() {
-        if (isComponentInstance())
-            return portSchemaSynthesizer != null ? portSchemaSynthesizer.apply(this) : SlotSchema.EMPTY;
         var asset = GlyphAsset.getAssetMap().getAsset(this.glyphId);
-        return asset != null ? asset.slotSchema() : SlotSchema.EMPTY;
+        return asset != null ? asset.slotSchema(this) : SlotSchema.EMPTY;
     }
 
     public Map<String, SlotConfig> effectiveSlots() {

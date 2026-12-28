@@ -183,7 +183,11 @@ public abstract class GlyphAsset implements JsonAssetWithMap<String, DefaultAsse
         return resolved;
     }
 
-    public SlotSchema slotSchema() {
+    public SlotSchema slotSchema(Glyph glyph) {
+        return slotSchema();
+    }
+
+    protected SlotSchema slotSchema() {
         var configs = getSlots();
         var folders = new LinkedHashMap<String, String>();
         for (var entry : configs.entrySet()) {

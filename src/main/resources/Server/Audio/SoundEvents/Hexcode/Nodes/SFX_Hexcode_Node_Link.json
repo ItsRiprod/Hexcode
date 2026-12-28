@@ -2,10 +2,7 @@
   "Layers": [
     {
       "Files": [
-        "Sounds/Hexcode/Crafting/Node/Link/Node_Link_01.ogg",
-        "Sounds/Hexcode/Crafting/Node/Link/Node_Link_02.ogg",
-        "Sounds/Hexcode/Crafting/Node/Link/Node_Link_03.ogg",
-        "Sounds/Hexcode/Crafting/Node/Link/Node_Link_04.ogg"
+        "Sounds/UI/Inventory/Drag_Weapons_Wand_Stereo.ogg"
       ],
       "Volume": 0.0,
       "RandomSettings": {

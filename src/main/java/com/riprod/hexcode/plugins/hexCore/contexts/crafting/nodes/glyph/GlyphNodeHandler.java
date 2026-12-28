@@ -6,7 +6,6 @@ import com.hypixel.hytale.server.core.util.TargetUtil;
 import com.hypixel.hytale.math.vector.Transform;
 import com.hypixel.hytale.component.ComponentAccessor;
 
-import java.util.List;
 
 import com.hypixel.hytale.builtin.beam.AttachedBeam;
 import com.hypixel.hytale.builtin.beam.BeamComponent;
@@ -242,7 +241,7 @@ public class GlyphNodeHandler extends BaseNodeHandler {
 
   private NodeAction deleteGlyph(CommandBuffer<EntityStore> accessor, Ref<EntityStore> nodeRef,
       Ref<EntityStore> playerRef, GlyphComponent glyphComp) {
-    HexComponent hexComp = BaseSlotHandler.hexOf(accessor, glyphComp);
+    var hexComp = BaseSlotHandler.hexOf(accessor, glyphComp);
 
     String glyphId = glyphComp.getId();
     if (hexComp != null) {
@@ -292,7 +291,7 @@ public class GlyphNodeHandler extends BaseNodeHandler {
     }
 
     var title = displayName;
-    List<AttachedBeam> beams = BaseSlotHandler.linkBeams(hexComp, glyphComp, glyph.slotSchema(), null);
+    var beams = BaseSlotHandler.linkBeams(hexComp, glyphComp, glyph.slotSchema(), null);
     // crafting nodes are free-standing (not mounted): the parent ref is set only after the entity exists
     HexEntities.spawnGlyph(accessor, glyphComp, position, glyphRot, glyphNodeRef, holder -> {
       holder.addComponent(HoverableComponent.getComponentType(), hoverComp);
