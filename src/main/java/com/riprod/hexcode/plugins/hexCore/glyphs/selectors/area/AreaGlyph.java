@@ -24,6 +24,7 @@ import com.riprod.hexcode.core.common.glyphs.component.Glyph;
 import com.riprod.hexcode.core.common.glyphs.component.Slot;
 import com.riprod.hexcode.core.common.glyphs.registry.GlyphAsset;
 import com.riprod.hexcode.core.common.glyphs.variables.HexVar;
+import com.riprod.hexcode.core.common.glyphs.variables.NumberVar;
 import com.riprod.hexcode.core.common.utilities.component.DebugComponent;
 import com.riprod.hexcode.utils.HexVarUtil;
 import com.riprod.hexcode.utils.VfxUtil;
@@ -81,8 +82,11 @@ public class AreaGlyph extends GlyphAsset {
             return;
         }
 
-        HexVar coordsAVar = glyph.readSlot(AreaGlyphSlots.COORDS_A, hexContext);
-        HexVar coordsBVar = glyph.readSlot(AreaGlyphSlots.COORDS_B, hexContext);
+        var radius = HexVarUtil.numberOrSlotDefault(
+                glyph.readSlot(AreaGlyphSlots.RADIUS, hexContext),
+                getSlot(AreaGlyphSlots.RADIUS));
+        var coordsAVar = glyph.readSlot(AreaGlyphSlots.COORDS_A, hexContext, new NumberVar(radius));
+        var coordsBVar = glyph.readSlot(AreaGlyphSlots.COORDS_B, hexContext, new NumberVar(-radius));
         Vector3d coordsA = coordsAVar != null ? coordsAVar.position(accessor) : null;
         Vector3d coordsB = coordsBVar != null ? coordsBVar.position(accessor) : null;
         if (coordsA == null || coordsB == null) {
@@ -137,19 +141,22 @@ public class AreaGlyph extends GlyphAsset {
             return;
         }
 
-        float alpha = VfxUtil.resolveAlpha(EffectsUtils.resolve(this, hexContext));
-        if (alpha > 0f) {
-            DebugComponent debug = new DebugComponent(shape.debugShape(),
-                    VfxUtil.resolvePrimaryColor(EffectsUtils.resolve(this, hexContext)), new Vector3d(), 0.1f);
-            debug.setOpacity(alpha * 0.15f);
-            debug.setIntervalMultiplier(0.01f);
-            debug.setFadeMultiplier(2.0f);
-            debug.setFlags(DebugUtils.FLAG_FADE | DebugUtils.FLAG_NO_WIREFRAME);
-            holder.addComponent(DebugComponent.getComponentType(), debug);
-        }
-
+        addGrowthVisual(holder, shape, hexContext);
         accessor.addEntity(holder, AddReason.SPAWN);
 
         EffectsUtils.render(EffectSlot.Start, this, hexContext, new Vector3d(center), accessor);
+    }
+
+    private void addGrowthVisual(Holder<EntityStore> holder, AreaShape shape, HexContext hexContext) {
+        var effects = EffectsUtils.resolve(this, hexContext);
+        var alpha = VfxUtil.resolveAlpha(effects);
+        if (alpha <= 0f) return;
+
+        var debug = new DebugComponent(shape.debugShape(), VfxUtil.resolvePrimaryColor(effects), new Vector3d(), 0.1f);
+        debug.setOpacity(alpha * 0.15f);
+        debug.setIntervalMultiplier(0.01f);
+        debug.setFadeMultiplier(2.0f);
+        debug.setFlags(DebugUtils.FLAG_FADE | DebugUtils.FLAG_NO_WIREFRAME);
+        holder.addComponent(DebugComponent.getComponentType(), debug);
     }
 }

@@ -33,7 +33,6 @@ public abstract class Slot {
     protected transient String description;
     protected transient String rawDisplayName;
     protected transient Vector3f color;
-    protected transient Vector3f offset;
     protected transient DebugShape shape;
     protected transient boolean unique;
 
@@ -89,12 +88,11 @@ public abstract class Slot {
         return this.links.length > 0 ? this.links[0] : null;
     }
 
-    public void hydrateFrom(SlotConfig config, String key, Vector3f resolvedOffset) {
+    public void hydrateFrom(SlotConfig config, String key) {
         this.key = key;
         this.label = config.getLabel();
         this.description = config.getDescription();
         this.color = HexColors.toVector3f(config.getColor());
-        this.offset = resolvedOffset;
         this.shape = config.getShape();
         this.unique = config.isUnique();
     }
@@ -137,10 +135,6 @@ public abstract class Slot {
         return this.color;
     }
 
-    public Vector3f getOffset() {
-        return this.offset;
-    }
-
     public DebugShape getShape() {
         return this.shape;
     }
@@ -165,7 +159,6 @@ public abstract class Slot {
         copy.description = this.description;
         copy.rawDisplayName = this.rawDisplayName;
         copy.color = this.color;
-        copy.offset = this.offset;
         copy.shape = this.shape;
         copy.unique = this.unique;
     }

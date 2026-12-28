@@ -21,7 +21,7 @@ public class FreezeConstructHandler implements ConstructHandler<FreezeState> {
         }
         state.tick(dt);
         drainSustain(dt, status);
-        return false;
+        return state.isExpired();
     }
 
     @Override

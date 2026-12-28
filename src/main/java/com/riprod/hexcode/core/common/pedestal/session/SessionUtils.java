@@ -32,7 +32,6 @@ import com.riprod.hexcode.core.common.pedestal.component.HexcasterCraftingCompon
 import com.riprod.hexcode.core.common.pedestal.constants.PedestalState;
 import com.riprod.hexcode.core.common.pedestal.utils.PedestalItemUtil;
 import com.riprod.hexcode.core.common.positioning.utils.HexEntities;
-import com.riprod.hexcode.utils.CleanupUtils;
 import com.riprod.hexcode.utils.LogScopes;
 
 public class SessionUtils {
@@ -145,9 +144,6 @@ public class SessionUtils {
             HexEntities.despawnHex(buffer, hexRef);
         }
         session.clearHexPreviewRefs();
-
-        CleanupUtils.safeRemoveEntities(buffer, session.getSlotNodeRefs());
-        session.setSlotNodeRefs(new ArrayList<>());
     }
 
     public static void endSession(CommandBuffer<EntityStore> buffer, Ref<EntityStore> ownerRef,

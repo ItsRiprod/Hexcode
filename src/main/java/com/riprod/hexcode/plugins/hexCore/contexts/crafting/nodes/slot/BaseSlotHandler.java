@@ -2,13 +2,13 @@ package com.riprod.hexcode.plugins.hexCore.contexts.crafting.nodes.slot;
 
 import javax.annotation.Nullable;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import com.hypixel.hytale.builtin.beam.AttachedBeam;
 import com.hypixel.hytale.builtin.beam.BeamComponent;
 import com.hypixel.hytale.component.CommandBuffer;
 import com.hypixel.hytale.component.Ref;
-import com.hypixel.hytale.component.RemoveReason;
 import com.hypixel.hytale.logger.HytaleLogger;
 import org.joml.Vector3f;
 import com.hypixel.hytale.protocol.InteractionState;
@@ -16,8 +16,7 @@ import com.hypixel.hytale.protocol.InteractionType;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.riprod.hexcode.core.common.node.component.NodeAction;
 import com.riprod.hexcode.core.common.glyphs.component.GlyphComponent;
-import com.riprod.hexcode.core.common.glyphs.component.Slot;
-import com.riprod.hexcode.core.common.glyphs.registry.SlotConfig;
+import com.riprod.hexcode.core.common.glyphs.registry.SlotSchema;
 import com.riprod.hexcode.core.common.hexes.component.HexComponent;
 import com.riprod.hexcode.core.common.hover.utils.HoverableUtils;
 import com.riprod.hexcode.core.common.pedestal.component.HexcasterCraftingComponent;
@@ -26,7 +25,6 @@ import com.riprod.hexcode.core.common.node.component.NodeComponent;
 import com.riprod.hexcode.core.common.node.component.SlotComponent;
 import com.riprod.hexcode.core.common.node.BaseNodeHandler;
 import com.riprod.hexcode.utils.LogScopes;
-import com.riprod.hexcode.utils.VfxUtil;
 
 public abstract class BaseSlotHandler extends BaseNodeHandler {
     private static final HytaleLogger LOGGER = HytaleLogger.get(LogScopes.CRAFT);
@@ -74,33 +72,20 @@ public abstract class BaseSlotHandler extends BaseNodeHandler {
     @Nullable
     private static NodeAction link(CommandBuffer<EntityStore> accessor, Ref<EntityStore> nodeRef,
             Ref<EntityStore> dropTargetRef) {
-        if (dropTargetRef == null || !dropTargetRef.isValid()) return NodeAction.DROP;
+        var source = glyphOf(accessor, nodeRef);
+        var target = glyphOf(accessor, dropTargetRef);
+        var slotComp = accessor.getComponent(nodeRef, SlotComponent.getComponentType());
+        if (source == null || target == null || source == target || slotComp == null) return NodeAction.DROP;
 
-        Ref<EntityStore> targetGlyphRef = HoverableUtils.getGlyphFromHoverable(accessor, dropTargetRef);
-        if (targetGlyphRef == null || !targetGlyphRef.isValid()) return NodeAction.DROP;
-
-        NodeComponent slotNode = accessor.getComponent(nodeRef, NodeComponent.getComponentType());
-        SlotComponent slotComp = accessor.getComponent(nodeRef, SlotComponent.getComponentType());
-        if (slotNode == null || slotComp == null) return NodeAction.DROP;
-
-        Ref<EntityStore> sourceRef = slotNode.getParentEntity();
-        if (sourceRef == null || sourceRef.equals(targetGlyphRef)) return NodeAction.DROP;
-
-        GlyphComponent targetGlyph = accessor.getComponent(targetGlyphRef, GlyphComponent.getComponentType());
-        if (targetGlyph == null) return NodeAction.DROP;
-
-        GlyphComponent sourceGlyph = accessor.getComponent(sourceRef, GlyphComponent.getComponentType());
-        if (sourceGlyph == null) return NodeAction.DROP;
-
-        Slot slot = sourceGlyph.getGlyph().getSlot(slotComp.getSlotKey());
+        var key = slotComp.getSlotKey();
+        var slot = source.getGlyph().getSlot(key);
         if (slot != null && slot.isUnique() && slot.getLinks().length >= 1) {
             LOGGER.atFine().log("slot: rejected link to unique slot '%s' on %s (already has %d link(s))",
-                    slotComp.getSlotKey(), sourceGlyph.getGlyphId(), slot.getLinks().length);
+                    key, source.getGlyphId(), slot.getLinks().length);
             return null;
         }
-        sourceGlyph.getGlyph().addSlotLink(slotComp.getSlotKey(), targetGlyph.getId());
-        LOGGER.atFine().log("slot: connected '%s' on %s to glyph %s",
-                slotComp.getSlotKey(), sourceGlyph.getGlyphId(), targetGlyph.getId());
+        source.getGlyph().addSlotLink(key, target.getId());
+        LOGGER.atFine().log("slot: connected '%s' on %s to glyph %s", key, source.getGlyphId(), target.getId());
         return NodeAction.LINK;
     }
 
@@ -110,55 +95,60 @@ public abstract class BaseSlotHandler extends BaseNodeHandler {
             InteractionType inputType, Ref<EntityStore> playerRef) {
         if (inputType != InteractionType.Ability1) return null;
 
-        SlotComponent slotComp = accessor.getComponent(nodeRef, SlotComponent.getComponentType());
-        NodeComponent nodeComp = accessor.getComponent(nodeRef, NodeComponent.getComponentType());
-        if (slotComp == null || nodeComp == null) return null;
+        var slotComp = accessor.getComponent(nodeRef, SlotComponent.getComponentType());
+        var glyphComp = glyphOf(accessor, nodeRef);
+        if (slotComp == null || glyphComp == null) return null;
 
-        Ref<EntityStore> parentRef = nodeComp.getParentEntity();
-        if (parentRef == null) return null;
-
-        GlyphComponent parentGlyph = accessor.getComponent(parentRef, GlyphComponent.getComponentType());
-        if (parentGlyph == null) return null;
-
-        var slot = parentGlyph.getGlyph().getSlot(slotComp.getSlotKey());
-        var linked = slot != null && slot.getLinks().length > 0;
-        parentGlyph.getGlyph().clearSlot(slotComp.getSlotKey());
+        var linked = false;
+        var schema = glyphComp.getGlyph().slotSchema();
+        for (var key : schema.carriedBy(slotComp.getSlotKey(), glyphComp.visibleSlots(schema))) {
+            linked |= glyphComp.getGlyph().hasLinks(key);
+            glyphComp.getGlyph().clearSlot(key);
+        }
         syncBeams(accessor, nodeRef);
         return linked ? NodeAction.UNLINK : NodeAction.DELETE;
     }
 
-    @Override
-    public InteractionState click(CommandBuffer<EntityStore> accessor, Ref<EntityStore> node,
-            Ref<EntityStore> playerRef) {
-        syncBeams(accessor, node);
-        return InteractionState.Finished;
+    @Nullable
+    protected static GlyphComponent glyphOf(CommandBuffer<EntityStore> accessor, @Nullable Ref<EntityStore> nodeRef) {
+        var glyphRef = nodeRef != null && nodeRef.isValid()
+                ? HoverableUtils.getGlyphFromHoverable(accessor, nodeRef) : null;
+        return glyphRef != null && glyphRef.isValid()
+                ? accessor.getComponent(glyphRef, GlyphComponent.getComponentType()) : null;
     }
 
-    private static void syncBeams(CommandBuffer<EntityStore> accessor, Ref<EntityStore> nodeRef) {
-        var beams = accessor.getComponent(nodeRef, BeamComponent.getComponentType());
+    @Nullable
+    public static HexComponent hexOf(CommandBuffer<EntityStore> accessor, GlyphComponent glyphComp) {
+        var hexRef = glyphComp.getHexRef();
+        return hexRef != null ? accessor.getComponent(hexRef, HexComponent.getComponentType()) : null;
+    }
+
+    public static void syncBeams(CommandBuffer<EntityStore> accessor, Ref<EntityStore> nodeRef) {
+        var beams = nodeRef.isValid() ? accessor.getComponent(nodeRef, BeamComponent.getComponentType()) : null;
         if (beams == null) return;
 
-        SlotComponent slotComp = accessor.getComponent(nodeRef, SlotComponent.getComponentType());
-        NodeComponent nodeComp = accessor.getComponent(nodeRef, NodeComponent.getComponentType());
-        GlyphComponent parentGlyph = nodeComp != null && nodeComp.getParentEntity() != null
-                ? accessor.getComponent(nodeComp.getParentEntity(), GlyphComponent.getComponentType())
-                : null;
-        HexComponent hexComp = parentGlyph != null && parentGlyph.getHexRef() != null
-                ? accessor.getComponent(parentGlyph.getHexRef(), HexComponent.getComponentType())
-                : null;
-        if (slotComp == null || parentGlyph == null || hexComp == null) {
-            beams.clear();
-            return;
-        }
-
-        Slot slot = parentGlyph.getGlyph().getSlot(slotComp.getSlotKey());
-        SlotConfig config = parentGlyph.getGlyph().effectiveSlots().get(slotComp.getSlotKey());
-        beams.set(slot == null || config == null ? List.of() : VfxUtil.linkBeams(hexComp, slot, config));
+        var glyphComp = glyphOf(accessor, nodeRef);
+        var slotComp = accessor.getComponent(nodeRef, SlotComponent.getComponentType());
+        beams.set(glyphComp == null ? List.of() : linkBeams(hexOf(accessor, glyphComp), glyphComp,
+                glyphComp.getGlyph().slotSchema(), slotComp != null ? slotComp.getSlotKey() : null));
     }
 
-    @Override
-    public void despawn(CommandBuffer<EntityStore> accessor, Ref<EntityStore> nodeRef,
-            Ref<EntityStore> playerRef) {
-        accessor.tryRemoveEntity(nodeRef, RemoveReason.REMOVE);
+    public static List<AttachedBeam> linkBeams(@Nullable HexComponent hexComp, GlyphComponent glyphComp,
+            SlotSchema schema, @Nullable String node) {
+        if (hexComp == null) return List.of();
+        var glyph = glyphComp.getGlyph();
+        var beams = new ArrayList<AttachedBeam>();
+        for (var key : schema.carriedBy(node, glyphComp.visibleSlots(schema))) {
+            var config = schema.configs().get(key);
+            var index = config.linkBeamIndex();
+            if (index < 0) continue;
+            for (var link : glyph.getLinks(key)) {
+                var target = hexComp.getChildGlyphRef(link);
+                if (target != null) {
+                    beams.add(AttachedBeam.toEntity(index, config.getLinkBeamScale(), null, target, null));
+                }
+            }
+        }
+        return beams;
     }
 }

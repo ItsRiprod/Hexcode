@@ -8,6 +8,7 @@ import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import java.util.function.Function;
 import java.util.function.Supplier;
@@ -29,6 +30,7 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.riprod.hexcode.core.common.execution.context.HexContext;
 import com.riprod.hexcode.core.common.glyphs.registry.GlyphAsset;
 import com.riprod.hexcode.core.common.glyphs.registry.SlotConfig;
+import com.riprod.hexcode.core.common.glyphs.registry.SlotSchema;
 import com.riprod.hexcode.core.common.glyphs.variables.HexVar;
 import com.riprod.hexcode.core.common.glyphs.variables.NumberVar;
 import com.riprod.hexcode.core.common.hexes.codec.HexCacheResource;
@@ -208,21 +210,21 @@ public class Glyph {
     }
 
     @Nullable
-    private static Function<Glyph, Map<String, SlotConfig>> portSchemaSynthesizer;
+    private static Function<Glyph, SlotSchema> portSchemaSynthesizer;
 
-    public static void registerPortSchemaSynthesizer(Function<Glyph, Map<String, SlotConfig>> synthesizer) {
+    public static void registerPortSchemaSynthesizer(Function<Glyph, SlotSchema> synthesizer) {
         portSchemaSynthesizer = synthesizer;
     }
 
+    public SlotSchema slotSchema() {
+        if (isComponentInstance())
+            return portSchemaSynthesizer != null ? portSchemaSynthesizer.apply(this) : SlotSchema.EMPTY;
+        var asset = GlyphAsset.getAssetMap().getAsset(this.glyphId);
+        return asset != null ? asset.slotSchema() : SlotSchema.EMPTY;
+    }
+
     public Map<String, SlotConfig> effectiveSlots() {
-        if (isComponentInstance()) {
-            if (portSchemaSynthesizer == null)
-                return Map.of();
-            Map<String, SlotConfig> synthesized = portSchemaSynthesizer.apply(this);
-            return synthesized != null ? synthesized : Map.of();
-        }
-        GlyphAsset asset = GlyphAsset.getAssetMap().getAsset(this.glyphId);
-        return asset != null ? asset.getSlots() : Map.of();
+        return slotSchema().configs();
     }
 
     public Slot getOrCreateSlot(String key) {
@@ -367,17 +369,22 @@ public class Glyph {
     }
 
     public List<String> getFlowLinks() {
-        if (!isComponentInstance() && GlyphAsset.getAssetMap().getAsset(glyphId) == null)
-            return getNextLinks();
+        if (isComponentInstance()) {
+            var configs = effectiveSlots();
+            return flowLinks(configs.keySet(), configs::get);
+        }
+        var asset = GlyphAsset.getAssetMap().getAsset(glyphId);
+        return asset == null ? getNextLinks() : flowLinks(asset.getSlotKeys(), asset::getSlot);
+    }
 
-        LinkedHashSet<String> flowLinks = new LinkedHashSet<>();
-        for (Map.Entry<String, SlotConfig> entry : effectiveSlots().entrySet()) {
-            if (!entry.getValue().isFlow())
+    private List<String> flowLinks(Set<String> keys, Function<String, SlotConfig> configOf) {
+        var flowLinks = new LinkedHashSet<String>();
+        for (var key : keys) {
+            if (!hasLinks(key))
                 continue;
-            Slot slot = slots.get(entry.getKey());
-            if (slot == null)
-                continue;
-            flowLinks.addAll(Arrays.asList(slot.getLinks()));
+            var config = configOf.apply(key);
+            if (config != null && config.isFlow())
+                flowLinks.addAll(getLinks(key));
         }
         return flowLinks.isEmpty() ? List.of() : new ArrayList<>(flowLinks);
     }

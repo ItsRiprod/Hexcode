@@ -7,10 +7,8 @@ import com.hypixel.hytale.protocol.InteractionState;
 import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.modules.entity.component.DisplayNameComponent;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.riprod.hexcode.core.common.glyphs.component.GlyphComponent;
 import com.riprod.hexcode.core.common.glyphs.component.Slot;
 import com.riprod.hexcode.core.common.hover.component.HoverableComponent;
-import com.riprod.hexcode.core.common.node.component.NodeComponent;
 import com.riprod.hexcode.core.common.node.component.SlotComponent;
 import com.riprod.hexcode.core.common.utilities.component.DebugComponent;
 import com.riprod.hexcode.plugins.hexCore.contexts.crafting.nodes.slot.BaseSlotHandler;
@@ -28,16 +26,11 @@ public final class TrileanSlotHandler extends BaseSlotHandler {
     @Override
     public InteractionState click(CommandBuffer<EntityStore> accessor, Ref<EntityStore> node,
             Ref<EntityStore> playerRef) {
-        SlotComponent slotComp = accessor.getComponent(node, SlotComponent.getComponentType());
-        NodeComponent nodeComp = accessor.getComponent(node, NodeComponent.getComponentType());
-        if (slotComp == null || nodeComp == null) return InteractionState.Failed;
+        var slotComp = accessor.getComponent(node, SlotComponent.getComponentType());
+        var parentGlyph = glyphOf(accessor, node);
+        if (slotComp == null || parentGlyph == null) return InteractionState.Failed;
 
-        Ref<EntityStore> parentRef = nodeComp.getParentEntity();
-        if (parentRef == null) return InteractionState.Failed;
-
-        GlyphComponent parentGlyph = accessor.getComponent(parentRef, GlyphComponent.getComponentType());
-        if (parentGlyph == null) return InteractionState.Failed;
-
+        syncBeams(accessor, node);
         Slot slot = parentGlyph.getGlyph().getSlot(slotComp.getSlotKey());
         if (!(slot instanceof TrileanSlot booleanSlot)) return InteractionState.Failed;
 

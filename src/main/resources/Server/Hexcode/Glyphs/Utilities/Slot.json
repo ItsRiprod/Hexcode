@@ -41,6 +41,12 @@
       "Parent": "Named",
       "Label": "hexcode.glyphs.Slot.Name.name",
       "Description": "hexcode.glyphs.Slot.Name.description"
+    },
+    "Folder": {
+      "Type": "Input",
+      "Parent": "Input",
+      "Label": "hexcode.glyphs.Slot.Folder.name",
+      "Description": "hexcode.glyphs.Slot.Folder.description"
     }
   },
   "Volatility": {

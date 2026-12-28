@@ -65,8 +65,8 @@ public class ComponentExpander implements Consumer<CastEvent> {
                 if (next != null) {
                     for (String link : hostPort.getLinks()) next.addLink(link);
                 }
-            } else {
-                slotGlyph.getSlots().put(SlotGlyphSlots.PORT, ComponentPorts.typedPort(port, hostPort));
+            } else if (port.config() != null) {
+                slotGlyph.getSlots().put(SlotGlyphSlots.PORT, port.config().createFrom(hostPort));
             }
         }
 

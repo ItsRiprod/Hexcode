@@ -36,7 +36,7 @@ public class ScaleConstructHandler implements ConstructHandler<ScaleState> {
         if (state.isExpired()) return true;
         state.tick(dt);
         drainSustain(dt, status);
-        return false;
+        return state.isExpired();
     }
 
     @Override

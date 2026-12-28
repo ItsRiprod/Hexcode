@@ -8,6 +8,7 @@ import com.hypixel.hytale.component.Ref;
 import org.joml.Vector3f;
 import com.hypixel.hytale.math.vector.Rotation3f;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
+import com.riprod.hexcode.core.common.glyphs.registry.SlotSchema;
 import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.List;
@@ -45,6 +46,7 @@ public class GlyphComponent implements Component<EntityStore> {
     private float scale = 1f;
     private Vector3f visualOffset;
     private List<Ref<EntityStore>> slotEntityRefs = new ArrayList<>();
+    private String openFolder;
 
     public GlyphComponent() {
     }
@@ -105,17 +107,6 @@ public class GlyphComponent implements Component<EntityStore> {
 
     public void setHexRef(@Nullable Ref<EntityStore> hexRef) {
         this.hexRef = hexRef;
-    }
-
-    // legacy alias: under the merged GlyphNodeHandler the glyph entity IS the node entity,
-    // so callers that previously despawned the separate node entity now despawn the glyph itself.
-    @Nullable
-    public Ref<EntityStore> getNodeRef() {
-        return selfRef;
-    }
-
-    public void setNodeRef(@Nullable Ref<EntityStore> ref) {
-        this.selfRef = ref;
     }
 
     public List<Ref<EntityStore>> getSlotEntityRefs() {
@@ -206,6 +197,7 @@ public class GlyphComponent implements Component<EntityStore> {
     }
 
     public void setSlotsVisible(boolean visible) {
+        this.openFolder = null;
         if (visible) {
             this.flags.add(GlyphFlags.SlotsVisible);
         } else {
@@ -215,6 +207,19 @@ public class GlyphComponent implements Component<EntityStore> {
 
     public boolean areSlotsVisible() {
         return this.flags.contains(GlyphFlags.SlotsVisible);
+    }
+
+    @Nullable
+    public String getOpenFolder() {
+        return this.openFolder;
+    }
+
+    public void setOpenFolder(@Nullable String openFolder) {
+        this.openFolder = openFolder;
+    }
+
+    public List<String> visibleSlots(SlotSchema schema) {
+        return areSlotsVisible() ? schema.ring(this.openFolder) : List.of();
     }
 
     public float getVolatility() {
@@ -237,6 +242,7 @@ public class GlyphComponent implements Component<EntityStore> {
         copy.flags = this.flags.isEmpty() ? EnumSet.noneOf(GlyphFlags.class) : EnumSet.copyOf(this.flags);
         copy.visualOffset = this.visualOffset != null ? new Vector3f(this.visualOffset) : null;
         copy.slotEntityRefs = new ArrayList<>(this.slotEntityRefs);
+        copy.openFolder = this.openFolder;
         return copy;
     }
 

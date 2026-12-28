@@ -5,6 +5,7 @@ public final class AreaGlyphSlots {
     }
 
     public static final String ANCHOR = "Anchor";
+    public static final String RADIUS = "Radius";
     public static final String COORDS_A = "CoordsA";
     public static final String COORDS_B = "CoordsB";
     public static final String AREA_SHAPE = "AreaShape";

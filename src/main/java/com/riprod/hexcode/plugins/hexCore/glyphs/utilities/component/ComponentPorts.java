@@ -1,23 +1,19 @@
 package com.riprod.hexcode.plugins.hexCore.glyphs.utilities.component;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Comparator;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
 
 import javax.annotation.Nullable;
 
 import com.riprod.hexcode.core.common.glyphs.component.Glyph;
-import com.riprod.hexcode.core.common.glyphs.component.Slot;
 import com.riprod.hexcode.core.common.glyphs.registry.SlotConfig;
+import com.riprod.hexcode.core.common.glyphs.registry.SlotSchema;
 import com.riprod.hexcode.core.common.hexes.component.Hex;
 import com.riprod.hexcode.core.common.node.NodeConfig;
-import com.riprod.hexcode.plugins.hexCore.contexts.crafting.nodes.slot.LinkSlot;
 import com.riprod.hexcode.plugins.hexCore.contexts.crafting.nodes.slot.named.NamedSlot;
-import com.riprod.hexcode.plugins.hexCore.contexts.crafting.nodes.slot.trilean.TrileanSlot;
 import com.riprod.hexcode.plugins.hexCore.glyphs.utilities.slot.SlotGlyph;
 import com.riprod.hexcode.plugins.hexCore.glyphs.utilities.slot.SlotGlyphSlots;
 
@@ -27,6 +23,16 @@ public final class ComponentPorts {
 
         public boolean isFlow() {
             return mode == SlotGlyph.MODE_NEXT;
+        }
+
+        @Nullable
+        public SlotConfig config() {
+            var id = switch (mode) {
+                case SlotGlyph.MODE_INPUT -> "Input";
+                case SlotGlyph.MODE_TRILEAN -> "Boolean";
+                default -> "Next";
+            };
+            return NodeConfig.getAssetMap().getAsset(id) instanceof SlotConfig config ? config : null;
         }
     }
 
@@ -66,47 +72,30 @@ public final class ComponentPorts {
         return ports;
     }
 
-    public static Map<String, SlotConfig> schema(Glyph instance) {
+    public static SlotSchema schema(Glyph instance) {
         Hex view = instance.payloadView(null);
-        if (view == null) return Map.of();
-        var schema = new LinkedHashMap<String, SlotConfig>();
-        for (Port port : list(view)) {
-            var config = nodeConfigFor(port.mode());
-            if (config != null) schema.put(port.name(), config);
+        if (view == null) return SlotSchema.EMPTY;
+        var configs = new LinkedHashMap<String, SlotConfig>();
+        var ports = list(view);
+        for (var port : ports) {
+            var config = port.config();
+            if (config != null) configs.put(port.name(), config);
         }
-        return schema;
-    }
-
-    private static SlotConfig nodeConfigFor(int mode) {
-        var id = switch (mode) {
-            case SlotGlyph.MODE_INPUT -> "Input";
-            case SlotGlyph.MODE_TRILEAN -> "Boolean";
-            default -> "Next";
-        };
-        return NodeConfig.getAssetMap().getAsset(id) instanceof SlotConfig config ? config : null;
+        var folders = new LinkedHashMap<String, String>();
+        for (var port : ports) {
+            var folder = port.slotGlyph().getSlot(SlotGlyphSlots.FOLDER);
+            var link = folder != null ? folder.getFirstLink() : null;
+            if (link == null) continue;
+            for (var parent : ports) {
+                if (parent.slotGlyph().getId().equals(link)) folders.put(port.name(), parent.name());
+            }
+        }
+        return new SlotSchema(configs, folders);
     }
 
     @Nullable
     private static String portName(Glyph slotGlyph) {
         return slotGlyph.getSlot(SlotGlyphSlots.NAME) instanceof NamedSlot named
                 ? named.getValue() : null;
-    }
-
-    public static Slot typedPort(Port port, @Nullable Slot persisted) {
-        if (port.mode() == SlotGlyph.MODE_TRILEAN) {
-            var typed = new TrileanSlot();
-            copyInto(typed, persisted);
-            return typed;
-        }
-        var typed = new LinkSlot();
-        copyInto(typed, persisted);
-        return typed;
-    }
-
-    private static void copyInto(Slot typed, @Nullable Slot persisted) {
-        if (persisted == null) return;
-        typed.setLinks(Arrays.copyOf(persisted.getLinks(), persisted.getLinks().length));
-        var state = persisted.encodeState();
-        if (state != null) typed.decodeState(state);
     }
 }

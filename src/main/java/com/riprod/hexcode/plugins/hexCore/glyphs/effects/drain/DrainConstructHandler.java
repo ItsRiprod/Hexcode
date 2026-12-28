@@ -83,7 +83,7 @@ public class DrainConstructHandler implements ConstructHandler<DrainState> {
         state.addDrained(drainAmount);
         state.tick(dt);
         drainSustain(dt, status);
-        return false;
+        return state.isExpired();
     }
 
     @Override

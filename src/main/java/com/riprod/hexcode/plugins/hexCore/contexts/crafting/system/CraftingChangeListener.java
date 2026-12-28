@@ -1,8 +1,5 @@
 package com.riprod.hexcode.plugins.hexCore.contexts.crafting.system;
 
-import java.util.ArrayList;
-import java.util.Map;
-
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
@@ -31,7 +28,7 @@ import com.riprod.hexcode.core.common.pedestal.events.PedestalSystem;
 import com.riprod.hexcode.core.common.pedestal.utils.PedestalBlockUtil;
 import com.riprod.hexcode.plugins.hexCore.contexts.crafting.component.CraftingState;
 import com.riprod.hexcode.plugins.hexCore.contexts.crafting.nodes.anchor.AnchorNodeHandler;
-import com.riprod.hexcode.plugins.hexCore.contexts.crafting.nodes.slot.SlotNodeHandler;
+import com.riprod.hexcode.core.common.positioning.utils.HexEntities;
 import com.riprod.hexcode.plugins.hexCore.contexts.crafting.utils.CraftingDragHandler;
 import com.riprod.hexcode.plugins.hexCore.contexts.selecting.component.SelectingState;
 import com.riprod.hexcode.plugins.hexCore.contexts.selecting.nodes.preview.PreviewNodeHandler;
@@ -197,23 +194,11 @@ public class CraftingChangeListener extends WorldEventSystem<EntityStore, HexCon
         }
         SessionUtils.saveHexToBook(buffer, player, session);
 
-        SlotNodeHandler.INSTANCE.despawn(buffer, session);
-        session.setSlotNodeRefs(new ArrayList<>());
-
         Ref<EntityStore> containerRef = session.getActiveContainerRef();
         if (containerRef != null && containerRef.isValid()) {
             HexComponent hexComp = buffer.getComponent(containerRef, HexComponent.getComponentType());
             if (hexComp != null) {
-                Map<String, Ref<EntityStore>> children = hexComp.getChildGlyphRefs();
-                if (children != null) {
-                    for (Ref<EntityStore> childRef : children.values()) {
-                        if (childRef == null || !childRef.isValid()) {
-                            continue;
-                        }
-                        SlotNodeHandler.INSTANCE.despawnSlotsForGlyph(buffer, childRef);
-                        buffer.tryRemoveEntity(childRef, RemoveReason.REMOVE);
-                    }
-                }
+                HexEntities.despawnTree(buffer, hexComp);
             }
             buffer.tryRemoveEntity(containerRef, RemoveReason.REMOVE);
         }

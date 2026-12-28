@@ -47,15 +47,14 @@ public class CraftingDragHandler {
     public static void endDrag(CommandBuffer<EntityStore> accessor,
             Ref<EntityStore> entityRef, Ref<EntityStore> headAnchorRef,
             HexcasterCraftingComponent craftingComp) {
+        if (headAnchorRef == null) return;
         if (entityRef != null && entityRef.isValid()) {
             accessor.tryRemoveComponent(entityRef, MountedComponent.getComponentType());
         }
-        if (headAnchorRef != null) {
-            if (headAnchorRef.isValid()) {
-                CleanupUtils.safeRemoveMountParent(accessor, headAnchorRef);
-            } else if (craftingComp != null) {
-                craftingComp.addPendingDespawn(headAnchorRef);
-            }
+        if (headAnchorRef.isValid()) {
+            CleanupUtils.safeRemoveMountParent(accessor, headAnchorRef);
+        } else if (craftingComp != null) {
+            craftingComp.addPendingDespawn(headAnchorRef);
         }
     }
 }

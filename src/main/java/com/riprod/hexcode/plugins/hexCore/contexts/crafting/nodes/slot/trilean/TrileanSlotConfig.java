@@ -97,4 +97,9 @@ public final class TrileanSlotConfig extends SlotConfig {
     public boolean defaultUnique() {
         return true;
     }
+
+    @Override
+    public boolean isFoldable() {
+        return false;
+    }
 }

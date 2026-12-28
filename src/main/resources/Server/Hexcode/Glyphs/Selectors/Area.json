@@ -29,7 +29,7 @@
       "Parent": "Input",
       "Label": "hexcode.glyphs.Area.coordsA.name",
       "Description": "hexcode.glyphs.Area.coordsA.description",
-      "DefaultValue": 2,
+      "Folder": "Radius",
       "Unique": true
     },
     "CoordsB": {
@@ -37,7 +37,7 @@
       "Parent": "Input",
       "Label": "hexcode.glyphs.Area.coordsB.name",
       "Description": "hexcode.glyphs.Area.coordsB.description",
-      "DefaultValue": -2,
+      "Folder": "Radius",
       "Unique": true
     },
     "AreaShape": {
@@ -45,6 +45,7 @@
       "DefaultValue": 0,
       "Label": "hexcode.glyphs.Area.areaShape.name",
       "Description": "hexcode.glyphs.Area.areaShape.description",
+      "Folder": "Radius",
       "NegativeLabel": "hexcode.glyphs.Area.areaShape.cube",
       "NeutralLabel": "hexcode.glyphs.Area.areaShape.circle",
       "PositiveLabel": "hexcode.glyphs.Area.areaShape.cylinder",
@@ -64,13 +65,22 @@
       "Type": "Next",
       "Parent": "Next",
       "Label": "hexcode.glyphs.Area.Blocks.name",
-      "Description": "hexcode.glyphs.Area.Blocks.description"
+      "Description": "hexcode.glyphs.Area.Blocks.description",
+      "Folder": "Next"
     },
     "Next": {
       "Type": "Next",
       "Parent": "Next",
       "Label": "hexcode.glyphs.Area.Next.name",
       "Description": "hexcode.glyphs.Area.Next.description"
+    },
+    "Radius": {
+      "Type": "Input",
+      "Parent": "Input",
+      "Label": "hexcode.glyphs.Area.radius.name",
+      "Description": "hexcode.glyphs.Area.radius.description",
+      "DefaultValue": 2,
+      "Unique": true
     }
   },
   "Volatility": {

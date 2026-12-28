@@ -21,7 +21,7 @@ public class ElectrocuteConstructHandler implements ConstructHandler<Electrocute
         }
         state.tick(dt);
         drainSustain(dt, status);
-        return false;
+        return state.isExpired();
     }
 
     @Override

@@ -28,6 +28,7 @@ import com.riprod.hexcode.core.common.glyphs.component.Glyph;
 import com.riprod.hexcode.core.common.glyphs.component.GlyphComponent;
 import com.riprod.hexcode.core.common.glyphs.registry.GlyphAsset;
 import com.riprod.hexcode.core.common.positioning.utils.HexEntities;
+import com.riprod.hexcode.plugins.hexCore.contexts.crafting.nodes.slot.BaseSlotHandler;
 import com.riprod.hexcode.plugins.hexCore.contexts.crafting.nodes.slot.SlotNodeHandler;
 import com.riprod.hexcode.plugins.hexCore.contexts.crafting.utils.CraftingDragHandler;
 import com.riprod.hexcode.core.common.hexes.component.HexComponent;
@@ -45,7 +46,6 @@ import com.riprod.hexcode.core.common.hover.utils.GlyphStyler;
 import com.riprod.hexcode.core.common.pedestal.session.HexcodeSessionComponent;
 import com.riprod.hexcode.core.common.pedestal.session.SessionUtils;
 import com.riprod.hexcode.utils.LogScopes;
-import com.riprod.hexcode.utils.VfxUtil;
 
 public class GlyphNodeHandler extends BaseNodeHandler {
   private static final HytaleLogger LOGGER = HytaleLogger.get(LogScopes.CRAFT);
@@ -179,10 +179,8 @@ public class GlyphNodeHandler extends BaseNodeHandler {
       GlyphComponent newComp = accessor.getComponent(newRef, GlyphComponent.getComponentType());
       if (newComp != null && !newComp.areSlotsVisible()) {
         newComp.setSlotsVisible(true);
-        var beams = accessor.getComponent(newRef, BeamComponent.getComponentType());
-        if (beams != null)
-          beams.clear();
         SlotNodeHandler.INSTANCE.spawnSlotsForGlyph(accessor, newRef);
+        BaseSlotHandler.syncBeams(accessor, newRef);
       }
     }
   }
@@ -191,16 +189,7 @@ public class GlyphNodeHandler extends BaseNodeHandler {
       GlyphComponent glyphComp) {
     SlotNodeHandler.INSTANCE.despawnSlotsForGlyph(accessor, glyphRef);
     glyphComp.setSlotsVisible(false);
-
-    var beams = accessor.getComponent(glyphRef, BeamComponent.getComponentType());
-    var hexComp = hexComponentOf(accessor, glyphComp);
-    if (beams != null && hexComp != null)
-      beams.set(VfxUtil.glyphLinkBeams(hexComp, glyphComp.getGlyph()));
-  }
-
-  private static HexComponent hexComponentOf(CommandBuffer<EntityStore> accessor, GlyphComponent glyphComp) {
-    Ref<EntityStore> hexEntityRef = glyphComp.getHexRef();
-    return hexEntityRef != null ? accessor.getComponent(hexEntityRef, HexComponent.getComponentType()) : null;
+    BaseSlotHandler.syncBeams(accessor, glyphRef);
   }
 
   private void resetGlyphTransform(CommandBuffer<EntityStore> accessor, Ref<EntityStore> nodeRef,
@@ -243,33 +232,17 @@ public class GlyphNodeHandler extends BaseNodeHandler {
 
     if (hasAnyLink) {
       glyph.clearAllSlots();
-      clearLinkBeams(accessor, nodeRef, glyphComp);
+      BaseSlotHandler.syncBeams(accessor, nodeRef);
+      glyphComp.getSlotEntityRefs().forEach(slotRef -> BaseSlotHandler.syncBeams(accessor, slotRef));
       return NodeAction.UNLINK;
     }
 
     return deleteGlyph(accessor, nodeRef, playerRef, glyphComp);
   }
 
-  private static void clearLinkBeams(CommandBuffer<EntityStore> accessor, Ref<EntityStore> nodeRef,
-      GlyphComponent glyphComp) {
-    if (glyphComp.areSlotsVisible()) {
-      for (Ref<EntityStore> slotRef : glyphComp.getSlotEntityRefs()) {
-        var beams = slotRef != null && slotRef.isValid()
-            ? accessor.getComponent(slotRef, BeamComponent.getComponentType())
-            : null;
-        if (beams != null)
-          beams.clear();
-      }
-      return;
-    }
-    var beams = accessor.getComponent(nodeRef, BeamComponent.getComponentType());
-    if (beams != null)
-      beams.clear();
-  }
-
   private NodeAction deleteGlyph(CommandBuffer<EntityStore> accessor, Ref<EntityStore> nodeRef,
       Ref<EntityStore> playerRef, GlyphComponent glyphComp) {
-    HexComponent hexComp = hexComponentOf(accessor, glyphComp);
+    HexComponent hexComp = BaseSlotHandler.hexOf(accessor, glyphComp);
 
     String glyphId = glyphComp.getId();
     if (hexComp != null) {
@@ -319,7 +292,7 @@ public class GlyphNodeHandler extends BaseNodeHandler {
     }
 
     var title = displayName;
-    List<AttachedBeam> beams = hexComp != null ? VfxUtil.glyphLinkBeams(hexComp, glyph) : List.of();
+    List<AttachedBeam> beams = BaseSlotHandler.linkBeams(hexComp, glyphComp, glyph.slotSchema(), null);
     // crafting nodes are free-standing (not mounted): the parent ref is set only after the entity exists
     HexEntities.spawnGlyph(accessor, glyphComp, position, glyphRot, glyphNodeRef, holder -> {
       holder.addComponent(HoverableComponent.getComponentType(), hoverComp);
@@ -337,18 +310,9 @@ public class GlyphNodeHandler extends BaseNodeHandler {
 
   @Override
   public void despawn(CommandBuffer<EntityStore> accessor, Ref<EntityStore> nodeRef, Ref<EntityStore> playerRef) {
-    GlyphComponent glyphComp = accessor.getComponent(nodeRef, GlyphComponent.getComponentType());
-    if (glyphComp == null)
-      return;
-
-    HexComponent hexComp = hexComponentOf(accessor, glyphComp);
-    if (hexComp != null) {
-      hexComp.getHex().removeGlyph(glyphComp.getId());
-      hexComp.removeChildGlyph(glyphComp.getId());
-    }
-
-    closeGlyph(accessor, playerRef, nodeRef);
-    HexEntities.despawnGlyph(accessor, nodeRef);
+    var glyphComp = accessor.getComponent(nodeRef, GlyphComponent.getComponentType());
+    if (glyphComp != null)
+      deleteGlyph(accessor, nodeRef, playerRef, glyphComp);
   }
 
   private static Vector3f lookToHexOffset(ComponentAccessor<EntityStore> accessor,

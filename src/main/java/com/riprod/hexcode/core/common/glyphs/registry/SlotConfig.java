@@ -29,6 +29,11 @@ public abstract class SlotConfig extends NodeConfig {
                     (a, v) -> a.impact = v, a -> a.impact,
                     (a, p) -> a.impact = p.impact)
             .add()
+            .appendInherited(new KeyedCodec<>("Folder", Codec.STRING),
+                    (a, v) -> a.folder = v, a -> a.folder,
+                    (a, p) -> a.folder = p.folder)
+            .documentation("Key of the slot on the same glyph that this slot is tucked under while crafting")
+            .add()
             .build();
 
     protected String label = "hexcode.glyphs.default.unlabeled";
@@ -37,13 +42,32 @@ public abstract class SlotConfig extends NodeConfig {
     protected Boolean unique;
     @Nullable
     protected Impact impact;
+    @Nullable
+    protected String folder;
 
     public abstract Slot create();
+
+    public Slot createFrom(Slot persisted) {
+        var typed = create();
+        typed.setLinks(persisted.getLinks().clone());
+        var state = persisted.encodeState();
+        if (state != null) typed.decodeState(state);
+        return typed;
+    }
 
     public abstract boolean defaultUnique();
 
     public boolean isFlow() {
         return false;
+    }
+
+    public boolean isFoldable() {
+        return true;
+    }
+
+    @Nullable
+    public String getFolder() {
+        return this.folder;
     }
 
     @Nullable

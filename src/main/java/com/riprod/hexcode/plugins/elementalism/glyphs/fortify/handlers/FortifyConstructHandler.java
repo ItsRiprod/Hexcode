@@ -25,7 +25,7 @@ public class FortifyConstructHandler implements ConstructHandler<FortifyState> {
         }
         state.tick(dt);
         drainSustain(dt, status);
-        return false;
+        return state.isExpired();
     }
 
     @Override

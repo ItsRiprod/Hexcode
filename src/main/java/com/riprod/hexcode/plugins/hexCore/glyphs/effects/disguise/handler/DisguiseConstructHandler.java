@@ -32,7 +32,7 @@ public class DisguiseConstructHandler implements ConstructHandler<DisguiseState>
         if (state.isExpired()) return true;
         state.tick(dt);
         drainSustain(dt, status);
-        return false;
+        return state.isExpired();
     }
 
     @Override

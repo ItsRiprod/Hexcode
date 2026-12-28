@@ -18,7 +18,7 @@ public class ErodeConstructHandler implements ConstructHandler<ErodeState> {
         if (state.isExpired()) return true;
         state.tick(dt);
         drainSustain(dt, status);
-        return false;
+        return state.isExpired();
     }
 
     @Override

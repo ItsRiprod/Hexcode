@@ -38,6 +38,7 @@
       "Parent": "Input",
       "Label": "hexcode.glyphs.Projectile.direction.name",
       "Description": "hexcode.glyphs.Projectile.direction.description",
+      "Folder": "Source",
       "Unique": true
     },
     "Speed": {
@@ -53,6 +54,7 @@
       "Parent": "Input",
       "Label": "hexcode.glyphs.Projectile.gravity.name",
       "Description": "hexcode.glyphs.Projectile.gravity.description",
+      "Folder": "Speed",
       "DefaultValue": 0,
       "Unique": true
     },
@@ -61,6 +63,7 @@
       "Parent": "Input",
       "Label": "hexcode.glyphs.Projectile.bounces.name",
       "Description": "hexcode.glyphs.Projectile.bounces.description",
+      "Folder": "Speed",
       "DefaultValue": 0,
       "Unique": true
     },
@@ -74,13 +77,15 @@
       "Type": "Next",
       "Parent": "Next",
       "Label": "hexcode.glyphs.Projectile.immediate.name",
-      "Description": "hexcode.glyphs.Projectile.immediate.description"
+      "Description": "hexcode.glyphs.Projectile.immediate.description",
+      "Folder": "Next"
     },
     "Bounce": {
       "Type": "Next",
       "Parent": "Next",
       "Label": "hexcode.glyphs.Projectile.bounce.name",
-      "Description": "hexcode.glyphs.Projectile.bounce.description"
+      "Description": "hexcode.glyphs.Projectile.bounce.description",
+      "Folder": "Next"
     }
   },
   "Volatility": {

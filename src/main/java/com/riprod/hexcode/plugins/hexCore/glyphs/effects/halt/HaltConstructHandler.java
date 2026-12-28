@@ -30,7 +30,7 @@ public class HaltConstructHandler implements ConstructHandler<HaltState> {
         state.tick(dt);
         clampVelocity(ctx);
         drainSustain(dt, status);
-        return false;
+        return state.isExpired();
     }
 
     private void clampVelocity(ConstructTickContext ctx) {

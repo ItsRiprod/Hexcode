@@ -26,4 +26,9 @@ public final class NamedSlotConfig extends SlotConfig {
     public boolean defaultUnique() {
         return true;
     }
+
+    @Override
+    public boolean isFoldable() {
+        return false;
+    }
 }

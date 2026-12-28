@@ -3,6 +3,7 @@ package com.riprod.hexcode.core;
 import java.util.function.Consumer;
 
 import com.hypixel.hytale.assetstore.AssetRegistry;
+import com.hypixel.hytale.assetstore.event.LoadedAssetsEvent;
 import com.hypixel.hytale.assetstore.map.DefaultAssetMap;
 import com.hypixel.hytale.builtin.adventure.memories.MemoriesPlugin;
 import com.hypixel.hytale.builtin.adventure.memories.memories.Memory;
@@ -439,6 +440,7 @@ public class HexCore {
         CastEvent.register(registry, (short) (EventPriority.NORMAL.getValue() + 1), new CastChargesApplyListener());
         CastEvent.register(registry, EventPriority.LATE.getValue(), new CastBookTintListener());
         GlyphEvent.registerAll(registry, EventPriority.NORMAL.getValue(), new GlyphCostListener());
+        registry.register(LoadedAssetsEvent.class, GlyphAsset.class, GlyphAsset::onLoaded);
     }
 
     private static void registerCommands(JavaPlugin plugin) {

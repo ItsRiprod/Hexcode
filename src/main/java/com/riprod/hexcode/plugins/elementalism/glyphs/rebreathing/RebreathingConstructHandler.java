@@ -21,7 +21,7 @@ public class RebreathingConstructHandler implements ConstructHandler<Rebreathing
         }
         state.tick(dt);
         drainSustain(dt, status);
-        return false;
+        return state.isExpired();
     }
 
     @Override

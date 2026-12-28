@@ -147,7 +147,7 @@ public class HexConstructSystem extends EntityTickingSystem<EntityStore> {
         }
         sustain(status, ctx, dt);
         var ended = raw.onTick(dt, rawStatus, ctx);
-        if (!ended && hexContext.isAttachedTo(status.getConstructId())) {
+        if (hexContext.isAttachedTo(status.getConstructId())) {
             HexComponentRegistry.dispatchTick(dt, ctx.getEntityRef(), hexContext, ctx.getBuffer());
         }
         return ended;

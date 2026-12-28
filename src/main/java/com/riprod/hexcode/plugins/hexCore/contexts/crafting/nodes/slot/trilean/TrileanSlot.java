@@ -5,7 +5,6 @@ import javax.annotation.Nullable;
 import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
 import com.hypixel.hytale.codec.codecs.EnumCodec;
-import org.joml.Vector3f;
 import com.hypixel.hytale.protocol.DebugShape;
 import com.riprod.hexcode.core.common.glyphs.component.Slot;
 import com.riprod.hexcode.core.common.glyphs.registry.SlotConfig;
@@ -35,8 +34,8 @@ public final class TrileanSlot extends Slot {
     }
 
     @Override
-    public void hydrateFrom(SlotConfig config, String key, Vector3f resolvedOffset) {
-        super.hydrateFrom(config, key, resolvedOffset);
+    public void hydrateFrom(SlotConfig config, String key) {
+        super.hydrateFrom(config, key);
         if (config instanceof TrileanSlotConfig booleanConfig) {
             this.config = booleanConfig;
             if (this.state == null) {

@@ -17,6 +17,7 @@ import com.hypixel.hytale.assetstore.AssetKeyValidator;
 import com.hypixel.hytale.assetstore.AssetRegistry;
 import com.hypixel.hytale.assetstore.AssetStore;
 import com.hypixel.hytale.assetstore.codec.AssetCodecMapCodec;
+import com.hypixel.hytale.assetstore.event.LoadedAssetsEvent;
 import com.hypixel.hytale.assetstore.map.DefaultAssetMap;
 import com.hypixel.hytale.assetstore.map.JsonAssetWithMap;
 import com.hypixel.hytale.codec.Codec;
@@ -32,6 +33,7 @@ import com.hypixel.hytale.codec.schema.metadata.ui.UIEditorPreview;
 import com.hypixel.hytale.codec.schema.metadata.ui.UIEditorSectionStart;
 import com.hypixel.hytale.codec.schema.metadata.ui.UISidebarButtons;
 import com.hypixel.hytale.codec.validation.ValidatorCache;
+import com.hypixel.hytale.logger.HytaleLogger;
 import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.asset.type.model.config.ModelAsset;
 import com.riprod.hexcode.core.common.drawing.registry.ShapeAsset;
@@ -54,6 +56,7 @@ public abstract class GlyphAsset implements JsonAssetWithMap<String, DefaultAsse
     private static AssetStore<String, GlyphAsset, DefaultAssetMap<String, GlyphAsset>> ASSET_STORE;
     public static final ValidatorCache<String> VALIDATOR_CACHE;
     protected static final float PASSIVE_FLOOR = 0.1f;
+    private static final HytaleLogger LOGGER = HytaleLogger.forEnclosingClass();
 
     protected AssetExtraInfo.Data data;
     @Getter 
@@ -178,6 +181,28 @@ public abstract class GlyphAsset implements JsonAssetWithMap<String, DefaultAsse
                 resolved.put(entry.getKey(), slotConfig);
         }
         return resolved;
+    }
+
+    public SlotSchema slotSchema() {
+        var configs = getSlots();
+        var folders = new LinkedHashMap<String, String>();
+        for (var entry : configs.entrySet()) {
+            if (entry.getValue().getFolder() != null)
+                folders.put(entry.getKey(), entry.getValue().getFolder());
+        }
+        return new SlotSchema(configs, folders);
+    }
+
+    public static void onLoaded(LoadedAssetsEvent<String, GlyphAsset, DefaultAssetMap<String, GlyphAsset>> event) {
+        for (var asset : event.getLoadedAssets().values()) {
+            var schema = asset.slotSchema();
+            for (var entry : schema.configs().entrySet()) {
+                var folder = entry.getValue().getFolder();
+                if (folder != null && !schema.folders().containsKey(entry.getKey()))
+                    LOGGER.atWarning().log("glyph %s: slot %s ignores Folder %s (missing, looping or not an Input or Next slot)",
+                            asset.getId(), entry.getKey(), folder);
+            }
+        }
     }
 
     @Nullable

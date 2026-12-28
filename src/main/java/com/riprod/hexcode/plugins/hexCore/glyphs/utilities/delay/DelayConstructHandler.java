@@ -60,7 +60,7 @@ public class DelayConstructHandler implements ConstructHandler<DelayState> {
         if (state.isExpired()) return true;
         state.tick(dt);
         drainSustain(dt, status);
-        return false;
+        return state.isExpired();
     }
 
     private void rereadDuration(DelayState state, HexStatus<DelayState> status, ConstructTickContext ctx) {

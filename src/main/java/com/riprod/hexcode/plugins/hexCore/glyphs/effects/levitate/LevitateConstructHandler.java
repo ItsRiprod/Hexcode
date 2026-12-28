@@ -41,7 +41,7 @@ public class LevitateConstructHandler implements ConstructHandler<LevitateState>
         }
 
         drainSustain(dt, status);
-        return false;
+        return state.isExpired();
     }
 
     private void applyRise(float dt, LevitateState state, LevitateGlyph asset, ConstructTickContext ctx) {

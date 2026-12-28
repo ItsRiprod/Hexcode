@@ -21,7 +21,7 @@ public class IgniteConstructHandler implements ConstructHandler<IgniteState> {
         }
         state.tick(dt);
         drainSustain(dt, status);
-        return false;
+        return state.isExpired();
     }
 
     @Override

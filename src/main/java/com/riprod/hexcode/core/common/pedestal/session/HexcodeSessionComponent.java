@@ -89,7 +89,6 @@ public class HexcodeSessionComponent implements Component<EntityStore> {
     private Ref<EntityStore> anchorRef = null;
     private Ref<EntityStore> imbuedItemDisplayRef;
     private List<Ref<EntityStore>> hexPreviewRefs = new ArrayList<>();
-    private List<Ref<EntityStore>> slotNodeRefs = new ArrayList<>();
     private Ref<EntityStore> anchorNodeRef;
     private Ref<EntityStore> activeContainerRef;
 
@@ -259,14 +258,6 @@ public class HexcodeSessionComponent implements Component<EntityStore> {
         this.hexPreviewRefs = new ArrayList<>();
     }
 
-    public List<Ref<EntityStore>> getSlotNodeRefs() {
-        return slotNodeRefs;
-    }
-
-    public void setSlotNodeRefs(List<Ref<EntityStore>> slotNodeRefs) {
-        this.slotNodeRefs = slotNodeRefs;
-    }
-
     public Ref<EntityStore> getAnchorNodeRef() {
         return anchorNodeRef;
     }
@@ -341,7 +332,6 @@ public class HexcodeSessionComponent implements Component<EntityStore> {
         if (imbuedItemDisplayRef != null && imbuedItemDisplayRef.isValid()) all.add(imbuedItemDisplayRef);
         if (hexPreviewRefs != null) all.addAll(hexPreviewRefs);
         if (anchorNodeRef != null && anchorNodeRef.isValid()) all.add(anchorNodeRef);
-        if (slotNodeRefs != null) all.addAll(slotNodeRefs);
         return all;
     }
 
@@ -363,7 +353,6 @@ public class HexcodeSessionComponent implements Component<EntityStore> {
         copy.anchorRef = this.anchorRef;
         copy.imbuedItemDisplayRef = this.imbuedItemDisplayRef;
         copy.hexPreviewRefs = this.hexPreviewRefs != null ? new ArrayList<>(this.hexPreviewRefs) : new ArrayList<>();
-        copy.slotNodeRefs = this.slotNodeRefs != null ? new ArrayList<>(this.slotNodeRefs) : new ArrayList<>();
         copy.anchorNodeRef = this.anchorNodeRef;
         copy.activeContainerRef = this.activeContainerRef;
         copy.activeSlotKey = this.activeSlotKey;

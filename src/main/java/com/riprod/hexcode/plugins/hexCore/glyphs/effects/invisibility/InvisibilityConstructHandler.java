@@ -22,7 +22,7 @@ public class InvisibilityConstructHandler implements ConstructHandler<Invisibili
         if (state.isExpired()) return true;
         state.tick(dt);
         drainSustain(dt, status);
-        return false;
+        return state.isExpired();
     }
 
     @Override
