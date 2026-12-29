@@ -12,11 +12,7 @@ import com.hypixel.hytale.builtin.beam.asset.Beam;
 import com.hypixel.hytale.codec.Codec;
 import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
-import com.hypixel.hytale.codec.codecs.EnumCodec;
 import com.hypixel.hytale.codec.validation.ValidatorCache;
-import com.hypixel.hytale.protocol.Color;
-import com.hypixel.hytale.protocol.DebugShape;
-import com.hypixel.hytale.server.core.codec.ProtocolCodecs;
 
 public abstract class NodeConfig implements JsonAssetWithMap<String, DefaultAssetMap<String, NodeConfig>> {
 
@@ -30,8 +26,6 @@ public abstract class NodeConfig implements JsonAssetWithMap<String, DefaultAsse
 
     protected AssetExtraInfo.Data data;
     protected String id;
-    protected Color color = new Color((byte) 153, (byte) 153, (byte) 153);
-    protected DebugShape shape = DebugShape.Cube;
     protected String linkBeam;
     protected float linkBeamScale = 0.05f;
 
@@ -53,14 +47,6 @@ public abstract class NodeConfig implements JsonAssetWithMap<String, DefaultAsse
 
     public abstract NodeInterface handler();
 
-    public Color getColor() {
-        return this.color;
-    }
-
-    public DebugShape getShape() {
-        return this.shape;
-    }
-
     public String getLinkBeam() {
         return this.linkBeam;
     }
@@ -81,14 +67,6 @@ public abstract class NodeConfig implements JsonAssetWithMap<String, DefaultAsse
                 a -> a.data);
 
         BASE_CODEC = BuilderCodec.abstractBuilder(NodeConfig.class)
-                .appendInherited(new KeyedCodec<>("Color", ProtocolCodecs.COLOR),
-                        (a, v) -> { if (v != null) a.color = v; }, a -> a.color,
-                        (a, p) -> a.color = p.color)
-                .add()
-                .appendInherited(new KeyedCodec<>("Shape", new EnumCodec<>(DebugShape.class)),
-                        (a, v) -> { if (v != null) a.shape = v; }, a -> a.shape,
-                        (a, p) -> a.shape = p.shape)
-                .add()
                 .appendInherited(new KeyedCodec<>("LinkBeam", Codec.STRING),
                         (a, v) -> a.linkBeam = v, a -> a.linkBeam,
                         (a, p) -> a.linkBeam = p.linkBeam)

@@ -1,0 +1,8 @@
+{
+  "IsImportant": true,
+  "Spawners": [
+    {
+      "SpawnerId": "Hexcode_Slot_Input_Icon"
+    }
+  ]
+}

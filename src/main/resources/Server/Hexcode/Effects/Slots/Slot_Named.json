@@ -1,0 +1,14 @@
+{
+  "Model": "Slot_Marker",
+  "PrimaryColor": "#CC88FF",
+  "Sustain": {
+    "Particles": [
+      {
+        "SystemId": "Hexcode_Slot_Named",
+        "TargetEntityPart": "Self",
+        "ClearParticlesOnRemove": true,
+        "Scale": 0.5
+      }
+    ]
+  }
+}

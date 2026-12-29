@@ -13,11 +13,17 @@ import com.hypixel.hytale.logger.HytaleLogger;
 import org.joml.Vector3f;
 import com.hypixel.hytale.protocol.InteractionState;
 import com.hypixel.hytale.protocol.InteractionType;
+import com.hypixel.hytale.server.core.asset.type.model.config.Model;
+import com.hypixel.hytale.server.core.asset.type.model.config.ModelAsset;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
+import com.riprod.hexcode.core.common.effects.registry.GlyphEffects;
+import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
 import com.riprod.hexcode.core.common.node.component.NodeAction;
 import com.riprod.hexcode.core.common.glyphs.component.GlyphComponent;
+import com.riprod.hexcode.core.common.glyphs.component.Slot;
 import com.riprod.hexcode.core.common.glyphs.registry.SlotSchema;
 import com.riprod.hexcode.core.common.hexes.component.HexComponent;
+import com.riprod.hexcode.core.common.hover.utils.GlyphStyler;
 import com.riprod.hexcode.core.common.hover.utils.HoverableUtils;
 import com.riprod.hexcode.core.common.pedestal.component.HexcasterCraftingComponent;
 import com.riprod.hexcode.core.common.node.NodeConfig;
@@ -29,6 +35,7 @@ import com.riprod.hexcode.utils.LogScopes;
 public abstract class BaseSlotHandler extends BaseNodeHandler {
     private static final HytaleLogger LOGGER = HytaleLogger.get(LogScopes.CRAFT);
     private static final float DRAG_REACH = 2f;
+    private static final float HOVER_SCALE = 1.3f;
 
     @Override
     public InteractionState enter(CommandBuffer<EntityStore> accessor, Ref<EntityStore> node,
@@ -107,6 +114,32 @@ public abstract class BaseSlotHandler extends BaseNodeHandler {
         }
         syncBeams(accessor, nodeRef);
         return linked ? NodeAction.UNLINK : NodeAction.DELETE;
+    }
+
+    @Override
+    public void hover(CommandBuffer<EntityStore> accessor, Ref<EntityStore> nodeRef,
+            Ref<EntityStore> playerRef) {
+        GlyphStyler.updateScale(accessor, nodeRef, HOVER_SCALE);
+    }
+
+    @Override
+    public void unhover(CommandBuffer<EntityStore> accessor, Ref<EntityStore> nodeRef,
+            Ref<EntityStore> playerRef) {
+        GlyphStyler.updateScale(accessor, nodeRef, 1f);
+    }
+
+    @Nullable
+    protected static Model markerModel(Slot slot, @Nullable GlyphEffects outline) {
+        var effects = slot.displayEffects();
+        var body = effects != null && effects.getModel() != null
+                ? ModelAsset.getAssetMap().getAsset(effects.getModel()) : null;
+        if (body == null) {
+            LOGGER.atWarning().log("slot: '%s' has no marker, its config needs Effects with a Model", slot.getKey());
+            return null;
+        }
+        var marker = EffectsUtils.inject(Model.createScaledModel(body, 1f), effects, null);
+        return outline == null ? marker
+                : EffectsUtils.inject(marker, effects.palette().compose(outline), null);
     }
 
     @Nullable

@@ -5,6 +5,7 @@ import javax.annotation.Nullable;
 import com.hypixel.hytale.codec.Codec;
 import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
+import com.riprod.hexcode.core.common.effects.registry.GlyphEffects;
 import com.riprod.hexcode.core.common.glyphs.component.Slot;
 import com.riprod.hexcode.core.common.glyphs.registry.SlotConfig;
 import com.riprod.hexcode.core.common.node.NodeInterface;
@@ -42,6 +43,18 @@ public final class TrileanSlotConfig extends SlotConfig {
                     (c, v) -> c.negativeDescription = v, c -> c.negativeDescription,
                     (c, p) -> c.negativeDescription = p.negativeDescription)
             .add()
+            .appendInherited(new KeyedCodec<>("PositiveEffects", GlyphEffects.CHILD_ASSET_CODEC),
+                    (c, v) -> c.positiveEffectsId = v, c -> c.positiveEffectsId,
+                    (c, p) -> c.positiveEffectsId = p.positiveEffectsId)
+            .addValidatorLate(() -> GlyphEffects.VALIDATOR_CACHE.getValidator().late())
+            .documentation("Layered over Effects while the slot is positive")
+            .add()
+            .appendInherited(new KeyedCodec<>("NegativeEffects", GlyphEffects.CHILD_ASSET_CODEC),
+                    (c, v) -> c.negativeEffectsId = v, c -> c.negativeEffectsId,
+                    (c, p) -> c.negativeEffectsId = p.negativeEffectsId)
+            .addValidatorLate(() -> GlyphEffects.VALIDATOR_CACHE.getValidator().late())
+            .documentation("Layered over Effects while the slot is negative")
+            .add()
             .build();
 
     @Nullable
@@ -58,6 +71,10 @@ public final class TrileanSlotConfig extends SlotConfig {
     private String neutralDescription;
     @Nullable
     private String negativeDescription;
+    @Nullable
+    private String positiveEffectsId;
+    @Nullable
+    private String negativeEffectsId;
 
     @Override
     @Nullable
@@ -81,6 +98,16 @@ public final class TrileanSlotConfig extends SlotConfig {
             case NEUTRAL -> this.neutralDescription;
             case POSITIVE -> this.positiveDescription;
         };
+    }
+
+    @Nullable
+    public GlyphEffects effectsFor(TrileanSlotState state) {
+        var id = switch (state) {
+            case NEGATIVE -> this.negativeEffectsId;
+            case NEUTRAL -> null;
+            case POSITIVE -> this.positiveEffectsId;
+        };
+        return id != null ? GlyphEffects.getAssetMap().getAsset(id) : null;
     }
 
     @Override

@@ -1,0 +1,12 @@
+{
+  "Sustain": {
+    "Particles": [
+      {
+        "SystemId": "Hexcode_Slot_Boolean_Positive",
+        "TargetEntityPart": "Self",
+        "ClearParticlesOnRemove": true,
+        "Scale": 0.5
+      }
+    ]
+  }
+}

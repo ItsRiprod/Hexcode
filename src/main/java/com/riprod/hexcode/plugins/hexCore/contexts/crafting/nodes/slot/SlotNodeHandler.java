@@ -6,7 +6,6 @@ import java.util.UUID;
 import javax.annotation.Nullable;
 
 import com.hypixel.hytale.protocol.InteractionState;
-import com.hypixel.hytale.server.core.modules.debug.DebugUtils;
 import com.riprod.hexcode.core.common.glyphs.registry.SlotSchema;
 import com.riprod.hexcode.core.common.hover.utils.HoverableUtils;
 
@@ -18,11 +17,10 @@ import com.hypixel.hytale.component.CommandBuffer;
 import com.hypixel.hytale.component.Holder;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.RemoveReason;
-import com.hypixel.hytale.math.shape.Box;
 import org.joml.Vector3f;
 import com.hypixel.hytale.math.vector.Rotation3f;
 import com.hypixel.hytale.server.core.entity.UUIDComponent;
-import com.hypixel.hytale.server.core.modules.entity.component.BoundingBox;
+import com.hypixel.hytale.server.core.modules.entity.component.ModelComponent;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.modules.entity.tracker.NetworkId;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
@@ -33,9 +31,6 @@ import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.modules.entity.component.DisplayNameComponent;
 import com.riprod.hexcode.core.common.hover.component.HoverableComponent;
 import com.riprod.hexcode.core.common.hover.component.HoverableType;
-import com.riprod.hexcode.core.common.utilities.component.DebugComponent;
-import com.riprod.hexcode.plugins.hexCore.contexts.crafting.nodes.slot.trilean.TrileanSlot;
-import com.riprod.hexcode.plugins.hexCore.contexts.crafting.nodes.slot.trilean.TrileanSlotHandler;
 import com.riprod.hexcode.plugins.hexCore.contexts.utils.RadialPositionUtil;
 import com.riprod.hexcode.core.common.node.component.NodeComponent;
 import com.riprod.hexcode.core.common.node.component.SlotComponent;
@@ -43,9 +38,7 @@ import com.riprod.hexcode.core.common.node.component.SlotComponent;
 public class SlotNodeHandler extends BaseSlotHandler {
     public static final SlotNodeHandler INSTANCE = new SlotNodeHandler();
 
-    public static final double SLOT_SCALE = 0.2;
-    private static final float SLOT_RESPAWN_INTERVAL = 0.5f;
-    private static final float SLOT_RADIUS = 0.6f;
+    private static final float SLOT_RADIUS = 0.8f;
     private static final Vector3f GLYPH_LEFT = new Vector3f(-1f, 0f, 0f);
     private static final Vector3f GLYPH_UP = new Vector3f(0f, 1f, 0f);
 
@@ -131,19 +124,11 @@ public class SlotNodeHandler extends BaseSlotHandler {
 
         holder.addComponent(SlotComponent.getComponentType(), new SlotComponent(slotKey));
 
-        DebugComponent debug = new DebugComponent(
-                slot.getShape(), slot.getColor(), SLOT_SCALE, SLOT_RESPAWN_INTERVAL);
-        if (slot instanceof TrileanSlot booleanSlot) {
-            TrileanSlotHandler.styleMarker(debug, booleanSlot);
+        var config = schema.configs().get(slotKey);
+        var marker = markerModel(slot, schema.isFolder(slotKey) ? config.getFolderEffects() : null);
+        if (marker != null) {
+            holder.addComponent(ModelComponent.getComponentType(), new ModelComponent(marker));
         }
-        if (schema.isFolder(slotKey)) {
-            debug.setFlags(DebugUtils.FLAG_NONE);
-        }
-        holder.addComponent(DebugComponent.getComponentType(), debug);
-
-        Box slotBox = new Box(-SLOT_SCALE, -SLOT_SCALE, -SLOT_SCALE,
-                SLOT_SCALE, SLOT_SCALE, SLOT_SCALE);
-        holder.addComponent(BoundingBox.getComponentType(), new BoundingBox(slotBox));
 
         holder.addComponent(UUIDComponent.getComponentType(), new UUIDComponent(UUID.randomUUID()));
         holder.ensureComponent(EntityStore.REGISTRY.getNonSerializedComponentType());
@@ -158,7 +143,7 @@ public class SlotNodeHandler extends BaseSlotHandler {
                 new DisplayNameComponent(slot.displayMessage()));
 
         holder.addComponent(NodeComponent.getComponentType(),
-                new NodeComponent(parentRef, schema.configs().get(slotKey).getId()));
+                new NodeComponent(parentRef, config.getId()));
 
         holder.addComponent(MountedComponent.getComponentType(),
                 MountUtils.attach(parentRef, new Vector3f(offset.x, offset.y, offset.z)));

@@ -170,6 +170,7 @@ public class HexCore {
                         .setCodec(NodeConfig.CODEC)
                         .setKeyFunction(NodeConfig::getId)
                         .loadsAfter(Beam.class)
+                        .loadsAfter(GlyphEffects.class)
                         .build());
         AssetRegistry.register(
                 HytaleAssetStore

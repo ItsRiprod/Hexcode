@@ -1,8 +1,8 @@
 {
   "Type": "Next",
   "LinkBeam": "Hexcode_Link_Next",
-  "Color": "#CCB34D",
-  "Shape": "Sphere",
+  "Effects": "Slot_Next",
+  "FolderEffects": "Slot_Folder",
   "Label": "hexcode.glyphs.default.unlabeled",
   "Description": "hexcode.glyphs.default.nodescription"
 }

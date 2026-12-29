@@ -11,9 +11,7 @@ import com.hypixel.hytale.codec.builder.BuilderCodec;
 import com.hypixel.hytale.codec.lookup.CodecMapCodec;
 import com.hypixel.hytale.codec.lookup.Priority;
 import com.hypixel.hytale.server.core.Message;
-import org.joml.Vector3f;
-import com.hypixel.hytale.protocol.DebugShape;
-import com.riprod.hexcode.core.common.hexes.component.HexColors;
+import com.riprod.hexcode.core.common.effects.registry.GlyphEffects;
 import com.riprod.hexcode.core.common.glyphs.registry.SlotConfig;
 import com.riprod.hexcode.core.common.glyphs.variables.HexVar;
 
@@ -32,8 +30,8 @@ public abstract class Slot {
     protected transient String label;
     protected transient String description;
     protected transient String rawDisplayName;
-    protected transient Vector3f color;
-    protected transient DebugShape shape;
+    @Nullable
+    protected transient String effectsId;
     protected transient boolean unique;
 
     public static void registerType(String id, Class<? extends Slot> type,
@@ -92,8 +90,7 @@ public abstract class Slot {
         this.key = key;
         this.label = config.getLabel();
         this.description = config.getDescription();
-        this.color = HexColors.toVector3f(config.getColor());
-        this.shape = config.getShape();
+        this.effectsId = config.getEffectsId();
         this.unique = config.isUnique();
     }
 
@@ -131,12 +128,9 @@ public abstract class Slot {
         return this.description;
     }
 
-    public Vector3f getColor() {
-        return this.color;
-    }
-
-    public DebugShape getShape() {
-        return this.shape;
+    @Nullable
+    public GlyphEffects displayEffects() {
+        return this.effectsId != null ? GlyphEffects.getAssetMap().getAsset(this.effectsId) : null;
     }
 
     @Nullable
@@ -158,8 +152,7 @@ public abstract class Slot {
         copy.label = this.label;
         copy.description = this.description;
         copy.rawDisplayName = this.rawDisplayName;
-        copy.color = this.color;
-        copy.shape = this.shape;
+        copy.effectsId = this.effectsId;
         copy.unique = this.unique;
     }
 

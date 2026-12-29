@@ -5,7 +5,7 @@ import javax.annotation.Nullable;
 import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
 import com.hypixel.hytale.codec.codecs.EnumCodec;
-import com.hypixel.hytale.protocol.DebugShape;
+import com.riprod.hexcode.core.common.effects.registry.GlyphEffects;
 import com.riprod.hexcode.core.common.glyphs.component.Slot;
 import com.riprod.hexcode.core.common.glyphs.registry.SlotConfig;
 import com.riprod.hexcode.core.common.glyphs.variables.HexVar;
@@ -58,6 +58,14 @@ public final class TrileanSlot extends Slot {
 
     @Override
     @Nullable
+    public GlyphEffects displayEffects() {
+        var base = super.displayEffects();
+        var stateEffects = this.config != null ? this.config.effectsFor(getState()) : null;
+        return base != null && stateEffects != null ? base.clone().compose(stateEffects) : base;
+    }
+
+    @Override
+    @Nullable
     public byte[] encodeState() {
         return this.state != null ? new byte[] { (byte) this.state.ordinal() } : null;
     }
@@ -73,14 +81,6 @@ public final class TrileanSlot extends Slot {
     @Nullable
     public HexVar inlineValue() {
         return this.state != null ? new NumberVar(this.state.value()) : null;
-    }
-
-    public DebugShape currentShape() {
-        return getState() == TrileanSlotState.NEUTRAL ? DebugShape.Cylinder : DebugShape.Cone;
-    }
-
-    public boolean isInverted() {
-        return getState() == TrileanSlotState.NEGATIVE;
     }
 
     @Override

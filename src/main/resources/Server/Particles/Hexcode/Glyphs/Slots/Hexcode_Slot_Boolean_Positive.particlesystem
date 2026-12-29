@@ -1,0 +1,8 @@
+{
+  "IsImportant": true,
+  "Spawners": [
+    {
+      "SpawnerId": "Hexcode_Slot_Boolean_Positive_Icon"
+    }
+  ]
+}

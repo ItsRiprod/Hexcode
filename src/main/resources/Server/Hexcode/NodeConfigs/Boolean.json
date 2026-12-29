@@ -1,7 +1,8 @@
 {
   "Type": "Boolean",
   "LinkBeam": "Hexcode_Link_Boolean",
-  "Color": "#CCCCCC",
-  "Shape": "Cone",
+  "Effects": "Slot_Boolean",
+  "PositiveEffects": "Slot_Boolean_Positive",
+  "NegativeEffects": "Slot_Boolean_Negative",
   "DefaultValue": 0
 }

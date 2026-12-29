@@ -1,0 +1,40 @@
+{
+  "RenderMode": "BlendLinear",
+  "ParticleRotationInfluence": "Billboard",
+  "LightInfluence": 0,
+  "LinearFiltering": true,
+  "TrailSpawnerPositionMultiplier": 0,
+  "TrailSpawnerRotationMultiplier": 0,
+  "MaxConcurrentParticles": 1,
+  "ParticleLifeSpan": {
+    "Min": 3600,
+    "Max": 3600
+  },
+  "SpawnBurst": true,
+  "SpawnRate": {
+    "Min": 1,
+    "Max": 1
+  },
+  "Particle": {
+    "Texture": "Particles/Textures/Rnd/Placing7.png",
+    "SoftParticles": "Disable",
+    "UVOption": "FlipV",
+    "InitialAnimationFrame": {
+      "Opacity": 1,
+      "Scale": {
+        "X": {
+          "Min": 0.0625,
+          "Max": 0.0625
+        },
+        "Y": {
+          "Min": 0.0625,
+          "Max": 0.0625
+        }
+      }
+    },
+    "Animation": {
+      "0": {},
+      "100": {}
+    }
+  }
+}
