@@ -1,3 +1,7 @@
+# [v0.12.5]
++ Added folders
++ Changes glyph slot icons
+
 # [v0.12.4]
 + Added "Radius" slot to area to make it easier to use
 + Collapsed projectile and area slots into folders
