@@ -76,13 +76,18 @@ public final class LandingUtils {
 
     public static boolean strike(Ref<EntityStore> target, String damageCause, float amount, HexContext ctx,
             CommandBuffer<EntityStore> buffer) {
+        var caster = ctx.getRootRef();
+        return strike(target, damageCause, amount, caster.isValid() ? caster : null, buffer);
+    }
+
+    public static boolean strike(Ref<EntityStore> target, String damageCause, float amount,
+            @Nullable Ref<EntityStore> attacker, CommandBuffer<EntityStore> buffer) {
         var cause = DamageCause.getAssetMap().getAsset(damageCause);
         if (cause == null) {
             LOGGER.atSevere().log("Damage cause '%s' is not loaded, the hit deals nothing", damageCause);
             return false;
         }
-        var caster = ctx.getRootRef();
-        var hit = new Damage(caster.isValid() ? new Damage.EntitySource(caster) : Damage.NULL_SOURCE, cause, amount);
+        var hit = new Damage(attacker != null ? new Damage.EntitySource(attacker) : Damage.NULL_SOURCE, cause, amount);
         DamageSystems.executeDamage(target, buffer, hit);
         return !hit.isCancelled();
     }

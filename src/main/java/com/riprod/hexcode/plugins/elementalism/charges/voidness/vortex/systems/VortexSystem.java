@@ -1,7 +1,5 @@
 package com.riprod.hexcode.plugins.elementalism.charges.voidness.vortex.systems;
 
-import java.time.Duration;
-
 import javax.annotation.Nonnull;
 
 import com.hypixel.hytale.component.ArchetypeChunk;
@@ -11,10 +9,8 @@ import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.component.query.Query;
 import com.hypixel.hytale.component.system.tick.DelayedEntitySystem;
 import com.hypixel.hytale.logger.HytaleLogger;
-import com.hypixel.hytale.server.core.modules.entity.DespawnComponent;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.modules.physics.systems.IVelocityModifyingSystem;
-import com.hypixel.hytale.server.core.modules.time.TimeResource;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.riprod.hexcode.plugins.elementalism.charges.voidness.vortex.VortexStage;
 import com.riprod.hexcode.plugins.elementalism.charges.voidness.vortex.components.VortexComponent;
@@ -26,7 +22,7 @@ public class VortexSystem extends DelayedEntitySystem<EntityStore> implements IV
     private static final float PULSE_SECONDS = 0.25f;
 
     private final Query<EntityStore> query = Query.and(VortexComponent.getComponentType(),
-            TransformComponent.getComponentType(), DespawnComponent.getComponentType());
+            TransformComponent.getComponentType());
 
     public VortexSystem() {
         super(PULSE_SECONDS);
@@ -48,9 +44,8 @@ public class VortexSystem extends DelayedEntitySystem<EntityStore> implements IV
             return;
         }
         var center = chunk.getComponent(index, TransformComponent.getComponentType()).getPosition();
-        var closesAt = chunk.getComponent(index, DespawnComponent.getComponentType()).getDespawn();
-        var now = store.getResource(TimeResource.getResourceType()).getNow();
-        var remaining = closesAt != null ? Duration.between(now, closesAt).toMillis() / 1000f : 0f;
-        stage.pulse(vortex, center, dt, remaining, remaining <= getIntervalSec(), buffer);
+        if (!stage.pulse(vortex, center, dt, buffer)) {
+            buffer.tryRemoveEntity(chunk.getReferenceTo(index), RemoveReason.REMOVE);
+        }
     }
 }

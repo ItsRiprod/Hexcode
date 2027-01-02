@@ -3,6 +3,15 @@
 + Balanced various audio levels that were very out of line
 + Reduced the max amount of sound effects that can run at once
 + Tweaked the audio comp of several effects
++ Reworked the Ice, Lightning, and Life Elementalism particles and sounds
++ Revisited and reworked the particles for many of the existing glyphs
++ Made it so components / sigils can be added to Books and Imbuements
++ Made it so that sigil encodings render while flycasting / selecting - allowing you to customize spell aesthetics
++ Fixed various bugs with different injections to the casting flow
++ Added a plugins array to glyphs for interceptors, so external mods can 'add attributes' to already-existing glyphs (i.e. ArcaneRelays adding compat with Interact)
++ Added **Converge** - a new T4 Void glyph that does damage for to every entity in the area for every entity in the area
++ Reworked L3 Elementalism Void to be **Vortex** - a DOT area that explodes at the end
++ Rebalanced the progression curve of various elements. Parallel ice is more expensive, tweaked lightning charge curve, etc
 
 # [v0.12.5]
 + Added folders

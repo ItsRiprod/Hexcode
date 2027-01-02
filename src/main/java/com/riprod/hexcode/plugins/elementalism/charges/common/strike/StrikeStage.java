@@ -1,5 +1,7 @@
 package com.riprod.hexcode.plugins.elementalism.charges.common.strike;
 
+import javax.annotation.Nullable;
+
 import org.joml.Vector3i;
 
 import com.hypixel.hytale.codec.Codec;
@@ -46,6 +48,11 @@ public class StrikeStage extends ElementalStage {
     protected boolean strike(Ref<EntityStore> target, float amount, HexContext ctx,
             CommandBuffer<EntityStore> buffer) {
         return LandingUtils.strike(target, this.damageCause, amount, ctx, buffer);
+    }
+
+    protected boolean strike(Ref<EntityStore> target, float amount, @Nullable Ref<EntityStore> attacker,
+            CommandBuffer<EntityStore> buffer) {
+        return LandingUtils.strike(target, this.damageCause, amount, attacker, buffer);
     }
 
     static {

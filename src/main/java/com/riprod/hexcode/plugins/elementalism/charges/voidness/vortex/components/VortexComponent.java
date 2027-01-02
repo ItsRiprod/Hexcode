@@ -22,15 +22,16 @@ public class VortexComponent implements Component<EntityStore> {
     private String stageId;
     @Nullable
     private Ref<EntityStore> caster;
+    private float remaining;
     private float beatCooldown;
-    private boolean closed;
 
     public VortexComponent() {
     }
 
-    public VortexComponent(String stageId, @Nullable Ref<EntityStore> caster) {
+    public VortexComponent(String stageId, @Nullable Ref<EntityStore> caster, float duration) {
         this.stageId = stageId;
         this.caster = caster;
+        this.remaining = duration;
     }
 
     public String getStageId() {
@@ -55,21 +56,17 @@ public class VortexComponent implements Component<EntityStore> {
         return true;
     }
 
-    public boolean close() {
-        if (this.closed) {
-            return false;
-        }
-        this.closed = true;
-        return true;
+    public float age(float dt) {
+        this.remaining -= dt;
+        return this.remaining;
     }
 
     @Nonnull
     @Override
     public VortexComponent clone() {
-        var copy = new VortexComponent(this.stageId, this.caster);
+        var copy = new VortexComponent(this.stageId, this.caster, this.remaining);
         copy.occupants.putAll(this.occupants);
         copy.beatCooldown = this.beatCooldown;
-        copy.closed = this.closed;
         return copy;
     }
 }

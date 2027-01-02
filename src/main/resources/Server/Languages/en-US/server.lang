@@ -113,5 +113,5 @@ hexcode.elementalism.rend.name=Rend
 hexcode.elementalism.rend.description=Tears at the target for immediate void damage that ignores resistance. Pulls a decaying block loose as an item
 hexcode.elementalism.rend.lore=The hole was there before you looked
 hexcode.elementalism.vortex.name=Vortex
-hexcode.elementalism.vortex.description=Opens a field for a few seconds. Everything inside is slowed, dragged toward the center and takes void damage until it leaves, the caster included
+hexcode.elementalism.vortex.description=Opens a field for a few seconds. Everything inside is slowed, dragged toward the center and takes void damage until it leaves, the caster included. When it closes, whatever it still holds takes a heavy final hit
 hexcode.elementalism.vortex.lore=You may leave whenever you like. Try

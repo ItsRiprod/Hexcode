@@ -278,6 +278,30 @@ You can additionally consume **mana** **stamina** or **hp** at a rate of 1:1 (up
 
 ---
 
+<figure style="position:relative;float:left;width:96px;margin:0.9rem 1.4rem 0.6rem 0">
+<img src="https://raw.githubusercontent.com/ItsRiprod/Hexcode/main/src/main/resources/Common/UI/Custom/Pages/Memories/glyphs/Catalyst.png" alt="Concentrate glyph" width="96" style="display:block;box-sizing:border-box;background:#15151c;border:1px solid #33334a;border-radius:12px;padding:10px" />
+<figcaption style="position:absolute;right:-9px;bottom:-9px;min-width:26px;padding:2px 7px;background:#15151c;border:1px solid #33334a;border-radius:999px;font-size:0.85rem;line-height:1.4;text-align:center;opacity:0.85">□◇</figcaption>
+</figure>
+
+### Catalyst
+
+Begins charging up a specific element for [Elementalism](Elementalism)
+<div style="clear:both"></div>
+
+Setting the element to nothing clears anything from charging (note: Every basic shape corrosponds to an element based on the mapping. Like Circle = Lightning)
+
+A charged element releases at it's charge tier (use debug to see the current tier) when the branch ends
+
+Multiple forks slow down charging rate
+
+Different elements charge faster in different ways (i.e. lightning charges faster the faster it moves)
+
+A "fork" is considered when a second construct is spawned (i.e. two conjures makes one fork)
+
+The full description for how elementalism works is found at [Elementalism](Elementalism)
+
+---
+
 # Tier 3
 
 Three-shape draws. These are the Effects, the glyphs that do stuff. Generally, these are a lot more expensive than Tier 2 glyphs. 
@@ -759,13 +783,21 @@ Applies the **Chilled** condition. Slows movement and attack speed, stacking tow
 
 ## Void
 *consumes the Void resource*
-### \[◯▽▽▽\] Extinguish
+
+<figure style="position:relative;float:left;width:96px;margin:0.9rem 1.4rem 0.6rem 0">
+<img src="https://raw.githubusercontent.com/ItsRiprod/Hexcode/main/src/main/resources/Common/UI/Custom/Pages/Memories/glyphs/Converge.png" alt="Freeze glyph" width="96" style="display:block;box-sizing:border-box;background:#15151c;border:1px solid #33334a;border-radius:12px;padding:10px" />
+<figcaption style="position:absolute;right:-9px;bottom:-9px;min-width:26px;padding:2px 7px;background:#15151c;border:1px solid #33334a;border-radius:999px;font-size:0.85rem;line-height:1.4;text-align:center;opacity:0.85">◯▽▽▽</figcaption>
+</figure>
+
+### Converge
 
 | Element | Type |
 | --- | --- |
 | Void | Offensive |
 
-???
+Pulls in surrounding entities, dealing 10 void damage to each entity for each entity in range.
+
+<div style="clear:both"></div>
 
 ### \[□▽▽▽\] Decimate
 

@@ -1,0 +1,75 @@
+{
+  "LifeSpan": 0.9,
+  "CullDistance": 100.0,
+  "BoundingRadius": 9.0,
+  "IsImportant": true,
+  "Spawners": [
+    {
+      "SpawnerId": "Vortex_Burst_Ring",
+      "FixedRotation": true,
+      "PositionOffset": {
+        "X": 0.0,
+        "Y": 0.2,
+        "Z": 0.0
+      }
+    },
+    {
+      "SpawnerId": "Vortex_Burst_Ring",
+      "FixedRotation": true,
+      "PositionOffset": {
+        "X": 0.0,
+        "Y": 0.2,
+        "Z": 0.0
+      },
+      "StartDelay": 0.12
+    },
+    {
+      "SpawnerId": "Converge_Hit_Thorns",
+      "FixedRotation": true,
+      "PositionOffset": {
+        "X": 0.0,
+        "Y": 0.6,
+        "Z": 0.0
+      }
+    },
+    {
+      "SpawnerId": "Converge_Hit_Spikes",
+      "FixedRotation": true,
+      "PositionOffset": {
+        "X": 0.0,
+        "Y": 0.6,
+        "Z": 0.0
+      }
+    },
+    {
+      "SpawnerId": "Converge_Hit_Snap",
+      "FixedRotation": true,
+      "PositionOffset": {
+        "X": 0.0,
+        "Y": 0.6,
+        "Z": 0.0
+      },
+      "StartDelay": 0.04
+    },
+    {
+      "SpawnerId": "Converge_Hit_Scar",
+      "FixedRotation": true,
+      "PositionOffset": {
+        "X": 0.0,
+        "Y": 0.6,
+        "Z": 0.0
+      },
+      "StartDelay": 0.22
+    },
+    {
+      "SpawnerId": "Converge_Hit_Horizon",
+      "FixedRotation": true,
+      "PositionOffset": {
+        "X": 0.0,
+        "Y": 0.6,
+        "Z": 0.0
+      },
+      "StartDelay": 0.22
+    }
+  ]
+}

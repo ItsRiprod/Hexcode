@@ -26,14 +26,12 @@ import com.hypixel.hytale.server.core.asset.type.soundevent.validator.SoundEvent
 import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.entity.effect.ActiveEntityEffect;
 import com.hypixel.hytale.server.core.entity.effect.EffectControllerComponent;
-import com.hypixel.hytale.server.core.modules.entity.DespawnComponent;
 import com.hypixel.hytale.server.core.modules.entity.component.AudioComponent;
 import com.hypixel.hytale.server.core.modules.entity.component.Intangible;
 import com.hypixel.hytale.server.core.modules.entity.component.ModelComponent;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.modules.entity.tracker.NetworkId;
 import com.hypixel.hytale.server.core.modules.interaction.interaction.config.server.combat.Knockback;
-import com.hypixel.hytale.server.core.modules.time.TimeResource;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.core.util.TargetUtil;
 import com.riprod.hexcode.core.common.effects.component.EffectSlot;
@@ -41,9 +39,9 @@ import com.riprod.hexcode.core.common.effects.registry.GlyphEffects;
 import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
 import com.riprod.hexcode.core.common.execution.context.HexContext;
 import com.riprod.hexcode.core.common.protection.HexProtection;
-import com.riprod.hexcode.plugins.elementalism.charges.ElementalStage;
 import com.riprod.hexcode.plugins.elementalism.charges.StageBlock;
 import com.riprod.hexcode.plugins.elementalism.charges.common.blast.StageExplosion;
+import com.riprod.hexcode.plugins.elementalism.charges.common.strike.StrikeStage;
 import com.riprod.hexcode.plugins.elementalism.charges.voidness.vortex.components.VortexComponent;
 import com.riprod.hexcode.plugins.elementalism.utils.LandingUtils;
 import com.riprod.hexcode.utils.BlockAccess;
@@ -52,7 +50,7 @@ import com.riprod.hexcode.utils.LogScopes;
 import com.riprod.hexcode.utils.VelocityUtil;
 import com.riprod.hexcode.utils.VfxUtil;
 
-public class VortexStage extends ElementalStage {
+public class VortexStage extends StrikeStage {
     public static final String TYPE = "Vortex";
     public static final BuilderCodec<VortexStage> CODEC;
 
@@ -70,16 +68,6 @@ public class VortexStage extends ElementalStage {
     @Nullable
     private String loopSound;
     private String fieldId;
-
-    @Override
-    public boolean supportsEntity() {
-        return true;
-    }
-
-    @Override
-    public boolean supportsBlock() {
-        return true;
-    }
 
     @Override
     public boolean isArea() {
@@ -106,18 +94,21 @@ public class VortexStage extends ElementalStage {
         return StageBlock.applyAll(this.block, block, ctx, buffer) || opened;
     }
 
-    public void pulse(VortexComponent vortex, Vector3d center, float dt, float remaining, boolean closing,
-            CommandBuffer<EntityStore> buffer) {
+    public boolean pulse(VortexComponent vortex, Vector3d center, float dt, CommandBuffer<EntityStore> buffer) {
+        var remaining = vortex.age(dt);
         track(vortex, center, remaining, buffer);
+        if (!(remaining > 0f)) {
+            burst(vortex, buffer);
+            EffectsUtils.render(EffectSlot.End, this.fieldId, center, buffer);
+            return false;
+        }
         if (this.pull != null) {
             drag(vortex, center, buffer);
         }
         if (vortex.beat(dt, this.beat)) {
             EffectsUtils.render(EffectSlot.Hit, this.fieldId, center, buffer);
         }
-        if (closing && vortex.close()) {
-            EffectsUtils.render(EffectSlot.End, this.fieldId, center, buffer);
-        }
+        return true;
     }
 
     private boolean open(Vector3d center, HexContext ctx, CommandBuffer<EntityStore> buffer) {
@@ -137,10 +128,8 @@ public class VortexStage extends ElementalStage {
         holder.ensureComponent(Intangible.getComponentType());
         holder.addComponent(ModelComponent.getComponentType(),
                 new ModelComponent(EffectsUtils.inject(Model.createUnitScaleModel(body), field, null)));
-        holder.addComponent(DespawnComponent.getComponentType(),
-                DespawnComponent.despawnInSeconds(buffer.getResource(TimeResource.getResourceType()), this.duration));
         holder.addComponent(VortexComponent.getComponentType(),
-                new VortexComponent(getId(), HexRefs.live(ctx.getRootRef(), buffer)));
+                new VortexComponent(getId(), HexRefs.live(ctx.getRootRef(), buffer), this.duration));
         attachLoop(holder);
         buffer.addEntity(holder, AddReason.SPAWN);
         return true;
@@ -152,6 +141,16 @@ public class VortexStage extends ElementalStage {
             var audio = new AudioComponent();
             audio.addSound(index);
             holder.addComponent(AudioComponent.getComponentType(), audio);
+        }
+    }
+
+    private void burst(VortexComponent vortex, CommandBuffer<EntityStore> buffer) {
+        var caster = HexRefs.live(vortex.getCaster(), buffer);
+        for (var occupant : vortex.getOccupants().object2FloatEntrySet()) {
+            var victim = occupant.getKey();
+            if (occupant.getFloatValue() > 0f && victim.isValid()) {
+                strike(victim, this.damage * occupant.getFloatValue(), caster, buffer);
+            }
         }
     }
 
@@ -199,7 +198,7 @@ public class VortexStage extends ElementalStage {
             }
             if (!occupants.containsKey(ref)) {
                 occupants.put(ref, admit(ref, caster, remaining, buffer));
-            } else if (occupants.getFloat(ref) > 0f && activeEffect(ref, buffer) == null) {
+            } else if (occupants.getFloat(ref) > 0f && VfxUtil.isEffectRemoved(buffer, ref, this.effect)) {
                 afflict(ref, caster, occupants.getFloat(ref), remaining, buffer);
             }
         }
@@ -218,14 +217,19 @@ public class VortexStage extends ElementalStage {
 
     private boolean afflict(Ref<EntityStore> target, @Nullable Ref<EntityStore> caster, float strength,
             float remaining, CommandBuffer<EntityStore> buffer) {
-        if (!(remaining > 0f)
-                || !VfxUtil.applyEffect(buffer, target, this.effect, remaining, OverlapBehavior.OVERWRITE, caster)) {
+        if (!(remaining > 0f)) {
+            return true;
+        }
+        if (!VfxUtil.applyEffect(buffer, target, this.effect, remaining, OverlapBehavior.OVERWRITE, caster)) {
             return false;
         }
         var active = activeEffect(target, buffer);
-        if (active != null) {
-            active.setDamageMultiplier(strength);
+        if (active == null) {
+            LOGGER.atWarning().log("Vortex effect '%s' was applied but is not active, its damage ignores synergy strength %s",
+                    this.effect, strength);
+            return true;
         }
+        active.setDamageMultiplier(strength);
         return true;
     }
 
@@ -238,7 +242,7 @@ public class VortexStage extends ElementalStage {
     }
 
     static {
-        CODEC = BuilderCodec.builder(VortexStage.class, VortexStage::new, ElementalStage.BASE_CODEC)
+        CODEC = BuilderCodec.builder(VortexStage.class, VortexStage::new, StrikeStage.CODEC)
                 .<Float>append(new KeyedCodec<>("Radius", Codec.FLOAT),
                         (t, v) -> t.radius = v, t -> t.radius)
                 .addValidator(Validators.greaterThan(0.0f))
@@ -247,7 +251,7 @@ public class VortexStage extends ElementalStage {
                 .<Float>append(new KeyedCodec<>("Duration", Codec.FLOAT),
                         (t, v) -> t.duration = v, t -> t.duration)
                 .addValidator(Validators.greaterThan(0.0f))
-                .documentation("Seconds the field stays open")
+                .documentation("Seconds the field stays open. As it closes, every creature it still holds takes Damage times its synergy strength")
                 .add()
                 .append(new KeyedCodec<>("Effect", Codec.STRING),
                         (t, v) -> t.effect = v, t -> t.effect)
@@ -275,7 +279,7 @@ public class VortexStage extends ElementalStage {
                         (t, v) -> t.fieldId = v, t -> t.fieldId)
                 .addValidator(Validators.nonNull())
                 .addValidatorLate(() -> GlyphEffects.VALIDATOR_CACHE.getValidator().late())
-                .documentation("Effects of the open field: Model is its body, Sustain rides the body, Hit plays every Beat and End plays as the field closes")
+                .documentation("Effects of the open field: Model is its body, Sustain rides the body, Hit plays every Beat and End plays with the closing hit")
                 .add()
                 .<Float>append(new KeyedCodec<>("Beat", Codec.FLOAT),
                         (t, v) -> t.beat = v, t -> t.beat)

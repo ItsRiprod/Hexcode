@@ -152,6 +152,8 @@
       "Lore": "server.hexcode.elementalism.vortex.lore",
       "Radius": 6,
       "Duration": 6,
+      "Damage": 120,
+      "DamageCause": "Void",
       "Effect": "Vortex",
       "Pull": {
         "Type": "Radial",
@@ -191,7 +193,7 @@
         "End": {
           "Particles": [
             {
-              "SystemId": "Vortex_Beat"
+              "SystemId": "Vortex_Burst"
             }
           ],
           "Sound": "SFX_Hexcode_Void_Vortex_End"
