@@ -14,8 +14,8 @@
   },
   "Icon": "Icons/ItemsGenerated/Hexcode_Obelisk_Ice.png",
   "TranslationProperties": {
-    "Name": "hexcode.blocks.Hexcode_Obelisk_Encryption.name",
-    "Description": "hexcode.blocks.Hexcode_Obelisk_Encryption.description"
+    "Name": "hexcode.blocks.Hexcode_Obelisk_Sigil.name",
+    "Description": "hexcode.blocks.Hexcode_Obelisk_Sigil.description"
   },
   "Quality": "Epic",
   "Recipe": {
@@ -47,16 +47,16 @@
     ]
   },
   "BlockType": {
-    "InteractionHint": "hexcode.blocks.Hexcode_Obelisk_Encryption.hint",
+    "InteractionHint": "hexcode.blocks.Hexcode_Obelisk_Sigil.hint",
     "Interactions": {
       "Use": {
         "Interactions": [
           {
-            "Type": "HexEncryptionArmInteraction",
+            "Type": "HexSigilArmInteraction",
             "Next": {
               "Type": "Simple",
               "Effects": {
-                "WorldSoundEventId": "SFX_Hexcode_Encryption_Arm"
+                "WorldSoundEventId": "SFX_Hexcode_Sigil_Arm"
               }
             }
           }
@@ -150,7 +150,7 @@
           },
           "Particles": [
             {
-              "SystemId": "Ice_Obelisk_Encryption",
+              "SystemId": "Ice_Obelisk_Sigil",
               "DetachedFromModel": false
             }
           ],
@@ -161,7 +161,7 @@
     "BlockEntity": {
       "Components": {
         "Hexcode_ObeliskBlock": {
-          "HandlerId": "encryption"
+          "HandlerId": "sigil"
         }
       }
     }

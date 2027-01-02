@@ -1,10 +1,7 @@
 package com.riprod.hexcode.core.common.pedestal.session;
 
 import java.util.ArrayList;
-import java.util.Map;
 import java.util.Set;
-
-import java.util.List;
 
 import javax.annotation.Nullable;
 
@@ -20,9 +17,7 @@ import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.riprod.hexcode.core.common.context.CasterComponent;
 import com.riprod.hexcode.core.common.context.ContextTransitionService;
-import com.riprod.hexcode.core.common.pedestal.PedestalSlot;
 import com.riprod.hexcode.core.common.hexes.component.Hex;
-import com.riprod.hexcode.core.common.hexes.component.HexComponent;
 import com.riprod.hexcode.core.common.hexes.utils.HexUtils;
 import com.riprod.hexcode.core.common.imbuement.asset.ImbuementProfileAsset;
 import com.riprod.hexcode.core.common.pedestal.component.PedestalBlockComponent;
@@ -30,6 +25,7 @@ import com.riprod.hexcode.core.common.pedestal.entity.PedestalEntity;
 import com.riprod.hexcode.core.common.pedestal.events.PedestalSystem;
 import com.riprod.hexcode.core.common.pedestal.component.HexcasterCraftingComponent;
 import com.riprod.hexcode.core.common.pedestal.constants.PedestalState;
+import com.riprod.hexcode.core.common.pedestal.registries.PedestalContextRegistry;
 import com.riprod.hexcode.core.common.pedestal.utils.PedestalItemUtil;
 import com.riprod.hexcode.core.common.positioning.utils.HexEntities;
 import com.riprod.hexcode.utils.LogScopes;
@@ -78,29 +74,35 @@ public class SessionUtils {
         logger.atFine().log("player joined session at %s", session.getPedestalLocation());
     }
 
-    public static void leaveSession(CommandBuffer<EntityStore> buffer, Ref<EntityStore> participantRef,
-            World world) {
-
-        HexcasterCraftingComponent craftingComp = buffer.getComponent(participantRef,
-                HexcasterCraftingComponent.getComponentType());
-        if (craftingComp == null || !craftingComp.hasActiveSession()) return;
-
-        Ref<EntityStore> ownerRef = craftingComp.getSessionRef();
-        HexcodeSessionComponent session = buffer.getComponent(ownerRef,
-                HexcodeSessionComponent.getComponentType());
-        if (session == null) {
-            craftingComp.clear(buffer);
-            return;
+    public static boolean enterContext(CommandBuffer<EntityStore> buffer, Ref<EntityStore> player,
+            String contextId) {
+        var next = PedestalContextRegistry.get(contextId);
+        if (next == null) {
+            logger.atWarning().log("unknown pedestal context %s", contextId);
+            return false;
         }
+        var caster = buffer.getComponent(player, CasterComponent.getComponentType());
+        var currentId = caster != null ? caster.getCurrentContext() : null;
+        var current = PedestalContextRegistry.get(currentId);
 
-        session.removeParticipant(participantRef);
-        craftingComp.clear(buffer);
+        var session = buffer.getComponent(player, HexcodeSessionComponent.getComponentType());
+        if (session != null) {
+            if (current != null && current.getPedestalState() == PedestalState.CRAFTING) {
+                saveHexToBook(buffer, player, session);
+            }
+            if (current == null || next.getPedestalState() == PedestalState.SELECTING) {
+                refreshObelisks(buffer, player);
+            }
+        }
+        return current != null
+                ? ContextTransitionService.transitionFrom(buffer, player, currentId, contextId, next.getPriority())
+                : ContextTransitionService.attemptEnter(buffer, player, contextId, next.getPriority());
+    }
 
-        boolean isOwner = session.isOwner(participantRef);
-        boolean noParticipants = session.getParticipantRefs().isEmpty();
-
-        if (isOwner || noParticipants) {
-            endSession(buffer, ownerRef, world);
+    private static void refreshObelisks(CommandBuffer<EntityStore> buffer, Ref<EntityStore> player) {
+        var active = PedestalSession.of(player, buffer);
+        if (active != null) {
+            PedestalSystem.registerObelisks(buffer, buffer.getExternalData().getWorld(), active.pedestal());
         }
     }
 
@@ -112,18 +114,10 @@ public class SessionUtils {
             return;
         }
 
-        Ref<EntityStore> activeHexRef = session.getActiveContainerRef();
-        if (activeHexRef == null || !activeHexRef.isValid()) {
+        var hex = snapshotActiveHex(buffer, session);
+        if (hex == null) {
             return;
         }
-
-        HexComponent hexComp = buffer.getComponent(activeHexRef, HexComponent.getComponentType());
-        if (hexComp == null) {
-            return;
-        }
-
-        Hex hex = hexComp.getHex().clone();
-        HexUtils.compress(hex);
 
         ItemStack stack = session.getStoredItem();
         if (stack == null || stack.isEmpty()) {
@@ -137,6 +131,17 @@ public class SessionUtils {
 
         stack = profile.writeHex(stack, slotKey, hex);
         session.setStoredItem(stack);
+    }
+
+    @Nullable
+    public static Hex snapshotActiveHex(ComponentAccessor<EntityStore> accessor, HexcodeSessionComponent session) {
+        var live = session.getActiveHex(accessor);
+        if (live == null) {
+            return null;
+        }
+        var hex = live.clone();
+        HexUtils.compress(hex);
+        return hex;
     }
 
     public static void despawnPreviewScene(CommandBuffer<EntityStore> buffer, HexcodeSessionComponent session) {
@@ -155,14 +160,6 @@ public class SessionUtils {
                 HexcodeSessionComponent.getComponentType());
         if (session == null) return;
 
-        // the crafting container lives outside the preview list after handoff; fold it
-        // back in so the shared sweep below covers it
-        Ref<EntityStore> activeContainer = session.getActiveContainerRef();
-        if (activeContainer != null && !session.getHexPreviewRefs().contains(activeContainer)) {
-            session.getHexPreviewRefs().add(activeContainer);
-        }
-        session.setActiveContainerRef(null);
-
         logger.atFine().log("ending session at %s", session.getPedestalLocation());
 
         Set<Ref<EntityStore>> participants = session.getParticipantRefs();
@@ -180,7 +177,13 @@ public class SessionUtils {
         }
         participants.clear();
 
-        session.teardownObeliskState(buffer);
+        var activeContainer = session.getActiveContainerRef();
+        if (activeContainer != null && !session.getHexPreviewRefs().contains(activeContainer)) {
+            session.getHexPreviewRefs().add(activeContainer);
+        }
+        session.setActiveContainerRef(null);
+
+        session.teardownStates(buffer);
         despawnPreviewScene(buffer, session);
 
         Ref<EntityStore> anchorNodeRef = session.getAnchorNodeRef();
@@ -243,21 +246,6 @@ public class SessionUtils {
                 HexcasterCraftingComponent.getComponentType());
         if (craftingComp == null || !craftingComp.hasActiveSession()) return null;
         return accessor.getComponent(craftingComp.getSessionRef(), HexcodeSessionComponent.getComponentType());
-    }
-
-    @Nullable
-    public static Ref<EntityStore> findPreviewForSlot(HexcodeSessionComponent session, String slotKey) {
-        if (session == null || slotKey == null) return null;
-        ImbuementProfileAsset profile = session.getProfile();
-        if (profile == null) return null;
-        List<Ref<EntityStore>> previews = session.getHexPreviewRefs();
-        int i = 0;
-        for (Map.Entry<String, PedestalSlot> entry : profile.resolveSlots(session.getStoredItem()).entrySet()) {
-            if (i >= previews.size()) break;
-            if (slotKey.equals(entry.getKey())) return previews.get(i);
-            i++;
-        }
-        return null;
     }
 
     @Nullable

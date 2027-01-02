@@ -35,17 +35,20 @@ import com.riprod.hexcode.plugins.hexCore.contexts.crafting.system.CraftingChang
 import com.riprod.hexcode.plugins.hexCore.contexts.crafting.system.CraftingCleanupSystem;
 import com.riprod.hexcode.plugins.hexCore.contexts.crafting.system.CraftingDrawModeEnterListener;
 import com.riprod.hexcode.plugins.hexCore.contexts.crafting.system.CraftingForceExitSystem;
-import com.riprod.hexcode.plugins.hexCore.contexts.crafting.system.CraftingImportSystem;
+import com.riprod.hexcode.plugins.hexCore.contexts.crafting.CraftingContext;
+import com.riprod.hexcode.plugins.hexCore.contexts.selecting.SelectingContext;
+import com.riprod.hexcode.plugins.hexCore.contexts.unlocking.UnlockingContext;
+import com.riprod.hexcode.core.common.pedestal.registries.PedestalContextRegistry;
 import com.riprod.hexcode.plugins.hexCore.contexts.crafting.system.CraftingPlaceSystem;
 import com.riprod.hexcode.plugins.hexCore.contexts.crafting.system.CraftingPrimarySystem;
 import com.riprod.hexcode.plugins.hexCore.contexts.crafting.system.CraftingShapeDrawnSystem;
 import com.riprod.hexcode.plugins.hexCore.contexts.crafting.system.CraftingTickSystem;
-import com.riprod.hexcode.plugins.hexCore.contexts.crafting.system.EncodingCaptureSystem;
-import com.riprod.hexcode.plugins.hexCore.contexts.decrypting.component.DecryptingState;
-import com.riprod.hexcode.plugins.hexCore.contexts.decrypting.system.DecryptingChangeListener;
-import com.riprod.hexcode.plugins.hexCore.contexts.decrypting.system.DecryptingForceExitSystem;
-import com.riprod.hexcode.plugins.hexCore.contexts.decrypting.system.DecryptingShapeDrawnSystem;
-import com.riprod.hexcode.plugins.hexCore.contexts.decrypting.system.DecryptingTickSystem;
+import com.riprod.hexcode.plugins.hexCore.contexts.crafting.system.SigilCaptureSystem;
+import com.riprod.hexcode.plugins.hexCore.contexts.unlocking.components.UnlockingState;
+import com.riprod.hexcode.plugins.hexCore.contexts.unlocking.systems.UnlockingChangeSystem;
+import com.riprod.hexcode.plugins.hexCore.contexts.unlocking.systems.UnlockingForceExitSystem;
+import com.riprod.hexcode.plugins.hexCore.contexts.unlocking.systems.UnlockingShapeDrawnSystem;
+import com.riprod.hexcode.plugins.hexCore.contexts.unlocking.systems.UnlockingTickSystem;
 import com.riprod.hexcode.plugins.hexCore.contexts.flycasting.component.FlycastingState;
 import com.riprod.hexcode.plugins.hexCore.contexts.flycasting.system.FlycastingChangeListener;
 import com.riprod.hexcode.plugins.hexCore.contexts.flycasting.system.FlycastingEnterListener;
@@ -206,8 +209,8 @@ import com.riprod.hexcode.plugins.hexCore.layouts.AuthoredFlatLayout;
 import com.riprod.hexcode.plugins.hexCore.layouts.RadialTreeLayout;
 import com.riprod.hexcode.plugins.hexCore.obelisks.accuracy.AccuracyObelisk;
 import com.riprod.hexcode.plugins.hexCore.obelisks.efficiency.EfficiencyObelisk;
-import com.riprod.hexcode.plugins.hexCore.obelisks.encryption.EncryptionObelisk;
-import com.riprod.hexcode.plugins.hexCore.obelisks.encryption.interactions.EncryptionArmInteraction;
+import com.riprod.hexcode.plugins.hexCore.obelisks.sigil.SigilObelisk;
+import com.riprod.hexcode.plugins.hexCore.obelisks.sigil.interactions.SigilArmInteraction;
 import com.riprod.hexcode.plugins.hexCore.obelisks.importexport.ImportExportObelisk;
 import com.riprod.hexcode.plugins.hexCore.obelisks.importexport.interactions.ImportInteraction;
 import com.riprod.hexcode.plugins.hexCore.obelisks.seeker.SeekerObelisk;
@@ -236,6 +239,7 @@ public class HexCorePlugin {
                 RegisterGlyphs(plugin);
                 RegisterStyles(plugin);
                 RegisterObelisks(plugin);
+                registerPedestalContexts();
                 RegisterNodes(plugin);
                 RegisterComponents(plugin);
                 RegisterSystems(plugin);
@@ -361,7 +365,13 @@ public class HexCorePlugin {
                 ObeliskHandlerRegistry.register("accuracy", new AccuracyObelisk());
                 ObeliskHandlerRegistry.register("efficiency", new EfficiencyObelisk());
                 ObeliskHandlerRegistry.register("import_export", new ImportExportObelisk());
-                ObeliskHandlerRegistry.register(EncryptionObelisk.HANDLER_ID, new EncryptionObelisk());
+                ObeliskHandlerRegistry.register(SigilObelisk.HANDLER_ID, new SigilObelisk());
+        }
+
+        private static void registerPedestalContexts() {
+                PedestalContextRegistry.register(SelectingState.CONTEXT_ID, new SelectingContext());
+                PedestalContextRegistry.register(UnlockingState.CONTEXT_ID, new UnlockingContext());
+                PedestalContextRegistry.register(CraftingState.CONTEXT_ID, new CraftingContext());
         }
 
         private static void RegisterStyles(JavaPlugin plugin) {
@@ -395,8 +405,8 @@ public class HexCorePlugin {
                                 ImportInteraction.CODEC);
                 Interaction.CODEC.register("HexNameInteraction", HexNameInteraction.class,
                                 HexNameInteraction.CODEC);
-                Interaction.CODEC.register("HexEncryptionArmInteraction", EncryptionArmInteraction.class,
-                                EncryptionArmInteraction.CODEC);
+                Interaction.CODEC.register("HexSigilArmInteraction", SigilArmInteraction.class,
+                                SigilArmInteraction.CODEC);
                 Interaction.CODEC.register("HexProjectileHit",
                                 HexProjectileHitInteraction.class,
                                 HexProjectileHitInteraction.CODEC);
@@ -492,9 +502,9 @@ public class HexCorePlugin {
                                 .registerComponent(SelectingState.class, SelectingState::new);
                 SelectingState.setComponentType(selectingStateType);
 
-                var decryptingStateType = entityStoreRegistry
-                                .registerComponent(DecryptingState.class, DecryptingState::new);
-                DecryptingState.setComponentType(decryptingStateType);
+                var unlockingStateType = entityStoreRegistry
+                                .registerComponent(UnlockingState.class, UnlockingState::new);
+                UnlockingState.setComponentType(unlockingStateType);
 
                 var craftingStateType = entityStoreRegistry
                                 .registerComponent(CraftingState.class, CraftingState::new);
@@ -532,19 +542,18 @@ public class HexCorePlugin {
                 entityStoreRegistry.registerSystem(new SelectingSlotSelectSystem());
                 entityStoreRegistry.registerSystem(new SelectingForceExitSystem());
 
-                entityStoreRegistry.registerSystem(new DecryptingChangeListener());
-                entityStoreRegistry.registerSystem(new DecryptingTickSystem());
-                entityStoreRegistry.registerSystem(new DecryptingShapeDrawnSystem());
-                entityStoreRegistry.registerSystem(new DecryptingForceExitSystem());
+                entityStoreRegistry.registerSystem(new UnlockingChangeSystem());
+                entityStoreRegistry.registerSystem(new UnlockingTickSystem());
+                entityStoreRegistry.registerSystem(new UnlockingShapeDrawnSystem());
+                entityStoreRegistry.registerSystem(new UnlockingForceExitSystem());
 
                 entityStoreRegistry.registerSystem(new CraftingChangeListener());
                 entityStoreRegistry.registerSystem(new CraftingDrawModeEnterListener());
                 entityStoreRegistry.registerSystem(new CraftingTickSystem());
                 entityStoreRegistry.registerSystem(new CraftingPrimarySystem());
-                entityStoreRegistry.registerSystem(new CraftingImportSystem());
                 entityStoreRegistry.registerSystem(new CraftingShapeDrawnSystem());
                 entityStoreRegistry.registerSystem(new CraftingPlaceSystem());
-                entityStoreRegistry.registerSystem(new EncodingCaptureSystem());
+                entityStoreRegistry.registerSystem(new SigilCaptureSystem());
                 entityStoreRegistry.registerSystem(new CraftingForceExitSystem());
                 entityStoreRegistry.registerSystem(new CraftingCleanupSystem());
 

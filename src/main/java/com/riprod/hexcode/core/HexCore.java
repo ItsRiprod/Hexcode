@@ -12,7 +12,6 @@ import com.hypixel.hytale.builtin.asseteditor.event.AssetEditorActivateButtonEve
 import com.hypixel.hytale.builtin.asseteditor.event.AssetEditorRequestDataSetEvent;
 import com.hypixel.hytale.builtin.asseteditor.event.AssetEditorSelectAssetEvent;
 import com.hypixel.hytale.builtin.beam.asset.Beam;
-import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.event.EventPriority;
 import com.hypixel.hytale.event.EventRegistry;
 import com.hypixel.hytale.server.core.asset.HytaleAssetStore;
@@ -116,6 +115,8 @@ import com.riprod.hexcode.core.common.pedestal.events.PedestalBlockEvent;
 import com.riprod.hexcode.core.common.pedestal.events.PedestalPlaceEvent;
 import com.riprod.hexcode.core.common.pedestal.session.HexcodeSessionComponent;
 import com.riprod.hexcode.core.common.pedestal.session.SessionTickSystem;
+import com.riprod.hexcode.core.common.pedestal.registries.PedestalContextRegistry;
+import com.riprod.hexcode.core.common.pedestal.system.SessionContextSystem;
 import com.riprod.hexcode.core.common.pedestal.system.SessionRecoverySystem;
 import com.riprod.hexcode.core.common.protection.HexcodeComponent;
 import com.riprod.hexcode.core.common.redirect.EntityRedirectComponent;
@@ -332,6 +333,13 @@ public class HexCore {
                 .registerComponent(DebugComponent.class, DebugComponent::new);
         DebugComponent.setComponentType(debugComponentType);
 
+        registerEntitySystems(plugin);
+        registerEntityResources(plugin);
+    }
+
+    private static void registerEntitySystems(JavaPlugin plugin) {
+        var entityStoreRegistry = plugin.getEntityStoreRegistry();
+
         entityStoreRegistry.registerSystem(new PedestalBlockEvent());
         entityStoreRegistry.registerSystem(new ObeliskBreakEvent());
         entityStoreRegistry.registerSystem(new DebugTickSystem());
@@ -339,6 +347,7 @@ public class HexCore {
         entityStoreRegistry.registerSystem(new FireTriggerSystem());
         entityStoreRegistry.registerSystem(new SessionTickSystem());
         entityStoreRegistry.registerSystem(new SessionRecoverySystem());
+        entityStoreRegistry.registerSystem(new SessionContextSystem());
         entityStoreRegistry.registerSystem(new ImbuedBlockBreakHandler());
         entityStoreRegistry.registerSystem(new DrawModeLifecycleSystem());
         entityStoreRegistry.registerSystem(new DrawRecognitionSystem());
@@ -347,6 +356,10 @@ public class HexCore {
         plugin.getEventRegistry().register(EventPriority.LATE, LoadAssetEvent.class, e -> {
             GlyphIconStore.generateMissing(plugin.getManifest());
         });
+    }
+
+    private static void registerEntityResources(JavaPlugin plugin) {
+        var entityStoreRegistry = plugin.getEntityStoreRegistry();
 
         var resourceType = entityStoreRegistry.registerResource(
                 HexCacheResource.class, HexCacheResource::new);
@@ -372,7 +385,6 @@ public class HexCore {
                 .registerResource(DebugMessageQueue.class, DebugMessageQueue::new);
         DebugMessageQueue.setResourceType(debugMessageQueueType);
         entityStoreRegistry.registerSystem(new DebugMessageFlushSystem());
-
     }
 
     private static void registerBlockComponents(JavaPlugin plugin) {
@@ -472,6 +484,10 @@ public class HexCore {
         events.register(AssetEditorRequestDataSetEvent.class, "HexcodeObeliskHandlers",
                 (Consumer<AssetEditorRequestDataSetEvent>) e -> e
                         .setResults(ObeliskHandlerRegistry.getAll().keySet()
+                                .toArray(String[]::new)));
+        events.register(AssetEditorRequestDataSetEvent.class, "HexcodePedestalContexts",
+                (Consumer<AssetEditorRequestDataSetEvent>) e -> e
+                        .setResults(PedestalContextRegistry.getAll().keySet()
                                 .toArray(String[]::new)));
         events.register(AssetEditorRequestDataSetEvent.class, "HexcodeCastingStyles",
                 (Consumer<AssetEditorRequestDataSetEvent>) e -> e

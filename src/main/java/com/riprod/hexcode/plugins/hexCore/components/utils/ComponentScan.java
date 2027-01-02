@@ -70,9 +70,9 @@ public final class ComponentScan {
         try {
             var cache = accessor.getResource(HexCacheResource.getResourceType());
             Hex hex = cache != null ? cache.getOrDecode(raw) : HexUtils.deserialize(raw);
-            if (hex == null || hex.getEncoding() == null || hex.getEncoding().isEmpty()) return;
+            if (hex == null || hex.getSigil() == null || hex.getSigil().isEmpty()) return;
             String canonical = HexCodec.canonicalizeSnapshot(raw);
-            entries.add(new ComponentCacheEntry(hex.getEncoding(), canonical, raw));
+            entries.add(new ComponentCacheEntry(hex.getSigil(), canonical, raw));
         } catch (Exception ignored) {
         }
     }

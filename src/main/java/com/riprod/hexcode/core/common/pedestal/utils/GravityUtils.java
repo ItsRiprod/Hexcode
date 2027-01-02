@@ -1,9 +1,8 @@
-package com.riprod.hexcode.plugins.hexCore.contexts.utils;
+package com.riprod.hexcode.core.common.pedestal.utils;
 
 import com.hypixel.hytale.component.CommandBuffer;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.protocol.FlyMode;
-import com.hypixel.hytale.protocol.MovementSettings;
 import com.hypixel.hytale.protocol.SavedMovementStates;
 import com.hypixel.hytale.protocol.packets.player.SetMovementStates;
 import com.hypixel.hytale.protocol.packets.player.UpdateMovementSettings;
@@ -12,21 +11,24 @@ import com.hypixel.hytale.server.core.io.PacketHandler;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 
-public class GravityUtil {
+public final class GravityUtils {
 
     private static final float FLY_HORIZONTAL_SPEED = 3.0f;
     private static final float FLY_VERTICAL_SPEED = 2.0f;
 
+    private GravityUtils() {
+    }
+
     public static void enterFly(CommandBuffer<EntityStore> buffer, Ref<EntityStore> playerRef) {
-        MovementManager mm = buffer.getComponent(playerRef, MovementManager.getComponentType());
+        var mm = buffer.getComponent(playerRef, MovementManager.getComponentType());
         if (mm == null) return;
 
-        MovementSettings settings = mm.getSettings();
+        var settings = mm.getSettings();
         settings.fly = FlyMode.fromValue(1);
         settings.horizontalFlySpeed = FLY_HORIZONTAL_SPEED;
         settings.verticalFlySpeed = FLY_VERTICAL_SPEED;
 
-        PacketHandler handler = getPacketHandler(buffer, playerRef);
+        var handler = getPacketHandler(buffer, playerRef);
         if (handler == null) return;
 
         handler.writeNoCache(new UpdateMovementSettings(settings));
@@ -34,10 +36,10 @@ public class GravityUtil {
     }
 
     public static void exitFly(CommandBuffer<EntityStore> buffer, Ref<EntityStore> playerRef) {
-        MovementManager mm = buffer.getComponent(playerRef, MovementManager.getComponentType());
+        var mm = buffer.getComponent(playerRef, MovementManager.getComponentType());
         if (mm == null) return;
 
-        PacketHandler handler = getPacketHandler(buffer, playerRef);
+        var handler = getPacketHandler(buffer, playerRef);
         if (handler == null) return;
 
         handler.writeNoCache(new SetMovementStates(new SavedMovementStates(false)));
@@ -48,7 +50,7 @@ public class GravityUtil {
 
     private static PacketHandler getPacketHandler(CommandBuffer<EntityStore> buffer,
             Ref<EntityStore> playerRef) {
-        PlayerRef pr = buffer.getComponent(playerRef, PlayerRef.getComponentType());
+        var pr = buffer.getComponent(playerRef, PlayerRef.getComponentType());
         return pr != null ? pr.getPacketHandler() : null;
     }
 }

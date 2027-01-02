@@ -9,7 +9,7 @@ import com.hypixel.hytale.logger.HytaleLogger;
 import com.riprod.hexcode.core.common.drawing.component.DrawnShapeComponent;
 import com.riprod.hexcode.core.common.drawing.registry.ShapeAsset;
 import com.riprod.hexcode.core.common.glyphs.registry.GlyphAsset;
-import com.riprod.hexcode.core.common.hexes.component.EncodingStroke;
+import com.riprod.hexcode.core.common.hexes.component.SigilStroke;
 import com.riprod.hexcode.utils.LogScopes;
 
 public class GlyphCreationManager {
@@ -47,14 +47,14 @@ public class GlyphCreationManager {
 
     public static final float MATCH_THRESHOLD = 0.7f;
 
-    public static float ScoreSequence(List<DrawnShapeComponent> drawn, List<EncodingStroke> strokes) {
+    public static float scoreSequence(List<DrawnShapeComponent> drawn, List<SigilStroke> strokes) {
         if (drawn.size() != strokes.size())
             return 0f;
 
         float score = 0f;
         for (int i = 0; i < drawn.size(); i++) {
             DrawnShapeComponent d = drawn.get(i);
-            EncodingStroke s = strokes.get(i);
+            var s = strokes.get(i);
 
             if (!d.getShapeId().equals(s.getShapeId()))
                 return 0f;

@@ -218,6 +218,21 @@ public class Glyph {
         return slotSchema().configs();
     }
 
+    @Nullable
+    public String flowSlotKey() {
+        var configs = effectiveSlots();
+        var next = configs.get(NEXT_SLOT);
+        if (next != null && next.isFlow()) {
+            return NEXT_SLOT;
+        }
+        for (var entry : configs.entrySet()) {
+            if (entry.getValue().isFlow()) {
+                return entry.getKey();
+            }
+        }
+        return null;
+    }
+
     public Slot getOrCreateSlot(String key) {
         Slot existing = slots.get(key);
         if (existing != null)

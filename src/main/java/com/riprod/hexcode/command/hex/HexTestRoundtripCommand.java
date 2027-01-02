@@ -6,7 +6,6 @@ import java.util.Arrays;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -29,7 +28,7 @@ import com.riprod.hexcode.core.common.execution.component.ExecutionComponent;
 import com.riprod.hexcode.core.common.glyphs.component.Glyph;
 import com.riprod.hexcode.core.common.glyphs.component.Slot;
 import com.riprod.hexcode.core.common.glyphs.registry.GlyphAsset;
-import com.riprod.hexcode.core.common.hexes.component.EncodingStroke;
+import com.riprod.hexcode.core.common.hexes.component.SigilStroke;
 import com.riprod.hexcode.core.common.hexes.codec.DecodeIssue;
 import com.riprod.hexcode.core.common.hexes.codec.DecodeResult;
 import com.riprod.hexcode.core.common.hexes.codec.HexCodec;
@@ -155,8 +154,8 @@ public class HexTestRoundtripCommand extends AbstractPlayerCommand {
             send(playerRef, "CANONICALIZE FAIL: display name lost");
             return;
         }
-        if (encodingDiff(active.getEncoding(), decoded.getEncoding()) != null) {
-            send(playerRef, "CANONICALIZE FAIL: encoding lost");
+        if (sigilDiff(active.getSigil(), decoded.getSigil()) != null) {
+            send(playerRef, "CANONICALIZE FAIL: sigil lost");
             return;
         }
         send(playerRef, "CANONICALIZE OK (deterministic, idempotent, x/z+rotation stripped, y kept)");
@@ -256,8 +255,8 @@ public class HexTestRoundtripCommand extends AbstractPlayerCommand {
         if (!Objects.equals(a.getDisplayName(), b.getDisplayName())) {
             return "displayName: " + a.getDisplayName() + " vs " + b.getDisplayName();
         }
-        String encodingDiff = encodingDiff(a.getEncoding(), b.getEncoding());
-        if (encodingDiff != null) return encodingDiff;
+        var sigilDiff = sigilDiff(a.getSigil(), b.getSigil());
+        if (sigilDiff != null) return sigilDiff;
 
         List<Glyph> aOrder = canonicalOrder(a);
         List<Glyph> bOrder = canonicalOrder(b);
@@ -329,18 +328,18 @@ public class HexTestRoundtripCommand extends AbstractPlayerCommand {
     }
 
     @Nullable
-    private static String encodingDiff(@Nullable List<EncodingStroke> a, @Nullable List<EncodingStroke> b) {
+    private static String sigilDiff(@Nullable List<SigilStroke> a, @Nullable List<SigilStroke> b) {
         int sizeA = a != null ? a.size() : 0;
         int sizeB = b != null ? b.size() : 0;
-        if (sizeA != sizeB) return "encoding stroke count: " + sizeA + " vs " + sizeB;
+        if (sizeA != sizeB) return "sigil stroke count: " + sizeA + " vs " + sizeB;
         for (int i = 0; i < sizeA; i++) {
-            EncodingStroke sa = a.get(i);
-            EncodingStroke sb = b.get(i);
+            var sa = a.get(i);
+            var sb = b.get(i);
             if (!Objects.equals(sa.getShapeId(), sb.getShapeId())) {
-                return "encoding[" + i + "] shape: " + sa.getShapeId() + " vs " + sb.getShapeId();
+                return "sigil[" + i + "] shape: " + sa.getShapeId() + " vs " + sb.getShapeId();
             }
             if (Math.abs(sa.getRelativeSize() - sb.getRelativeSize()) > ACC_TOL) {
-                return "encoding[" + i + "] size: " + sa.getRelativeSize() + " vs " + sb.getRelativeSize();
+                return "sigil[" + i + "] size: " + sa.getRelativeSize() + " vs " + sb.getRelativeSize();
             }
         }
         return null;

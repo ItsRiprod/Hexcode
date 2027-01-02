@@ -11,16 +11,13 @@ import com.hypixel.hytale.component.system.tick.EntityTickingSystem;
 import com.hypixel.hytale.logger.HytaleLogger;
 import com.hypixel.hytale.protocol.InteractionType;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
+import com.riprod.hexcode.core.common.pedestal.session.PedestalSession;
 import com.riprod.hexcode.core.common.context.CasterComponent;
 import com.riprod.hexcode.core.common.node.NodeRouter;
-import com.riprod.hexcode.core.common.pedestal.component.PedestalBlockComponent;
-import com.riprod.hexcode.core.common.pedestal.utils.PedestalBlockUtil;
 import com.riprod.hexcode.plugins.hexCore.contexts.crafting.component.CraftingState;
 import com.riprod.hexcode.plugins.hexCore.contexts.crafting.utils.CraftingDragHandler;
 import com.riprod.hexcode.core.common.pedestal.component.HexcasterCraftingComponent;
 import com.riprod.hexcode.core.common.pedestal.constants.PedestalState;
-import com.riprod.hexcode.core.common.pedestal.session.HexcodeSessionComponent;
-import com.riprod.hexcode.core.common.pedestal.session.SessionUtils;
 
 public class CraftingPrimarySystem extends EntityTickingSystem<EntityStore> {
     private static final HytaleLogger LOGGER = HytaleLogger.forEnclosingClass();
@@ -39,15 +36,11 @@ public class CraftingPrimarySystem extends EntityTickingSystem<EntityStore> {
                 return;
             }
             Ref<EntityStore> player = chunk.getReferenceTo(index);
-            PedestalBlockComponent pedestal = PedestalBlockUtil.resolvePedestal(player, buffer);
-            if (pedestal == null) {
+            var active = PedestalSession.of(player, buffer);
+            if (active == null) {
                 return;
             }
-            HexcodeSessionComponent session = SessionUtils.resolveSession(pedestal, buffer);
-            if (session == null) {
-                return;
-            }
-            boolean craftingActive = session.getState() == PedestalState.CRAFTING;
+            var craftingActive = active.session().getState() == PedestalState.CRAFTING;
 
             if (caster.consumePrimaryPressed()) {
                 enterInteraction(player, buffer);

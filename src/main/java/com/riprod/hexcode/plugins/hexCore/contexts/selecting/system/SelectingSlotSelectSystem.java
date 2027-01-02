@@ -10,8 +10,6 @@ import com.hypixel.hytale.component.query.Query;
 import com.hypixel.hytale.component.system.EntityEventSystem;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.riprod.hexcode.api.dispatch.SlotSelectedEvent;
-import com.riprod.hexcode.core.common.context.ContextTransitionService;
-import com.riprod.hexcode.core.common.pedestal.session.HexcodeSessionComponent;
 import com.riprod.hexcode.core.common.pedestal.session.SessionUtils;
 import com.riprod.hexcode.plugins.hexCore.contexts.crafting.component.CraftingState;
 import com.riprod.hexcode.plugins.hexCore.contexts.selecting.component.SelectingState;
@@ -35,10 +33,7 @@ public class SelectingSlotSelectSystem extends EntityEventSystem<EntityStore, Sl
             return;
         }
         Ref<EntityStore> player = chunk.getReferenceTo(index);
-        Ref<EntityStore> sessionRef = SessionUtils.getSessionRefByPlayer(player, buffer);
-        HexcodeSessionComponent session = sessionRef != null
-                ? buffer.getComponent(sessionRef, HexcodeSessionComponent.getComponentType())
-                : null;
+        var session = SessionUtils.resolveSessionByPlayer(player, buffer);
         if (session == null) {
             return;
         }
@@ -47,7 +42,6 @@ public class SelectingSlotSelectSystem extends EntityEventSystem<EntityStore, Sl
         session.setActiveContainerRef(event.getContainerRef());
         session.getHexPreviewRefs().remove(event.getContainerRef());
 
-        ContextTransitionService.transitionFrom(buffer, player,
-                SelectingState.CONTEXT_ID, CraftingState.CONTEXT_ID, CraftingState.PRIORITY);
+        SessionUtils.enterContext(buffer, player, CraftingState.CONTEXT_ID);
     }
 }

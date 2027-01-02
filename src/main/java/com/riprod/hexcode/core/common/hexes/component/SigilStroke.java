@@ -4,15 +4,15 @@ import com.hypixel.hytale.codec.Codec;
 import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
 
-public class EncodingStroke {
+public class SigilStroke {
 
     private String shapeId;
     private float relativeSize;
 
-    public EncodingStroke() {
+    public SigilStroke() {
     }
 
-    public EncodingStroke(String shapeId, float relativeSize) {
+    public SigilStroke(String shapeId, float relativeSize) {
         this.shapeId = shapeId;
         this.relativeSize = relativeSize;
     }
@@ -25,12 +25,12 @@ public class EncodingStroke {
         return relativeSize;
     }
 
-    public EncodingStroke copy() {
-        return new EncodingStroke(shapeId, relativeSize);
+    public SigilStroke copy() {
+        return new SigilStroke(shapeId, relativeSize);
     }
 
-    public static final BuilderCodec<EncodingStroke> CODEC = BuilderCodec
-            .builder(EncodingStroke.class, EncodingStroke::new)
+    public static final BuilderCodec<SigilStroke> CODEC = BuilderCodec
+            .builder(SigilStroke.class, SigilStroke::new)
             .append(new KeyedCodec<>("ShapeId", Codec.STRING),
                     (c, v) -> c.shapeId = v,
                     c -> c.shapeId)

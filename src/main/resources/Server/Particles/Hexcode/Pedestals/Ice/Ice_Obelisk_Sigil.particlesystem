@@ -1,7 +1,7 @@
 {
   "Spawners": [
     {
-      "SpawnerId": "Ice_Obelisk_Encryption",
+      "SpawnerId": "Ice_Obelisk_Sigil",
       "StartDelay": 3
     }
   ],

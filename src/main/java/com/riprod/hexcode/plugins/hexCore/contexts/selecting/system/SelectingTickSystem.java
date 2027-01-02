@@ -12,18 +12,17 @@ import com.hypixel.hytale.component.query.Query;
 import com.hypixel.hytale.component.system.tick.EntityTickingSystem;
 import com.hypixel.hytale.logger.HytaleLogger;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
+import com.riprod.hexcode.core.common.pedestal.session.PedestalSession;
 import com.riprod.hexcode.core.common.context.CasterComponent;
 import com.riprod.hexcode.core.common.context.ContextTransitionService;
 import com.riprod.hexcode.core.common.node.NodeRouter;
 import com.riprod.hexcode.core.common.node.component.SlotComponent;
-import com.riprod.hexcode.core.common.pedestal.component.PedestalBlockComponent;
 import com.riprod.hexcode.core.common.pedestal.utils.PedestalBlockUtil;
 import com.riprod.hexcode.plugins.hexCore.contexts.selecting.component.SelectingState;
 import com.riprod.hexcode.plugins.hexCore.pedestals.PedestalSceneHover;
 import com.riprod.hexcode.core.common.pedestal.component.HexcasterCraftingComponent;
 import com.riprod.hexcode.core.common.pedestal.constants.PedestalState;
 import com.riprod.hexcode.core.common.pedestal.session.HexcodeSessionComponent;
-import com.riprod.hexcode.core.common.pedestal.session.SessionUtils;
 
 public class SelectingTickSystem extends EntityTickingSystem<EntityStore> {
     private static final HytaleLogger LOGGER = HytaleLogger.forEnclosingClass();
@@ -38,24 +37,20 @@ public class SelectingTickSystem extends EntityTickingSystem<EntityStore> {
             @Nonnull Store<EntityStore> store, @Nonnull CommandBuffer<EntityStore> buffer) {
         try {
             Ref<EntityStore> player = chunk.getReferenceTo(index);
-            PedestalBlockComponent pedestal = PedestalBlockUtil.resolvePedestal(player, buffer);
-            if (pedestal == null) {
+            var active = PedestalSession.of(player, buffer);
+            if (active == null) {
                 ContextTransitionService.exit(buffer, player, SelectingState.CONTEXT_ID);
                 return;
             }
-            HexcodeSessionComponent session = SessionUtils.resolveSession(pedestal, buffer);
-            if (session == null) {
-                ContextTransitionService.exit(buffer, player, SelectingState.CONTEXT_ID);
-                return;
-            }
+            var session = active.session();
 
             if (drainPendingReenter(buffer, player, session)) {
                 return;
             }
 
-            PedestalSceneHover.tick(buffer, dt, player, pedestal, session);
+            PedestalSceneHover.tick(buffer, dt, player, active.pedestal(), session);
 
-            if (PedestalBlockUtil.outsideRadius(buffer, player, pedestal)) {
+            if (PedestalBlockUtil.outsideRadius(buffer, player, active.pedestal())) {
                 ContextTransitionService.exit(buffer, player, SelectingState.CONTEXT_ID);
                 return;
             }

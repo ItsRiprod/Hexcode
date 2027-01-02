@@ -128,7 +128,7 @@ public final class HexEntityFactory {
     ModelAttachment[] derived;
     if (data != null && data.isComponentInstance()) {
       Hex view = data.payloadView(accessor);
-      derived = GlyphModelUtil.deriveFromStrokes(view != null ? view.getEncoding() : null);
+      derived = GlyphModelUtil.deriveFromStrokes(view != null ? view.getSigil() : null);
     } else {
       derived = GlyphModelUtil.resolveAttachments(asset, existing);
     }

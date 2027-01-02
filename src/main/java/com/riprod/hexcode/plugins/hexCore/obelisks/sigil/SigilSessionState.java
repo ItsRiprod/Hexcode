@@ -1,13 +1,13 @@
-package com.riprod.hexcode.plugins.hexCore.obelisks.encryption;
+package com.riprod.hexcode.plugins.hexCore.obelisks.sigil;
 
 import javax.annotation.Nullable;
 
 import com.hypixel.hytale.component.CommandBuffer;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.riprod.hexcode.core.common.obelisk.ObeliskSessionState;
+import com.riprod.hexcode.core.common.pedestal.interfaces.SessionState;
 
-public class EncryptionSessionState implements ObeliskSessionState {
+public class SigilSessionState implements SessionState {
 
     private boolean unlocked;
     private boolean captureArmed;
@@ -39,7 +39,12 @@ public class EncryptionSessionState implements ObeliskSessionState {
     }
 
     @Override
+    public void onHexReplaced() {
+        this.unlocked = false;
+    }
+
+    @Override
     public void onTeardown(CommandBuffer<EntityStore> buffer) {
-        EncodingDisplay.despawn(buffer, this);
+        SigilDisplay.despawn(buffer, this);
     }
 }

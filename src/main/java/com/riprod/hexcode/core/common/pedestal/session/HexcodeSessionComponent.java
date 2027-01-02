@@ -25,19 +25,17 @@ import com.hypixel.hytale.math.vector.Vector3iUtil;
 
 import org.joml.Vector3f;
 import org.joml.Vector3i;
-import com.hypixel.hytale.protocol.Color;
 import com.hypixel.hytale.server.core.inventory.ItemStack;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.riprod.hexcode.core.common.hexes.component.HexColors;
 import com.riprod.hexcode.core.common.hexbook.component.HexBookAsset;
 import com.riprod.hexcode.core.common.hexcaster.utils.CasterInventory;
 import com.riprod.hexcode.core.common.hexes.component.Hex;
+import com.riprod.hexcode.core.common.hexes.component.HexComponent;
 import com.riprod.hexcode.core.common.imbuement.asset.ImbuementProfileAsset;
-import com.riprod.hexcode.core.common.imbuement.component.ImbuementData;
-import com.riprod.hexcode.core.common.obelisk.ObeliskSessionState;
-import com.riprod.hexcode.core.common.imbuement.utils.ImbuementUtils;
 import com.riprod.hexcode.core.common.pedestal.constants.CraftingColors;
 import com.riprod.hexcode.core.common.pedestal.constants.PedestalState;
+import com.riprod.hexcode.core.common.pedestal.interfaces.SessionState;
 import com.riprod.hexcode.utils.HexSlot;
 
 public class HexcodeSessionComponent implements Component<EntityStore> {
@@ -62,6 +60,9 @@ public class HexcodeSessionComponent implements Component<EntityStore> {
             .add()
             .build();
 
+    public record HexReplacement(@Nullable Hex hex, boolean reopen) {
+    }
+
     private static ComponentType<EntityStore, HexcodeSessionComponent> componentType;
 
     public static void setComponentType(ComponentType<EntityStore, HexcodeSessionComponent> type) {
@@ -83,7 +84,6 @@ public class HexcodeSessionComponent implements Component<EntityStore> {
     private String profileId = null;
 
     private Vector3f cachedGlyphColor = null;
-    private Color cachedGlyphProtocolColor = null;
 
     private PedestalState blockState = PedestalState.IDLE;
     private Ref<EntityStore> anchorRef = null;
@@ -93,10 +93,9 @@ public class HexcodeSessionComponent implements Component<EntityStore> {
     private Ref<EntityStore> activeContainerRef;
 
     private String activeSlotKey = null;
-    private Hex pendingImportHex = null;
-    private ItemStack pendingExportPage = null;
+    private HexReplacement pendingReplacement = null;
     private String pendingReenterSlotKey = null;
-    private transient Map<String, ObeliskSessionState> obeliskState = new HashMap<>();
+    private transient Map<String, SessionState> states = new HashMap<>();
 
     public HexcodeSessionComponent() {
     }
@@ -118,16 +117,8 @@ public class HexcodeSessionComponent implements Component<EntityStore> {
         return isOpen;
     }
 
-    public void setOpen(boolean open) {
-        this.isOpen = open;
-    }
-
     public Vector3i getPedestalLocation() {
         return pedestalLocation;
-    }
-
-    public void setPedestalLocation(Vector3i pedestalLocation) {
-        this.pedestalLocation = pedestalLocation;
     }
 
     @Nullable
@@ -168,12 +159,10 @@ public class HexcodeSessionComponent implements Component<EntityStore> {
     public void setStoredItem(ItemStack storedItem) {
         this.storedItem = storedItem;
         this.cachedGlyphColor = null;
-        this.cachedGlyphProtocolColor = null;
         HexBookAsset bookAsset = CasterInventory.getHexBookAsset(storedItem);
         if (bookAsset != null && bookAsset.getColors() != null
                 && bookAsset.getColors().getPrimaryColor() != null) {
-            this.cachedGlyphProtocolColor = bookAsset.getColors().getPrimaryColor();
-            this.cachedGlyphColor = HexColors.toVector3f(this.cachedGlyphProtocolColor);
+            this.cachedGlyphColor = HexColors.toVector3f(bookAsset.getColors().getPrimaryColor());
         }
     }
 
@@ -191,14 +180,17 @@ public class HexcodeSessionComponent implements Component<EntityStore> {
         return ImbuementProfileAsset.getAssetMap().getAsset(profileId);
     }
 
-    public Map<String, ImbuementData> getImbuements() {
-        return ImbuementUtils.readAll(storedItem);
-    }
-
     @Nullable
     public Hex getHexAt(String slotKey, ComponentAccessor<EntityStore> accessor) {
         ImbuementProfileAsset profile = getProfile();
         return profile != null ? profile.readHex(storedItem, slotKey, accessor) : null;
+    }
+
+    @Nullable
+    public Hex getActiveHex(ComponentAccessor<EntityStore> accessor) {
+        if (activeContainerRef == null || !activeContainerRef.isValid()) return null;
+        var hexComponent = accessor.getComponent(activeContainerRef, HexComponent.getComponentType());
+        return hexComponent != null ? hexComponent.getHex() : null;
     }
 
     public int getSlotCount() {
@@ -216,10 +208,6 @@ public class HexcodeSessionComponent implements Component<EntityStore> {
 
     public Vector3f getGlyphColor() {
         return cachedGlyphColor != null ? cachedGlyphColor : CraftingColors.GLYPH_LINK;
-    }
-
-    public Color getGlyphProtocolColor() {
-        return cachedGlyphProtocolColor;
     }
 
     public PedestalState getState() {
@@ -284,21 +272,17 @@ public class HexcodeSessionComponent implements Component<EntityStore> {
         this.activeSlotKey = activeSlotKey;
     }
 
-    public Hex getPendingImportHex() {
-        return pendingImportHex;
-    }
-
-    public void setPendingImportHex(Hex hex) {
-        this.pendingImportHex = hex;
+    public void requestReplace(@Nullable Hex hex, boolean reopen) {
+        this.pendingReplacement = new HexReplacement(hex, reopen);
     }
 
     @Nullable
-    public ItemStack getPendingExportPage() {
-        return pendingExportPage;
+    public HexReplacement getPendingReplacement() {
+        return pendingReplacement;
     }
 
-    public void setPendingExportPage(@Nullable ItemStack page) {
-        this.pendingExportPage = page;
+    public void clearPendingReplacement() {
+        this.pendingReplacement = null;
     }
 
     @Nullable
@@ -311,28 +295,26 @@ public class HexcodeSessionComponent implements Component<EntityStore> {
     }
 
     @SuppressWarnings("unchecked")
-    public <T extends ObeliskSessionState> T obeliskState(String handlerId, Supplier<T> factory) {
-        return (T) obeliskState.computeIfAbsent(handlerId, k -> factory.get());
+    public <T extends SessionState> T state(String id, Supplier<T> factory) {
+        return (T) states.computeIfAbsent(id, k -> factory.get());
     }
 
     @Nullable
-    public ObeliskSessionState peekObeliskState(String handlerId) {
-        return obeliskState.get(handlerId);
+    public SessionState peekState(String id) {
+        return states.get(id);
     }
 
-    public void teardownObeliskState(CommandBuffer<EntityStore> buffer) {
-        for (ObeliskSessionState state : obeliskState.values()) {
+    public void notifyHexReplaced() {
+        for (var state : states.values()) {
+            state.onHexReplaced();
+        }
+    }
+
+    public void teardownStates(CommandBuffer<EntityStore> buffer) {
+        for (var state : states.values()) {
             state.onTeardown(buffer);
         }
-        obeliskState.clear();
-    }
-
-    public List<Ref<EntityStore>> getAllRefs() {
-        List<Ref<EntityStore>> all = new ArrayList<>();
-        if (imbuedItemDisplayRef != null && imbuedItemDisplayRef.isValid()) all.add(imbuedItemDisplayRef);
-        if (hexPreviewRefs != null) all.addAll(hexPreviewRefs);
-        if (anchorNodeRef != null && anchorNodeRef.isValid()) all.add(anchorNodeRef);
-        return all;
+        states.clear();
     }
 
     @Nonnull
@@ -348,7 +330,6 @@ public class HexcodeSessionComponent implements Component<EntityStore> {
         copy.sourceSlot = this.sourceSlot;
         copy.profileId = this.profileId;
         copy.cachedGlyphColor = this.cachedGlyphColor != null ? new Vector3f(this.cachedGlyphColor) : null;
-        copy.cachedGlyphProtocolColor = this.cachedGlyphProtocolColor;
         copy.blockState = this.blockState;
         copy.anchorRef = this.anchorRef;
         copy.imbuedItemDisplayRef = this.imbuedItemDisplayRef;
@@ -356,10 +337,9 @@ public class HexcodeSessionComponent implements Component<EntityStore> {
         copy.anchorNodeRef = this.anchorNodeRef;
         copy.activeContainerRef = this.activeContainerRef;
         copy.activeSlotKey = this.activeSlotKey;
-        copy.pendingImportHex = this.pendingImportHex;
-        copy.pendingExportPage = this.pendingExportPage;
+        copy.pendingReplacement = this.pendingReplacement;
         copy.pendingReenterSlotKey = this.pendingReenterSlotKey;
-        copy.obeliskState = new HashMap<>(this.obeliskState);
+        copy.states = new HashMap<>(this.states);
         return copy;
     }
 }

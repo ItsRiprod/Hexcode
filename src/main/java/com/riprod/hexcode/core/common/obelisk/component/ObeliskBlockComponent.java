@@ -8,12 +8,14 @@ import com.hypixel.hytale.component.Component;
 import com.hypixel.hytale.component.ComponentType;
 import com.hypixel.hytale.server.core.universe.world.storage.ChunkStore;
 import com.riprod.hexcode.core.common.obelisk.registry.ObeliskHandlerKeyValidator;
-import com.riprod.hexcode.core.common.obelisk.registry.ObeliskHandlerRegistry;
 import org.joml.Vector3i;
 
 import javax.annotation.Nonnull;
 
 public class ObeliskBlockComponent implements Component<ChunkStore> {
+
+    public static final String SIGIL_HANDLER_ID = "sigil";
+    private static final String LEGACY_SIGIL_HANDLER_ID = "encryption";
 
     public static final BuilderCodec<ObeliskBlockComponent> CODEC =
         BuilderCodec.builder(ObeliskBlockComponent.class, ObeliskBlockComponent::new)
@@ -25,7 +27,7 @@ public class ObeliskBlockComponent implements Component<ChunkStore> {
             .add()
             .append(
                 new KeyedCodec<>("HandlerId", Codec.STRING),
-                (state, v) -> state.handlerId = v,
+                (state, v) -> state.handlerId = LEGACY_SIGIL_HANDLER_ID.equals(v) ? SIGIL_HANDLER_ID : v,
                 state -> state.handlerId
             )
                 .metadata(new UIEditor(new UIEditor.Dropdown("HexcodeObeliskHandlers")))

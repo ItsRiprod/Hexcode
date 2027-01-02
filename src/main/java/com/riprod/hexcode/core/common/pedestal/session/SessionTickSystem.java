@@ -21,7 +21,6 @@ public class SessionTickSystem extends EntityTickingSystem<EntityStore> {
     @Override
     public void tick(float dt, int index, ArchetypeChunk<EntityStore> chunk,
             Store<EntityStore> store, CommandBuffer<EntityStore> buffer) {
-
         try {
             Ref<EntityStore> ownerRef = chunk.getReferenceTo(index);
             HexcodeSessionComponent session = chunk.getComponent(index,
@@ -30,8 +29,28 @@ public class SessionTickSystem extends EntityTickingSystem<EntityStore> {
             if (session.getOwnerRef() == null) {
                 session.setOwnerRef(ownerRef);
             }
+            applyReplacement(buffer, ownerRef, session);
         } catch (Exception e) {
-            LOGGER.atSevere().log("[hexcode] SessionTickSystem failed: %s", e.getMessage());
+            LOGGER.atSevere().withCause(e).log("[hexcode] SessionTickSystem failed");
         }
+    }
+
+    private static void applyReplacement(CommandBuffer<EntityStore> buffer, Ref<EntityStore> ownerRef,
+            HexcodeSessionComponent session) {
+        var replacement = session.getPendingReplacement();
+        if (replacement == null) {
+            return;
+        }
+        session.clearPendingReplacement();
+        var slotKey = session.getActiveSlotKey();
+        var profile = session.getProfile();
+        if (slotKey == null || profile == null) {
+            return;
+        }
+        session.setActiveSlotKey(null);
+        session.setStoredItem(profile.writeHex(session.getStoredItem(), slotKey, replacement.hex()));
+        session.setPendingReenterSlotKey(replacement.reopen() ? slotKey : null);
+        session.notifyHexReplaced();
+        SessionUtils.enterContext(buffer, ownerRef, profile.getEntryContext());
     }
 }

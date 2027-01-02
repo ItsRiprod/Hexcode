@@ -16,6 +16,9 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import org.joml.Vector3d;
 import org.joml.Vector3i;
 
+import javax.annotation.Nullable;
+import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
+import com.riprod.hexcode.core.common.pedestal.registries.PedestalContextRegistry;
 import com.riprod.hexcode.api.event.CraftingEvent;
 import com.riprod.hexcode.core.common.context.CasterComponent;
 import com.riprod.hexcode.core.common.context.ContextTransitionService;
@@ -26,10 +29,8 @@ import com.riprod.hexcode.core.common.pedestal.component.PedestalBlockComponent;
 import com.riprod.hexcode.core.common.pedestal.events.PedestalInteractEvent;
 import com.riprod.hexcode.core.common.pedestal.events.PedestalSystem;
 import com.riprod.hexcode.core.common.pedestal.component.HexcasterCraftingComponent;
-import com.riprod.hexcode.core.common.pedestal.constants.PedestalState;
 import com.riprod.hexcode.core.common.pedestal.session.HexcodeSessionComponent;
 import com.riprod.hexcode.core.common.pedestal.session.SessionUtils;
-import com.riprod.hexcode.plugins.hexCore.contexts.crafting.component.CraftingState;
 import com.riprod.hexcode.plugins.hexCore.contexts.selecting.component.SelectingState;
 import com.riprod.hexcode.utils.HexSlot;
 import com.riprod.hexcode.utils.VfxUtil;
@@ -38,6 +39,8 @@ import io.sentry.util.Pair;
 
 public class PedestalContextHandler implements Consumer<PedestalInteractEvent> {
     private static final HytaleLogger LOGGER = HytaleLogger.forEnclosingClass();
+    private static final String OPEN_SOUND = "SFX_Arcane_Workbench_Open_Local";
+    private static final String CLOSE_SOUND = "SFX_Deployable_Totem_Heal_Despawn";
 
     @Override
     public void accept(PedestalInteractEvent event) {
@@ -87,62 +90,50 @@ public class PedestalContextHandler implements Consumer<PedestalInteractEvent> {
             return;
         }
 
-        PedestalState state = session.getState();
-        ImbuementProfileAsset profile = session.getProfile();
-        boolean skipSelecting = profile != null && profile.isSkipSelecting(storedItem);
-        Vector3i loc = pedestal.getLocation();
-
-        if (state == PedestalState.CRAFTING) {
-            if (skipSelecting) {
-                VfxUtil.sound("SFX_Deployable_Totem_Heal_Despawn",
-                        new Vector3d(loc.x, loc.y, loc.z), buffer);
-                ContextTransitionService.exit(buffer, playerRef, CraftingState.CONTEXT_ID);
-                return;
-            }
-            // save before the transition so the selecting scene renders the latest hex
-            SessionUtils.saveHexToBook(buffer, playerRef, session);
-            ContextTransitionService.transitionFrom(buffer, playerRef,
-                    CraftingState.CONTEXT_ID, SelectingState.CONTEXT_ID, SelectingState.PRIORITY);
-        } else if (state == PedestalState.SELECTING) {
-            VfxUtil.sound("SFX_Deployable_Totem_Heal_Despawn", new Vector3d(loc.x, loc.y, loc.z), buffer);
-            String stageContext = profile != null && profile.getEntryContextId() != null
-                    ? profile.getEntryContextId()
-                    : SelectingState.CONTEXT_ID;
-            ContextTransitionService.exit(buffer, playerRef, stageContext);
-        } else {
-            VfxUtil.sound("SFX_Arcane_Workbench_Open_Local", new Vector3d(loc.x, loc.y, loc.z), buffer);
-            HexcasterCraftingComponent craftingComp = buffer.ensureAndGetComponent(playerRef,
+        var current = currentContext(buffer, playerRef);
+        var center = EffectsUtils.blockCenter(blockPos);
+        if (current == null) {
+            VfxUtil.sound(OPEN_SOUND, center, buffer);
+            var craftingComp = buffer.ensureAndGetComponent(playerRef,
                     HexcasterCraftingComponent.getComponentType());
             craftingComp.setSessionRef(existingSessionRef);
-            String entryContext = profile != null ? profile.getEntryContextId() : null;
-            int entryPriority = profile != null ? profile.getEntryPriority() : -1;
-            if (entryContext == null) {
-                entryContext = SelectingState.CONTEXT_ID;
-                entryPriority = SelectingState.PRIORITY;
-            }
-            ContextTransitionService.attemptEnter(buffer, playerRef, entryContext, entryPriority);
+            var profile = session.getProfile();
+            SessionUtils.enterContext(buffer, playerRef,
+                    profile != null ? profile.getEntryContext() : SelectingState.CONTEXT_ID);
+            return;
         }
+        var returnContext = PedestalContextRegistry.get(current).getReturnContext(session);
+        if (returnContext != null) {
+            SessionUtils.enterContext(buffer, playerRef, returnContext);
+            return;
+        }
+        VfxUtil.sound(CLOSE_SOUND, center, buffer);
+        ContextTransitionService.exit(buffer, playerRef, current);
+    }
+
+    @Nullable
+    private static String currentContext(CommandBuffer<EntityStore> buffer, @Nullable Ref<EntityStore> playerRef) {
+        var caster = playerRef != null && playerRef.isValid()
+                ? buffer.getComponent(playerRef, CasterComponent.getComponentType())
+                : null;
+        var id = caster != null ? caster.getCurrentContext() : null;
+        return PedestalContextRegistry.get(id) != null ? id : null;
     }
 
     private static void handleNonOwner(CommandBuffer<EntityStore> buffer, Ref<EntityStore> playerRef,
             PedestalBlockComponent pedestal, Ref<EntityStore> sessionRef, HexcodeSessionComponent session) {
 
         boolean isParticipant = session.isParticipant(playerRef);
-        PedestalState state = session.getState();
-        ImbuementProfileAsset profile = session.getProfile();
-        boolean ownerStillEntering = state == PedestalState.SELECTING
-                && profile != null && profile.getEntryContextId() != null
-                && session.getActiveContainerRef() == null;
-        boolean joinable = !ownerStillEntering
-                && (state == PedestalState.CRAFTING || state == PedestalState.SELECTING);
+        var ownerContext = PedestalContextRegistry.get(currentContext(buffer, session.getOwnerRef()));
+        var joinContext = ownerContext != null ? ownerContext.getJoinContext() : null;
 
         if (!isParticipant) {
             if (!session.isOpen()) {
                 deny(buffer, playerRef, pedestal, "This pedestal is already in use!");
                 return;
             }
-            if (joinable) {
-                joinAsCollaborator(buffer, playerRef, sessionRef);
+            if (joinContext != null) {
+                joinAsCollaborator(buffer, playerRef, sessionRef, joinContext);
                 return;
             }
             PlayerRef pr = buffer.getComponent(playerRef, PlayerRef.getComponentType());
@@ -152,34 +143,21 @@ public class PedestalContextHandler implements Consumer<PedestalInteractEvent> {
             return;
         }
 
-        if (!joinable) {
-            return;
+        var current = currentContext(buffer, playerRef);
+        if (current != null) {
+            ContextTransitionService.exit(buffer, playerRef, current);
+        } else if (joinContext != null) {
+            joinAsCollaborator(buffer, playerRef, sessionRef, joinContext);
         }
-
-        CasterComponent caster = buffer.getComponent(playerRef, CasterComponent.getComponentType());
-        String currentContext = caster != null ? caster.getCurrentContext() : null;
-        if (CraftingState.CONTEXT_ID.equals(currentContext)
-                || SelectingState.CONTEXT_ID.equals(currentContext)) {
-            session.removeParticipant(playerRef);
-            HexcasterCraftingComponent craftingComp = buffer.getComponent(playerRef,
-                    HexcasterCraftingComponent.getComponentType());
-            if (craftingComp != null) {
-                craftingComp.clear(buffer);
-            }
-            ContextTransitionService.exit(buffer, playerRef, currentContext);
-            return;
-        }
-        joinAsCollaborator(buffer, playerRef, sessionRef);
     }
 
     private static void joinAsCollaborator(CommandBuffer<EntityStore> buffer, Ref<EntityStore> playerRef,
-            Ref<EntityStore> sessionRef) {
+            Ref<EntityStore> sessionRef, String contextId) {
         HexcasterCraftingComponent craftingComp = buffer.ensureAndGetComponent(playerRef,
                 HexcasterCraftingComponent.getComponentType());
         SessionUtils.joinSession(buffer, sessionRef, playerRef);
         craftingComp.setSessionRef(sessionRef);
-        ContextTransitionService.attemptEnter(buffer, playerRef,
-                CraftingState.CONTEXT_ID, CraftingState.PRIORITY);
+        SessionUtils.enterContext(buffer, playerRef, contextId);
     }
 
     private static void createSessionFromHeldItem(CommandBuffer<EntityStore> buffer, Ref<EntityStore> playerRef,

@@ -6,7 +6,7 @@
   "AllowNametagOverrides": true,
   "FizzleEffects": "Glyph_Fail",
   "DrawEffects": "Glyph_Draw",
-  "EncryptionEffects": "Obelisk_Encryption",
+  "SigilEffects": "Obelisk_Sigil",
   "NodeSounds": {
     "Hover": "SFX_Hexcode_Node_Hover",
     "Click": "SFX_Hexcode_Node_Click",
