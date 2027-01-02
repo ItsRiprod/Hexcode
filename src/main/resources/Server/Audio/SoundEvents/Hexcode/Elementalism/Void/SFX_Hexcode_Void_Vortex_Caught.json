@@ -1,0 +1,14 @@
+{
+  "AudioCategory": "AudioCat_SFX",
+  "Layers": [
+    {
+      "Files": [
+        "Sounds/PlayerActions/Hurt/Heartbeat_90bpm.ogg"
+      ],
+      "Volume": 6.0,
+      "Looping": true
+    }
+  ],
+  "Volume": -6.0,
+  "PreventSoundInterruption": true
+}

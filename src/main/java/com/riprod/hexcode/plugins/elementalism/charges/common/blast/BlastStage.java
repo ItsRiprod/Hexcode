@@ -1,7 +1,5 @@
 package com.riprod.hexcode.plugins.elementalism.charges.common.blast;
 
-import java.util.List;
-
 import javax.annotation.Nullable;
 
 import org.joml.Vector3d;
@@ -36,9 +34,9 @@ public class BlastStage extends ElementalStage {
     public static final String TYPE = "Blast";
     public static final BuilderCodec<BlastStage> CODEC;
 
-    protected StageExplosion explosion;
+    private StageExplosion explosion;
     @Nullable
-    protected Knockback knockback;
+    private Knockback knockback;
     private StageExplosion blockSparingExplosion;
     @Nullable
     private String status;
@@ -71,7 +69,7 @@ public class BlastStage extends ElementalStage {
         return detonate(EffectsUtils.blockCenter(block), ctx, buffer);
     }
 
-    protected boolean detonate(Vector3d target, HexContext ctx, CommandBuffer<EntityStore> buffer) {
+    private boolean detonate(Vector3d target, HexContext ctx, CommandBuffer<EntityStore> buffer) {
         var world = buffer.getExternalData().getWorld();
         var spareBlocks = this.explosion.breaksBlocks() && !HexProtection.canModifyBlock(world, ctx.getRootRef(),
                 buffer, Vector3dUtil.toVector3i(target), BlockAction.BREAK);
@@ -86,26 +84,16 @@ public class BlastStage extends ElementalStage {
             push(victim.ref(), center, buffer);
             afflict(victim, source.caster(), buffer);
         }
-        onStruck(center, struck, ctx, buffer);
         StageBlock.applyAll(this.block, Vector3dUtil.toVector3i(target), ctx, buffer);
         return true;
     }
 
-    protected void onStruck(Vector3d center, List<Struck> struck, HexContext ctx, CommandBuffer<EntityStore> buffer) {
-    }
-
-    @Nullable
-    protected Vector3d pushVelocity(Ref<EntityStore> victim, Vector3d center, CommandBuffer<EntityStore> buffer) {
-        var transform = buffer.getComponent(victim, TransformComponent.getComponentType());
-        return this.knockback == null || transform == null ? null
-                : this.knockback.calculateVector(center, transform.getPosition());
-    }
-
     private void push(Ref<EntityStore> victim, Vector3d center, CommandBuffer<EntityStore> buffer) {
-        var velocity = pushVelocity(victim, center, buffer);
-        if (velocity != null) {
-            VelocityUtil.knockback(victim, velocity, this.knockback.getVelocityType(),
-                    this.knockback.getVelocityConfig(), this.knockback.getDuration(), buffer);
+        var transform = buffer.getComponent(victim, TransformComponent.getComponentType());
+        if (this.knockback != null && transform != null) {
+            VelocityUtil.knockback(victim, this.knockback.calculateVector(center, transform.getPosition()),
+                    this.knockback.getVelocityType(), this.knockback.getVelocityConfig(),
+                    this.knockback.getDuration(), buffer);
         }
     }
 

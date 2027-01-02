@@ -13,6 +13,7 @@ import com.hypixel.hytale.server.core.modules.physics.component.Velocity;
 import com.hypixel.hytale.server.core.modules.projectile.config.StandardPhysicsProvider;
 import com.hypixel.hytale.server.core.modules.splitvelocity.VelocityConfig;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 
 public class VelocityUtil {
 
@@ -62,5 +63,11 @@ public class VelocityUtil {
         knockback.setVelocityConfig(config);
         knockback.setDuration(duration);
         buffer.putComponent(ref, KnockbackComponent.getComponentType(), knockback);
+    }
+
+    public static double knockbackScale(Ref<EntityStore> ref, ComponentAccessor<EntityStore> accessor) {
+        var npc = accessor.getComponent(ref, NPCComponent.getComponentType());
+        var role = npc != null ? npc.getRole() : null;
+        return role != null && role.getKnockbackScale() > 0 ? role.getKnockbackScale() : 1;
     }
 }

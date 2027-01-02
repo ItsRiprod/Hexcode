@@ -1,0 +1,28 @@
+{
+  "Layers": [
+    {
+      "Files": [
+        "Sounds/Magic/Portals/Portal_Loop_Layer_3_01.ogg"
+      ],
+      "Volume": 10.0,
+      "Looping": true
+    },
+    {
+      "Files": [
+        "Sounds/NPC/Void/Eye_Void/Eye_Void_Fly_01.ogg"
+      ],
+      "Volume": -14.0
+    },
+    {
+      "Files": [
+        "Sounds/NPC/Void/Eye_Void/Eye_Void_Fly_02.ogg"
+      ],
+      "StartDelay": 3.2,
+      "Volume": -14.0
+    }
+  ],
+  "Volume": 4.0,
+  "MaxInstance": 3,
+  "PreventSoundInterruption": true,
+  "Parent": "SFX_Attn_Moderate"
+}

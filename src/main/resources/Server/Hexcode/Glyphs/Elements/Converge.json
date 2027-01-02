@@ -1,0 +1,80 @@
+{
+  "Type": "Converge",
+  "Effects": {
+    "Parent": "Essence_Void",
+    "Hit": {
+      "Particles": [
+        {
+          "SystemId": "Converge_Hit"
+        }
+      ],
+      "Sound": "SFX_Hexcode_Converge_Hit",
+      "Tint": "Secondary"
+    },
+    "Entity": {
+      "Particles": [
+        {
+          "SystemId": "Void_Strike"
+        }
+      ],
+      "Tint": "Secondary"
+    }
+  },
+  "Title": "hexcode.glyphs.Converge.name",
+  "Description": "hexcode.glyphs.Converge.description",
+  "BasePower": 1.0,
+  "ManaConsumption": 35,
+  "ShapeStructure": [
+    {
+      "Parent": "Circle"
+    },
+    {
+      "Parent": "Antitriangle",
+      "RelativeSize": 0.8
+    },
+    {
+      "Parent": "Antitriangle",
+      "RelativeSize": 0.6
+    },
+    {
+      "Parent": "Antitriangle",
+      "RelativeSize": 0.4
+    }
+  ],
+  "Slots": {
+    "Next": {
+      "Type": "Next",
+      "Parent": "Next",
+      "Label": "hexcode.glyphs.Converge.Next.name",
+      "Description": "hexcode.glyphs.Converge.Next.description"
+    },
+    "Target": {
+      "Type": "Input",
+      "Parent": "Input",
+      "Label": "hexcode.glyphs.Converge.target.name",
+      "Description": "hexcode.glyphs.Converge.target.description"
+    }
+  },
+  "Volatility": {
+    "InstantCost": 30,
+    "DrainPerSecond": 0
+  },
+  "Stage": "Decay",
+  "DamageCause": "Void",
+  "Damage": 10,
+  "Radius": 8,
+  "Knockback": {
+    "Type": "Radial",
+    "Angle": 180,
+    "VelocityConfig": {
+      "AirResistance": 0.97,
+      "AirResistanceMax": 0.96,
+      "GroundResistance": 0.94,
+      "GroundResistanceMax": 0.3,
+      "Threshold": 3.0
+    },
+    "Force": 20,
+    "VelocityY": 7,
+    "VelocityType": "Set"
+  }
+}

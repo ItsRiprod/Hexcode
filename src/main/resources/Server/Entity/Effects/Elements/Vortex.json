@@ -1,0 +1,44 @@
+{
+  "DamageCalculatorCooldown": 0.5,
+  "DamageCalculator": {
+    "BaseDamage": {
+      "Void": 8
+    }
+  },
+  "Duration": 6,
+  "Infinite": false,
+  "Debuff": true,
+  "OverlapBehavior": "Overwrite",
+  "StatusEffectIcon": "UI/Custom/Pages/Memories/glyphs/Drain.png",
+  "ApplicationEffects": {
+    "EntityBottomTint": "#1A0526",
+    "EntityTopTint": "#8319B6",
+    "HorizontalSpeedMultiplier": 0.5,
+    "ScreenEffect": "ScreenEffects/VoidEscalationScreenEffect.png",
+    "LocalSoundEventId": "SFX_Hexcode_Void_Vortex_Caught",
+    "Particles": [
+      {
+        "SystemId": "Vortex_Caught",
+        "TargetEntityPart": "Entity",
+        "TargetNodeName": "Pelvis"
+      }
+    ]
+  },
+  "ApplyConditions": [
+    {
+      "Id": "LogicCondition",
+      "Conditions": [
+        {
+          "Id": "IsPlayer",
+          "Inverse": true
+        },
+        {
+          "Id": "CheckPlayerGameMode",
+          "GameMode": "Adventure",
+          "Inverse": false
+        }
+      ],
+      "Operator": "Or"
+    }
+  ]
+}

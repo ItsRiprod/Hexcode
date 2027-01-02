@@ -1,8 +1,5 @@
 package com.riprod.hexcode.plugins.elementalism.components.hexes;
 
-import java.util.HashSet;
-import java.util.Set;
-
 import javax.annotation.Nonnull;
 
 import com.riprod.hexcode.core.common.execution.cast.HexComponentRegistry;
@@ -14,7 +11,6 @@ import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
 public final class ElementThreads implements CastComponent {
 
     private final Object2IntOpenHashMap<String> live = new Object2IntOpenHashMap<>();
-    private final Set<String> claimed = new HashSet<>();
 
     public ElementThreads() {
     }
@@ -36,16 +32,11 @@ public final class ElementThreads implements CastComponent {
         return live.getInt(elementId);
     }
 
-    public boolean claim(@Nonnull String stageId) {
-        return claimed.add(stageId);
-    }
-
     @Nonnull
     @Override
     public ElementThreads copy() {
         var copy = new ElementThreads();
         copy.live.putAll(live);
-        copy.claimed.addAll(claimed);
         return copy;
     }
 

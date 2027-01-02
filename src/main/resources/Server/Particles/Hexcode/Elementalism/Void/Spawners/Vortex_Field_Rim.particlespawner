@@ -1,0 +1,99 @@
+{
+  "Shape": "Sphere",
+  "RenderMode": "BlendAdd",
+  "ParticleRotationInfluence": "None",
+  "LinearFiltering": true,
+  "LightInfluence": 0.0,
+  "MaxConcurrentParticles": 3,
+  "ParticleLifeSpan": {
+    "Min": 2.0,
+    "Max": 2.0
+  },
+  "SpawnRate": {
+    "Min": 1.0,
+    "Max": 1.0
+  },
+  "TrailSpawnerPositionMultiplier": 0.0,
+  "TrailSpawnerRotationMultiplier": 0.0,
+  "Particle": {
+    "Texture": "Particles/Textures/Basic/Ring6.png",
+    "ScaleRatioConstraint": "OneToOne",
+    "InitialAnimationFrame": {
+      "Scale": {
+        "X": {
+          "Min": 0.79,
+          "Max": 0.79
+        },
+        "Y": {
+          "Min": 0.79,
+          "Max": 0.79
+        }
+      },
+      "Opacity": 1.0,
+      "Rotation": {
+        "X": {
+          "Min": 90.0,
+          "Max": 90.0
+        },
+        "Z": {
+          "Min": -180.0,
+          "Max": 180.0
+        }
+      }
+    },
+    "Animation": {
+      "0": {
+        "Scale": {
+          "X": {
+            "Min": 1.0,
+            "Max": 1.0
+          },
+          "Y": {
+            "Min": 1.0,
+            "Max": 1.0
+          }
+        },
+        "Opacity": 0.0
+      },
+      "30": {
+        "Scale": {
+          "X": {
+            "Min": 0.99,
+            "Max": 0.99
+          },
+          "Y": {
+            "Min": 0.99,
+            "Max": 0.99
+          }
+        },
+        "Opacity": 0.95
+      },
+      "70": {
+        "Scale": {
+          "X": {
+            "Min": 0.98,
+            "Max": 0.98
+          },
+          "Y": {
+            "Min": 0.98,
+            "Max": 0.98
+          }
+        },
+        "Opacity": 0.95
+      },
+      "100": {
+        "Scale": {
+          "X": {
+            "Min": 0.97,
+            "Max": 0.97
+          },
+          "Y": {
+            "Min": 0.97,
+            "Max": 0.97
+          }
+        },
+        "Opacity": 0.0
+      }
+    }
+  }
+}

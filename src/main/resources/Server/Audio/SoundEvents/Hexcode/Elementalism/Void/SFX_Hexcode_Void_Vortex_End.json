@@ -1,0 +1,20 @@
+{
+  "Layers": [
+    {
+      "Files": [
+        "Sounds/NPC/Intelligent/Goblins/Feastmaster/NPC_Feastmaster_Slam_02.ogg"
+      ],
+      "Volume": -5.0
+    },
+    {
+      "Files": [
+        "Sounds/Environments/Emitters/Void/Emit_Void_Whisper_03.ogg"
+      ],
+      "Volume": -2.0
+    }
+  ],
+  "Volume": -2.0,
+  "MaxInstance": 3,
+  "PreventSoundInterruption": true,
+  "Parent": "SFX_Attn_Loud"
+}

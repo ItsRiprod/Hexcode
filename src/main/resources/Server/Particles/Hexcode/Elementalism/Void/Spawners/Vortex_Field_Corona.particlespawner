@@ -1,0 +1,82 @@
+{
+  "Shape": "Sphere",
+  "RenderMode": "BlendAdd",
+  "ParticleRotationInfluence": "Billboard",
+  "LinearFiltering": true,
+  "LightInfluence": 0.0,
+  "MaxConcurrentParticles": 4,
+  "ParticleLifeSpan": {
+    "Min": 1.9,
+    "Max": 2.1
+  },
+  "SpawnRate": {
+    "Min": 1.5,
+    "Max": 1.5
+  },
+  "TrailSpawnerPositionMultiplier": 0.0,
+  "TrailSpawnerRotationMultiplier": 0.0,
+  "Particle": {
+    "Texture": "Particles/Textures/Basic/Ball7.png",
+    "ScaleRatioConstraint": "OneToOne",
+    "InitialAnimationFrame": {
+      "Scale": {
+        "X": {
+          "Min": 0.78,
+          "Max": 0.86
+        },
+        "Y": {
+          "Min": 0.78,
+          "Max": 0.86
+        }
+      },
+      "Opacity": 1.0,
+      "Rotation": {
+        "Z": {
+          "Min": -180.0,
+          "Max": 180.0
+        }
+      }
+    },
+    "Animation": {
+      "0": {
+        "Scale": {
+          "X": {
+            "Min": 0.9,
+            "Max": 0.9
+          },
+          "Y": {
+            "Min": 0.9,
+            "Max": 0.9
+          }
+        },
+        "Opacity": 0.0
+      },
+      "40": {
+        "Scale": {
+          "X": {
+            "Min": 1,
+            "Max": 1
+          },
+          "Y": {
+            "Min": 1,
+            "Max": 1
+          }
+        },
+        "Opacity": 0.55
+      },
+      "100": {
+        "Scale": {
+          "X": {
+            "Min": 0.82,
+            "Max": 0.82
+          },
+          "Y": {
+            "Min": 0.82,
+            "Max": 0.82
+          }
+        },
+        "Opacity": 0.0
+      }
+    }
+  }
+}

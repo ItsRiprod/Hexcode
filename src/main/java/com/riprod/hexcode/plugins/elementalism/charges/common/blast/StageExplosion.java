@@ -29,21 +29,17 @@ public class StageExplosion extends ExplosionConfig {
         return this.damageBlocks;
     }
 
-    public float getEntityRadius() {
-        return this.entityDamageRadius;
-    }
-
-    public String getEntityDamageCause() {
-        return this.entityDamageCauseId;
-    }
-
     public StageExplosion sparingBlocks() {
         return CODEC.decodeAndInherit(new BsonDocument("DamageBlocks", BsonBoolean.FALSE), this, new ExtraInfo());
     }
 
     public Vector3d openCenter(Vector3d target, @Nullable Vector3d caster, World world) {
+        return openCenter(target, caster, world, this.damageBlocks);
+    }
+
+    public static Vector3d openCenter(Vector3d target, @Nullable Vector3d caster, World world, boolean breaksBlocks) {
         var cell = Vector3dUtil.toVector3i(target);
-        if (!stopsRays(BlockAccess.blockId(world, cell), this.damageBlocks)) {
+        if (!stopsRays(BlockAccess.blockId(world, cell), breaksBlocks)) {
             return target;
         }
         var nearest = caster != null ? caster : EffectsUtils.blockCenter(new Vector3i(cell).add(Vector3iUtil.UP));

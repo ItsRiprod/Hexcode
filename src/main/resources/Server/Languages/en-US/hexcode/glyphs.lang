@@ -945,6 +945,13 @@ Electrocute.Next.description=Fires when the status ends
 Electrocute.target.name=Target
 Electrocute.target.description=Entity to affect
 
+Converge.name=Converge
+Converge.description=Drags nearby creatures and dropped items to the target. Each creature caught takes void damage for every other creature caught
+Converge.Next.name=Next
+Converge.Next.description=The next glyph in the chain
+Converge.target.name=Target
+Converge.target.description=Creature or place to pull toward
+
 Drown.name=Drown
 Drown.description=A small burst of water damage that leaves the target wet. Spends surplus Water charge to hit harder
 Drown.Next.name=Next

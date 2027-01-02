@@ -145,36 +145,58 @@
       }
     },
     "100": {
-      "Type": "Converge",
-      "Id": "Converge",
-      "Name": "server.hexcode.elementalism.converge.name",
-      "Description": "server.hexcode.elementalism.converge.description",
-      "Lore": "server.hexcode.elementalism.converge.lore",
-      "Explosion": {
-        "DamageEntities": true,
-        "DamageBlocks": false,
-        "DetonateExplosiveBlocks": false,
-        "EntityDamage": 36,
-        "EntityDamageCause": "Void",
-        "EntityDamageRadius": 8,
-        "EntityDamageFalloff": 0.25
-      },
-      "Knockback": {
+      "Type": "Vortex",
+      "Id": "Vortex",
+      "Name": "server.hexcode.elementalism.vortex.name",
+      "Description": "server.hexcode.elementalism.vortex.description",
+      "Lore": "server.hexcode.elementalism.vortex.lore",
+      "Radius": 6,
+      "Duration": 6,
+      "Effect": "Vortex",
+      "Pull": {
         "Type": "Radial",
         "Angle": 180,
+        "Force": 1.7,
+        "VelocityType": "Add",
         "VelocityConfig": {
-          "AirResistance": 0.97,
-          "AirResistanceMax": 0.96,
-          "GroundResistance": 0.94,
-          "GroundResistanceMax": 0.3,
-          "Threshold": 3.0
-        },
-        "Force": 20,
-        "VelocityY": 7,
-        "VelocityType": "Set"
+          "GroundResistance": 0.95,
+          "GroundResistanceMax": 0.95,
+          "AirResistance": 0.95,
+          "AirResistanceMax": 0.95,
+          "Threshold": 1.0
+        }
       },
-      "CrushDamage": 3,
-      "PullItems": true,
+      "PullEdge": 0.4,
+      "LoopSound": "SFX_Hexcode_Void_Vortex_Loop",
+      "Beat": 0.5,
+      "Field": {
+        "Parent": "Essence_Void",
+        "Model": "Vortex_Field",
+        "Sustain": {
+          "Particles": [
+            {
+              "SystemId": "Vortex_Field"
+            }
+          ],
+          "Light": 4
+        },
+        "Hit": {
+          "Particles": [
+            {
+              "SystemId": "Vortex_Beat"
+            }
+          ],
+          "Sound": "SFX_Hexcode_Void_Vortex_Beat"
+        },
+        "End": {
+          "Particles": [
+            {
+              "SystemId": "Vortex_Beat"
+            }
+          ],
+          "Sound": "SFX_Hexcode_Void_Vortex_End"
+        }
+      },
       "Effects": {
         "Reach": {
           "Sound": "SFX_Hexcode_Void_Stage_3_Reach"
@@ -200,15 +222,6 @@
             }
           ],
           "Interval": 1.0
-        },
-        "Hit": {
-          "Particles": [
-            {
-              "SystemId": "Converge_Hit"
-            }
-          ],
-          "Sound": "SFX_Hexcode_Void_Stage_3_Hit",
-          "Tint": "Secondary"
         }
       }
     }

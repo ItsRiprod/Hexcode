@@ -40,7 +40,9 @@ import com.riprod.hexcode.plugins.elementalism.charges.life.livinghost.LivingHos
 import com.riprod.hexcode.plugins.elementalism.charges.life.repair.RepairBlock;
 import com.riprod.hexcode.plugins.elementalism.charges.lightning.chain.ChainStage;
 import com.riprod.hexcode.plugins.elementalism.charges.lightning.use.UseBlock;
-import com.riprod.hexcode.plugins.elementalism.charges.voidness.converge.ConvergeStage;
+import com.riprod.hexcode.plugins.elementalism.charges.voidness.vortex.VortexStage;
+import com.riprod.hexcode.plugins.elementalism.charges.voidness.vortex.components.VortexComponent;
+import com.riprod.hexcode.plugins.elementalism.charges.voidness.vortex.systems.VortexSystem;
 import com.riprod.hexcode.plugins.elementalism.charges.water.hostfall.HostFallMethod;
 import com.riprod.hexcode.plugins.elementalism.charges.water.soak.SoakBlock;
 import com.riprod.hexcode.plugins.elementalism.components.assets.ElementAsset;
@@ -51,6 +53,7 @@ import com.riprod.hexcode.plugins.elementalism.components.hexes.ElementThreads;
 import com.riprod.hexcode.plugins.elementalism.components.hexes.ElementalComponent;
 import com.riprod.hexcode.plugins.elementalism.glyphs.bolt.BoltGlyph;
 import com.riprod.hexcode.plugins.elementalism.glyphs.catalyst.CatalystGlyph;
+import com.riprod.hexcode.plugins.elementalism.glyphs.converge.ConvergeGlyph;
 import com.riprod.hexcode.plugins.elementalism.glyphs.drown.DrownGlyph;
 import com.riprod.hexcode.plugins.elementalism.glyphs.electrocute.ElectrocuteConstructHandler;
 import com.riprod.hexcode.plugins.elementalism.glyphs.electrocute.ElectrocuteGlyph;
@@ -100,6 +103,7 @@ public class ElementalismPlugin {
     private static void registerGlyphs() {
         GlyphAsset.register(CatalystGlyph.class, CatalystGlyph.TYPE, CatalystGlyph::new);
         GlyphAsset.register(BoltGlyph.class, BoltGlyph.TYPE, BoltGlyph.CODEC);
+        GlyphAsset.register(ConvergeGlyph.class, ConvergeGlyph.TYPE, ConvergeGlyph.CODEC);
         GlyphAsset.register(DrownGlyph.class, DrownGlyph.TYPE, DrownGlyph.CODEC);
         GlyphAsset.register(ElectrocuteGlyph.class, ElectrocuteGlyph.TYPE, ElectrocuteGlyph.CODEC);
         GlyphAsset.register(FortifyGlyph.class, FortifyGlyph.TYPE, FortifyGlyph.CODEC);
@@ -133,7 +137,7 @@ public class ElementalismPlugin {
         ElementalStage.CODEC.register(HealStage.TYPE, HealStage.class, HealStage.CODEC);
         ElementalStage.CODEC.register(ChainStage.TYPE, ChainStage.class, ChainStage.CODEC);
         ElementalStage.CODEC.register(BlastStage.TYPE, BlastStage.class, BlastStage.CODEC);
-        ElementalStage.CODEC.register(ConvergeStage.TYPE, ConvergeStage.class, ConvergeStage.CODEC);
+        ElementalStage.CODEC.register(VortexStage.TYPE, VortexStage.class, VortexStage.CODEC);
     }
 
     private static void registerStageBlocks() {
@@ -203,7 +207,10 @@ public class ElementalismPlugin {
         var entityStoreRegistry = plugin.getEntityStoreRegistry();
         FortifyWardComponent.setComponentType(
                 entityStoreRegistry.registerComponent(FortifyWardComponent.class, FortifyWardComponent::new));
+        VortexComponent.setComponentType(
+                entityStoreRegistry.registerComponent(VortexComponent.class, VortexComponent::new));
         entityStoreRegistry.registerSystem(new FortifyWardDamageSystem());
+        entityStoreRegistry.registerSystem(new VortexSystem());
         entityStoreRegistry.registerSystem(new StageDamageSystem());
         entityStoreRegistry.registerSystem(new ThawingBlockMoveSystem());
     }

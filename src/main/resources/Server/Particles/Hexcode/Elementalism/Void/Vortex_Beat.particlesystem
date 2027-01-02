@@ -1,0 +1,17 @@
+{
+  "LifeSpan": 0.6,
+  "CullDistance": 100.0,
+  "BoundingRadius": 9.0,
+  "IsImportant": true,
+  "Spawners": [
+    {
+      "SpawnerId": "Vortex_Beat_Ring",
+      "FixedRotation": true,
+      "PositionOffset": {
+        "X": 0.0,
+        "Y": 0.2,
+        "Z": 0.0
+      }
+    }
+  ]
+}

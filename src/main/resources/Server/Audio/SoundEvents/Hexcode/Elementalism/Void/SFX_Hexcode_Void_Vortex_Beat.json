@@ -1,0 +1,16 @@
+{
+  "Layers": [
+    {
+      "Files": [
+        "Sounds/NPC/Mythic/Rex/Rex_Footstep_01.ogg",
+        "Sounds/NPC/Mythic/Rex/Rex_Footstep_02.ogg"
+      ],
+      "Volume": -6.0,
+      "RoundRobinHistorySize": 1
+    }
+  ],
+  "Volume": 2.0,
+  "MaxInstance": 4,
+  "PreventSoundInterruption": true,
+  "Parent": "SFX_Attn_Moderate"
+}

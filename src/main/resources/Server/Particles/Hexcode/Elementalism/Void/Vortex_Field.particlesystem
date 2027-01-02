@@ -1,0 +1,70 @@
+{
+  "CullDistance": 100.0,
+  "BoundingRadius": 9.0,
+  "IsImportant": true,
+  "Spawners": [
+    {
+      "SpawnerId": "Vortex_Field_Shade",
+      "FixedRotation": true,
+      "PositionOffset": {
+        "X": 0.0,
+        "Y": 0.1,
+        "Z": 0.0
+      }
+    },
+    {
+      "SpawnerId": "Vortex_Field_Swirl",
+      "FixedRotation": true,
+      "PositionOffset": {
+        "X": 0.0,
+        "Y": 0.15,
+        "Z": 0.0
+      }
+    },
+    {
+      "SpawnerId": "Vortex_Field_Inflow_Dark",
+      "FixedRotation": true,
+      "PositionOffset": {
+        "X": 0.0,
+        "Y": 0.3,
+        "Z": 0.0
+      }
+    },
+    {
+      "SpawnerId": "Vortex_Field_Inflow",
+      "FixedRotation": true,
+      "PositionOffset": {
+        "X": 0.0,
+        "Y": 0.3,
+        "Z": 0.0
+      }
+    },
+    {
+      "SpawnerId": "Vortex_Field_Rim",
+      "FixedRotation": true,
+      "PositionOffset": {
+        "X": 0.0,
+        "Y": 0.1,
+        "Z": 0.0
+      }
+    },
+    {
+      "SpawnerId": "Vortex_Field_Core",
+      "FixedRotation": true,
+      "PositionOffset": {
+        "X": 0.0,
+        "Y": 1.3,
+        "Z": 0.0
+      }
+    },
+    {
+      "SpawnerId": "Vortex_Field_Corona",
+      "FixedRotation": true,
+      "PositionOffset": {
+        "X": 0.0,
+        "Y": 1.3,
+        "Z": 0.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "CullDistance": 100.0,
+  "BoundingRadius": 2.0,
+  "IsImportant": false,
+  "Spawners": [
+    {
+      "SpawnerId": "Vortex_Caught_Wisps",
+      "FixedRotation": true
+    }
+  ]
+}
