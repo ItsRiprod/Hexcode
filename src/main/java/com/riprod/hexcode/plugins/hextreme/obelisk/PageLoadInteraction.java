@@ -84,14 +84,13 @@ public class PageLoadInteraction extends SimpleInteraction {
 
             Hex hex = PageConfig.resolvePageHex(buffer, held);
             if (hex != null) {
-                session.setPendingImportHex(hex);
+                session.requestReplace(hex, true);
                 spendPage(buffer, playerRef, held);
                 return InteractionState.Finished;
             }
 
             if (isBlankPage(held)) {
-                session.setPendingExportPage(held);
-                return InteractionState.Finished;
+                return inscribePage(buffer, playerRef, ref, session, held);
             }
 
             notify(ref, "hexcode.pages.load.no_hex");
@@ -100,6 +99,21 @@ public class PageLoadInteraction extends SimpleInteraction {
             LOGGER.atSevere().log("[hexcode] PageLoadInteraction failed: %s", e.getMessage());
             return InteractionState.Failed;
         }
+    }
+
+    private static InteractionState inscribePage(CommandBuffer<EntityStore> buffer, Ref<EntityStore> playerRef,
+            @Nullable PlayerRef ref, HexcodeSessionComponent session, ItemStack page) {
+        var hex = SessionUtils.snapshotActiveHex(buffer, session);
+        if (hex == null || hex.getGlyphs().isEmpty()
+                || !(ImbuementUtils.resolveProfile(page) instanceof PageProfile profile)) {
+            notify(ref, "hexcode.pages.write.no_hex");
+            return InteractionState.Failed;
+        }
+        PlayerUtils.setHandItem(buffer, playerRef, HexSlot.MainHand,
+                profile.writeHex(page, profile.getSlotKey(), hex));
+        session.requestReplace(null, false);
+        notify(ref, "hexcode.pages.write.success");
+        return InteractionState.Finished;
     }
 
     private static void spendPage(CommandBuffer<EntityStore> buffer, Ref<EntityStore> playerRef, ItemStack page) {

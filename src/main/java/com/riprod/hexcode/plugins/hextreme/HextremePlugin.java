@@ -2,12 +2,10 @@ package com.riprod.hexcode.plugins.hextreme;
 
 import com.hypixel.hytale.server.core.modules.interaction.interaction.config.Interaction;
 import com.hypixel.hytale.server.core.plugin.JavaPlugin;
-import com.hypixel.hytale.server.core.plugin.JavaPluginInit;
 import com.riprod.hexcode.core.common.execution.config.HexConfigAsset;
 import com.riprod.hexcode.core.common.imbuement.asset.ImbuementProfileAsset;
 import com.riprod.hexcode.core.common.obelisk.registry.ObeliskHandlerRegistry;
 import com.riprod.hexcode.plugins.hextreme.execution.config.PageConfig;
-import com.riprod.hexcode.plugins.hextreme.execution.system.CraftingExportSystem;
 import com.riprod.hexcode.plugins.hextreme.imbuement.PageProfile;
 import com.riprod.hexcode.plugins.hextreme.obelisk.PageLoadInteraction;
 import com.riprod.hexcode.plugins.hextreme.obelisk.PageLoaderObelisk;
@@ -20,7 +18,6 @@ public class HextremePlugin {
         RegisterProfiles(plugin);
         RegisterObelisks(plugin);
         RegisterInteractions(plugin);
-        RegisterSystems(plugin);
         RegisterListeners(plugin);
 
         plugin.getLogger().atFine().log("Hexcode %s sub-plugin v%s initializing...",
@@ -44,10 +41,6 @@ public class HextremePlugin {
     }
 
     private static void RegisterListeners(JavaPlugin plugin) {
-    }
-
-    private static void RegisterSystems(JavaPlugin plugin) {
-        plugin.getEntityStoreRegistry().registerSystem(new CraftingExportSystem());
     }
 
 }

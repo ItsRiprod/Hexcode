@@ -20,7 +20,7 @@ public class Hex {
     private String hexId;
     private String firstGlyphId;
     private String displayName;
-    private List<EncodingStroke> encoding;
+    private List<SigilStroke> sigil;
 
     public Hex() {
         this.hexGraph = new HashMap<>();
@@ -48,17 +48,16 @@ public class Hex {
         this.hexId = other.hexId;
         this.firstGlyphId = other.firstGlyphId;
         this.displayName = other.displayName;
-        this.encoding = copyEncoding(other.encoding);
+        this.sigil = copySigil(other.sigil);
     }
 
-    public void absorb(Hex other, String insertLocation) {
-        Glyph insertGlyph = hexGraph.get(insertLocation);
-        if (insertGlyph == null) return;
-        String otherFirst = other.getFirstGlyphId();
-        if (otherFirst != null) {
-            insertGlyph.addSlotLink(Glyph.NEXT_SLOT, otherFirst);
-        }
+    public boolean absorb(Hex other, String insertLocation) {
+        var insertGlyph = hexGraph.get(insertLocation);
+        var slotKey = insertGlyph != null ? insertGlyph.flowSlotKey() : null;
+        if (slotKey == null || other.getFirstGlyphId() == null) return false;
+        insertGlyph.addSlotLink(slotKey, other.getFirstGlyphId());
         hexGraph.putAll(other.hexGraph);
+        return true;
     }
 
     public Glyph get(String id) {
@@ -124,18 +123,22 @@ public class Hex {
         this.displayName = displayName;
     }
 
-    public List<EncodingStroke> getEncoding() {
-        return encoding;
+    public boolean hasSigil() {
+        return sigil != null;
     }
 
-    public void setEncoding(List<EncodingStroke> encoding) {
-        this.encoding = encoding != null && encoding.isEmpty() ? null : encoding;
+    public List<SigilStroke> getSigil() {
+        return sigil;
     }
 
-    private static List<EncodingStroke> copyEncoding(List<EncodingStroke> source) {
+    public void setSigil(List<SigilStroke> sigil) {
+        this.sigil = sigil != null && sigil.isEmpty() ? null : sigil;
+    }
+
+    private static List<SigilStroke> copySigil(List<SigilStroke> source) {
         if (source == null || source.isEmpty()) return null;
-        List<EncodingStroke> copy = new ArrayList<>(source.size());
-        for (EncodingStroke stroke : source) copy.add(stroke.copy());
+        var copy = new ArrayList<SigilStroke>(source.size());
+        for (var stroke : source) copy.add(stroke.copy());
         return copy;
     }
 
@@ -157,10 +160,10 @@ public class Hex {
                     (c, v) -> c.displayName = v,
                     c -> c.displayName)
             .add()
-            .append(new KeyedCodec<>("Encoding", new ArrayCodec<>(EncodingStroke.CODEC, EncodingStroke[]::new)),
-                    (c, v) -> c.encoding = v != null && v.length > 0 ? new ArrayList<>(List.of(v)) : null,
-                    c -> c.encoding != null && !c.encoding.isEmpty()
-                            ? c.encoding.toArray(EncodingStroke[]::new) : null)
+            .append(new KeyedCodec<>("Encoding", new ArrayCodec<>(SigilStroke.CODEC, SigilStroke[]::new)),
+                    (c, v) -> c.sigil = v != null && v.length > 0 ? new ArrayList<>(List.of(v)) : null,
+                    c -> c.sigil != null && !c.sigil.isEmpty()
+                            ? c.sigil.toArray(SigilStroke[]::new) : null)
             .add()
             .build();
 
@@ -172,13 +175,13 @@ public class Hex {
         newHex.setFirstGlyphId(this.firstGlyphId);
         newHex.set(this.hexId);
         newHex.setDisplayName(this.displayName);
-        newHex.encoding = copyEncoding(this.encoding);
+        newHex.sigil = copySigil(this.sigil);
         return newHex;
     }
 
     @Override
     public String toString() {
         return "Hex{id=" + hexId + ", displayName=" + displayName + ", firstGlyphId=" + firstGlyphId
-                + ", encoded=" + (encoding != null) + ", glyphs=" + hexGraph.values() + "}";
+                + ", sigil=" + (sigil != null) + ", glyphs=" + hexGraph.values() + "}";
     }
 }

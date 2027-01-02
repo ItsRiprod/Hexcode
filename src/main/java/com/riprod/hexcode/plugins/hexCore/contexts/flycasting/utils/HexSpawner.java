@@ -94,13 +94,15 @@ public class HexSpawner {
         return hexRef;
     }
 
-    public static void MergeGlyphs(CommandBuffer<EntityStore> accessor, GlyphComponent droppedOnGlyph,
-            HexComponent draggedHex, float eyeHeight) {
+    public static boolean mergeGlyphs(CommandBuffer<EntityStore> accessor, GlyphComponent droppedOnGlyph,
+            HexComponent draggedHex) {
 
         HexComponent droppedOnHex = accessor.getComponent(droppedOnGlyph.getHexRef(), HexComponent.getComponentType());
         Hex hex1 = droppedOnHex.getHex();
 
-        hex1.absorb(draggedHex.getHex(), droppedOnGlyph.getId());
+        if (!hex1.absorb(draggedHex.getHex(), droppedOnGlyph.getId())) {
+            return false;
+        }
 
         Map<String, Ref<EntityStore>> droppedGlyphs = draggedHex.getChildGlyphRefs();
         droppedOnHex.addChildGlyphRefs(droppedGlyphs);
@@ -129,5 +131,6 @@ public class HexSpawner {
         GlyphComponent rootGlyphComponent = accessor.getComponent(rootGlyph, GlyphComponent.getComponentType());
 
         HexRelayout.relayout(accessor, droppedOnHex, rootGlyphComponent);
+        return true;
     }
 }

@@ -13,9 +13,8 @@ import com.hypixel.hytale.component.query.Query;
 import com.hypixel.hytale.component.system.tick.EntityTickingSystem;
 import com.hypixel.hytale.logger.HytaleLogger;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
+import com.riprod.hexcode.core.common.pedestal.session.PedestalSession;
 import com.riprod.hexcode.core.common.context.ContextTransitionService;
-import com.riprod.hexcode.core.common.pedestal.component.PedestalBlockComponent;
-import com.riprod.hexcode.core.common.pedestal.session.SessionUtils;
 import com.riprod.hexcode.core.common.pedestal.utils.PedestalBlockUtil;
 import com.riprod.hexcode.plugins.hexCore.contexts.crafting.component.CraftingState;
 import com.riprod.hexcode.plugins.hexCore.pedestals.PedestalSceneHover;
@@ -41,24 +40,12 @@ public class CraftingTickSystem extends EntityTickingSystem<EntityStore> {
                 drainAnchors(buffer, craftingComp);
             }
 
-            PedestalBlockComponent pedestal = PedestalBlockUtil.resolvePedestal(player, buffer);
-            if (pedestal == null) {
+            var active = PedestalSession.of(player, buffer);
+            if (active == null || PedestalBlockUtil.outsideRadius(buffer, player, active.pedestal())) {
                 ContextTransitionService.exit(buffer, player, CraftingState.CONTEXT_ID);
                 return;
             }
-
-            if (PedestalBlockUtil.outsideRadius(buffer, player, pedestal)) {
-                ContextTransitionService.exit(buffer, player, CraftingState.CONTEXT_ID);
-                return;
-            }
-
-            var session = SessionUtils.resolveSession(pedestal, buffer);
-            if (session == null) {
-                ContextTransitionService.exit(buffer, player, CraftingState.CONTEXT_ID);
-                return;
-            }
-
-            PedestalSceneHover.tick(buffer, dt, player, pedestal, session);
+            PedestalSceneHover.tick(buffer, dt, player, active.pedestal(), active.session());
         } catch (Exception e) {
             LOGGER.atSevere().withCause(e).log("[hexcode] crafting tick failed");
         }

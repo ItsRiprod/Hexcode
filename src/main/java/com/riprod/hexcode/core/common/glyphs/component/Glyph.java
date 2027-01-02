@@ -218,6 +218,21 @@ public class Glyph {
         return slotSchema().configs();
     }
 
+    @Nullable
+    public String flowSlotKey() {
+        var configs = effectiveSlots();
+        var next = configs.get(NEXT_SLOT);
+        if (next != null && next.isFlow()) {
+            return NEXT_SLOT;
+        }
+        for (var entry : configs.entrySet()) {
+            if (entry.getValue().isFlow()) {
+                return entry.getKey();
+            }
+        }
+        return null;
+    }
+
     public Slot getOrCreateSlot(String key) {
         Slot existing = slots.get(key);
         if (existing != null)
@@ -303,7 +318,7 @@ public class Glyph {
 
         hexContext.pushResolving(linked.getId());
         try {
-            HexVar v = requireFinite(linkedAsset.readValue(linked, hexContext));
+            var v = requireFinite(linkedAsset.read(linked, hexContext));
             return v != null ? v : resolveAssetDefault(key, hexContext, defaultSupplier);
         } finally {
             hexContext.popResolving();
@@ -408,7 +423,7 @@ public class Glyph {
 
             hexContext.pushResolving(linked.getId());
             try {
-                HexVar value = requireFinite(linkedAsset.readValue(linked, hexContext));
+                var value = requireFinite(linkedAsset.read(linked, hexContext));
                 if (value != null)
                     resolved.add(value);
             } finally {

@@ -8,7 +8,6 @@ import java.util.Set;
 import javax.annotation.Nonnull;
 
 import org.joml.Vector3d;
-import org.joml.Vector3f;
 import org.joml.Vector3i;
 
 import com.hypixel.hytale.codec.Codec;
@@ -29,12 +28,10 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.riprod.hexcode.core.common.hexes.codec.DecodeIssue;
 import com.riprod.hexcode.core.common.hexes.codec.DecodeResult;
 import com.riprod.hexcode.core.common.hexes.component.Hex;
-import com.riprod.hexcode.core.common.hexes.component.HexComponent;
 import com.riprod.hexcode.core.common.hexes.utils.HexUtils;
 import com.riprod.hexcode.core.common.pedestal.session.HexcodeSessionComponent;
 import com.riprod.hexcode.core.common.pedestal.session.SessionUtils;
 import com.riprod.hexcode.plugins.hexCore.obelisks.ObeliskStatus;
-import com.riprod.hexcode.utils.VfxUtil;
 
 public class ImportExportPage extends InteractiveCustomUIPage<ImportExportPage.PageEventData> {
 
@@ -117,17 +114,7 @@ public class ImportExportPage extends InteractiveCustomUIPage<ImportExportPage.P
             return;
         }
 
-        Hex hex = null;
-        Ref<EntityStore> activeHexRef = SessionUtils.findPreviewForSlot(session, slotKey);
-        if (activeHexRef != null && activeHexRef.isValid()) {
-            HexComponent hexComp = store.getComponent(activeHexRef, HexComponent.getComponentType());
-            if (hexComp != null) {
-                hex = hexComp.getHex();
-            }
-        }
-        if (hex == null || hex.getGlyphs().isEmpty()) {
-            hex = session.getHexAt(slotKey, store);
-        }
+        var hex = SessionUtils.snapshotActiveHex(store, session);
         if (hex == null || hex.getGlyphs().isEmpty()) {
             showStatus(ObeliskStatus.ERROR,
                     Message.translation("hexcode.obelisks.transfer.export_empty").param("slot", slotKey));
@@ -193,7 +180,7 @@ public class ImportExportPage extends InteractiveCustomUIPage<ImportExportPage.P
             return;
         }
 
-        importSession.setPendingImportHex(hex);
+        importSession.requestReplace(hex, true);
 
         var warnings = filterNonInfo(result.getIssues());
         var imported = Message.translation("hexcode.obelisks.transfer.imported")

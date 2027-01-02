@@ -1,9 +1,7 @@
 {
   "PedestalType": "Component",
   "CategoryId": "Hexcode.Components",
-  "EnabledObelisks": [
-    "encryption"
-  ],
+  "EntryContext": "unlocking",
   "Slots": {
     "Default": {
       "Label": "hexcode.components.slot.label",

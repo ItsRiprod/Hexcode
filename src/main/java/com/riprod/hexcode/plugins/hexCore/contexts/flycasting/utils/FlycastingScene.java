@@ -19,6 +19,7 @@ import com.riprod.hexcode.core.common.hexbook.component.HexBookAsset;
 import com.riprod.hexcode.core.common.hexcaster.utils.CasterInventory;
 import com.riprod.hexcode.core.common.hexcaster.utils.PlayerUtils;
 import com.riprod.hexcode.core.common.hexes.component.Hex;
+import com.riprod.hexcode.plugins.hexCore.components.utils.ComponentInstanceUtils;
 import com.riprod.hexcode.utils.CleanupUtils;
 import com.riprod.hexcode.utils.HexSlot;
 
@@ -49,7 +50,8 @@ public final class FlycastingScene {
         FlycastingState state = new FlycastingState();
         state.setCastingRootRef(castingRootRef);
         state.setLayoutId(capture != null ? capture.getLayoutId() : null);
-        state.setActiveHexes(HexSpawner.spawnHexes(buffer, player, castingRootRef, hexes, castStyleId,
+        var shown = hexes.stream().map(ComponentInstanceUtils::collapseToSigil).toList();
+        state.setActiveHexes(HexSpawner.spawnHexes(buffer, player, castingRootRef, shown, castStyleId,
                 state.getLayoutId()));
         return state;
     }

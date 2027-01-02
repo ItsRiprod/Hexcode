@@ -27,8 +27,8 @@ import com.riprod.hexcode.core.common.pedestal.PedestalSlot;
 import com.riprod.hexcode.core.common.hexes.component.Hex;
 import com.riprod.hexcode.core.common.imbuement.component.ImbuementData;
 import com.riprod.hexcode.core.common.imbuement.utils.ImbuementUtils;
-import com.riprod.hexcode.core.common.obelisk.registry.ObeliskHandlerKeyValidator;
 import com.riprod.hexcode.core.common.pedestal.constants.PedestalState;
+import com.riprod.hexcode.core.common.pedestal.registries.PedestalContextKeyValidator;
 
 import javax.annotation.Nullable;
 import java.util.EnumMap;
@@ -48,7 +48,7 @@ public abstract class ImbuementProfileAsset
     @Nullable
     protected ItemArmorSlot armorSlot;
     protected String[] excludedCategories = new String[0];
-    protected String[] enabledObelisks = new String[0];
+    protected String entryContext = "selecting";
     @Nullable
     protected String defaultsId;
     @Nullable
@@ -84,11 +84,8 @@ public abstract class ImbuementProfileAsset
         return excludedCategories;
     }
 
-    public boolean allowsObelisk(String handlerId) {
-        for (String enabled : enabledObelisks) {
-            if (enabled.equals(handlerId)) return true;
-        }
-        return false;
+    public String getEntryContext() {
+        return entryContext;
     }
 
     @Nullable
@@ -138,16 +135,6 @@ public abstract class ImbuementProfileAsset
         return ImbuementUtils.write(stored, slotKey, ImbuementUtils.fromHex(hex));
     }
 
-    // context routing: null id lets the pedestal handler apply its own default (selecting)
-    @Nullable
-    public String getEntryContextId() {
-        return null;
-    }
-
-    public int getEntryPriority() {
-        return -1;
-    }
-
     // whether writing metadata should also encode a BLOCK_HOLDER (block-backed imbuements)
     public boolean writesBlockHolder() {
         return false;
@@ -183,14 +170,13 @@ public abstract class ImbuementProfileAsset
                 .addValidatorLate(() -> new ArrayValidator<>(ItemCategory.VALIDATOR_CACHE.getValidator().late()).late())
                 .documentation("Optional. If any of an item's Categories matches an entry in this list, the profile rejects the item.")
                 .add()
-                .appendInherited(new KeyedCodec<>("EnabledObelisks",
-                        new ArrayCodec<>(Codec.STRING, String[]::new)),
-                        (a, v) -> { if (v != null) a.enabledObelisks = v; },
-                        a -> a.enabledObelisks,
-                        (a, p) -> a.enabledObelisks = p.enabledObelisks)
-                .metadata(new UIEditor(new UIEditor.Dropdown("HexcodeObeliskHandlers")))
-                .addValidatorLate(() -> new ArrayValidator<>(ObeliskHandlerKeyValidator.INSTANCE.late()).late())
-                .documentation("Optional. Restricted obelisk handler ids this profile may bind; universal obelisks always bind.")
+                .appendInherited(new KeyedCodec<>("EntryContext", Codec.STRING),
+                        (a, v) -> { if (v != null) a.entryContext = v; },
+                        a -> a.entryContext,
+                        (a, p) -> a.entryContext = p.entryContext)
+                .metadata(new UIEditor(new UIEditor.Dropdown("HexcodePedestalContexts")))
+                .addValidator(PedestalContextKeyValidator.INSTANCE)
+                .documentation("Pedestal context the item opens into. \"unlocking\" asks for the Sigil of a spell before it can be edited.")
                 .add()
                 .appendInherited(new KeyedCodec<>("Defaults", HexConfigAsset.CHILD_ASSET_CODEC),
                         (a, v) -> a.defaultsId = v,

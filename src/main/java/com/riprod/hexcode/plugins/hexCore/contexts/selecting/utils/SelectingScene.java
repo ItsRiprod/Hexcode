@@ -17,6 +17,7 @@ import com.riprod.hexcode.core.common.pedestal.component.PedestalBlockComponent;
 import com.riprod.hexcode.core.common.pedestal.events.PedestalSystem;
 import com.riprod.hexcode.core.common.pedestal.entity.PedestalEntity;
 import com.riprod.hexcode.core.common.pedestal.session.HexcodeSessionComponent;
+import com.riprod.hexcode.plugins.hexCore.components.utils.ComponentInstanceUtils;
 import com.riprod.hexcode.plugins.hexCore.contexts.selecting.nodes.preview.PreviewNodeHandler;
 import com.riprod.hexcode.plugins.hexCore.contexts.utils.RadialPositionUtil;
 
@@ -47,8 +48,10 @@ public final class SelectingScene {
         for (Map.Entry<String, PedestalSlot> entry : slots.entrySet()) {
             Vector3f offset = offsets.get(i++);
             String slotKey = entry.getKey();
+            var hex = session.getHexAt(slotKey, buffer);
             spawnedRefs.add(PreviewNodeHandler.spawnForSlot(buffer, session, playerRef, anchorPos,
-                    offset, slotKey, entry.getValue(), session.getHexAt(slotKey, buffer)));
+                    offset, slotKey, entry.getValue(),
+                    hex != null ? ComponentInstanceUtils.collapseToSigil(hex) : null));
         }
 
         session.setHexPreviewRefs(spawnedRefs);

@@ -18,7 +18,7 @@ import com.hypixel.hytale.server.core.asset.type.model.config.ModelParticle;
 import com.riprod.hexcode.core.common.drawing.registry.ShapeAsset;
 import com.riprod.hexcode.core.common.effects.registry.GlyphEffects;
 import com.riprod.hexcode.core.common.glyphs.registry.GlyphAsset;
-import com.riprod.hexcode.core.common.hexes.component.EncodingStroke;
+import com.riprod.hexcode.core.common.hexes.component.SigilStroke;
 
 public final class GlyphModelUtil {
 
@@ -131,13 +131,13 @@ public final class GlyphModelUtil {
     }
 
     @Nonnull
-    public static ModelAttachment[] deriveFromStrokes(@Nullable List<EncodingStroke> strokes) {
+    public static ModelAttachment[] deriveFromStrokes(@Nullable List<SigilStroke> strokes) {
         if (strokes == null || strokes.isEmpty()) {
             return EMPTY;
         }
 
         List<ModelAttachment> attachments = new ArrayList<>(strokes.size());
-        for (EncodingStroke stroke : strokes) {
+        for (var stroke : strokes) {
             ShapeAsset shape = ShapeAsset.getAssetMap().getAsset(stroke.getShapeId());
             if (shape == null) {
                 continue;

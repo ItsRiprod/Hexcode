@@ -42,6 +42,8 @@ import com.riprod.hexcode.core.common.execution.impact.Impact;
 import com.riprod.hexcode.core.common.glyphs.component.Glyph;
 import com.riprod.hexcode.core.common.glyphs.icon.GlyphIconEditorButton;
 import com.riprod.hexcode.core.common.glyphs.icon.GlyphIconStore;
+import com.riprod.hexcode.core.common.glyphs.plugin.GlyphPlugin;
+import com.riprod.hexcode.core.common.glyphs.plugin.GlyphPluginList;
 import com.riprod.hexcode.core.common.glyphs.utils.GlyphCostUtil;
 import com.riprod.hexcode.core.common.glyphs.variables.HexVar;
 import com.riprod.hexcode.core.common.effects.registry.GlyphEffects;
@@ -82,6 +84,7 @@ public abstract class GlyphAsset implements JsonAssetWithMap<String, DefaultAsse
     protected ArrayList<String> shapes = new ArrayList<>();
     protected LinkedHashMap<String, String> slots = new LinkedHashMap<>();
     protected String effectsId;
+    protected String[] pluginIds = new String[0];
 
     public static AssetStore<String, GlyphAsset, DefaultAssetMap<String, GlyphAsset>> getAssetStore() {
         if (ASSET_STORE == null) {
@@ -107,6 +110,48 @@ public abstract class GlyphAsset implements JsonAssetWithMap<String, DefaultAsse
     /** Invoked whenever the value of the glyph is read */
     public HexVar readValue(Glyph glyph, HexContext hexContext) {
         return hexContext.getOwnVariable(glyph.getId());
+    }
+
+    @Nullable
+    public final HexVar read(Glyph glyph, HexContext hexContext) {
+        if (this.pluginIds.length == 0)
+            return readValue(glyph, hexContext);
+        for (var plugin : getPlugins()) {
+            try {
+                var value = plugin.onRead(glyph, hexContext);
+                if (value != null)
+                    return value;
+            } catch (Exception e) {
+                GlyphPluginList.warn(plugin, glyph, e);
+            }
+        }
+        return readValue(glyph, hexContext);
+    }
+
+    public final float manaCost(Glyph glyph) {
+        var cost = collectMana(glyph, this);
+        if (this.pluginIds.length == 0)
+            return cost;
+        for (var plugin : getPlugins()) {
+            try {
+                cost = plugin.manaCost(glyph, cost);
+            } catch (Exception e) {
+                GlyphPluginList.warn(plugin, glyph, e);
+            }
+        }
+        return cost;
+    }
+
+    public List<GlyphPlugin> getPlugins() {
+        if (this.pluginIds.length == 0)
+            return List.of();
+        var resolved = new ArrayList<GlyphPlugin>(this.pluginIds.length);
+        for (var pluginId : this.pluginIds) {
+            var plugin = GlyphPlugin.getAssetMap().getAsset(pluginId);
+            if (plugin != null && plugin.isEnabled())
+                resolved.add(plugin);
+        }
+        return resolved;
     }
 
     @Nonnull
@@ -205,6 +250,11 @@ public abstract class GlyphAsset implements JsonAssetWithMap<String, DefaultAsse
                 if (folder != null && !schema.folders().containsKey(entry.getKey()))
                     LOGGER.atWarning().log("glyph %s: slot %s ignores Folder %s (missing, looping or not an Input or Next slot)",
                             asset.getId(), entry.getKey(), folder);
+            }
+            for (var pluginId : asset.pluginIds) {
+                if (GlyphPlugin.getAssetMap().getAsset(pluginId) == null)
+                    LOGGER.atWarning().log("glyph %s: plugin %s is not loaded and is skipped", asset.getId(),
+                            pluginId);
             }
         }
     }
@@ -400,6 +450,14 @@ public abstract class GlyphAsset implements JsonAssetWithMap<String, DefaultAsse
                 .documentation("The effects of the glyph - palette, body model and particles and sounds per slot")
                 .metadata(UIDefaultCollapsedState.UNCOLLAPSED)
                 .metadata(new UIEditorSectionStart("Effects"))
+                .add()
+
+                .appendInherited(new KeyedCodec<>("Plugins", GlyphPlugin.CHILD_ASSET_CODEC_ARRAY),
+                        (a, v) -> a.pluginIds = v != null ? v : new String[0],
+                        a -> a.pluginIds,
+                        (a, p) -> a.pluginIds = p.pluginIds)
+                .documentation("Glyph plugins run in order before the glyph, each by id or inline")
+                .metadata(new UIEditorSectionStart("Plugins"))
                 .add()
                 .build();
     }

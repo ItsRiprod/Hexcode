@@ -26,7 +26,6 @@ import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
 import com.riprod.hexcode.core.common.glyphs.component.Glyph;
 import com.riprod.hexcode.core.common.glyphs.component.Slot;
 import com.riprod.hexcode.core.common.hexes.component.Hex;
-import com.riprod.hexcode.core.common.hexes.component.HexComponent;
 import com.riprod.hexcode.core.common.pedestal.session.HexcodeSessionComponent;
 import com.riprod.hexcode.core.common.pedestal.session.SessionUtils;
 import com.riprod.hexcode.plugins.hexCore.contexts.crafting.nodes.slot.named.NamedSlot;
@@ -187,12 +186,7 @@ public class HexNamePage extends InteractiveCustomUIPage<HexNamePage.PageEventDa
         if (session == null) {
             return null;
         }
-        Ref<EntityStore> activeHexRef = session.getActiveContainerRef();
-        if (activeHexRef == null || !activeHexRef.isValid()) {
-            return null;
-        }
-        HexComponent hexComp = store.getComponent(activeHexRef, HexComponent.getComponentType());
-        return hexComp != null ? hexComp.getHex() : null;
+        return session.getActiveHex(store);
     }
 
     private void showError(String translationKey) {

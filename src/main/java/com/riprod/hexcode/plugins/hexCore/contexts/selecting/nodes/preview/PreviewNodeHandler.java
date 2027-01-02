@@ -1,7 +1,5 @@
 package com.riprod.hexcode.plugins.hexCore.contexts.selecting.nodes.preview;
 
-import com.riprod.hexcode.core.common.node.BaseNodeHandler;
-
 import java.util.UUID;
 
 import com.hypixel.hytale.component.AddReason;
@@ -25,6 +23,8 @@ import com.hypixel.hytale.server.core.modules.entity.component.PersistentModel;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.modules.entity.tracker.NetworkId;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
+import com.riprod.hexcode.core.common.pedestal.session.PedestalSession;
+import com.riprod.hexcode.core.common.node.BaseNodeHandler;
 import com.riprod.hexcode.api.dispatch.SlotSelectedEvent;
 import com.riprod.hexcode.core.common.glyphs.component.Glyph;
 import com.riprod.hexcode.core.common.glyphs.component.GlyphComponent;
@@ -35,9 +35,7 @@ import com.riprod.hexcode.core.common.hover.component.HoverableComponent;
 import com.riprod.hexcode.core.common.hover.component.HoverableType;
 import com.riprod.hexcode.core.common.pedestal.PedestalSlot;
 import com.riprod.hexcode.core.common.node.component.SlotComponent;
-import com.riprod.hexcode.core.common.pedestal.component.PedestalBlockComponent;
 import com.riprod.hexcode.core.common.pedestal.session.HexcodeSessionComponent;
-import com.riprod.hexcode.core.common.pedestal.utils.PedestalBlockUtil;
 import com.riprod.hexcode.core.common.utilities.component.DebugComponent;
 import com.riprod.hexcode.plugins.hexCore.layouts.RadialTreeLayout;
 import com.riprod.hexcode.core.common.positioning.layout.LayoutParams;
@@ -46,7 +44,6 @@ import com.riprod.hexcode.core.common.positioning.utils.HexEntities;
 import com.riprod.hexcode.core.common.node.component.NodeComponent;
 import com.riprod.hexcode.core.common.pedestal.constants.CraftingColors;
 import com.riprod.hexcode.core.common.pedestal.constants.PedestalState;
-import com.riprod.hexcode.core.common.pedestal.session.SessionUtils;
 import com.hypixel.hytale.logger.HytaleLogger;
 
 /**
@@ -164,17 +161,12 @@ public class PreviewNodeHandler extends BaseNodeHandler {
     @Override
     public InteractionState enter(CommandBuffer<EntityStore> accessor, Ref<EntityStore> node,
             Ref<EntityStore> playerRef) {
-        PedestalBlockComponent pedestal = PedestalBlockUtil.resolvePedestal(playerRef, accessor);
-        if (pedestal == null) {
-            logger.atWarning().log("container enter: pedestal is null");
+        var active = PedestalSession.of(playerRef, accessor);
+        if (active == null) {
+            logger.atWarning().log("container enter: no active pedestal session");
             return InteractionState.Failed;
         }
-
-        HexcodeSessionComponent session = SessionUtils.resolveSession(pedestal, accessor);
-        if (session == null) {
-            logger.atWarning().log("container enter: session is null");
-            return InteractionState.Failed;
-        }
+        var session = active.session();
 
         if (!session.isOwner(playerRef) || !session.getHexPreviewRefs().contains(node)) {
             return InteractionState.Failed;

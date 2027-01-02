@@ -8,6 +8,7 @@ import com.hypixel.hytale.server.core.plugin.JavaPluginInit;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.riprod.hexcode.api.event.CastEvent;
 import com.riprod.hexcode.core.common.construct.registry.ConstructRegistry;
+import com.riprod.hexcode.core.common.glyphs.plugin.GlyphPlugin;
 import com.riprod.hexcode.core.common.imbuement.component.ImbuedArmorMarker;
 import com.riprod.hexcode.core.common.imbuement.component.ImbuedHotbarMarker;
 import com.riprod.hexcode.core.common.imbuement.dispatch.ImbuementTriggerBootstrap;
@@ -17,6 +18,7 @@ import com.riprod.hexcode.core.common.triggers.handler.TriggerConstructHandler;
 import com.riprod.hexcode.core.common.triggers.registry.ManualTrigger;
 import com.riprod.hexcode.core.common.triggers.registry.TriggerListenerRegistry;
 import com.riprod.hexcode.core.common.triggers.registry.TriggerRegistry;
+import com.riprod.hexcode.plugins.imbued.imbuement.ImbuedBlockGlyphPlugin;
 import com.riprod.hexcode.plugins.imbued.triggers.Ability1Trigger;
 import com.riprod.hexcode.plugins.imbued.triggers.Ability2Trigger;
 import com.riprod.hexcode.plugins.imbued.triggers.Ability3Trigger;
@@ -39,6 +41,7 @@ public class ImbuedPlugin {
         RegisterComponents(plugin);
         RegisterSystems(plugin);
         RegisterConstructs(plugin);
+        registerGlyphPlugins();
         plugin.getLogger().atFine().log("Hexcode %s sub-plugin v%s initializing...",
                 "ImbuedPlugin", plugin.getManifest().getVersion().toString());
 
@@ -94,5 +97,9 @@ public class ImbuedPlugin {
 
     private static void RegisterConstructs(JavaPlugin plugin) {
         ConstructRegistry.register(TriggerConstructHandler.HANDLER_ID, new TriggerConstructHandler());
+    }
+
+    private static void registerGlyphPlugins() {
+        GlyphPlugin.register(ImbuedBlockGlyphPlugin.class, ImbuedBlockGlyphPlugin.TYPE, ImbuedBlockGlyphPlugin.CODEC);
     }
 }

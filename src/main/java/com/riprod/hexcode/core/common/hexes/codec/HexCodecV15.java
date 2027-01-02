@@ -25,7 +25,7 @@ import com.riprod.hexcode.core.common.glyphs.component.RawStateSlot;
 import com.riprod.hexcode.core.common.glyphs.component.Slot;
 import com.riprod.hexcode.core.common.glyphs.registry.GlyphAsset;
 import com.riprod.hexcode.core.common.glyphs.registry.SlotConfig;
-import com.riprod.hexcode.core.common.hexes.component.EncodingStroke;
+import com.riprod.hexcode.core.common.hexes.component.SigilStroke;
 import com.riprod.hexcode.core.common.hexes.component.Hex;
 import com.riprod.hexcode.core.common.hexes.utils.HexUtils;
 
@@ -50,7 +50,7 @@ public class HexCodecV15 {
     private static final int SECTION_EXTRAS = 0x05;
     static final int SECTION_SLOT_STATE = 0x06;
     static final int SECTION_META = 0x07;
-    static final int SECTION_ENCODING = 0x08;
+    static final int SECTION_SIGIL = 0x08;
     static final int SECTION_COMPONENT = 0x09;
 
     public static final int MAX_SECTION_BYTES = 65536;
@@ -197,12 +197,12 @@ public class HexCodecV15 {
         byte[] extrasBytes = encodeRotationExtras(glyphs);
         byte[] slotStateBytes = encodeSlotStates(glyphs);
         byte[] metaBytes = encodeMeta(hex);
-        byte[] encodingBytes = encodeEncoding(hex);
+        byte[] sigilBytes = encodeSigil(hex);
         byte[] componentBytes = encodeComponentTable(glyphs);
 
         ByteArrayOutputStream body = new ByteArrayOutputStream();
         int sectionCount = 4 + (extrasBytes != null ? 1 : 0) + (slotStateBytes != null ? 1 : 0)
-                + (metaBytes != null ? 1 : 0) + (encodingBytes != null ? 1 : 0)
+                + (metaBytes != null ? 1 : 0) + (sigilBytes != null ? 1 : 0)
                 + (componentBytes != null ? 1 : 0);
         CodecUtil.writeByteVarInt(body, sectionCount);
         appendSection(body, SECTION_HEADER, header);
@@ -212,7 +212,7 @@ public class HexCodecV15 {
         if (extrasBytes != null) appendSection(body, SECTION_EXTRAS, extrasBytes);
         if (slotStateBytes != null) appendSection(body, SECTION_SLOT_STATE, slotStateBytes);
         if (metaBytes != null) appendSection(body, SECTION_META, metaBytes);
-        if (encodingBytes != null) appendSection(body, SECTION_ENCODING, encodingBytes);
+        if (sigilBytes != null) appendSection(body, SECTION_SIGIL, sigilBytes);
         if (componentBytes != null) appendSection(body, SECTION_COMPONENT, componentBytes);
         return body.toByteArray();
     }
@@ -434,27 +434,27 @@ public class HexCodecV15 {
     }
 
     @Nullable
-    static byte[] encodeEncoding(Hex hex) {
-        List<EncodingStroke> strokes = hex.getEncoding();
+    static byte[] encodeSigil(Hex hex) {
+        var strokes = hex.getSigil();
         if (strokes == null || strokes.isEmpty()) return null;
         BitWriter bw = new BitWriter();
         bw.writeVarInt(strokes.size());
-        for (EncodingStroke stroke : strokes) {
+        for (var stroke : strokes) {
             CodecUtil.writeBareString(bw, stroke.getShapeId());
             bw.write(Math.round(clamp01(stroke.getRelativeSize()) * 100f), 7);
         }
         return bw.flush();
     }
 
-    static void decodeEncoding(byte[] data, Hex hex) {
+    static void decodeSigil(byte[] data, Hex hex) {
         BitReader br = new BitReader(data);
         int count = br.readVarInt();
-        List<EncodingStroke> strokes = new ArrayList<>(count);
+        var strokes = new ArrayList<SigilStroke>(count);
         for (int i = 0; i < count; i++) {
             String shapeId = CodecUtil.readBareString(br);
-            strokes.add(new EncodingStroke(shapeId, br.read(7) / 100f));
+            strokes.add(new SigilStroke(shapeId, br.read(7) / 100f));
         }
-        if (!strokes.isEmpty()) hex.setEncoding(strokes);
+        if (!strokes.isEmpty()) hex.setSigil(strokes);
     }
 
     record ComponentSection(List<String> table, int[] glyphIndices, int[] tableIndices) {
@@ -727,12 +727,12 @@ public class HexCodecV15 {
             }
         }
 
-        if (sections.containsKey(SECTION_ENCODING)) {
+        if (sections.containsKey(SECTION_SIGIL)) {
             try {
-                decodeEncoding(sections.get(SECTION_ENCODING), hex);
+                decodeSigil(sections.get(SECTION_SIGIL), hex);
             } catch (Exception e) {
-                issues.add(new DecodeIssue("encoding failed: " + e.getMessage()
-                        + "; hex stays unencoded", DecodeIssue.Severity.INFO));
+                issues.add(new DecodeIssue("sigil failed: " + e.getMessage()
+                        + "; hex keeps no sigil", DecodeIssue.Severity.INFO));
             }
         }
 

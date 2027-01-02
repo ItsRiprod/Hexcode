@@ -85,13 +85,13 @@ public final class FlycastingDragHandler {
         var hoveredGlyph = FlycastingHover.glyphOf(buffer, state.getHoveredGlyph());
         if (hoveredGlyph != null) {
             try {
-                var eyeHeight = FlycastingScene.resolveEyeHeight(buffer, player);
-                HexSpawner.MergeGlyphs(buffer, hoveredGlyph, draggedHex, eyeHeight);
-                state.getActiveHexes().remove(draggedRef);
-                state.setDraggingHex(null);
-                FlycastingHover.applyGlyphHover(buffer, state, null);
-                FlycastingHover.play(NodeAction.LINK, buffer, player);
-                return;
+                if (HexSpawner.mergeGlyphs(buffer, hoveredGlyph, draggedHex)) {
+                    state.getActiveHexes().remove(draggedRef);
+                    state.setDraggingHex(null);
+                    FlycastingHover.applyGlyphHover(buffer, state, null);
+                    FlycastingHover.play(NodeAction.LINK, buffer, player);
+                    return;
+                }
             } catch (Exception e) {
                 LOGGER.atWarning().withCause(e).log("Error merging glyphs, dropping instead");
             }

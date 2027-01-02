@@ -12,7 +12,6 @@ import com.hypixel.hytale.builtin.asseteditor.event.AssetEditorActivateButtonEve
 import com.hypixel.hytale.builtin.asseteditor.event.AssetEditorRequestDataSetEvent;
 import com.hypixel.hytale.builtin.asseteditor.event.AssetEditorSelectAssetEvent;
 import com.hypixel.hytale.builtin.beam.asset.Beam;
-import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.event.EventPriority;
 import com.hypixel.hytale.event.EventRegistry;
 import com.hypixel.hytale.server.core.asset.HytaleAssetStore;
@@ -84,6 +83,7 @@ import com.riprod.hexcode.core.common.glyphs.component.GlyphComponent;
 import com.riprod.hexcode.core.common.glyphs.icon.GlyphEditorPreview;
 import com.riprod.hexcode.core.common.glyphs.icon.GlyphIconEditorButton;
 import com.riprod.hexcode.core.common.glyphs.icon.GlyphIconStore;
+import com.riprod.hexcode.core.common.glyphs.plugin.GlyphPlugin;
 import com.riprod.hexcode.core.common.glyphs.registry.GlyphAsset;
 import com.riprod.hexcode.core.common.glyphs.variables.BlockVar;
 import com.riprod.hexcode.core.common.glyphs.variables.EntityVar;
@@ -116,6 +116,8 @@ import com.riprod.hexcode.core.common.pedestal.events.PedestalBlockEvent;
 import com.riprod.hexcode.core.common.pedestal.events.PedestalPlaceEvent;
 import com.riprod.hexcode.core.common.pedestal.session.HexcodeSessionComponent;
 import com.riprod.hexcode.core.common.pedestal.session.SessionTickSystem;
+import com.riprod.hexcode.core.common.pedestal.registries.PedestalContextRegistry;
+import com.riprod.hexcode.core.common.pedestal.system.SessionContextSystem;
 import com.riprod.hexcode.core.common.pedestal.system.SessionRecoverySystem;
 import com.riprod.hexcode.core.common.protection.HexcodeComponent;
 import com.riprod.hexcode.core.common.redirect.EntityRedirectComponent;
@@ -194,35 +196,7 @@ public class HexCore {
                         .loadsAfter(GlyphEffects.class)
                         .loadsBefore(Item.class, Interaction.class, RootInteraction.class)
                         .build());
-        AssetRegistry.register(
-                HytaleAssetStore
-                        .builder(GlyphAsset.class, new DefaultAssetMap<String, GlyphAsset>())
-                        .setPath("Hexcode/Glyphs")
-                        .setCodec(GlyphAsset.CODEC)
-                        .setKeyFunction(GlyphAsset::getId)
-                        .loadsAfter(NodeConfig.class)
-                        .loadsAfter(GlyphEffects.class)
-                        .loadsAfter(ParticleSystem.class)
-                        .loadsAfter(SoundEvent.class)
-                        .loadsAfter(ModelAsset.class)
-                        .loadsAfter(ShapeAsset.class)
-                        .build());
-        AssetRegistry.register(
-                HytaleAssetStore
-                        .builder(ShapeAsset.class, new DefaultAssetMap<String, ShapeAsset>())
-                        .setPath("Hexcode/Shapes")
-                        .setCodec(ShapeAsset.CODEC)
-                        .setKeyFunction(ShapeAsset::getId)
-                        .build());
-        AssetRegistry.register(
-                HytaleAssetStore
-                        .builder(TemplateAsset.class,
-                                new DefaultAssetMap<String, TemplateAsset>())
-                        .setPath("Hexcode/Templates")
-                        .setCodec(TemplateAsset.CODEC)
-                        .setKeyFunction(TemplateAsset::getId)
-                        .loadsAfter(ShapeAsset.class)
-                        .build());
+        registerGlyphAssets();
         AssetRegistry.register(
                 HytaleAssetStore
                         .builder(HexBookAsset.class,
@@ -264,6 +238,47 @@ public class HexCore {
                         .loadsAfter(Item.class)
                         .build());
 
+    }
+
+    @SuppressWarnings("null")
+    private static void registerGlyphAssets() {
+        AssetRegistry.register(
+                HytaleAssetStore
+                        .builder(GlyphPlugin.class, new DefaultAssetMap<String, GlyphPlugin>())
+                        .setPath("Hexcode/Plugins/Glyphs")
+                        .setCodec(GlyphPlugin.CODEC)
+                        .setKeyFunction(GlyphPlugin::getId)
+                        .build());
+        AssetRegistry.register(
+                HytaleAssetStore
+                        .builder(GlyphAsset.class, new DefaultAssetMap<String, GlyphAsset>())
+                        .setPath("Hexcode/Glyphs")
+                        .setCodec(GlyphAsset.CODEC)
+                        .setKeyFunction(GlyphAsset::getId)
+                        .loadsAfter(GlyphPlugin.class)
+                        .loadsAfter(NodeConfig.class)
+                        .loadsAfter(GlyphEffects.class)
+                        .loadsAfter(ParticleSystem.class)
+                        .loadsAfter(SoundEvent.class)
+                        .loadsAfter(ModelAsset.class)
+                        .loadsAfter(ShapeAsset.class)
+                        .build());
+        AssetRegistry.register(
+                HytaleAssetStore
+                        .builder(ShapeAsset.class, new DefaultAssetMap<String, ShapeAsset>())
+                        .setPath("Hexcode/Shapes")
+                        .setCodec(ShapeAsset.CODEC)
+                        .setKeyFunction(ShapeAsset::getId)
+                        .build());
+        AssetRegistry.register(
+                HytaleAssetStore
+                        .builder(TemplateAsset.class,
+                                new DefaultAssetMap<String, TemplateAsset>())
+                        .setPath("Hexcode/Templates")
+                        .setCodec(TemplateAsset.CODEC)
+                        .setKeyFunction(TemplateAsset::getId)
+                        .loadsAfter(ShapeAsset.class)
+                        .build());
     }
 
     private static void registerEntityComponents(JavaPlugin plugin) {
@@ -332,6 +347,13 @@ public class HexCore {
                 .registerComponent(DebugComponent.class, DebugComponent::new);
         DebugComponent.setComponentType(debugComponentType);
 
+        registerEntitySystems(plugin);
+        registerEntityResources(plugin);
+    }
+
+    private static void registerEntitySystems(JavaPlugin plugin) {
+        var entityStoreRegistry = plugin.getEntityStoreRegistry();
+
         entityStoreRegistry.registerSystem(new PedestalBlockEvent());
         entityStoreRegistry.registerSystem(new ObeliskBreakEvent());
         entityStoreRegistry.registerSystem(new DebugTickSystem());
@@ -339,6 +361,7 @@ public class HexCore {
         entityStoreRegistry.registerSystem(new FireTriggerSystem());
         entityStoreRegistry.registerSystem(new SessionTickSystem());
         entityStoreRegistry.registerSystem(new SessionRecoverySystem());
+        entityStoreRegistry.registerSystem(new SessionContextSystem());
         entityStoreRegistry.registerSystem(new ImbuedBlockBreakHandler());
         entityStoreRegistry.registerSystem(new DrawModeLifecycleSystem());
         entityStoreRegistry.registerSystem(new DrawRecognitionSystem());
@@ -347,6 +370,10 @@ public class HexCore {
         plugin.getEventRegistry().register(EventPriority.LATE, LoadAssetEvent.class, e -> {
             GlyphIconStore.generateMissing(plugin.getManifest());
         });
+    }
+
+    private static void registerEntityResources(JavaPlugin plugin) {
+        var entityStoreRegistry = plugin.getEntityStoreRegistry();
 
         var resourceType = entityStoreRegistry.registerResource(
                 HexCacheResource.class, HexCacheResource::new);
@@ -372,7 +399,6 @@ public class HexCore {
                 .registerResource(DebugMessageQueue.class, DebugMessageQueue::new);
         DebugMessageQueue.setResourceType(debugMessageQueueType);
         entityStoreRegistry.registerSystem(new DebugMessageFlushSystem());
-
     }
 
     private static void registerBlockComponents(JavaPlugin plugin) {
@@ -472,6 +498,10 @@ public class HexCore {
         events.register(AssetEditorRequestDataSetEvent.class, "HexcodeObeliskHandlers",
                 (Consumer<AssetEditorRequestDataSetEvent>) e -> e
                         .setResults(ObeliskHandlerRegistry.getAll().keySet()
+                                .toArray(String[]::new)));
+        events.register(AssetEditorRequestDataSetEvent.class, "HexcodePedestalContexts",
+                (Consumer<AssetEditorRequestDataSetEvent>) e -> e
+                        .setResults(PedestalContextRegistry.getAll().keySet()
                                 .toArray(String[]::new)));
         events.register(AssetEditorRequestDataSetEvent.class, "HexcodeCastingStyles",
                 (Consumer<AssetEditorRequestDataSetEvent>) e -> e

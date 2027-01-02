@@ -68,10 +68,10 @@ public final class HexcodeConfig extends Config {
                     + "glyph (Hit) or matches nothing (Fizzle)")
             .addValidatorLate(() -> GlyphEffects.VALIDATOR_CACHE.getValidator().late())
             .add()
-            .append(new KeyedCodec<>("EncryptionEffects", Codec.STRING),
-                    (config, s) -> config.encryptionEffects = s,
-                    config -> config.encryptionEffects)
-            .documentation("GlyphEffects asset played at the encryption obelisk when a hex is locked (Start) or "
+            .append(new KeyedCodec<>("SigilEffects", Codec.STRING),
+                    (config, s) -> config.sigilEffects = s,
+                    config -> config.sigilEffects)
+            .documentation("GlyphEffects asset played at the sigil obelisk when a hex is locked (Start) or "
                     + "unlocked (End)")
             .addValidatorLate(() -> GlyphEffects.VALIDATOR_CACHE.getValidator().late())
             .add()
@@ -205,7 +205,7 @@ public final class HexcodeConfig extends Config {
     @Getter
     private String drawEffects = "Glyph_Draw";
     @Getter
-    private String encryptionEffects = "Obelisk_Encryption";
+    private String sigilEffects = "Obelisk_Sigil";
     private final Map<NodeAction, String> nodeSounds = new EnumMap<>(Map.of(
             NodeAction.HOVER, "SFX_Hexcode_Node_Hover",
             NodeAction.CLICK, "SFX_Hexcode_Node_Click",

@@ -12,10 +12,8 @@ public class GlyphCostListener implements Consumer<GlyphEvent> {
     public void accept(GlyphEvent e) {
         var glyph = e.getGlyph();
         var ctx = e.getContext();
-        var asset = e.getAsset();
 
-        var base = asset.getVolatilityCost(glyph, ctx, asset);
-        var resolved = base * e.getCostMultiplier() + e.getCostFlat();
+        var resolved = e.getBaseCost() * e.getCostMultiplier() + e.getCostFlat();
         e.setResolvedCost(resolved);
         var current = ctx.consumeVolatility(resolved);
         if (!ctx.policy().isBypassVolatilityDepletion() && current <= 0f) {

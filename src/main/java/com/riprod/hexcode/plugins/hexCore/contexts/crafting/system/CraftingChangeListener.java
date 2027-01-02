@@ -12,30 +12,26 @@ import com.hypixel.hytale.component.system.WorldEventSystem;
 import com.hypixel.hytale.logger.HytaleLogger;
 import com.hypixel.hytale.server.core.HytaleServer;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
-import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 
 import org.joml.Vector3d;
 
+import com.riprod.hexcode.core.common.pedestal.registries.PedestalContextRegistry;
+import com.riprod.hexcode.core.common.pedestal.session.PedestalSession;
 import com.riprod.hexcode.api.context.HexContextChangeEvent;
 import com.riprod.hexcode.api.event.CraftingEvent;
-import com.riprod.hexcode.core.common.context.ContextTransitionService;
 import com.riprod.hexcode.core.common.hexes.component.Hex;
 import com.riprod.hexcode.core.common.hexes.component.HexComponent;
 import com.riprod.hexcode.core.common.obelisk.system.ObeliskDispatcher;
 import com.riprod.hexcode.core.common.pedestal.component.PedestalBlockComponent;
 import com.riprod.hexcode.core.common.pedestal.events.PedestalSystem;
-import com.riprod.hexcode.core.common.pedestal.utils.PedestalBlockUtil;
 import com.riprod.hexcode.plugins.hexCore.contexts.crafting.component.CraftingState;
 import com.riprod.hexcode.plugins.hexCore.contexts.crafting.nodes.anchor.AnchorNodeHandler;
 import com.riprod.hexcode.core.common.positioning.utils.HexEntities;
 import com.riprod.hexcode.plugins.hexCore.contexts.crafting.utils.CraftingDragHandler;
-import com.riprod.hexcode.plugins.hexCore.contexts.selecting.component.SelectingState;
 import com.riprod.hexcode.plugins.hexCore.contexts.selecting.nodes.preview.PreviewNodeHandler;
-import com.riprod.hexcode.plugins.hexCore.contexts.utils.GravityUtil;
 import com.riprod.hexcode.core.common.pedestal.PedestalSlot;
 import com.riprod.hexcode.core.common.pedestal.component.HexcasterCraftingComponent;
-import com.riprod.hexcode.core.common.pedestal.constants.PedestalState;
 import com.riprod.hexcode.core.common.pedestal.entity.PedestalEntity;
 import com.riprod.hexcode.core.common.pedestal.session.HexcodeSessionComponent;
 import com.riprod.hexcode.core.common.pedestal.session.SessionUtils;
@@ -72,60 +68,35 @@ public class CraftingChangeListener extends WorldEventSystem<EntityStore, HexCon
             CraftingDragHandler.endDrag(buffer, craftingComp.getDraggingRef(),
                     craftingComp.getHeadAnchorRef(), craftingComp);
         }
-        GravityUtil.exitFly(buffer, player);
-
-        Ref<EntityStore> sessionRef = SessionUtils.getSessionRefByPlayer(player, buffer);
-        HexcodeSessionComponent session = sessionRef != null
-                ? buffer.getComponent(sessionRef, HexcodeSessionComponent.getComponentType())
-                : null;
+        var session = buffer.getComponent(player, HexcodeSessionComponent.getComponentType());
         if (session == null) {
-            if (event.getNewContextId() == null) {
-                ContextTransitionService.setInContextStat(buffer, player, false);
-            }
             return;
         }
 
-        if (!session.isOwner(player)) {
-            session.removeParticipant(player);
-            if (craftingComp != null) {
-                craftingComp.clear(buffer);
-            }
-            if (event.getNewContextId() == null) {
-                ContextTransitionService.setInContextStat(buffer, player, false);
-            }
-            return;
-        }
+        var active = PedestalSession.of(player, buffer);
+        teardownScene(buffer, player, session, active != null ? active.pedestal() : null);
 
-        PedestalBlockComponent pedestal = PedestalBlockUtil.resolvePedestal(player, buffer);
-        teardownScene(buffer, player, session, pedestal);
         if (craftingComp != null) {
             craftingComp.clearCraftingState();
         }
 
-        if (SelectingState.CONTEXT_ID.equals(event.getNewContextId())) {
-            return;
+        if (PedestalContextRegistry.get(event.getNewContextId()) == null) {
+            HytaleServer.get().getEventBus().dispatchFor(CraftingEvent.class)
+                    .dispatch(CraftingEvent.builder(CraftingEvent.Reason.EXITED_NORMAL, player)
+                            .pedestalLocation(session.getPedestalLocation())
+                            .build());
         }
-        ContextTransitionService.setInContextStat(buffer, player, false);
-        HytaleServer.get().getEventBus().dispatchFor(CraftingEvent.class)
-                .dispatch(CraftingEvent.builder(CraftingEvent.Reason.EXITED_NORMAL, player)
-                        .pedestalLocation(session.getPedestalLocation())
-                        .build());
-        SessionUtils.endSession(buffer, sessionRef, buffer.getExternalData().getWorld());
     }
 
     private static void enter(CommandBuffer<EntityStore> buffer, Ref<EntityStore> player) {
-        GravityUtil.enterFly(buffer, player);
         buffer.ensureComponent(player, HexcasterCraftingComponent.getComponentType());
         buffer.putComponent(player, CraftingState.getComponentType(), new CraftingState());
-        ContextTransitionService.setInContextStat(buffer, player, true);
 
-        PedestalBlockComponent pedestal = PedestalBlockUtil.resolvePedestal(player, buffer);
-        HexcodeSessionComponent session = pedestal != null
-                ? SessionUtils.resolveSession(pedestal, buffer)
-                : null;
-        if (pedestal == null || session == null || !session.isOwner(player)) {
+        var active = PedestalSession.of(player, buffer);
+        if (active == null || !active.session().isOwner(player)) {
             return;
         }
+        var session = active.session();
 
         String slotKey = session.getActiveSlotKey();
         if (slotKey == null) {
@@ -176,15 +147,13 @@ public class CraftingChangeListener extends WorldEventSystem<EntityStore, HexCon
             craftingComp.setHoveredRef(null);
         }
 
-        World world = buffer.getExternalData().getWorld();
-        ObeliskDispatcher.dispatchEnterCrafting(buffer, pedestal, player);
+        ObeliskDispatcher.dispatchEnterCrafting(buffer, active.pedestal(), player);
         HytaleServer.get().getEventBus().dispatchFor(CraftingEvent.class)
                 .dispatch(CraftingEvent.builder(CraftingEvent.Reason.ENTERED_CRAFTING, player)
-                        .pedestal(pedestal)
+                        .pedestal(active.pedestal())
                         .hex(hex)
                         .slotKey(slotKey)
                         .build());
-        PedestalSystem.updateState(buffer, pedestal, session, world, PedestalState.CRAFTING);
     }
 
     private static void teardownScene(CommandBuffer<EntityStore> buffer, Ref<EntityStore> player,

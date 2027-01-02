@@ -1,5 +1,7 @@
 package com.riprod.hexcode.core.common.context;
 
+import javax.annotation.Nullable;
+
 import com.hypixel.hytale.component.CommandBuffer;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.logger.HytaleLogger;
@@ -27,7 +29,7 @@ public final class ContextTransitionService {
             caster = new CasterComponent();
             caster.setContext(contextId, priority);
             buffer.putComponent(player, CasterComponent.getComponentType(), caster);
-            announce(buffer, player, contextId);
+            announce(buffer, player, null, contextId);
             return true;
         }
 
@@ -47,7 +49,7 @@ public final class ContextTransitionService {
 
         caster.setContext(contextId, priority);
         caster.clearInput();
-        announce(buffer, player, contextId);
+        announce(buffer, player, current, contextId);
         return true;
     }
 
@@ -65,7 +67,7 @@ public final class ContextTransitionService {
         forfeitDrawCapture(buffer, player);
         caster.setContext(toId, toPriority);
         caster.clearInput();
-        announce(buffer, player, toId);
+        announce(buffer, player, fromId, toId);
         return true;
     }
 
@@ -95,7 +97,7 @@ public final class ContextTransitionService {
         settleDrawCapture(buffer, player);
         caster.setContext(null, 0);
         caster.clearInput();
-        announce(buffer, player, null);
+        announce(buffer, player, contextId, null);
     }
 
     private static void settleDrawCapture(CommandBuffer<EntityStore> buffer, Ref<EntityStore> player) {
@@ -125,8 +127,9 @@ public final class ContextTransitionService {
         buffer.tryRemoveComponent(player, DrawCaptureComponent.getComponentType());
     }
 
-    private static void announce(CommandBuffer<EntityStore> buffer, Ref<EntityStore> player, String newId) {
-        LOGGER.atFine().log("context -> %s", newId);
-        buffer.invoke(new HexContextChangeEvent(player, newId));
+    private static void announce(CommandBuffer<EntityStore> buffer, Ref<EntityStore> player,
+            @Nullable String previousId, @Nullable String newId) {
+        LOGGER.atFine().log("context %s -> %s", previousId, newId);
+        buffer.invoke(new HexContextChangeEvent(player, previousId, newId));
     }
 }

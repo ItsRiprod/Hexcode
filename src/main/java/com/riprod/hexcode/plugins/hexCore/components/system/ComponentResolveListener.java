@@ -1,7 +1,5 @@
 package com.riprod.hexcode.plugins.hexCore.components.system;
 
-import java.nio.charset.StandardCharsets;
-
 import javax.annotation.Nonnull;
 
 import com.hypixel.hytale.component.ArchetypeChunk;
@@ -16,11 +14,10 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.core.util.NotificationUtil;
 import com.riprod.hexcode.api.dispatch.GlyphResolveEvent;
 import com.riprod.hexcode.core.common.drawing.system.GlyphCreationManager;
-import com.riprod.hexcode.core.common.glyphs.component.Glyph;
 import com.riprod.hexcode.core.common.glyphs.registry.GlyphAsset;
-import com.riprod.hexcode.core.common.hexes.codec.HexCodecV15;
 import com.riprod.hexcode.plugins.hexCore.components.component.ComponentCacheEntry;
 import com.riprod.hexcode.plugins.hexCore.components.component.ComponentPasteCache;
+import com.riprod.hexcode.plugins.hexCore.components.utils.ComponentInstanceUtils;
 import com.riprod.hexcode.plugins.hexCore.components.utils.ComponentScan;
 import com.riprod.hexcode.plugins.hexCore.glyphs.utilities.component.ComponentGlyph;
 
@@ -51,7 +48,7 @@ public class ComponentResolveListener extends EntityEventSystem<EntityStore, Gly
         ComponentCacheEntry best = null;
         float bestScore = 0f;
         for (ComponentCacheEntry entry : cache.getEntries()) {
-            float score = GlyphCreationManager.ScoreSequence(drawn, entry.encoding());
+            var score = GlyphCreationManager.scoreSequence(drawn, entry.sigil());
             if (score >= GlyphCreationManager.MATCH_THRESHOLD && score > bestScore) {
                 bestScore = score;
                 best = entry;
@@ -70,7 +67,7 @@ public class ComponentResolveListener extends EntityEventSystem<EntityStore, Gly
         if (asset == null) {
             return;
         }
-        if (best.canonicalPayload().getBytes(StandardCharsets.UTF_8).length > HexCodecV15.MAX_SECTION_BYTES) {
+        if (!ComponentInstanceUtils.fits(best.canonicalPayload())) {
             PlayerRef pr = buffer.getComponent(player, PlayerRef.getComponentType());
             if (pr != null) {
                 NotificationUtil.sendNotification(pr.getPacketHandler(),
@@ -79,9 +76,8 @@ public class ComponentResolveListener extends EntityEventSystem<EntityStore, Gly
             }
             return;
         }
-        var glyph = new Glyph(asset, event.getStructure().getVolatility(),
-                event.getStructure().getEfficiency());
-        glyph.setPayload(best.canonicalPayload());
+        var glyph = ComponentInstanceUtils.create(asset, best.canonicalPayload(),
+                event.getStructure().getVolatility(), event.getStructure().getEfficiency());
         event.setResolution(glyph, asset);
     }
 }

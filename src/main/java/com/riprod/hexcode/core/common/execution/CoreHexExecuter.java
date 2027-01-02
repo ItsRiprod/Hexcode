@@ -14,6 +14,7 @@ import com.riprod.hexcode.core.common.execution.cast.HexComponentRegistry;
 import com.riprod.hexcode.core.common.execution.context.HexContext;
 import com.riprod.hexcode.core.common.execution.resource.HexExecutionQueue;
 import com.riprod.hexcode.core.common.glyphs.component.Glyph;
+import com.riprod.hexcode.core.common.glyphs.plugin.GlyphPluginList;
 import com.riprod.hexcode.core.common.glyphs.registry.GlyphAsset;
 
 public class CoreHexExecuter {
@@ -127,18 +128,26 @@ public class CoreHexExecuter {
                     GlyphFizzleEvent.Reason.GLYPH_DISABLED, null);
             return;
         }
-        GlyphEvent event = new GlyphEvent(nextNode, asset, hexContext);
+        try {
+            runGlyph(nextNode, asset, hexContext);
+        } catch (Exception e) {
+            EffectsUtils.fail(nextNode, hexContext, hexContext.getDefaultVariable(), e);
+        }
+    }
+
+    private static void runGlyph(Glyph glyph, GlyphAsset asset, HexContext hexContext) {
+        var plugins = GlyphPluginList.of(asset, glyph, hexContext);
+        var baseCost = plugins.volatilityCost(glyph, hexContext, asset.getVolatilityCost(glyph, hexContext, asset));
+        var event = new GlyphEvent(glyph, asset, hexContext, baseCost);
         HytaleServer.get().getEventBus().dispatchFor(GlyphEvent.class).dispatch(event);
         if (event.isCancelled()) {
             return;
         }
-        if (!HexComponentRegistry.dispatchGlyph(nextNode, hexContext, hexContext.getAccessor())) {
+        if (!HexComponentRegistry.dispatchGlyph(glyph, hexContext, hexContext.getAccessor())) {
             return;
         }
-        try {
-            asset.execute(nextNode, hexContext);
-        } catch (Exception e) {
-            EffectsUtils.fail(nextNode, hexContext, hexContext.getDefaultVariable(), e);
+        if (!plugins.execute(glyph, hexContext)) {
+            asset.execute(glyph, hexContext);
         }
     }
 }

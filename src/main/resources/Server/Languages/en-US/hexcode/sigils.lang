@@ -1,0 +1,19 @@
+locked.title=Sealed by a Sigil
+locked.drawPrompt=Draw its Sigil to open it
+locked.wrong=That is not its Sigil
+locked.needObelisk=A Sigil Obelisk is required to open this
+
+unlocked.title=Sigil Accepted
+unlocked.description=The seal opens
+
+set.mustCraft=You must be crafting a spell to set its Sigil
+set.notLinked=This obelisk is not linked to a pedestal in use
+set.notOwner=Only the pedestal owner can set a Sigil
+set.armed=Draw the Sigil
+set.armedDesc=The next shapes you draw become this spell's Sigil
+set.done=Sigil Set
+set.doneDesc=Draw it to add this spell while you hold the item
+set.removed=Sigil Removed
+set.removedDesc=This spell no longer has a Sigil
+set.cancelled=Sigil Canceled
+set.cancelledDesc=This spell has no Sigil

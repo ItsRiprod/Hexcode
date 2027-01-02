@@ -186,7 +186,7 @@ public class DebugGlyph extends GlyphAsset {
             return new Resolved(null, Message.raw(HexVarUtil.NONE));
         hexContext.pushResolving(linked.getId());
         try {
-            var value = linkedAsset.readValue(linked, hexContext);
+            var value = linkedAsset.read(linked, hexContext);
             return new Resolved(value, linkedAsset.debug(linked, hexContext, value));
         } finally {
             hexContext.popResolving();

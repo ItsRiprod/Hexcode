@@ -7,7 +7,6 @@ import com.hypixel.hytale.component.CommandBuffer;
 import com.hypixel.hytale.logger.HytaleLogger;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.riprod.hexcode.api.execution.HexExecuter;
-import com.riprod.hexcode.api.imbuement.ImbuedBlockActivator;
 import com.riprod.hexcode.core.common.effects.component.EffectSlot;
 import com.riprod.hexcode.core.common.effects.utils.EffectsUtils;
 import com.riprod.hexcode.core.common.execution.context.HexContext;
@@ -67,12 +66,9 @@ public class InteractGlyph extends GlyphAsset {
 
         var output = new BlockVar(block);
         var world = accessor.getExternalData().getWorld();
-        var activation = ImbuedBlockActivator.tryConsume(world, block, hexContext.getRootRef(), accessor);
-        if (!activation.isReady()) {
-            var outcome = UseInteractionUtils.useBlock(accessor, hexContext.getRootRef(), world, block, null);
-            fizzleOn(outcome, glyph, output, hexContext);
-            LOGGER.atFine().log("interact: used %s (outcome=%s)", output.describe(), outcome);
-        }
+        var outcome = UseInteractionUtils.useBlock(accessor, hexContext.getRootRef(), world, block, null);
+        fizzleOn(outcome, glyph, output, hexContext);
+        LOGGER.atFine().log("interact: used %s (outcome=%s)", output.describe(), outcome);
 
         glyph.writeOutput(output, hexContext);
     }

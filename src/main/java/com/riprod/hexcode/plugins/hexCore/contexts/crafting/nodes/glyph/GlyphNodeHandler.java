@@ -36,13 +36,10 @@ import com.hypixel.hytale.server.core.modules.entity.component.DisplayNameCompon
 import com.riprod.hexcode.core.common.glyphs.utils.GlyphStyleUtil;
 import com.riprod.hexcode.core.common.hover.component.HoverableComponent;
 import com.riprod.hexcode.core.common.hover.component.HoverableType;
-import com.riprod.hexcode.core.common.pedestal.component.PedestalBlockComponent;
-import com.riprod.hexcode.core.common.pedestal.utils.PedestalBlockUtil;
 import com.riprod.hexcode.core.common.pedestal.component.HexcasterCraftingComponent;
 import com.riprod.hexcode.core.common.node.BaseNodeHandler;
 import com.riprod.hexcode.core.common.node.component.NodeComponent;
 import com.riprod.hexcode.core.common.hover.utils.GlyphStyler;
-import com.riprod.hexcode.core.common.pedestal.session.HexcodeSessionComponent;
 import com.riprod.hexcode.core.common.pedestal.session.SessionUtils;
 import com.riprod.hexcode.utils.LogScopes;
 
@@ -104,11 +101,7 @@ public class GlyphNodeHandler extends BaseNodeHandler {
     if (craftingComp == null)
       return NodeAction.DROP;
 
-    PedestalBlockComponent blockComp = PedestalBlockUtil.resolvePedestal(playerRef, accessor);
-    if (blockComp == null)
-      return NodeAction.DROP;
-
-    HexcodeSessionComponent session = SessionUtils.resolveSession(blockComp, accessor);
+    var session = SessionUtils.resolveSessionByPlayer(playerRef, accessor);
     if (session == null)
       return NodeAction.DROP;
 
@@ -193,10 +186,7 @@ public class GlyphNodeHandler extends BaseNodeHandler {
 
   private void resetGlyphTransform(CommandBuffer<EntityStore> accessor, Ref<EntityStore> nodeRef,
       Ref<EntityStore> playerRef, GlyphComponent glyphComp) {
-    PedestalBlockComponent blockComp = PedestalBlockUtil.resolvePedestal(playerRef, accessor);
-    if (blockComp == null)
-      return;
-    HexcodeSessionComponent session = SessionUtils.resolveSession(blockComp, accessor);
+    var session = SessionUtils.resolveSessionByPlayer(playerRef, accessor);
     if (session == null)
       return;
 

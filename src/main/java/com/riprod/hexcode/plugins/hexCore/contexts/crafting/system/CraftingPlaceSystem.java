@@ -17,17 +17,14 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 
 import org.joml.Vector3d;
 
+import com.riprod.hexcode.core.common.pedestal.session.PedestalSession;
 import com.riprod.hexcode.api.dispatch.GlyphPlaceEvent;
 import com.riprod.hexcode.api.event.CraftingEvent;
 import com.riprod.hexcode.api.event.GlyphDrawnEvent;
 import com.riprod.hexcode.core.common.glyphs.component.Glyph;
 import com.riprod.hexcode.core.common.hexcaster.utils.PlayerUtils;
 import com.riprod.hexcode.core.common.obelisk.system.ObeliskDispatcher;
-import com.riprod.hexcode.core.common.pedestal.component.PedestalBlockComponent;
 import com.riprod.hexcode.core.common.pedestal.entity.PedestalEntity;
-import com.riprod.hexcode.core.common.pedestal.session.HexcodeSessionComponent;
-import com.riprod.hexcode.core.common.pedestal.session.SessionUtils;
-import com.riprod.hexcode.core.common.pedestal.utils.PedestalBlockUtil;
 import com.riprod.hexcode.plugins.hexCore.contexts.crafting.component.CraftingState;
 import com.riprod.hexcode.plugins.hexCore.contexts.crafting.utils.CraftingGlyphSpawner;
 import com.riprod.hexcode.utils.GlyphMath;
@@ -52,14 +49,12 @@ public class CraftingPlaceSystem extends EntityEventSystem<EntityStore, GlyphPla
             @Nonnull Store<EntityStore> store, @Nonnull CommandBuffer<EntityStore> buffer,
             @Nonnull GlyphPlaceEvent event) {
         Ref<EntityStore> player = chunk.getReferenceTo(index);
-        PedestalBlockComponent pedestal = PedestalBlockUtil.resolvePedestal(player, buffer);
-        if (pedestal == null) {
+        var active = PedestalSession.of(player, buffer);
+        if (active == null) {
             return;
         }
-        HexcodeSessionComponent session = SessionUtils.resolveSession(pedestal, buffer);
-        if (session == null) {
-            return;
-        }
+        var session = active.session();
+        var pedestal = active.pedestal();
 
         Glyph glyph = event.getGlyph();
         ObeliskDispatcher.dispatchGlyphDrawn(buffer, pedestal, player, glyph);
