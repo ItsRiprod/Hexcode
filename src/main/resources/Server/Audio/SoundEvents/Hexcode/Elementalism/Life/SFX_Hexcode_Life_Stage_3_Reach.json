@@ -1,0 +1,70 @@
+{
+  "Layers": [
+    {
+      "Files": [
+        "Sounds/PlayerActions/Footsteps/Block_Steps_Misc/Walk_Bush_01.ogg",
+        "Sounds/PlayerActions/Footsteps/Block_Steps_Misc/Walk_Bush_03.ogg",
+        "Sounds/PlayerActions/Footsteps/Block_Steps_Misc/Walk_Bush_04.ogg",
+        "Sounds/PlayerActions/Footsteps/Block_Steps_Misc/Walk_Bush_05.ogg",
+        "Sounds/PlayerActions/Footsteps/Block_Steps_Misc/Walk_Bush_08.ogg"
+      ],
+      "Volume": -6.0,
+      "RandomSettings": {
+        "MinVolume": -1.0,
+        "MinPitch": -0.5,
+        "MaxPitch": 0.5
+      },
+      "RoundRobinHistorySize": 2
+    },
+    {
+      "Files": [
+        "Sounds/Weapons/Battleaxe/Signature/Battleaxe_T2_Signature_Wind_End_01.ogg",
+        "Sounds/Weapons/Battleaxe/Signature/Battleaxe_T2_Signature_Wind_End_02.ogg"
+      ],
+      "Volume": -16.0,
+      "RandomSettings": {
+        "MinVolume": -1.0,
+        "MinPitch": -0.5,
+        "MaxPitch": 0.5
+      },
+      "RoundRobinHistorySize": 1
+    },
+    {
+      "Files": [
+        "Sounds/Deployables/Totem_Heal/Deployable_Totem_Heal_Despawn_01.ogg",
+        "Sounds/Deployables/Totem_Heal/Deployable_Totem_Heal_Despawn_02.ogg",
+        "Sounds/Deployables/Totem_Heal/Deployable_Totem_Heal_Despawn_03.ogg",
+        "Sounds/Deployables/Totem_Heal/Deployable_Totem_Heal_Despawn_04.ogg"
+      ],
+      "StartDelay": 0.65,
+      "Volume": -19.0,
+      "RandomSettings": {
+        "MinVolume": -1.0,
+        "MinPitch": -0.5,
+        "MaxPitch": 0.5
+      },
+      "RoundRobinHistorySize": 2
+    },
+    {
+      "Files": [
+        "Sounds/Items/Gem/Gem_Emit_Shimmer_01.ogg",
+        "Sounds/Items/Gem/Gem_Emit_Shimmer_02.ogg",
+        "Sounds/Items/Gem/Gem_Emit_Shimmer_03.ogg",
+        "Sounds/Items/Gem/Gem_Emit_Shimmer_04.ogg"
+      ],
+      "StartDelay": 0.75,
+      "Volume": -4.0,
+      "RandomSettings": {
+        "MinVolume": -1.0,
+        "MinPitch": -0.5,
+        "MaxPitch": 0.5
+      },
+      "RoundRobinHistorySize": 2
+    }
+  ],
+  "Volume": 9.6,
+  "Pitch": -4.0,
+  "MaxInstance": 3,
+  "PreventSoundInterruption": true,
+  "Parent": "SFX_Attn_Quiet"
+}

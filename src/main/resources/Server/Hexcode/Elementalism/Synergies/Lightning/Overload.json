@@ -34,7 +34,7 @@
             "SystemId": "Bolt_Hit"
           }
         ],
-        "Sound": "SFX_Hexcode_Bolt_Hit",
+        "Sound": "SFX_Hexcode_Synergy_Overload",
         "Tint": "None"
       }
     }

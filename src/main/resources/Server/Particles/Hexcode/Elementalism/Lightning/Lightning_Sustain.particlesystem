@@ -1,0 +1,19 @@
+{
+  "CullDistance": 100.0,
+  "BoundingRadius": 1.5,
+  "IsImportant": false,
+  "Spawners": [
+    {
+      "SpawnerId": "Lightning_Sustain_Static",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Lightning_Sustain_Crackle",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Lightning_Sustain_Stray",
+      "FixedRotation": true
+    }
+  ]
+}

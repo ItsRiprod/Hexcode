@@ -1,0 +1,37 @@
+{
+  "Layers": [
+    {
+      "Files": [
+        "Sounds/Weapons/Shield/Shield_T1_Raise_01.ogg",
+        "Sounds/Weapons/Shield/Shield_T1_Raise_02.ogg",
+        "Sounds/Weapons/Shield/Shield_T1_Raise_03.ogg"
+      ],
+      "StartDelay": 0,
+      "Volume": -9.0,
+      "RandomSettings": {
+        "MinVolume": -3,
+        "MinPitch": -2,
+        "MaxPitch": 2
+      }
+    },
+    {
+      "Files": [
+        "Sounds/PlayerActions/Movement/Player_Clth_Foley_Swing_01.ogg",
+        "Sounds/PlayerActions/Movement/Player_Clth_Foley_Swing_02.ogg",
+        "Sounds/PlayerActions/Movement/Player_Clth_Foley_Swing_03.ogg",
+        "Sounds/PlayerActions/Movement/Player_Clth_Foley_Swing_04.ogg"
+      ],
+      "StartDelay": 0,
+      "Volume": -14.0,
+      "RandomSettings": {
+        "MinVolume": -5,
+        "MinPitch": -2,
+        "MaxPitch": 5
+      }
+    }
+  ],
+  "Volume": 8.2,
+  "MaxInstance": 3,
+  "PreventSoundInterruption": true,
+  "Parent": "SFX_Attn_Quiet"
+}

@@ -1,0 +1,166 @@
+{
+  "LifeSpan": 0.25,
+  "CullDistance": 100.0,
+  "BoundingRadius": 2.0,
+  "IsImportant": false,
+  "Spawners": [
+    {
+      "SpawnerId": "Electrocute_Start_Forks",
+      "FixedRotation": true,
+      "PositionOffset": {
+        "X": -0.059,
+        "Y": 0.075,
+        "Z": -0.421
+      },
+      "RotationOffset": {
+        "Yaw": 8.0,
+        "Pitch": 10.0,
+        "Roll": 0.0
+      }
+    },
+    {
+      "SpawnerId": "Electrocute_Start_Forks",
+      "FixedRotation": true,
+      "PositionOffset": {
+        "X": -0.366,
+        "Y": -0.09,
+        "Z": -0.211
+      },
+      "RotationOffset": {
+        "Yaw": 60.0,
+        "Pitch": -12.0,
+        "Roll": 0.0
+      }
+    },
+    {
+      "SpawnerId": "Electrocute_Start_Forks",
+      "FixedRotation": true,
+      "PositionOffset": {
+        "X": -0.376,
+        "Y": 0.148,
+        "Z": 0.152
+      },
+      "RotationOffset": {
+        "Yaw": 112.0,
+        "Pitch": 20.0,
+        "Roll": 0.0
+      }
+    },
+    {
+      "SpawnerId": "Electrocute_Start_Forks",
+      "FixedRotation": true,
+      "PositionOffset": {
+        "X": -0.112,
+        "Y": -0.03,
+        "Z": 0.416
+      },
+      "RotationOffset": {
+        "Yaw": 165.0,
+        "Pitch": -4.0,
+        "Roll": 0.0
+      }
+    },
+    {
+      "SpawnerId": "Electrocute_Start_Forks",
+      "FixedRotation": true,
+      "PositionOffset": {
+        "X": 0.219,
+        "Y": 0.203,
+        "Z": 0.312
+      },
+      "RotationOffset": {
+        "Yaw": 215.0,
+        "Pitch": 28.0,
+        "Roll": 0.0
+      }
+    },
+    {
+      "SpawnerId": "Electrocute_Start_Forks",
+      "FixedRotation": true,
+      "PositionOffset": {
+        "X": 0.43,
+        "Y": 0.015,
+        "Z": 0.038
+      },
+      "RotationOffset": {
+        "Yaw": 265.0,
+        "Pitch": 2.0,
+        "Roll": 0.0
+      }
+    },
+    {
+      "SpawnerId": "Electrocute_Start_Forks",
+      "FixedRotation": true,
+      "PositionOffset": {
+        "X": 0.283,
+        "Y": -0.09,
+        "Z": -0.314
+      },
+      "RotationOffset": {
+        "Yaw": 318.0,
+        "Pitch": -12.0,
+        "Roll": 0.0
+      }
+    },
+    {
+      "SpawnerId": "Electrocute_Start_Hot",
+      "FixedRotation": true,
+      "PositionOffset": {
+        "X": -0.175,
+        "Y": 0.176,
+        "Z": -0.25
+      },
+      "RotationOffset": {
+        "Yaw": 35.0,
+        "Pitch": 30.0,
+        "Roll": 0.0
+      }
+    },
+    {
+      "SpawnerId": "Electrocute_Start_Hot",
+      "FixedRotation": true,
+      "PositionOffset": {
+        "X": -0.226,
+        "Y": 0.025,
+        "Z": 0.27
+      },
+      "RotationOffset": {
+        "Yaw": 140.0,
+        "Pitch": 4.0,
+        "Roll": 0.0
+      }
+    },
+    {
+      "SpawnerId": "Electrocute_Start_Hot",
+      "FixedRotation": true,
+      "PositionOffset": {
+        "X": 0.304,
+        "Y": 0.109,
+        "Z": 0.142
+      },
+      "RotationOffset": {
+        "Yaw": 245.0,
+        "Pitch": 18.0,
+        "Roll": 0.0
+      }
+    },
+    {
+      "SpawnerId": "Electrocute_Start_Hot",
+      "FixedRotation": true,
+      "PositionOffset": {
+        "X": 0.204,
+        "Y": 0.262,
+        "Z": -0.118
+      },
+      "RotationOffset": {
+        "Yaw": 300.0,
+        "Pitch": 48.0,
+        "Roll": 0.0
+      }
+    },
+    {
+      "SpawnerId": "Electrocute_Start_Sparks",
+      "FixedRotation": true
+    }
+  ]
+}

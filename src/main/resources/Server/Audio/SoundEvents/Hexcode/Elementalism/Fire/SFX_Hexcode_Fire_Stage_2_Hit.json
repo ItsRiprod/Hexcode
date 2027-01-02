@@ -1,0 +1,23 @@
+{
+  "Layers": [
+    {
+      "Files": [
+        "Sounds/Weapons/Staff/Flame/Staff_Flame_Fireball_Impact_01.ogg",
+        "Sounds/Weapons/Staff/Flame/Staff_Flame_Fireball_Impact_02.ogg",
+        "Sounds/Weapons/Staff/Flame/Staff_Flame_Fireball_Impact_03.ogg",
+        "Sounds/Weapons/Staff/Flame/Staff_Flame_Fireball_Impact_04.ogg",
+        "Sounds/Weapons/Staff/Flame/Staff_Flame_Fireball_Impact_05.ogg"
+      ],
+      "StartDelay": 0,
+      "Volume": -2,
+      "RandomSettings": {
+        "MinPitch": -2,
+        "MaxPitch": 2
+      }
+    }
+  ],
+  "Volume": 1.8,
+  "MaxInstance": 3,
+  "PreventSoundInterruption": true,
+  "Parent": "SFX_Attn_Quiet"
+}

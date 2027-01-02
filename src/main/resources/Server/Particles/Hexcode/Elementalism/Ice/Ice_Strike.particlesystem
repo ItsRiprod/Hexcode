@@ -1,0 +1,16 @@
+{
+  "LifeSpan": 0.3,
+  "CullDistance": 100.0,
+  "BoundingRadius": 1.5,
+  "IsImportant": false,
+  "Spawners": [
+    {
+      "SpawnerId": "Ice_Strike_Glint",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Ice_Strike_Shards",
+      "FixedRotation": true
+    }
+  ]
+}

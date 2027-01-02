@@ -1,0 +1,143 @@
+{
+  "Shape": "Sphere",
+  "RenderMode": "BlendAdd",
+  "ParticleRotationInfluence": "BillboardVelocity",
+  "LinearFiltering": false,
+  "LightInfluence": 0.0,
+  "SpawnBurst": true,
+  "SpawnRate": {
+    "Min": 10.0,
+    "Max": 10.0
+  },
+  "TotalParticles": {
+    "Min": 10,
+    "Max": 10
+  },
+  "LifeSpan": 0.1,
+  "ParticleLifeSpan": {
+    "Min": 0.3,
+    "Max": 0.36
+  },
+  "EmitOffset": {
+    "X": {
+      "Min": 0.45,
+      "Max": 0.55
+    },
+    "Y": {
+      "Min": 0.45,
+      "Max": 0.55
+    },
+    "Z": {
+      "Min": 0.45,
+      "Max": 0.55
+    }
+  },
+  "UseEmitDirection": true,
+  "InitialVelocity": {
+    "Speed": {
+      "Min": 7.0,
+      "Max": 13.0
+    }
+  },
+  "TrailSpawnerPositionMultiplier": 0.0,
+  "TrailSpawnerRotationMultiplier": 0.0,
+  "Attractors": [
+    {
+      "LinearAcceleration": {
+        "X": 0.0,
+        "Y": 0.0,
+        "Z": 0.0
+      },
+      "DampingMultiplier": {
+        "X": 0.25,
+        "Y": 0.25,
+        "Z": 0.25
+      }
+    }
+  ],
+  "Particle": {
+    "Texture": "Particles/Textures/Basic/Glow_Star.png",
+    "ScaleRatioConstraint": "None",
+    "UVOption": "RandomFlipU",
+    "InitialAnimationFrame": {
+      "Scale": {
+        "X": {
+          "Min": 0.07,
+          "Max": 0.1
+        },
+        "Y": {
+          "Min": 0.5,
+          "Max": 0.8
+        }
+      },
+      "Opacity": 1.0
+    },
+    "Animation": {
+      "0": {
+        "Scale": {
+          "X": {
+            "Min": 0.4,
+            "Max": 0.4
+          },
+          "Y": {
+            "Min": 0.4,
+            "Max": 0.4
+          }
+        },
+        "Opacity": 0
+      },
+      "6": {
+        "Scale": {
+          "X": {
+            "Min": 1.15,
+            "Max": 1.15
+          },
+          "Y": {
+            "Min": 1.15,
+            "Max": 1.15
+          }
+        },
+        "Opacity": 1.0
+      },
+      "14": {
+        "Scale": {
+          "X": {
+            "Min": 1.0,
+            "Max": 1.0
+          },
+          "Y": {
+            "Min": 1.0,
+            "Max": 1.0
+          }
+        },
+        "Opacity": 1.0
+      },
+      "90": {
+        "Scale": {
+          "X": {
+            "Min": 1.0,
+            "Max": 1.0
+          },
+          "Y": {
+            "Min": 1.0,
+            "Max": 1.0
+          }
+        },
+        "Opacity": 1.0
+      },
+      "100": {
+        "Scale": {
+          "X": {
+            "Min": 0.9,
+            "Max": 0.9
+          },
+          "Y": {
+            "Min": 0.9,
+            "Max": 0.9
+          }
+        },
+        "Opacity": 0
+      }
+    }
+  }
+}

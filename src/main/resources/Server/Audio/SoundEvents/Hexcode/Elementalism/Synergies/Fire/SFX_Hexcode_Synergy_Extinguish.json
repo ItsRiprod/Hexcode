@@ -1,0 +1,24 @@
+{
+  "Layers": [
+    {
+      "Files": [
+        "Sounds/Weapons/Goblin/Flamethrower/Weapon_Flamethrower_Extinguish_01.ogg",
+        "Sounds/Weapons/Goblin/Flamethrower/Weapon_Flamethrower_Extinguish_02.ogg",
+        "Sounds/Weapons/Goblin/Flamethrower/Weapon_Flamethrower_Extinguish_03.ogg",
+        "Sounds/Weapons/Goblin/Flamethrower/Weapon_Flamethrower_Extinguish_04.ogg",
+        "Sounds/Weapons/Goblin/Flamethrower/Weapon_Flamethrower_Extinguish_05.ogg"
+      ],
+      "StartDelay": 0,
+      "RandomSettings": {
+        "MinVolume": -1,
+        "MinPitch": -2,
+        "MaxPitch": 2
+      },
+      "RoundRobinHistorySize": 3
+    }
+  ],
+  "Volume": 2.0,
+  "MaxInstance": 3,
+  "PreventSoundInterruption": true,
+  "Parent": "SFX_Attn_Quiet"
+}

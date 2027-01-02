@@ -1,0 +1,29 @@
+{
+  "CullDistance": 100.0,
+  "BoundingRadius": 2,
+  "IsImportant": false,
+  "Spawners": [
+    {
+      "SpawnerId": "Slow_Sustain_Shards",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Slow_Sustain_Flurry",
+      "PositionOffset": {
+        "Y": 0.35
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Ice_Mist",
+      "PositionOffset": {
+        "Y": -0.25
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Ice_Glint",
+      "FixedRotation": true
+    }
+  ]
+}

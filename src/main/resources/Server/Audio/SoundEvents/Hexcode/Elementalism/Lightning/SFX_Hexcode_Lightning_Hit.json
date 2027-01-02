@@ -1,0 +1,40 @@
+{
+  "Layers": [
+    {
+      "Files": [
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Electric_Sparks_A_01.ogg",
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Electric_Sparks_A_02.ogg",
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Electric_Sparks_A_03.ogg",
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Electric_Sparks_A_04.ogg",
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Electric_Sparks_A_05.ogg",
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Electric_Sparks_A_07.ogg",
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Electric_Sparks_A_08.ogg",
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Electric_Sparks_A_09.ogg",
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Electric_Sparks_A_10.ogg",
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Electric_Sparks_A_11.ogg"
+      ],
+      "Volume": 0.0,
+      "RandomSettings": {
+        "MinVolume": -1.0,
+        "MinPitch": -0.5,
+        "MaxPitch": 0.5
+      },
+      "RoundRobinHistorySize": 3
+    },
+    {
+      "Files": [
+        "Sounds/Hexcode/Glyphs/Arc/Arc_Impact.ogg"
+      ],
+      "Volume": -3.0,
+      "RandomSettings": {
+        "MinVolume": -1.0,
+        "MinPitch": -0.5,
+        "MaxPitch": 0.5
+      }
+    }
+  ],
+  "Volume": -2.4,
+  "MaxInstance": 3,
+  "PreventSoundInterruption": true,
+  "Parent": "SFX_Attn_Quiet"
+}

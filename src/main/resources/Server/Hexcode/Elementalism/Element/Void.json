@@ -17,41 +17,41 @@
     "Start": {
       "Particles": [
         {
-          "SystemId": "Projectile_Launch"
+          "SystemId": "Void_Launch"
         }
       ],
-      "Sound": "SFX_Avatar_Powers_Enable"
+      "Sound": "SFX_Hexcode_Void_Start"
     },
     "Sustain": {
       "Particles": [
         {
-          "SystemId": "Fire_Sustain"
+          "SystemId": "Void_Sustain"
         }
       ],
-      "Light": 2,
+      "Light": 1,
       "Pulse": [
         {
-          "SystemId": "Hexcode_Drain_Channel",
-          "Scale": 0.4
+          "SystemId": "Void_Pulse"
         }
       ],
-      "Interval": 1.0
+      "Interval": 1.6
     },
     "Hit": {
       "Particles": [
         {
-          "SystemId": "Projectile_Hit"
+          "SystemId": "Void_Strike"
         }
       ],
-      "Sound": "SFX_Skeleton_Mage_Spellbook_Impact",
+      "Sound": "SFX_Hexcode_Void_Hit",
       "Tint": "Secondary"
     },
     "End": {
       "Particles": [
         {
-          "SystemId": "Projectile_Miss"
+          "SystemId": "Void_Fizzle"
         }
-      ]
+      ],
+      "Tint": "Secondary"
     }
   },
   "Stages": {
@@ -65,34 +65,37 @@
       "Duration": 8.1,
       "Effects": {
         "Reach": {
-          "Sound": "SFX_Hexcode_Void_Stage_1"
+          "Sound": "SFX_Hexcode_Void_Stage_1_Reach"
+        },
+        "Start": {
+          "Particles": [
+            {
+              "SystemId": "Decay_Start"
+            }
+          ],
+          "Sound": "SFX_Hexcode_Void_Start"
         },
         "Sustain": {
           "Particles": [
             {
-              "SystemId": "Void_Bolt",
-              "Scale": 1.4
-            },
-            {
-              "SystemId": "Douse_Sustain"
+              "SystemId": "Decay_Sustain"
             }
           ],
-          "Light": 4,
+          "Light": 2,
           "Pulse": [
             {
-              "SystemId": "Hexcode_Drain_Channel",
-              "Scale": 0.5
+              "SystemId": "Decay_Pulse"
             }
           ],
-          "Interval": 0.9
+          "Interval": 1.3
         },
         "Hit": {
           "Particles": [
             {
-              "SystemId": "Hexcode_Drain_Channel"
+              "SystemId": "Decay_Hit"
             }
           ],
-          "Sound": "SFX_Avatar_Powers_Disable"
+          "Sound": "SFX_Hexcode_Void_Stage_1_Hit"
         }
       }
     },
@@ -106,36 +109,38 @@
       "DamageCause": "Void",
       "Effects": {
         "Reach": {
-          "Sound": "SFX_Avatar_Powers_Enable"
+          "Sound": "SFX_Hexcode_Void_Stage_2_Reach"
+        },
+        "Start": {
+          "Particles": [
+            {
+              "SystemId": "Rend_Start"
+            }
+          ],
+          "Sound": "SFX_Hexcode_Void_Start"
         },
         "Sustain": {
           "Particles": [
             {
-              "SystemId": "Void_Bolt",
-              "Scale": 1.8
-            },
-            {
-              "SystemId": "Ignite_Sustain",
-              "Scale": 1.2
+              "SystemId": "Rend_Sustain"
             }
           ],
-          "Light": 6,
+          "Light": 4,
           "Pulse": [
             {
-              "SystemId": "Hexcode_Drain_Channel",
-              "Scale": 0.7
+              "SystemId": "Rend_Pulse"
             }
           ],
-          "Interval": 0.7
+          "Interval": 1.1
         },
         "Hit": {
           "Particles": [
             {
-              "SystemId": "Hexcode_Drain_Complete"
+              "SystemId": "Rend_Hit"
             }
           ],
-          "Sound": "SFX_Crystal_Break",
-          "Tint": "None"
+          "Sound": "SFX_Hexcode_Void_Stage_2_Hit",
+          "Tint": "Secondary"
         }
       }
     },
@@ -172,36 +177,38 @@
       "PullItems": true,
       "Effects": {
         "Reach": {
-          "Sound": "SFX_Deployable_Totem_Slowing_Spawn"
+          "Sound": "SFX_Hexcode_Void_Stage_3_Reach"
+        },
+        "Start": {
+          "Particles": [
+            {
+              "SystemId": "Converge_Start"
+            }
+          ],
+          "Sound": "SFX_Hexcode_Void_Start"
         },
         "Sustain": {
           "Particles": [
             {
-              "SystemId": "Void_Bolt",
-              "Scale": 2.2
-            },
-            {
-              "SystemId": "Scorch_Sustain",
-              "Scale": 1.4
+              "SystemId": "Converge_Sustain"
             }
           ],
-          "Light": 8,
+          "Light": 6,
           "Pulse": [
             {
-              "SystemId": "Hexcode_Drain_Channel",
-              "Scale": 0.9
+              "SystemId": "Converge_Pulse"
             }
           ],
-          "Interval": 0.5
+          "Interval": 1.0
         },
         "Hit": {
           "Particles": [
             {
-              "SystemId": "Phase_Crush"
+              "SystemId": "Converge_Hit"
             }
           ],
-          "Sound": "SFX_Portal_Neutral_Open",
-          "Tint": "None"
+          "Sound": "SFX_Hexcode_Void_Stage_3_Hit",
+          "Tint": "Secondary"
         }
       }
     }

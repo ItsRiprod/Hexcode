@@ -22,22 +22,22 @@
     "Start": {
       "Particles": [
         {
-          "SystemId": "Projectile_Launch"
+          "SystemId": "Ice_Launch"
         }
       ],
-      "Sound": "SFX_Staff_Ice_Shoot"
+      "Sound": "SFX_Hexcode_Ice_Start",
+      "Tint": "Secondary"
     },
     "Sustain": {
       "Particles": [
         {
-          "SystemId": "Water_Sustain"
+          "SystemId": "Ice_Sustain"
         }
       ],
       "Light": 2,
       "Pulse": [
         {
-          "SystemId": "Freeze_Snow",
-          "Scale": 0.4
+          "SystemId": "Ice_Pulse"
         }
       ],
       "Interval": 1.0,
@@ -46,18 +46,19 @@
     "Hit": {
       "Particles": [
         {
-          "SystemId": "Projectile_Hit"
+          "SystemId": "Ice_Strike"
         }
       ],
-      "Sound": "SFX_Ice_Bolt_Death",
+      "Sound": "SFX_Hexcode_Ice_Hit",
       "Tint": "Secondary"
     },
     "End": {
       "Particles": [
         {
-          "SystemId": "Projectile_Miss"
+          "SystemId": "Ice_Fizzle"
         }
-      ]
+      ],
+      "Tint": "Secondary"
     }
   },
   "Stages": {
@@ -79,19 +80,27 @@
       ],
       "Effects": {
         "Reach": {
-          "Sound": "SFX_Ice_Hit"
+          "Sound": "SFX_Hexcode_Ice_Stage_1_Reach"
+        },
+        "Start": {
+          "Particles": [
+            {
+              "SystemId": "Slow_Start"
+            }
+          ],
+          "Sound": "SFX_Hexcode_Ice_Start",
+          "Tint": "Secondary"
         },
         "Sustain": {
           "Particles": [
             {
-              "SystemId": "Douse_Sustain"
+              "SystemId": "Slow_Sustain"
             }
           ],
           "Light": 4,
           "Pulse": [
             {
-              "SystemId": "Freeze_Snow",
-              "Scale": 0.5
+              "SystemId": "Slow_Pulse"
             }
           ],
           "Interval": 1.0,
@@ -100,11 +109,11 @@
         "Hit": {
           "Particles": [
             {
-              "SystemId": "Freeze_Snow"
+              "SystemId": "Slow_Hit"
             }
           ],
-          "Sound": "SFX_Arrow_Frost_Hit",
-          "Tint": "None"
+          "Sound": "SFX_Hexcode_Ice_Stage_1_Hit",
+          "Tint": "Secondary"
         }
       }
     },
@@ -118,20 +127,27 @@
       "DamageCause": "Ice",
       "Effects": {
         "Reach": {
-          "Sound": "SFX_Crystal_Hit"
+          "Sound": "SFX_Hexcode_Ice_Stage_2_Reach"
+        },
+        "Start": {
+          "Particles": [
+            {
+              "SystemId": "Snap_Start"
+            }
+          ],
+          "Sound": "SFX_Hexcode_Ice_Start",
+          "Tint": "Secondary"
         },
         "Sustain": {
           "Particles": [
             {
-              "SystemId": "Geyser_Sustain",
-              "Scale": 1.2
+              "SystemId": "Snap_Sustain"
             }
           ],
           "Light": 6,
           "Pulse": [
             {
-              "SystemId": "Freeze_Snow",
-              "Scale": 0.7
+              "SystemId": "Snap_Pulse"
             }
           ],
           "Interval": 0.8,
@@ -140,11 +156,11 @@
         "Hit": {
           "Particles": [
             {
-              "SystemId": "Freeze_Impact"
+              "SystemId": "Snap_Hit"
             }
           ],
-          "Sound": "SFX_Ice_Break",
-          "Tint": "None"
+          "Sound": "SFX_Hexcode_Ice_Stage_2_Hit",
+          "Tint": "Secondary"
         }
       }
     },
@@ -167,20 +183,27 @@
       "Duration": 5.1,
       "Effects": {
         "Reach": {
-          "Sound": "SFX_Ice_Break"
+          "Sound": "SFX_Hexcode_Ice_Stage_3_Reach"
+        },
+        "Start": {
+          "Particles": [
+            {
+              "SystemId": "Permafrost_Start"
+            }
+          ],
+          "Sound": "SFX_Hexcode_Ice_Start",
+          "Tint": "Secondary"
         },
         "Sustain": {
           "Particles": [
             {
-              "SystemId": "TidalWave_Sustain",
-              "Scale": 1.2
+              "SystemId": "Permafrost_Sustain"
             }
           ],
           "Light": 8,
           "Pulse": [
             {
-              "SystemId": "Freeze_Snow",
-              "Scale": 0.9
+              "SystemId": "Permafrost_Pulse"
             }
           ],
           "Interval": 0.6,
@@ -189,14 +212,11 @@
         "Hit": {
           "Particles": [
             {
-              "SystemId": "Glaciate_Impact"
-            },
-            {
-              "SystemId": "Freeze_Snow"
+              "SystemId": "Permafrost_Hit"
             }
           ],
-          "Sound": "SFX_Ice_Build",
-          "Tint": "None"
+          "Sound": "SFX_Hexcode_Ice_Stage_3_Hit",
+          "Tint": "Secondary"
         }
       }
     }

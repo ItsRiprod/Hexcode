@@ -1,0 +1,37 @@
+{
+  "CullDistance": 100.0,
+  "BoundingRadius": 3,
+  "IsImportant": false,
+  "Spawners": [
+    {
+      "SpawnerId": "Permafrost_Sustain_Crown",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Snap_Sustain_Shards",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Snap_Sustain_Facets",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Slow_Sustain_Flurry",
+      "PositionOffset": {
+        "Y": 0.35
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Permafrost_Sustain_Mist",
+      "PositionOffset": {
+        "Y": -0.4
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Ice_Glint_Sharp",
+      "FixedRotation": true
+    }
+  ]
+}

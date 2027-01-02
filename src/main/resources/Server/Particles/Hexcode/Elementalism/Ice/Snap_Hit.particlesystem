@@ -1,0 +1,25 @@
+{
+  "LifeSpan": 1.25,
+  "CullDistance": 100.0,
+  "BoundingRadius": 3,
+  "IsImportant": true,
+  "Spawners": [
+    {
+      "SpawnerId": "Snap_Hit_Glint",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Snap_Hit_Lances",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Snap_Hit_Needles",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Snap_Hit_Fragments",
+      "StartDelay": 0.6,
+      "FixedRotation": true
+    }
+  ]
+}

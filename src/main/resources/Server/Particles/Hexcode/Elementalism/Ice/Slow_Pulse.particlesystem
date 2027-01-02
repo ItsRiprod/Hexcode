@@ -1,0 +1,12 @@
+{
+  "LifeSpan": 0.6,
+  "CullDistance": 100.0,
+  "BoundingRadius": 2,
+  "IsImportant": false,
+  "Spawners": [
+    {
+      "SpawnerId": "Slow_Pulse_Flakes",
+      "FixedRotation": true
+    }
+  ]
+}

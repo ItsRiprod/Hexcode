@@ -1,0 +1,66 @@
+{
+  "Layers": [
+    {
+      "Files": [
+        "Sounds/Magic/Magic_Heal_01.ogg"
+      ],
+      "Volume": 0.0,
+      "RandomSettings": {
+        "MinVolume": -1.0,
+        "MinPitch": -0.5,
+        "MaxPitch": 0.5
+      }
+    },
+    {
+      "Files": [
+        "Sounds/Blocks/Foliage/Foliage_Break_01.ogg",
+        "Sounds/Blocks/Foliage/Foliage_Break_02.ogg",
+        "Sounds/Blocks/Foliage/Foliage_Break_03.ogg",
+        "Sounds/Blocks/Foliage/Foliage_Break_04.ogg",
+        "Sounds/Blocks/Foliage/Foliage_Break_05.ogg"
+      ],
+      "Volume": -6.0,
+      "RandomSettings": {
+        "MinVolume": -1.0,
+        "MinPitch": -0.5,
+        "MaxPitch": 0.5
+      },
+      "RoundRobinHistorySize": 2
+    },
+    {
+      "Files": [
+        "Sounds/Deployables/Totem_Heal/Deployable_Totem_Heal_Despawn_01.ogg",
+        "Sounds/Deployables/Totem_Heal/Deployable_Totem_Heal_Despawn_02.ogg",
+        "Sounds/Deployables/Totem_Heal/Deployable_Totem_Heal_Despawn_03.ogg",
+        "Sounds/Deployables/Totem_Heal/Deployable_Totem_Heal_Despawn_04.ogg"
+      ],
+      "Volume": -11.0,
+      "RandomSettings": {
+        "MinVolume": -1.0,
+        "MinPitch": -0.5,
+        "MaxPitch": 0.5
+      },
+      "RoundRobinHistorySize": 2
+    },
+    {
+      "Files": [
+        "Sounds/Items/Gem/Gem_Emit_Shimmer_01.ogg",
+        "Sounds/Items/Gem/Gem_Emit_Shimmer_02.ogg",
+        "Sounds/Items/Gem/Gem_Emit_Shimmer_03.ogg",
+        "Sounds/Items/Gem/Gem_Emit_Shimmer_04.ogg"
+      ],
+      "StartDelay": 0.05,
+      "Volume": 6.0,
+      "RandomSettings": {
+        "MinVolume": -1.0,
+        "MinPitch": -0.5,
+        "MaxPitch": 0.5
+      },
+      "RoundRobinHistorySize": 2
+    }
+  ],
+  "Volume": 1.8,
+  "MaxInstance": 3,
+  "PreventSoundInterruption": true,
+  "Parent": "SFX_Attn_Quiet"
+}

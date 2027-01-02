@@ -1,0 +1,12 @@
+{
+  "LifeSpan": 0.55,
+  "CullDistance": 100.0,
+  "BoundingRadius": 1.5,
+  "IsImportant": false,
+  "Spawners": [
+    {
+      "SpawnerId": "Ice_Pulse_Flakes",
+      "FixedRotation": true
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "CullDistance": 100.0,
+  "BoundingRadius": 3.0,
+  "IsImportant": false,
+  "Spawners": [
+    {
+      "SpawnerId": "Converge_Sustain_Shade",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Converge_Sustain_Disk",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Converge_Sustain_Core",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Converge_Sustain_Contract",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Converge_Sustain_Corona",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Converge_Sustain_Wisps",
+      "FixedRotation": true,
+      "RotationOffset": {
+        "Pitch": 24.0,
+        "Yaw": 0.0,
+        "Roll": 0.0
+      }
+    },
+    {
+      "SpawnerId": "Converge_Sustain_Streaks",
+      "FixedRotation": true,
+      "RotationOffset": {
+        "Pitch": 24.0,
+        "Yaw": 0.0,
+        "Roll": 0.0
+      }
+    }
+  ]
+}

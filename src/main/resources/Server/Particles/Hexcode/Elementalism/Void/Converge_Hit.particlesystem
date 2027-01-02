@@ -1,0 +1,66 @@
+{
+  "LifeSpan": 1.4,
+  "CullDistance": 100.0,
+  "BoundingRadius": 12.0,
+  "IsImportant": true,
+  "Spawners": [
+    {
+      "SpawnerId": "Converge_Hit_Ring",
+      "FixedRotation": true,
+      "PositionOffset": {
+        "Y": -0.4
+      }
+    },
+    {
+      "SpawnerId": "Converge_Hit_Debris",
+      "FixedRotation": true,
+      "PositionOffset": {
+        "Y": -0.4
+      }
+    },
+    {
+      "SpawnerId": "Converge_Hit_Streaks",
+      "FixedRotation": true,
+      "PositionOffset": {
+        "Y": -0.4
+      }
+    },
+    {
+      "SpawnerId": "Converge_Hit_Streaks",
+      "FixedRotation": true,
+      "PositionOffset": {
+        "Y": 0.5
+      },
+      "StartDelay": 0.1
+    },
+    {
+      "SpawnerId": "Converge_Hit_Core",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Converge_Hit_Thorns",
+      "FixedRotation": true,
+      "StartDelay": 0.62
+    },
+    {
+      "SpawnerId": "Converge_Hit_Spikes",
+      "FixedRotation": true,
+      "StartDelay": 0.62
+    },
+    {
+      "SpawnerId": "Converge_Hit_Snap",
+      "FixedRotation": true,
+      "StartDelay": 0.66
+    },
+    {
+      "SpawnerId": "Converge_Hit_Scar",
+      "FixedRotation": true,
+      "StartDelay": 0.84
+    },
+    {
+      "SpawnerId": "Converge_Hit_Horizon",
+      "FixedRotation": true,
+      "StartDelay": 0.84
+    }
+  ]
+}

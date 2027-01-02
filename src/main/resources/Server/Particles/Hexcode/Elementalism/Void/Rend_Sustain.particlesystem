@@ -1,0 +1,37 @@
+{
+  "CullDistance": 100.0,
+  "BoundingRadius": 2.5,
+  "IsImportant": false,
+  "Spawners": [
+    {
+      "SpawnerId": "Rend_Sustain_Disk",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Rend_Sustain_Core",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Rend_Sustain_Rim",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Rend_Sustain_Wisps",
+      "FixedRotation": true,
+      "RotationOffset": {
+        "Pitch": 24.0,
+        "Yaw": 0.0,
+        "Roll": 0.0
+      }
+    },
+    {
+      "SpawnerId": "Rend_Sustain_Streaks",
+      "FixedRotation": true,
+      "RotationOffset": {
+        "Pitch": 24.0,
+        "Yaw": 0.0,
+        "Roll": 0.0
+      }
+    }
+  ]
+}

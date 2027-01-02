@@ -1,0 +1,8 @@
+{
+  "Parent": "SFX_Arc_Shock",
+  "Volume": -5.8,
+  "MaxDistance": 15,
+  "StartAttenuationDistance": 4,
+  "MaxInstance": 3,
+  "AudioCategory": "AudioCat_SFX"
+}

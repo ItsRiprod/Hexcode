@@ -1,0 +1,31 @@
+{
+  "CullDistance": 100.0,
+  "BoundingRadius": 2.5,
+  "IsImportant": false,
+  "Spawners": [
+    {
+      "SpawnerId": "Electrocute_Sustain_Strobe",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Electrocute_Sustain_Arcs",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Electrocute_Sustain_Wake",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Electrocute_Sustain_Forks",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Electrocute_Sustain_Hot",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Electrocute_Sustain_Spray",
+      "FixedRotation": true
+    }
+  ]
+}

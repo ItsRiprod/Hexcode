@@ -1,0 +1,27 @@
+{
+  "CullDistance": 100.0,
+  "BoundingRadius": 3.0,
+  "IsImportant": false,
+  "Spawners": [
+    {
+      "SpawnerId": "Burst_Sustain_Cage",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Burst_Sustain_Wake",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Burst_Sustain_Forks",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Burst_Sustain_Hot",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Burst_Sustain_Spray",
+      "FixedRotation": true
+    }
+  ]
+}

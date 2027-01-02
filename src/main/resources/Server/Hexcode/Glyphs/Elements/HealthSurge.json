@@ -8,7 +8,7 @@
           "SystemId": "Potion_Health_Heal"
         }
       ],
-      "Sound": "SFX_Deployable_Totem_Heal_Spawn"
+      "Sound": "SFX_Hexcode_HealthSurge_Hit"
     }
   },
   "Title": "hexcode.glyphs.HealthSurge.name",

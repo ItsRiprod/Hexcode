@@ -1,0 +1,29 @@
+{
+  "LifeSpan": 1.0,
+  "CullDistance": 100.0,
+  "BoundingRadius": 3.0,
+  "IsImportant": false,
+  "Spawners": [
+    {
+      "SpawnerId": "Converge_Pulse_Shroud",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Converge_Pulse_Ring",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Converge_Pulse_Ring",
+      "FixedRotation": true,
+      "StartDelay": 0.2
+    },
+    {
+      "SpawnerId": "Converge_Pulse_Shell",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Converge_Pulse_Debris",
+      "FixedRotation": true
+    }
+  ]
+}

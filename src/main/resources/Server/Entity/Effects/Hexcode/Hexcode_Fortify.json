@@ -5,7 +5,7 @@
   "ApplicationEffects": {
     "EntityBottomTint": "#336699",
     "EntityTopTint": "#6699CC",
-    "WorldSoundEventId": "SFX_Avatar_Powers_Enable"
+    "WorldSoundEventId": "SFX_Hexcode_Fortify_Apply"
   },
   "StatusEffectIcon": "UI/Custom/Pages/Memories/glyphs/Fortify.png",
   "Name": "hexcode.effects.fortify"

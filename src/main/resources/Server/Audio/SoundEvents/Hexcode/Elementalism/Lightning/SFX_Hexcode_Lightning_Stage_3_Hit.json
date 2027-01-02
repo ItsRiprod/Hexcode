@@ -1,0 +1,127 @@
+{
+  "Layers": [
+    {
+      "Files": [
+        "Sounds/Abilities/Charged_Shot/Ability_Charged_Shot_Crack_01.ogg",
+        "Sounds/Abilities/Charged_Shot/Ability_Charged_Shot_Crack_02.ogg"
+      ],
+      "Volume": 0.0,
+      "RandomSettings": {
+        "MinVolume": -1.0,
+        "MinPitch": -0.5,
+        "MaxPitch": 0.5
+      },
+      "RoundRobinHistorySize": 1
+    },
+    {
+      "Files": [
+        "Sounds/Abilities/Charged_Shot/Ability_Charged_Shot_Crack_03.ogg",
+        "Sounds/Abilities/Charged_Shot/Ability_Charged_Shot_Crack_04.ogg"
+      ],
+      "StartDelay": 0.09,
+      "Volume": -2.0,
+      "RandomSettings": {
+        "MinVolume": -1.0,
+        "MinPitch": -0.5,
+        "MaxPitch": 0.5
+      },
+      "RoundRobinHistorySize": 1
+    },
+    {
+      "Files": [
+        "Sounds/Abilities/Charged_Shot/Ability_Charged_Shot_Impact_01.ogg",
+        "Sounds/Abilities/Charged_Shot/Ability_Charged_Shot_Impact_03.ogg"
+      ],
+      "StartDelay": 0.04,
+      "Volume": -6.0,
+      "RandomSettings": {
+        "MinVolume": -1.0,
+        "MinPitch": -0.5,
+        "MaxPitch": 0.5
+      },
+      "RoundRobinHistorySize": 1
+    },
+    {
+      "Files": [
+        "Sounds/NPC/Intelligent/Goblins/Feastmaster/NPC_Feastmaster_Shockwave_01.ogg",
+        "Sounds/NPC/Intelligent/Goblins/Feastmaster/NPC_Feastmaster_Shockwave_02.ogg",
+        "Sounds/NPC/Intelligent/Goblins/Feastmaster/NPC_Feastmaster_Shockwave_03.ogg",
+        "Sounds/NPC/Intelligent/Goblins/Feastmaster/NPC_Feastmaster_Shockwave_04.ogg"
+      ],
+      "StartDelay": 0.06,
+      "Volume": 0.0,
+      "RandomSettings": {
+        "MinVolume": -1.0,
+        "MinPitch": -0.5,
+        "MaxPitch": 0.5
+      },
+      "RoundRobinHistorySize": 2
+    },
+    {
+      "Files": [
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Electric_Sparks_A_01.ogg",
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Electric_Sparks_A_02.ogg",
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Electric_Sparks_A_03.ogg",
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Electric_Sparks_A_04.ogg",
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Electric_Sparks_A_05.ogg",
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Electric_Sparks_A_06.ogg",
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Electric_Sparks_A_07.ogg",
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Electric_Sparks_A_08.ogg",
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Electric_Sparks_A_09.ogg",
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Electric_Sparks_A_10.ogg",
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Electric_Sparks_A_11.ogg"
+      ],
+      "StartDelay": 0.35,
+      "Volume": 0.0,
+      "RandomSettings": {
+        "MinVolume": -1.0,
+        "MinPitch": -0.5,
+        "MaxPitch": 0.5
+      },
+      "RoundRobinHistorySize": 3
+    },
+    {
+      "Files": [
+        "Sounds/Items/Portal/Textures/Portal_Zap_01.ogg",
+        "Sounds/Items/Portal/Textures/Portal_Zap_02.ogg",
+        "Sounds/Items/Portal/Textures/Portal_Zap_03.ogg",
+        "Sounds/Items/Portal/Textures/Portal_Zap_04.ogg"
+      ],
+      "StartDelay": 0.55,
+      "Volume": 2.0,
+      "RandomSettings": {
+        "MinVolume": -1.0,
+        "MinPitch": -0.5,
+        "MaxPitch": 0.5
+      },
+      "RoundRobinHistorySize": 2
+    },
+    {
+      "Files": [
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Electric_Sparks_A_01.ogg",
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Electric_Sparks_A_02.ogg",
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Electric_Sparks_A_03.ogg",
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Electric_Sparks_A_04.ogg",
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Electric_Sparks_A_05.ogg",
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Electric_Sparks_A_06.ogg",
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Electric_Sparks_A_07.ogg",
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Electric_Sparks_A_08.ogg",
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Electric_Sparks_A_09.ogg",
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Electric_Sparks_A_10.ogg",
+        "Sounds/Environments/Emitters/Goblin/Emit_Goblin_Electric_Sparks_A_11.ogg"
+      ],
+      "StartDelay": 0.8,
+      "Volume": -3.0,
+      "RandomSettings": {
+        "MinVolume": -1.0,
+        "MinPitch": -0.5,
+        "MaxPitch": 0.5
+      },
+      "RoundRobinHistorySize": 3
+    }
+  ],
+  "Volume": 0.3,
+  "MaxInstance": 3,
+  "PreventSoundInterruption": true,
+  "Parent": "SFX_Attn_Loud"
+}

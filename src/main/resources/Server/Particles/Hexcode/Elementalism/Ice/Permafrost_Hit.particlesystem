@@ -1,0 +1,86 @@
+{
+  "LifeSpan": 2.9,
+  "CullDistance": 100.0,
+  "BoundingRadius": 7,
+  "IsImportant": true,
+  "Spawners": [
+    {
+      "SpawnerId": "Permafrost_Hit_Glint",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Permafrost_Hit_Ring",
+      "PositionOffset": {
+        "Y": -0.4
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Permafrost_Hit_Sheet",
+      "PositionOffset": {
+        "Y": -0.4
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Permafrost_Hit_Rime",
+      "PositionOffset": {
+        "Y": -0.39
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Permafrost_Hit_Crackle",
+      "PositionOffset": {
+        "Y": -0.38
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Permafrost_Hit_Spikes_Inner",
+      "PositionOffset": {
+        "Y": -0.1
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Permafrost_Hit_Spikes_Mid",
+      "PositionOffset": {
+        "Y": -0.1
+      },
+      "StartDelay": 0.05,
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Permafrost_Hit_Spikes_Outer",
+      "PositionOffset": {
+        "Y": -0.1
+      },
+      "StartDelay": 0.1,
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Permafrost_Hit_Mist",
+      "PositionOffset": {
+        "Y": -0.2
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Permafrost_Hit_Snow",
+      "PositionOffset": {
+        "Y": 1.9
+      },
+      "StartDelay": 0.5,
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Permafrost_Hit_Fragments",
+      "PositionOffset": {
+        "Y": 0.3
+      },
+      "StartDelay": 1.4,
+      "FixedRotation": true
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "LifeSpan": 0.25,
+  "CullDistance": 100.0,
+  "BoundingRadius": 1.5,
+  "IsImportant": false,
+  "Spawners": [
+    {
+      "SpawnerId": "Charge_Start_Forks",
+      "FixedRotation": true,
+      "PositionOffset": {
+        "X": -0.062,
+        "Y": 0.05,
+        "Z": -0.351
+      },
+      "RotationOffset": {
+        "Yaw": 10.0,
+        "Pitch": 8.0,
+        "Roll": 0.0
+      }
+    },
+    {
+      "SpawnerId": "Charge_Start_Forks",
+      "FixedRotation": true,
+      "PositionOffset": {
+        "X": -0.349,
+        "Y": -0.063,
+        "Z": -0.062
+      },
+      "RotationOffset": {
+        "Yaw": 80.0,
+        "Pitch": -10.0,
+        "Roll": 0.0
+      }
+    },
+    {
+      "SpawnerId": "Charge_Start_Forks",
+      "FixedRotation": true,
+      "PositionOffset": {
+        "X": -0.162,
+        "Y": 0.158,
+        "Z": 0.28
+      },
+      "RotationOffset": {
+        "Yaw": 150.0,
+        "Pitch": 26.0,
+        "Roll": 0.0
+      }
+    },
+    {
+      "SpawnerId": "Charge_Start_Forks",
+      "FixedRotation": true,
+      "PositionOffset": {
+        "X": 0.241,
+        "Y": 0.013,
+        "Z": 0.267
+      },
+      "RotationOffset": {
+        "Yaw": 222.0,
+        "Pitch": 2.0,
+        "Roll": 0.0
+      }
+    },
+    {
+      "SpawnerId": "Charge_Start_Forks",
+      "FixedRotation": true,
+      "PositionOffset": {
+        "X": 0.31,
+        "Y": 0.111,
+        "Z": -0.145
+      },
+      "RotationOffset": {
+        "Yaw": 295.0,
+        "Pitch": 18.0,
+        "Roll": 0.0
+      }
+    },
+    {
+      "SpawnerId": "Charge_Start_Hot",
+      "FixedRotation": true,
+      "PositionOffset": {
+        "X": -0.181,
+        "Y": 0.16,
+        "Z": -0.152
+      },
+      "RotationOffset": {
+        "Yaw": 50.0,
+        "Pitch": 34.0,
+        "Roll": 0.0
+      }
+    },
+    {
+      "SpawnerId": "Charge_Start_Hot",
+      "FixedRotation": true,
+      "PositionOffset": {
+        "X": 0.025,
+        "Y": -0.02,
+        "Z": 0.284
+      },
+      "RotationOffset": {
+        "Yaw": 185.0,
+        "Pitch": -4.0,
+        "Roll": 0.0
+      }
+    },
+    {
+      "SpawnerId": "Charge_Start_Hot",
+      "FixedRotation": true,
+      "PositionOffset": {
+        "X": 0.181,
+        "Y": -0.05,
+        "Z": -0.215
+      },
+      "RotationOffset": {
+        "Yaw": 320.0,
+        "Pitch": -10.0,
+        "Roll": 0.0
+      }
+    },
+    {
+      "SpawnerId": "Charge_Start_Sparks",
+      "FixedRotation": true
+    }
+  ]
+}

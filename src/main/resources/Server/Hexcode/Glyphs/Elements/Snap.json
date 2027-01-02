@@ -8,7 +8,7 @@
           "SystemId": "Freeze_Impact"
         }
       ],
-      "Sound": "SFX_Ice_Break"
+      "Sound": "SFX_Hexcode_Snap_Hit"
     }
   },
   "Title": "hexcode.glyphs.Snap.name",

@@ -8,7 +8,7 @@
           "SystemId": "Freeze_Snow"
         }
       ],
-      "Sound": "SFX_Ice_Build"
+      "Sound": "SFX_Hexcode_Freeze_Hit"
     }
   },
   "Title": "hexcode.glyphs.Freeze.name",

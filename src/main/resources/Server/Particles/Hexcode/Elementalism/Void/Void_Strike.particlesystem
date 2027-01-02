@@ -1,0 +1,16 @@
+{
+  "LifeSpan": 0.3,
+  "CullDistance": 100.0,
+  "BoundingRadius": 1.5,
+  "IsImportant": false,
+  "Spawners": [
+    {
+      "SpawnerId": "Void_Strike_Bite",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Void_Strike_Jaws",
+      "FixedRotation": true
+    }
+  ]
+}

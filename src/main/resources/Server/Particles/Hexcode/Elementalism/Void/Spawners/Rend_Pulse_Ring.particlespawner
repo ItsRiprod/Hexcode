@@ -1,0 +1,118 @@
+{
+  "Shape": "Sphere",
+  "RenderMode": "BlendLinear",
+  "ParticleRotationInfluence": "None",
+  "LinearFiltering": true,
+  "LightInfluence": 0.0,
+  "MaxConcurrentParticles": 1,
+  "ParticleLifeSpan": {
+    "Min": 0.8,
+    "Max": 0.8
+  },
+  "LifeSpan": 0.1,
+  "SpawnBurst": true,
+  "TotalParticles": {
+    "Min": 1,
+    "Max": 1
+  },
+  "SpawnRate": {
+    "Min": 1.0,
+    "Max": 1.0
+  },
+  "TrailSpawnerPositionMultiplier": 0.0,
+  "TrailSpawnerRotationMultiplier": 0.0,
+  "Particle": {
+    "Texture": "Particles/Textures/Basic/Ring.png",
+    "ScaleRatioConstraint": "OneToOne",
+    "InitialAnimationFrame": {
+      "Scale": {
+        "X": {
+          "Min": 1.0,
+          "Max": 1.0
+        },
+        "Y": {
+          "Min": 1.0,
+          "Max": 1.0
+        }
+      },
+      "Opacity": 1.0,
+      "Rotation": {
+        "X": {
+          "Min": 114.0,
+          "Max": 114.0
+        },
+        "Z": {
+          "Min": -180.0,
+          "Max": 180.0
+        }
+      }
+    },
+    "Animation": {
+      "0": {
+        "Scale": {
+          "X": {
+            "Min": 1.0,
+            "Max": 1.0
+          },
+          "Y": {
+            "Min": 1.0,
+            "Max": 1.0
+          }
+        },
+        "Opacity": 0.0
+      },
+      "25": {
+        "Scale": {
+          "X": {
+            "Min": 0.92,
+            "Max": 0.92
+          },
+          "Y": {
+            "Min": 0.92,
+            "Max": 0.92
+          }
+        },
+        "Opacity": 0.85
+      },
+      "60": {
+        "Scale": {
+          "X": {
+            "Min": 0.62,
+            "Max": 0.62
+          },
+          "Y": {
+            "Min": 0.62,
+            "Max": 0.62
+          }
+        },
+        "Opacity": 0.85
+      },
+      "88": {
+        "Scale": {
+          "X": {
+            "Min": 0.22,
+            "Max": 0.22
+          },
+          "Y": {
+            "Min": 0.22,
+            "Max": 0.22
+          }
+        },
+        "Opacity": 0.85
+      },
+      "100": {
+        "Scale": {
+          "X": {
+            "Min": 0.06,
+            "Max": 0.06
+          },
+          "Y": {
+            "Min": 0.06,
+            "Max": 0.06
+          }
+        },
+        "Opacity": 0.0
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "LifeSpan": 0.8,
+  "CullDistance": 100.0,
+  "BoundingRadius": 2.5,
+  "IsImportant": false,
+  "Spawners": [
+    {
+      "SpawnerId": "Rend_Pulse_Shroud",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Rend_Pulse_Ring",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Rend_Pulse_Shell",
+      "FixedRotation": true
+    }
+  ]
+}

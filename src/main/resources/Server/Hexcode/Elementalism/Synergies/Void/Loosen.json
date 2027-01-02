@@ -27,7 +27,7 @@
             "SystemId": "Hexcode_Drain_Complete"
           }
         ],
-        "Sound": "SFX_Crystal_Break",
+        "Sound": "SFX_Hexcode_Synergy_Loosen",
         "Tint": "None"
       }
     }

@@ -1,0 +1,133 @@
+{
+  "Shape": "Sphere",
+  "RenderMode": "BlendAdd",
+  "ParticleRotationInfluence": "Billboard",
+  "LinearFiltering": false,
+  "LightInfluence": 0.0,
+  "SpawnBurst": true,
+  "SpawnRate": {
+    "Min": 5.0,
+    "Max": 5.0
+  },
+  "TotalParticles": {
+    "Min": 5,
+    "Max": 5
+  },
+  "LifeSpan": 0.1,
+  "ParticleLifeSpan": {
+    "Min": 0.36,
+    "Max": 0.42
+  },
+  "EmitOffset": {
+    "X": {
+      "Min": 0.1,
+      "Max": 0.14
+    },
+    "Y": {
+      "Min": 0.1,
+      "Max": 0.14
+    },
+    "Z": {
+      "Min": 0.1,
+      "Max": 0.14
+    }
+  },
+  "UseEmitDirection": true,
+  "InitialVelocity": {
+    "Speed": {
+      "Min": 7.0,
+      "Max": 9.0
+    }
+  },
+  "TrailSpawnerPositionMultiplier": 0.0,
+  "TrailSpawnerRotationMultiplier": 0.0,
+  "Attractors": [
+    {
+      "LinearAcceleration": {
+        "X": 0.0,
+        "Y": 0.0,
+        "Z": 0.0
+      },
+      "DampingMultiplier": {
+        "X": 0.25,
+        "Y": 0.25,
+        "Z": 0.25
+      }
+    }
+  ],
+  "Particle": {
+    "Texture": "Particles/Textures/Ice/Snowflake.png",
+    "ScaleRatioConstraint": "OneToOne",
+    "UVOption": "RandomFlipU",
+    "FrameSize": {
+      "Width": 32,
+      "Height": 32
+    },
+    "InitialAnimationFrame": {
+      "Scale": {
+        "X": {
+          "Min": 0.34,
+          "Max": 0.46
+        }
+      },
+      "Opacity": 1.0,
+      "FrameIndex": {
+        "Min": 1,
+        "Max": 3
+      },
+      "Rotation": {
+        "Z": {
+          "Min": -180.0,
+          "Max": 180.0
+        }
+      }
+    },
+    "Animation": {
+      "0": {
+        "Scale": {
+          "X": {
+            "Min": 0.4,
+            "Max": 0.4
+          }
+        },
+        "Opacity": 0
+      },
+      "6": {
+        "Scale": {
+          "X": {
+            "Min": 1.15,
+            "Max": 1.15
+          }
+        },
+        "Opacity": 1.0
+      },
+      "14": {
+        "Scale": {
+          "X": {
+            "Min": 1.0,
+            "Max": 1.0
+          }
+        },
+        "Opacity": 1.0
+      },
+      "92": {
+        "Scale": {
+          "X": {
+            "Min": 1.0,
+            "Max": 1.0
+          }
+        },
+        "Opacity": 1.0
+      },
+      "100": {
+        "Scale": {
+          "X": {
+            "Min": 0.9,
+            "Max": 0.9
+          }
+        },
+        "Opacity": 0
+      }
+    }
+  }
+}

@@ -9,7 +9,7 @@
           "SystemId": "Halt_Crystallize"
         }
       ],
-      "Sound": "SFX_Shield_T1_Raise"
+      "Sound": "SFX_Hexcode_Fortify_Hit"
     }
   },
   "Title": "hexcode.glyphs.Fortify.name",

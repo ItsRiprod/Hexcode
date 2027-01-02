@@ -1,0 +1,38 @@
+{
+  "Layers": [
+    {
+      "Files": [
+        "Sounds/NPC/Intelligent/Goblins/Feastmaster/NPC_Feastmaster_Whoosh_Long_01.ogg",
+        "Sounds/NPC/Intelligent/Goblins/Feastmaster/NPC_Feastmaster_Whoosh_Long_02.ogg",
+        "Sounds/NPC/Intelligent/Goblins/Feastmaster/NPC_Feastmaster_Whoosh_Long_03.ogg",
+        "Sounds/NPC/Intelligent/Goblins/Feastmaster/NPC_Feastmaster_Whoosh_Long_04.ogg"
+      ],
+      "Volume": 1.0,
+      "RandomSettings": {
+        "MinVolume": -1.0,
+        "MinPitch": -0.5,
+        "MaxPitch": 0.5
+      },
+      "RoundRobinHistorySize": 2
+    },
+    {
+      "Files": [
+        "Sounds/NPC/Undead/Skeleton_Elite/NPC_Skeleton_Elite_Flow_Slash_Whoosh_End_01.ogg",
+        "Sounds/NPC/Undead/Skeleton_Elite/NPC_Skeleton_Elite_Flow_Slash_Whoosh_End_02.ogg",
+        "Sounds/NPC/Undead/Skeleton_Elite/NPC_Skeleton_Elite_Flow_Slash_Whoosh_End_03.ogg",
+        "Sounds/NPC/Undead/Skeleton_Elite/NPC_Skeleton_Elite_Flow_Slash_Whoosh_End_04.ogg"
+      ],
+      "Volume": -5.0,
+      "RandomSettings": {
+        "MinVolume": -1.0,
+        "MinPitch": -0.5,
+        "MaxPitch": 0.5
+      },
+      "RoundRobinHistorySize": 2
+    }
+  ],
+  "Volume": 8.6,
+  "MaxInstance": 3,
+  "PreventSoundInterruption": true,
+  "Parent": "SFX_Attn_Quiet"
+}

@@ -1,0 +1,36 @@
+{
+  "LifeSpan": 1.65,
+  "CullDistance": 100.0,
+  "BoundingRadius": 3,
+  "IsImportant": true,
+  "Spawners": [
+    {
+      "SpawnerId": "Slow_Hit_Rime",
+      "PositionOffset": {
+        "Y": -0.4
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Slow_Hit_Crackle",
+      "PositionOffset": {
+        "Y": -0.38
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Slow_Hit_Snow",
+      "PositionOffset": {
+        "Y": 0.7
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Slow_Hit_Mist",
+      "PositionOffset": {
+        "Y": -0.1
+      },
+      "FixedRotation": true
+    }
+  ]
+}

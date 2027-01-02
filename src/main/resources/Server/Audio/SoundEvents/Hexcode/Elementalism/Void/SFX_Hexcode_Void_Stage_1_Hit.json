@@ -1,0 +1,30 @@
+{
+  "Layers": [
+    {
+      "Files": [
+        "Sounds/Magic/Avatar/Avatar_Powers_Disable_Alt_01.ogg"
+      ],
+      "Volume": 0.0,
+      "RandomSettings": {
+        "MinVolume": -1.0,
+        "MinPitch": -0.5,
+        "MaxPitch": 0.5
+      }
+    },
+    {
+      "Files": [
+        "Sounds/Environments/Emitters/Void/Emit_Void_Whisper_09.ogg"
+      ],
+      "Volume": 5.0,
+      "RandomSettings": {
+        "MinVolume": -1.0,
+        "MinPitch": -0.5,
+        "MaxPitch": 0.5
+      }
+    }
+  ],
+  "Volume": 0.7,
+  "MaxInstance": 3,
+  "PreventSoundInterruption": true,
+  "Parent": "SFX_Attn_Quiet"
+}

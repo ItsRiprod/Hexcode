@@ -1,0 +1,18 @@
+{
+  "Layers": [
+    {
+      "Files": [
+        "Sounds/Projectiles/Staff/Fire_Blast/Crystal_Fire_Blast_01.ogg",
+        "Sounds/Projectiles/Staff/Fire_Blast/Crystal_Fire_Blast_02.ogg",
+        "Sounds/Projectiles/Staff/Fire_Blast/Crystal_Fire_Blast_03.ogg"
+      ],
+      "RandomSettings": {
+        "MinPitch": -1.82,
+        "MaxPitch": 1.65
+      }
+    }
+  ],
+  "Volume": -9.7,
+  "MaxInstance": 3,
+  "Parent": "SFX_Attn_Quiet"
+}

@@ -1,0 +1,19 @@
+{
+  "Layers": [
+    {
+      "Files": [
+        "Sounds/Projectiles/Arrow/Fire_Arrow_Impact_01.ogg",
+        "Sounds/Projectiles/Arrow/Fire_Arrow_Impact_02.ogg",
+        "Sounds/Projectiles/Arrow/Fire_Arrow_Impact_03.ogg",
+        "Sounds/Projectiles/Arrow/Fire_Arrow_Impact_04.ogg"
+      ],
+      "RandomSettings": {
+        "MinPitch": -1.82,
+        "MaxPitch": 1.65
+      }
+    }
+  ],
+  "Volume": 0.0,
+  "MaxInstance": 3,
+  "Parent": "SFX_Attn_Quiet"
+}

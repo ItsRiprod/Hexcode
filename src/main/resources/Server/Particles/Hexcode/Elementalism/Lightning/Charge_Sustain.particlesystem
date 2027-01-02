@@ -1,0 +1,23 @@
+{
+  "CullDistance": 100.0,
+  "BoundingRadius": 1.5,
+  "IsImportant": false,
+  "Spawners": [
+    {
+      "SpawnerId": "Charge_Sustain_Static",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Charge_Sustain_Arcs",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Charge_Sustain_Snaps",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Charge_Sustain_Sparks",
+      "FixedRotation": true
+    }
+  ]
+}

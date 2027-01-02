@@ -1,0 +1,106 @@
+{
+  "Shape": "Sphere",
+  "RenderMode": "BlendAdd",
+  "ParticleRotationInfluence": "Billboard",
+  "LinearFiltering": false,
+  "LightInfluence": 0.0,
+  "MaxConcurrentParticles": 10,
+  "SpawnRate": {
+    "Min": 8.0,
+    "Max": 9.0
+  },
+  "ParticleLifeSpan": {
+    "Min": 1.0,
+    "Max": 1.4
+  },
+  "EmitOffset": {
+    "X": {
+      "Min": 0.3,
+      "Max": 0.65
+    },
+    "Y": {
+      "Min": 0.0,
+      "Max": 0.25
+    },
+    "Z": {
+      "Min": 0.3,
+      "Max": 0.65
+    }
+  },
+  "InitialVelocity": {
+    "Yaw": {
+      "Min": -180.0,
+      "Max": 180.0
+    },
+    "Pitch": {
+      "Min": -90.0,
+      "Max": -90.0
+    },
+    "Speed": {
+      "Min": 0.45,
+      "Max": 0.65
+    }
+  },
+  "TrailSpawnerPositionMultiplier": 0.0,
+  "TrailSpawnerRotationMultiplier": 0.0,
+  "Particle": {
+    "Texture": "Particles/Textures/Ice/Snowflake.png",
+    "ScaleRatioConstraint": "OneToOne",
+    "UVOption": "RandomFlipU",
+    "FrameSize": {
+      "Width": 32,
+      "Height": 32
+    },
+    "InitialAnimationFrame": {
+      "Scale": {
+        "X": {
+          "Min": 0.36,
+          "Max": 0.46
+        }
+      },
+      "Opacity": 1.0,
+      "FrameIndex": {
+        "Min": 1,
+        "Max": 3
+      }
+    },
+    "Animation": {
+      "0": {
+        "Scale": {
+          "X": {
+            "Min": 1.0,
+            "Max": 1.0
+          }
+        },
+        "Opacity": 0.0
+      },
+      "6": {
+        "Scale": {
+          "X": {
+            "Min": 1.0,
+            "Max": 1.0
+          }
+        },
+        "Opacity": 0.9
+      },
+      "85": {
+        "Scale": {
+          "X": {
+            "Min": 1.0,
+            "Max": 1.0
+          }
+        },
+        "Opacity": 0.9
+      },
+      "100": {
+        "Scale": {
+          "X": {
+            "Min": 1.0,
+            "Max": 1.0
+          }
+        },
+        "Opacity": 0.0
+      }
+    }
+  }
+}

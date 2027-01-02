@@ -1,0 +1,50 @@
+{
+  "Layers": [
+    {
+      "Files": [
+        "Sounds/Magic/Portals/Portal_Open_01.ogg"
+      ],
+      "Volume": 0.0,
+      "RandomSettings": {
+        "MinVolume": -1.0,
+        "MinPitch": -0.5,
+        "MaxPitch": 0.5
+      }
+    },
+    {
+      "Files": [
+        "Sounds/NPC/Intelligent/Goblins/Feastmaster/NPC_Feastmaster_Slam_01.ogg",
+        "Sounds/NPC/Intelligent/Goblins/Feastmaster/NPC_Feastmaster_Slam_02.ogg",
+        "Sounds/NPC/Intelligent/Goblins/Feastmaster/NPC_Feastmaster_Slam_03.ogg",
+        "Sounds/NPC/Intelligent/Goblins/Feastmaster/NPC_Feastmaster_Slam_04.ogg"
+      ],
+      "StartDelay": 0.58,
+      "Volume": -7.0,
+      "RandomSettings": {
+        "MinVolume": -1.0,
+        "MinPitch": -0.5,
+        "MaxPitch": 0.5
+      },
+      "RoundRobinHistorySize": 2
+    },
+    {
+      "Files": [
+        "Sounds/Environments/Emitters/Void/Emit_Void_Whisper_01.ogg",
+        "Sounds/Environments/Emitters/Void/Emit_Void_Whisper_02.ogg",
+        "Sounds/Environments/Emitters/Void/Emit_Void_Whisper_03.ogg",
+        "Sounds/Environments/Emitters/Void/Emit_Void_Whisper_04.ogg"
+      ],
+      "Volume": -2.0,
+      "RandomSettings": {
+        "MinVolume": -1.0,
+        "MinPitch": -0.5,
+        "MaxPitch": 0.5
+      },
+      "RoundRobinHistorySize": 2
+    }
+  ],
+  "Volume": 2.9,
+  "MaxInstance": 3,
+  "PreventSoundInterruption": true,
+  "Parent": "SFX_Attn_Loud"
+}

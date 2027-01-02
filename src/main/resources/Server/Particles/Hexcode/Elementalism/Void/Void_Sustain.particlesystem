@@ -1,0 +1,24 @@
+{
+  "CullDistance": 100.0,
+  "BoundingRadius": 1.5,
+  "IsImportant": false,
+  "Spawners": [
+    {
+      "SpawnerId": "Void_Sustain_Halo",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Void_Sustain_Rim",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Void_Sustain_Wisps",
+      "FixedRotation": true,
+      "RotationOffset": {
+        "Pitch": 24.0,
+        "Yaw": 0.0,
+        "Roll": 0.0
+      }
+    }
+  ]
+}

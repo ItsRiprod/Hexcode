@@ -23,7 +23,7 @@
             "Scale": 1.5
           }
         ],
-        "Sound": "SFX_Goblin_Flamethrower_Extinguish",
+        "Sound": "SFX_Hexcode_Synergy_Extinguish",
         "Tint": "None"
       }
     }
@@ -41,7 +41,7 @@
             "Scale": 1.5
           }
         ],
-        "Sound": "SFX_Goblin_Flamethrower_Extinguish",
+        "Sound": "SFX_Hexcode_Synergy_Extinguish",
         "Tint": "None"
       }
     }

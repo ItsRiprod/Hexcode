@@ -1,0 +1,20 @@
+{
+  "LifeSpan": 0.3,
+  "CullDistance": 100.0,
+  "BoundingRadius": 1.5,
+  "IsImportant": false,
+  "Spawners": [
+    {
+      "SpawnerId": "Charge_Pulse_Flash",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Charge_Pulse_Forks",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Charge_Pulse_Sparks",
+      "FixedRotation": true
+    }
+  ]
+}

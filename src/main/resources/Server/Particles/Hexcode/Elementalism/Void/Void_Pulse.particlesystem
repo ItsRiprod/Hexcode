@@ -1,0 +1,17 @@
+{
+  "LifeSpan": 1.0,
+  "CullDistance": 100.0,
+  "BoundingRadius": 1.5,
+  "IsImportant": false,
+  "Spawners": [
+    {
+      "SpawnerId": "Void_Pulse_Ring",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Void_Pulse_Snap",
+      "FixedRotation": true,
+      "StartDelay": 0.68
+    }
+  ]
+}

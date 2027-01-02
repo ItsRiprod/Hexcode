@@ -1,0 +1,30 @@
+{
+  "LifeSpan": 1.7,
+  "CullDistance": 100.0,
+  "BoundingRadius": 2.5,
+  "IsImportant": true,
+  "Spawners": [
+    {
+      "SpawnerId": "Decay_Hit_Hooks",
+      "FixedRotation": true,
+      "PositionOffset": {
+        "Y": 0.25
+      }
+    },
+    {
+      "SpawnerId": "Decay_Hit_Tendrils",
+      "FixedRotation": true,
+      "PositionOffset": {
+        "Y": 0.25
+      }
+    },
+    {
+      "SpawnerId": "Decay_Hit_Rot",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Decay_Hit_Motes",
+      "FixedRotation": true
+    }
+  ]
+}

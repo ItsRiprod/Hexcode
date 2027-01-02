@@ -20,7 +20,7 @@
     "SecondaryColor": "#FFD54F",
     "Model": "Fire_Bolt",
     "Start": {
-      "Sound": "SFX_Staff_Fire_Shoot"
+      "Sound": "SFX_Hexcode_Fire_Start"
     },
     "Sustain": {
       "Particles": [
@@ -42,7 +42,7 @@
           "SystemId": "Fire_Strike"
         }
       ],
-      "Sound": "SFX_Fireball_Death",
+      "Sound": "SFX_Hexcode_Fire_Hit",
       "Tint": "None"
     },
     "End": {
@@ -73,7 +73,7 @@
       ],
       "Effects": {
         "Reach": {
-          "Sound": "SFX_Hexcode_Fire_Stage_1"
+          "Sound": "SFX_Hexcode_Fire_Stage_1_Reach"
         },
         "Start": {
           "Particles": [
@@ -81,7 +81,7 @@
               "SystemId": "Ignite_Start"
             }
           ],
-          "Sound": "SFX_Staff_Fire_Shoot",
+          "Sound": "SFX_Hexcode_Fire_Start",
           "Tint": "None"
         },
         "Sustain": {
@@ -104,7 +104,7 @@
               "SystemId": "Ignite_Hit"
             }
           ],
-          "Sound": "SFX_Arrow_Fire_Hit",
+          "Sound": "SFX_Hexcode_Fire_Stage_1_Hit",
           "Tint": "None"
         }
       }
@@ -121,7 +121,7 @@
         "PrimaryColor": "#FFC23A",
         "SecondaryColor": "#FFF1C9",
         "Reach": {
-          "Sound": "SFX_Hexcode_Fire_Stage_2"
+          "Sound": "SFX_Hexcode_Fire_Stage_2_Reach"
         },
         "Start": {
           "Particles": [
@@ -129,7 +129,7 @@
               "SystemId": "Scorch_Start"
             }
           ],
-          "Sound": "SFX_Staff_Flame_Fireball_Launch",
+          "Sound": "SFX_Hexcode_Fire_Stage_2_Start",
           "Tint": "None"
         },
         "Sustain": {
@@ -155,7 +155,7 @@
               "SystemId": "Scorch_Hit"
             }
           ],
-          "Sound": "SFX_Staff_Flame_Fireball_Impact",
+          "Sound": "SFX_Hexcode_Fire_Stage_2_Hit",
           "Tint": "None"
         }
       }
@@ -215,7 +215,7 @@
         "PrimaryColor": "#802012",
         "SecondaryColor": "#7e7058",
         "Reach": {
-          "Sound": "SFX_Hexcode_Fire_Stage_3"
+          "Sound": "SFX_Hexcode_Fire_Stage_3_Reach"
         },
         "Start": {
           "Particles": [
@@ -223,7 +223,7 @@
               "SystemId": "Explosion_Start"
             }
           ],
-          "Sound": "SFX_Gobliterator_Flame_Quadrant_Fire",
+          "Sound": "SFX_Hexcode_Fire_Stage_3_Start",
           "Tint": "None"
         },
         "Sustain": {
@@ -252,7 +252,7 @@
               "SystemId": "Explosion_Hit"
             }
           ],
-          "Sound": "SFX_Goblin_Lobber_Bomb_Death",
+          "Sound": "SFX_Hexcode_Fire_Stage_3_Hit",
           "Tint": "None"
         },
         "Model": "Fireball"

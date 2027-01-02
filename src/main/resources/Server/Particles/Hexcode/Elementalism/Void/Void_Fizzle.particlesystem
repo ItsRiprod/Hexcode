@@ -1,0 +1,16 @@
+{
+  "LifeSpan": 1.0,
+  "CullDistance": 100.0,
+  "BoundingRadius": 1.5,
+  "IsImportant": false,
+  "Spawners": [
+    {
+      "SpawnerId": "Void_Fizzle_Blot",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Void_Fizzle_Wisps",
+      "FixedRotation": true
+    }
+  ]
+}

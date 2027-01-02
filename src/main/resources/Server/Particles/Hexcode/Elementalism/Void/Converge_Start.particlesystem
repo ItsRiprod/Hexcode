@@ -1,0 +1,30 @@
+{
+  "LifeSpan": 0.5,
+  "CullDistance": 100.0,
+  "BoundingRadius": 2.0,
+  "IsImportant": false,
+  "Spawners": [
+    {
+      "SpawnerId": "Void_Blot",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Converge_Start_Rim",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Converge_Start_Rim",
+      "FixedRotation": true,
+      "StartDelay": 0.1
+    },
+    {
+      "SpawnerId": "Converge_Start_Streaks",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Void_Snap",
+      "FixedRotation": true,
+      "StartDelay": 0.2
+    }
+  ]
+}

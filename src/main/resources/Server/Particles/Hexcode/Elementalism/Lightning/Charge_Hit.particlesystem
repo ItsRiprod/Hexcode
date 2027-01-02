@@ -1,0 +1,74 @@
+{
+  "LifeSpan": 0.8,
+  "CullDistance": 100.0,
+  "BoundingRadius": 2.0,
+  "IsImportant": false,
+  "Spawners": [
+    {
+      "SpawnerId": "Charge_Hit_Arcs",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Charge_Hit_Forks",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Charge_Hit_Hot",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Charge_Hit_Sparks",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Charge_Hit_Crackle",
+      "FixedRotation": true,
+      "StartDelay": 0.15
+    },
+    {
+      "SpawnerId": "Charge_Hit_Crackle",
+      "FixedRotation": true,
+      "StartDelay": 0.15
+    },
+    {
+      "SpawnerId": "Charge_Hit_Crackle",
+      "FixedRotation": true,
+      "StartDelay": 0.17
+    },
+    {
+      "SpawnerId": "Charge_Hit_Snap",
+      "FixedRotation": true,
+      "StartDelay": 0.16
+    },
+    {
+      "SpawnerId": "Charge_Hit_Snap",
+      "FixedRotation": true,
+      "StartDelay": 0.18
+    },
+    {
+      "SpawnerId": "Charge_Hit_Crackle",
+      "FixedRotation": true,
+      "StartDelay": 0.3
+    },
+    {
+      "SpawnerId": "Charge_Hit_Crackle",
+      "FixedRotation": true,
+      "StartDelay": 0.32
+    },
+    {
+      "SpawnerId": "Charge_Hit_Snap",
+      "FixedRotation": true,
+      "StartDelay": 0.31
+    },
+    {
+      "SpawnerId": "Charge_Hit_Crackle",
+      "FixedRotation": true,
+      "StartDelay": 0.47
+    },
+    {
+      "SpawnerId": "Charge_Hit_Snap",
+      "FixedRotation": true,
+      "StartDelay": 0.58
+    }
+  ]
+}

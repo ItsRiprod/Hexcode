@@ -1,0 +1,24 @@
+{
+  "Layers": [
+    {
+      "Files": [
+        "Sounds/PlayerActions/Footsteps/Block_Steps_Misc/Water_Splash_Medium_01.ogg",
+        "Sounds/PlayerActions/Footsteps/Block_Steps_Misc/Water_Splash_Medium_02.ogg",
+        "Sounds/PlayerActions/Footsteps/Block_Steps_Misc/Water_Splash_Medium_03.ogg",
+        "Sounds/PlayerActions/Footsteps/Block_Steps_Misc/Water_Splash_Medium_04.ogg",
+        "Sounds/PlayerActions/Footsteps/Block_Steps_Misc/Water_Splash_Medium_05.ogg"
+      ],
+      "StartDelay": 0.1,
+      "Volume": -1,
+      "RandomSettings": {
+        "MinVolume": -5.94,
+        "MinPitch": -1.82,
+        "MaxPitch": 1.65
+      }
+    }
+  ],
+  "Volume": 4.7,
+  "MaxInstance": 3,
+  "PreventSoundInterruption": true,
+  "Parent": "SFX_Attn_Quiet"
+}

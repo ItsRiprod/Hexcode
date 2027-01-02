@@ -22,22 +22,22 @@
     "Start": {
       "Particles": [
         {
-          "SystemId": "Projectile_Launch"
+          "SystemId": "Lightning_Launch"
         }
       ],
-      "Sound": "SFX_Arc_Shock"
+      "Sound": "SFX_Hexcode_Lightning_Start",
+      "Tint": "Primary"
     },
     "Sustain": {
       "Particles": [
         {
-          "SystemId": "Water_Sustain"
+          "SystemId": "Lightning_Sustain"
         }
       ],
       "Light": 2,
       "Pulse": [
         {
-          "SystemId": "Bolt_Hit",
-          "Scale": 0.3
+          "SystemId": "Lightning_Pulse"
         }
       ],
       "Interval": 1.0
@@ -45,18 +45,19 @@
     "Hit": {
       "Particles": [
         {
-          "SystemId": "Projectile_Hit"
+          "SystemId": "Lightning_Strike"
         }
       ],
-      "Sound": "SFX_Arc_Impact",
-      "Tint": "Secondary"
+      "Sound": "SFX_Hexcode_Lightning_Hit",
+      "Tint": "Primary"
     },
     "End": {
       "Particles": [
         {
-          "SystemId": "Projectile_Miss"
+          "SystemId": "Lightning_Fizzle"
         }
-      ]
+      ],
+      "Tint": "Primary"
     }
   },
   "Stages": {
@@ -76,23 +77,27 @@
       ],
       "Effects": {
         "Reach": {
-          "Sound": "SFX_Hexcode_Bolt_Hit"
+          "Sound": "SFX_Hexcode_Lightning_Stage_1_Reach"
+        },
+        "Start": {
+          "Particles": [
+            {
+              "SystemId": "Charge_Start"
+            }
+          ],
+          "Sound": "SFX_Hexcode_Lightning_Start",
+          "Tint": "Primary"
         },
         "Sustain": {
           "Particles": [
             {
-              "SystemId": "Energy_Bolt",
-              "Scale": 1.5
-            },
-            {
-              "SystemId": "Douse_Sustain"
+              "SystemId": "Charge_Sustain"
             }
           ],
           "Light": 4,
           "Pulse": [
             {
-              "SystemId": "Bolt_Hit",
-              "Scale": 0.4
+              "SystemId": "Charge_Pulse"
             }
           ],
           "Interval": 0.8
@@ -100,11 +105,11 @@
         "Hit": {
           "Particles": [
             {
-              "SystemId": "Bolt_Hit"
+              "SystemId": "Charge_Hit"
             }
           ],
-          "Sound": "SFX_Hexcode_Electrocute_Hit",
-          "Tint": "None"
+          "Sound": "SFX_Hexcode_Lightning_Stage_1_Hit",
+          "Tint": "Primary"
         }
       }
     },
@@ -123,24 +128,27 @@
       ],
       "Effects": {
         "Reach": {
-          "Sound": "SFX_Hexcode_Electrocute_Hit"
+          "Sound": "SFX_Hexcode_Lightning_Stage_2_Reach"
+        },
+        "Start": {
+          "Particles": [
+            {
+              "SystemId": "Electrocute_Start"
+            }
+          ],
+          "Sound": "SFX_Hexcode_Lightning_Start",
+          "Tint": "Primary"
         },
         "Sustain": {
           "Particles": [
             {
-              "SystemId": "Energy_Bolt",
-              "Scale": 2
-            },
-            {
-              "SystemId": "Water_Sustain",
-              "Scale": 1.4
+              "SystemId": "Electrocute_Sustain"
             }
           ],
           "Light": 6,
           "Pulse": [
             {
-              "SystemId": "Bolt_Hit",
-              "Scale": 0.6
+              "SystemId": "Electrocute_Pulse"
             }
           ],
           "Interval": 0.6
@@ -148,11 +156,11 @@
         "Hit": {
           "Particles": [
             {
-              "SystemId": "Bolt_Hit"
+              "SystemId": "Electrocute_Hit"
             }
           ],
-          "Sound": "SFX_Hexcode_Bolt_Hit",
-          "Tint": "None"
+          "Sound": "SFX_Hexcode_Lightning_Stage_2_Hit",
+          "Tint": "Primary"
         }
       }
     },
@@ -169,24 +177,27 @@
       "JumpFalloff": 0.75,
       "Effects": {
         "Reach": {
-          "Sound": "SFX_Arc_Shock"
+          "Sound": "SFX_Hexcode_Lightning_Stage_3_Reach"
+        },
+        "Start": {
+          "Particles": [
+            {
+              "SystemId": "Burst_Start"
+            }
+          ],
+          "Sound": "SFX_Hexcode_Lightning_Start",
+          "Tint": "Primary"
         },
         "Sustain": {
           "Particles": [
             {
-              "SystemId": "Energy_Bolt",
-              "Scale": 2.4
-            },
-            {
-              "SystemId": "Douse_Sustain",
-              "Scale": 1.6
+              "SystemId": "Burst_Sustain"
             }
           ],
           "Light": 8,
           "Pulse": [
             {
-              "SystemId": "Bolt_Hit",
-              "Scale": 0.8
+              "SystemId": "Burst_Pulse"
             }
           ],
           "Interval": 0.45
@@ -194,20 +205,19 @@
         "Hit": {
           "Particles": [
             {
-              "SystemId": "Bolt_Hit"
+              "SystemId": "Burst_Hit"
             }
           ],
-          "Sound": "SFX_Hexcode_Bolt_Hit",
-          "Tint": "None"
+          "Sound": "SFX_Hexcode_Lightning_Stage_3_Hit",
+          "Tint": "Primary"
         },
         "Path": {
           "Particles": [
             {
-              "SystemId": "Bolt_Hit",
-              "Scale": 0.3
+              "SystemId": "Burst_Path"
             }
           ],
-          "Tint": "None"
+          "Tint": "Primary"
         }
       }
     }

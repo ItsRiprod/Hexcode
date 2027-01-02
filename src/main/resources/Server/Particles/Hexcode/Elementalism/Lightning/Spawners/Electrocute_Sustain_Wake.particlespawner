@@ -1,0 +1,5 @@
+{
+  "Parent": "Electrocute_Sustain_Arcs",
+  "TrailSpawnerPositionMultiplier": 1.0,
+  "TrailSpawnerRotationMultiplier": 1.0
+}

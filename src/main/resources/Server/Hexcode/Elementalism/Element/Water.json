@@ -22,7 +22,7 @@
     "SecondaryColor": "#BFE6FF",
     "Model": "Water_Bolt",
     "Start": {
-      "Sound": "SFX_Water_MoveIn"
+      "Sound": "SFX_Hexcode_Water_Start"
     },
     "Sustain": {
       "Particles": [
@@ -44,7 +44,7 @@
           "SystemId": "Water_Strike"
         }
       ],
-      "Sound": "SFX_Water_MoveOut",
+      "Sound": "SFX_Hexcode_Water_Hit",
       "Tint": "None"
     },
     "End": {
@@ -74,7 +74,7 @@
       ],
       "Effects": {
         "Reach": {
-          "Sound": "SFX_Hexcode_Water_Stage_1"
+          "Sound": "SFX_Hexcode_Water_Stage_1_Reach"
         },
         "Start": {
           "Particles": [
@@ -82,7 +82,7 @@
               "SystemId": "Douse_Start"
             }
           ],
-          "Sound": "SFX_Water_MoveIn",
+          "Sound": "SFX_Hexcode_Water_Start",
           "Tint": "None"
         },
         "Sustain": {
@@ -105,7 +105,7 @@
               "SystemId": "Douse_Hit"
             }
           ],
-          "Sound": "SFX_Tool_Watering_Can_Water",
+          "Sound": "SFX_Hexcode_Water_Stage_1_Hit",
           "Tint": "None"
         }
       }
@@ -129,7 +129,7 @@
         "PrimaryColor": "#2FA8D8",
         "SecondaryColor": "#C9F2FF",
         "Reach": {
-          "Sound": "SFX_Hexcode_Water_Stage_2"
+          "Sound": "SFX_Hexcode_Water_Stage_2_Reach"
         },
         "Start": {
           "Particles": [
@@ -137,7 +137,7 @@
               "SystemId": "Geyser_Start"
             }
           ],
-          "Sound": "SFX_Water_MoveIn",
+          "Sound": "SFX_Hexcode_Water_Start",
           "Tint": "None"
         },
         "Sustain": {
@@ -163,7 +163,7 @@
               "SystemId": "Water_Beam_Splash"
             }
           ],
-          "Sound": "SFX_Water_MoveIn",
+          "Sound": "SFX_Hexcode_Water_Stage_2_Hit",
           "Tint": "None"
         }
       }
@@ -207,7 +207,7 @@
         "PrimaryColor": "#1E5FA8",
         "SecondaryColor": "#E8F7FF",
         "Reach": {
-          "Sound": "SFX_Hexcode_Water_Stage_3"
+          "Sound": "SFX_Hexcode_Water_Stage_3_Reach"
         },
         "Start": {
           "Particles": [
@@ -215,7 +215,7 @@
               "SystemId": "TidalWave_Start"
             }
           ],
-          "Sound": "SFX_Water_MoveIn",
+          "Sound": "SFX_Hexcode_Water_Start",
           "Tint": "None"
         },
         "Sustain": {
@@ -241,7 +241,7 @@
               "SystemId": "TidalWave_Hit"
             }
           ],
-          "Sound": "SFX_Water_MoveOut",
+          "Sound": "SFX_Hexcode_Water_Stage_3_Hit",
           "Tint": "None"
         }
       }

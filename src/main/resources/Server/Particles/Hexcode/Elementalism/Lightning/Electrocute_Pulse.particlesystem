@@ -1,0 +1,29 @@
+{
+  "LifeSpan": 0.3,
+  "CullDistance": 100.0,
+  "BoundingRadius": 2.5,
+  "IsImportant": false,
+  "Spawners": [
+    {
+      "SpawnerId": "Electrocute_Pulse_Glow",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Electrocute_Pulse_Flash",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Electrocute_Pulse_Forks",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Electrocute_Pulse_Sparks",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Electrocute_Pulse_Forks",
+      "FixedRotation": true,
+      "StartDelay": 0.1
+    }
+  ]
+}

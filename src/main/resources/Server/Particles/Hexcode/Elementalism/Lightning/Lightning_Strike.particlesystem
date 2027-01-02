@@ -1,0 +1,44 @@
+{
+  "LifeSpan": 0.2,
+  "CullDistance": 100.0,
+  "BoundingRadius": 1.0,
+  "IsImportant": false,
+  "Spawners": [
+    {
+      "SpawnerId": "Lightning_Strike_Forks",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Lightning_Strike_Sparks",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Lightning_Strike_Hot",
+      "FixedRotation": true,
+      "PositionOffset": {
+        "X": -0.105,
+        "Y": 0.115,
+        "Z": -0.126
+      },
+      "RotationOffset": {
+        "Yaw": 40.0,
+        "Pitch": 35.0,
+        "Roll": 0.0
+      }
+    },
+    {
+      "SpawnerId": "Lightning_Strike_Hot",
+      "FixedRotation": true,
+      "PositionOffset": {
+        "X": 0.121,
+        "Y": 0.068,
+        "Z": 0.144
+      },
+      "RotationOffset": {
+        "Yaw": 220.0,
+        "Pitch": 20.0,
+        "Roll": 0.0
+      }
+    }
+  ]
+}

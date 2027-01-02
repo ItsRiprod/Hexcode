@@ -1,0 +1,24 @@
+{
+  "LifeSpan": 0.5,
+  "CullDistance": 100.0,
+  "BoundingRadius": 2,
+  "IsImportant": false,
+  "Spawners": [
+    {
+      "SpawnerId": "Ice_Pulse_Flash",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Permafrost_Start_Shards",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Slow_Start_Flakes",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Permafrost_Start_Mist",
+      "FixedRotation": true
+    }
+  ]
+}

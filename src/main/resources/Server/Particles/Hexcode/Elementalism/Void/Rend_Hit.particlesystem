@@ -1,0 +1,36 @@
+{
+  "LifeSpan": 0.8,
+  "CullDistance": 100.0,
+  "BoundingRadius": 3.0,
+  "IsImportant": true,
+  "Spawners": [
+    {
+      "SpawnerId": "Rend_Hit_Slash_Edge",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Rend_Hit_Slash_Rip",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Rend_Hit_Cross_Edge",
+      "FixedRotation": true,
+      "StartDelay": 0.09
+    },
+    {
+      "SpawnerId": "Rend_Hit_Cross_Rip",
+      "FixedRotation": true,
+      "StartDelay": 0.09
+    },
+    {
+      "SpawnerId": "Rend_Hit_Streaks",
+      "FixedRotation": true,
+      "StartDelay": 0.22
+    },
+    {
+      "SpawnerId": "Void_Blot",
+      "FixedRotation": true,
+      "StartDelay": 0.35
+    }
+  ]
+}

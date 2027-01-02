@@ -30,7 +30,7 @@
             "SystemId": "Halt_Crystallize"
           }
         ],
-        "Sound": "SFX_Ice_Build",
+        "Sound": "SFX_Hexcode_Synergy_Deep_Freeze",
         "Tint": "None"
       }
     }

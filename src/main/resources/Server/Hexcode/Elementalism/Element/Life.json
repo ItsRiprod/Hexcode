@@ -24,7 +24,7 @@
           "SystemId": "Projectile_Launch"
         }
       ],
-      "Sound": "SFX_Crops_Grow"
+      "Sound": "SFX_Hexcode_Life_Start"
     },
     "Sustain": {
       "Particles": [
@@ -47,7 +47,7 @@
           "SystemId": "Projectile_Hit"
         }
       ],
-      "Sound": "SFX_Deployable_Totem_Heal_Despawn",
+      "Sound": "SFX_Hexcode_Life_Hit",
       "Tint": "Secondary"
     },
     "End": {
@@ -80,7 +80,7 @@
       ],
       "Effects": {
         "Reach": {
-          "Sound": "SFX_Crops_Grow"
+          "Sound": "SFX_Hexcode_Life_Stage_1_Reach"
         },
         "Sustain": {
           "Particles": [
@@ -110,7 +110,7 @@
               "SystemId": "Hexcode_Grow_Effect"
             }
           ],
-          "Sound": "SFX_Crops_Grow",
+          "Sound": "SFX_Hexcode_Life_Stage_1_Hit",
           "Tint": "None"
         }
       }
@@ -131,7 +131,7 @@
       ],
       "Effects": {
         "Reach": {
-          "Sound": "SFX_Crops_Grow_Stage_Complete"
+          "Sound": "SFX_Hexcode_Life_Stage_2_Reach"
         },
         "Sustain": {
           "Particles": [
@@ -159,7 +159,7 @@
               "SystemId": "Potion_Health_Implosion"
             }
           ],
-          "Sound": "SFX_Deployable_Totem_Heal_Spawn",
+          "Sound": "SFX_Hexcode_Life_Stage_2_Hit",
           "Tint": "None"
         }
       }
@@ -208,7 +208,7 @@
       ],
       "Effects": {
         "Reach": {
-          "Sound": "SFX_Deployable_Totem_Heal_Spawn"
+          "Sound": "SFX_Hexcode_Life_Stage_3_Reach"
         },
         "Sustain": {
           "Particles": [
@@ -243,7 +243,7 @@
               "SystemId": "Hexcode_Grow_Effect"
             }
           ],
-          "Sound": "SFX_Crops_Grow_Stage_Complete",
+          "Sound": "SFX_Hexcode_Life_Stage_3_Hit",
           "Tint": "None"
         }
       }

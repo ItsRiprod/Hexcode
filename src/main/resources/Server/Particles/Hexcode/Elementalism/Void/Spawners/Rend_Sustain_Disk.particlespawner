@@ -1,0 +1,104 @@
+{
+  "Shape": "Sphere",
+  "RenderMode": "BlendLinear",
+  "ParticleRotationInfluence": "None",
+  "LinearFiltering": true,
+  "LightInfluence": 0.0,
+  "MaxConcurrentParticles": 4,
+  "ParticleLifeSpan": {
+    "Min": 2.3,
+    "Max": 2.4
+  },
+  "SpawnRate": {
+    "Min": 1.3043478260869565,
+    "Max": 1.3043478260869565
+  },
+  "TrailSpawnerPositionMultiplier": 0.0,
+  "TrailSpawnerRotationMultiplier": 0.0,
+  "Particle": {
+    "Texture": "Particles/Textures/Circles/Portal_Wind_Hollow.png",
+    "ScaleRatioConstraint": "OneToOne",
+    "InitialAnimationFrame": {
+      "Scale": {
+        "X": {
+          "Min": 0.437,
+          "Max": 0.48300000000000004
+        },
+        "Y": {
+          "Min": 0.437,
+          "Max": 0.48300000000000004
+        }
+      },
+      "Opacity": 1.0,
+      "Rotation": {
+        "X": {
+          "Min": 114.0,
+          "Max": 114.0
+        },
+        "Z": {
+          "Min": -180.0,
+          "Max": 180.0
+        }
+      }
+    },
+    "Animation": {
+      "0": {
+        "Scale": {
+          "X": {
+            "Min": 1.25,
+            "Max": 1.25
+          },
+          "Y": {
+            "Min": 1.25,
+            "Max": 1.25
+          }
+        },
+        "Opacity": 0.0,
+        "Rotation": {
+          "Z": {
+            "Min": 0.0,
+            "Max": 0.0
+          }
+        }
+      },
+      "30": {
+        "Scale": {
+          "X": {
+            "Min": 1.05,
+            "Max": 1.05
+          },
+          "Y": {
+            "Min": 1.05,
+            "Max": 1.05
+          }
+        },
+        "Opacity": 0.85,
+        "Rotation": {
+          "Z": {
+            "Min": -70.0,
+            "Max": -70.0
+          }
+        }
+      },
+      "100": {
+        "Scale": {
+          "X": {
+            "Min": 0.45,
+            "Max": 0.45
+          },
+          "Y": {
+            "Min": 0.45,
+            "Max": 0.45
+          }
+        },
+        "Opacity": 0.0,
+        "Rotation": {
+          "Z": {
+            "Min": -360.0,
+            "Max": -360.0
+          }
+        }
+      }
+    }
+  }
+}

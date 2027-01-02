@@ -1,3 +1,9 @@
+# [v0.12.6]
++ Reduced volume of elementalism across the board
++ Balanced various audio levels that were very out of line
++ Reduced the max amount of sound effects that can run at once
++ Tweaked the audio comp of several effects
+
 # [v0.12.5]
 + Added folders
 + Changes glyph slot icons

@@ -1,0 +1,18 @@
+{
+  "Layers": [
+    {
+      "Files": [
+        "Sounds/Weapons/Spellbook/Skeleton_Spellbook_Impact_01.ogg",
+        "Sounds/Weapons/Spellbook/Skeleton_Spellbook_Impact_02.ogg",
+        "Sounds/Weapons/Spellbook/Skeleton_Spellbook_Impact_03.ogg"
+      ],
+      "RandomSettings": {
+        "MinPitch": -1.82,
+        "MaxPitch": 1.65
+      }
+    }
+  ],
+  "Volume": -3.9,
+  "MaxInstance": 3,
+  "Parent": "SFX_Attn_Quiet"
+}

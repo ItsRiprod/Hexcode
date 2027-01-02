@@ -1,0 +1,16 @@
+{
+  "LifeSpan": 0.9,
+  "CullDistance": 100.0,
+  "BoundingRadius": 2.0,
+  "IsImportant": false,
+  "Spawners": [
+    {
+      "SpawnerId": "Decay_Pulse_Ring",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Decay_Pulse_Shell",
+      "FixedRotation": true
+    }
+  ]
+}

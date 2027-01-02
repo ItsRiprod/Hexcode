@@ -1,0 +1,104 @@
+{
+  "Shape": "Sphere",
+  "RenderMode": "BlendLinear",
+  "ParticleRotationInfluence": "None",
+  "LinearFiltering": true,
+  "LightInfluence": 0.0,
+  "MaxConcurrentParticles": 3,
+  "ParticleLifeSpan": {
+    "Min": 2.6,
+    "Max": 2.7
+  },
+  "SpawnRate": {
+    "Min": 0.7692307692307692,
+    "Max": 0.7692307692307692
+  },
+  "TrailSpawnerPositionMultiplier": 0.0,
+  "TrailSpawnerRotationMultiplier": 0.0,
+  "Particle": {
+    "Texture": "Particles/Textures/Circles/Circle_Wisp.png",
+    "ScaleRatioConstraint": "OneToOne",
+    "InitialAnimationFrame": {
+      "Scale": {
+        "X": {
+          "Min": 0.3515,
+          "Max": 0.3885
+        },
+        "Y": {
+          "Min": 0.3515,
+          "Max": 0.3885
+        }
+      },
+      "Opacity": 1.0,
+      "Rotation": {
+        "X": {
+          "Min": 114.0,
+          "Max": 114.0
+        },
+        "Z": {
+          "Min": -180.0,
+          "Max": 180.0
+        }
+      }
+    },
+    "Animation": {
+      "0": {
+        "Scale": {
+          "X": {
+            "Min": 1.25,
+            "Max": 1.25
+          },
+          "Y": {
+            "Min": 1.25,
+            "Max": 1.25
+          }
+        },
+        "Opacity": 0.0,
+        "Rotation": {
+          "Z": {
+            "Min": 0.0,
+            "Max": 0.0
+          }
+        }
+      },
+      "30": {
+        "Scale": {
+          "X": {
+            "Min": 1.05,
+            "Max": 1.05
+          },
+          "Y": {
+            "Min": 1.05,
+            "Max": 1.05
+          }
+        },
+        "Opacity": 1.0,
+        "Rotation": {
+          "Z": {
+            "Min": -70.0,
+            "Max": -70.0
+          }
+        }
+      },
+      "100": {
+        "Scale": {
+          "X": {
+            "Min": 0.45,
+            "Max": 0.45
+          },
+          "Y": {
+            "Min": 0.45,
+            "Max": 0.45
+          }
+        },
+        "Opacity": 0.0,
+        "Rotation": {
+          "Z": {
+            "Min": -360.0,
+            "Max": -360.0
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "Layers": [
+    {
+      "Files": [
+        "Sounds/Items/Crops/Crops_Grow_01.ogg",
+        "Sounds/Items/Crops/Crops_Grow_02.ogg",
+        "Sounds/Items/Crops/Crops_Grow_03.ogg",
+        "Sounds/Items/Crops/Crops_Grow_04.ogg",
+        "Sounds/Items/Crops/Crops_Grow_05.ogg",
+        "Sounds/Items/Crops/Crops_Grow_06.ogg",
+        "Sounds/Items/Crops/Crops_Grow_07.ogg",
+        "Sounds/Items/Crops/Crops_Grow_08.ogg"
+      ],
+      "Volume": 0.0,
+      "RandomSettings": {
+        "MinVolume": -1.0,
+        "MinPitch": -0.5,
+        "MaxPitch": 0.5
+      },
+      "RoundRobinHistorySize": 3
+    },
+    {
+      "Files": [
+        "Sounds/Blocks/Foliage/Leaves_Break_Sweetener_04.ogg",
+        "Sounds/Blocks/Foliage/Leaves_Break_Sweetener_05.ogg",
+        "Sounds/Blocks/Foliage/Leaves_Break_Sweetener_06.ogg",
+        "Sounds/Blocks/Foliage/Leaves_Break_Sweetener_08.ogg"
+      ],
+      "StartDelay": 0.05,
+      "Volume": 4.0,
+      "RandomSettings": {
+        "MinVolume": -1.0,
+        "MinPitch": -0.5,
+        "MaxPitch": 0.5
+      },
+      "RoundRobinHistorySize": 2
+    },
+    {
+      "Files": [
+        "Sounds/Weapons/Battleaxe/Signature/Battleaxe_T2_Signature_Wind_End_01.ogg",
+        "Sounds/Weapons/Battleaxe/Signature/Battleaxe_T2_Signature_Wind_End_02.ogg"
+      ],
+      "StartDelay": 0.1,
+      "Volume": -18.0,
+      "RandomSettings": {
+        "MinVolume": -1.0,
+        "MinPitch": -0.5,
+        "MaxPitch": 0.5
+      },
+      "RoundRobinHistorySize": 1
+    }
+  ],
+  "Volume": 4.6,
+  "Pitch": -2.0,
+  "MaxInstance": 3,
+  "PreventSoundInterruption": true,
+  "Parent": "SFX_Attn_Quiet"
+}

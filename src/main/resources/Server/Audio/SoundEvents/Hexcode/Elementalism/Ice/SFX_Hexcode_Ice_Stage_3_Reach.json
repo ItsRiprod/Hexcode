@@ -1,0 +1,54 @@
+{
+  "Layers": [
+    {
+      "Files": [
+        "Sounds/NPC/Beasts/Golem_Crystal/Golem_Frost/Golem_Frost_Foley_Wake_01.ogg",
+        "Sounds/NPC/Beasts/Golem_Crystal/Golem_Frost/Golem_Frost_Foley_Wake_02.ogg",
+        "Sounds/NPC/Beasts/Golem_Crystal/Golem_Frost/Golem_Frost_Foley_Wake_03.ogg",
+        "Sounds/NPC/Beasts/Golem_Crystal/Golem_Frost/Golem_Frost_Foley_Wake_04.ogg"
+      ],
+      "Volume": 0.0,
+      "RandomSettings": {
+        "MinVolume": -1.0,
+        "MinPitch": -0.5,
+        "MaxPitch": 0.5
+      },
+      "RoundRobinHistorySize": 2
+    },
+    {
+      "Files": [
+        "Sounds/Blocks/Ice/Ice_Break_01.ogg",
+        "Sounds/Blocks/Ice/Ice_Break_02.ogg",
+        "Sounds/Blocks/Ice/Ice_Break_03.ogg"
+      ],
+      "StartDelay": 1.4,
+      "Volume": 0.0,
+      "RandomSettings": {
+        "MinVolume": -1.0,
+        "MinPitch": -0.5,
+        "MaxPitch": 0.5
+      },
+      "RoundRobinHistorySize": 1
+    },
+    {
+      "Files": [
+        "Sounds/Blocks/Crystal/Crystal_Break_Layer_01.ogg",
+        "Sounds/Blocks/Crystal/Crystal_Break_Layer_02.ogg",
+        "Sounds/Blocks/Crystal/Crystal_Break_Layer_03.ogg"
+      ],
+      "StartDelay": 1.4,
+      "Volume": 8.0,
+      "RandomSettings": {
+        "MinVolume": -1.0,
+        "MinPitch": -0.5,
+        "MaxPitch": 0.5
+      },
+      "RoundRobinHistorySize": 1
+    }
+  ],
+  "Volume": -12.3,
+  "Pitch": -4.0,
+  "MaxInstance": 3,
+  "PreventSoundInterruption": true,
+  "Parent": "SFX_Attn_Quiet"
+}

@@ -1,0 +1,5 @@
+{
+  "Parent": "Burst_Sustain_Cage",
+  "TrailSpawnerPositionMultiplier": 1.0,
+  "TrailSpawnerRotationMultiplier": 1.0
+}

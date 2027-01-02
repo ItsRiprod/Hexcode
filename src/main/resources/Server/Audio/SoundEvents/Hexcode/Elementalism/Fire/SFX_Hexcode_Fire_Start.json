@@ -1,0 +1,20 @@
+{
+  "Layers": [
+    {
+      "Files": [
+        "Sounds/Weapons/Staff/FireCrystalStaffShot_1.ogg",
+        "Sounds/Weapons/Staff/FireCrystalStaffShot_2.ogg",
+        "Sounds/Weapons/Staff/FireCrystalStaffShot_3.ogg",
+        "Sounds/Weapons/Staff/FireCrystalStaffShot_4.ogg"
+      ],
+      "Volume": -2.9,
+      "RandomSettings": {
+        "MinPitch": -1.82,
+        "MaxPitch": 1.65
+      }
+    }
+  ],
+  "Volume": -4.0,
+  "MaxInstance": 3,
+  "Parent": "SFX_Attn_Quiet"
+}

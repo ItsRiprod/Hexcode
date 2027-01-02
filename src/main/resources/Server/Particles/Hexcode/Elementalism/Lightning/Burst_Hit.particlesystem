@@ -1,0 +1,479 @@
+{
+  "LifeSpan": 0.8,
+  "CullDistance": 100.0,
+  "BoundingRadius": 4.0,
+  "IsImportant": true,
+  "Spawners": [
+    {
+      "SpawnerId": "Burst_Hit_Glow",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Burst_Hit_Sparks",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Burst_Hit_Crown",
+      "FixedRotation": true,
+      "PositionOffset": {
+        "X": -0.048,
+        "Y": 0.99,
+        "Z": -0.131
+      },
+      "RotationOffset": {
+        "Yaw": 20.0,
+        "Pitch": 82.0,
+        "Roll": 0.0
+      }
+    },
+    {
+      "SpawnerId": "Burst_Hit_Hot",
+      "FixedRotation": true,
+      "PositionOffset": {
+        "X": -0.371,
+        "Y": 0.316,
+        "Z": -0.53
+      },
+      "RotationOffset": {
+        "Yaw": 35.0,
+        "Pitch": 26.0,
+        "Roll": 0.0
+      }
+    },
+    {
+      "SpawnerId": "Burst_Hit_Hot",
+      "FixedRotation": true,
+      "PositionOffset": {
+        "X": -0.577,
+        "Y": 0.15,
+        "Z": 0.404
+      },
+      "RotationOffset": {
+        "Yaw": 125.0,
+        "Pitch": 12.0,
+        "Roll": 0.0
+      }
+    },
+    {
+      "SpawnerId": "Burst_Hit_Hot",
+      "FixedRotation": true,
+      "PositionOffset": {
+        "X": 0.358,
+        "Y": 0.36,
+        "Z": 0.511
+      },
+      "RotationOffset": {
+        "Yaw": 215.0,
+        "Pitch": 30.0,
+        "Roll": 0.0
+      }
+    },
+    {
+      "SpawnerId": "Burst_Hit_Hot",
+      "FixedRotation": true,
+      "PositionOffset": {
+        "X": 0.617,
+        "Y": 0.1,
+        "Z": -0.356
+      },
+      "RotationOffset": {
+        "Yaw": 300.0,
+        "Pitch": 8.0,
+        "Roll": 0.0
+      }
+    },
+    {
+      "SpawnerId": "Burst_Hit_Forks",
+      "FixedRotation": true,
+      "PositionOffset": {
+        "X": -0.124,
+        "Y": 0.1,
+        "Z": -0.702
+      },
+      "RotationOffset": {
+        "Yaw": 10.0,
+        "Pitch": 8.0,
+        "Roll": 0.0
+      }
+    },
+    {
+      "SpawnerId": "Burst_Hit_Forks",
+      "FixedRotation": true,
+      "PositionOffset": {
+        "X": -0.617,
+        "Y": -0.174,
+        "Z": -0.328
+      },
+      "RotationOffset": {
+        "Yaw": 62.0,
+        "Pitch": -14.0,
+        "Roll": 0.0
+      }
+    },
+    {
+      "SpawnerId": "Burst_Hit_Forks",
+      "FixedRotation": true,
+      "PositionOffset": {
+        "X": -0.581,
+        "Y": 0.293,
+        "Z": 0.309
+      },
+      "RotationOffset": {
+        "Yaw": 118.0,
+        "Pitch": 24.0,
+        "Roll": 0.0
+      }
+    },
+    {
+      "SpawnerId": "Burst_Hit_Forks",
+      "FixedRotation": true,
+      "PositionOffset": {
+        "X": -0.123,
+        "Y": -0.125,
+        "Z": 0.698
+      },
+      "RotationOffset": {
+        "Yaw": 170.0,
+        "Pitch": -10.0,
+        "Roll": 0.0
+      }
+    },
+    {
+      "SpawnerId": "Burst_Hit_Forks",
+      "FixedRotation": true,
+      "PositionOffset": {
+        "X": 0.463,
+        "Y": 0.198,
+        "Z": 0.514
+      },
+      "RotationOffset": {
+        "Yaw": 222.0,
+        "Pitch": 16.0,
+        "Roll": 0.0
+      }
+    },
+    {
+      "SpawnerId": "Burst_Hit_Forks",
+      "FixedRotation": true,
+      "PositionOffset": {
+        "X": 0.689,
+        "Y": -0.198,
+        "Z": -0.06
+      },
+      "RotationOffset": {
+        "Yaw": 275.0,
+        "Pitch": -16.0,
+        "Roll": 0.0
+      }
+    },
+    {
+      "SpawnerId": "Burst_Hit_Forks",
+      "FixedRotation": true,
+      "PositionOffset": {
+        "X": 0.405,
+        "Y": 0.293,
+        "Z": -0.518
+      },
+      "RotationOffset": {
+        "Yaw": 322.0,
+        "Pitch": 24.0,
+        "Roll": 0.0
+      }
+    },
+    {
+      "SpawnerId": "Burst_Hit_Reach",
+      "FixedRotation": true,
+      "PositionOffset": {
+        "X": -1.23,
+        "Y": 0.217,
+        "Z": -0.043
+      },
+      "RotationOffset": {
+        "Yaw": 88.0,
+        "Pitch": 10.0,
+        "Roll": 0.0
+      }
+    },
+    {
+      "SpawnerId": "Burst_Hit_Reach",
+      "FixedRotation": true,
+      "PositionOffset": {
+        "X": -0.293,
+        "Y": 1.104,
+        "Z": 0.508
+      },
+      "RotationOffset": {
+        "Yaw": 150.0,
+        "Pitch": 62.0,
+        "Roll": 0.0
+      }
+    },
+    {
+      "SpawnerId": "Burst_Hit_Reach",
+      "FixedRotation": true,
+      "PositionOffset": {
+        "X": 0.584,
+        "Y": -0.131,
+        "Z": 1.098
+      },
+      "RotationOffset": {
+        "Yaw": 208.0,
+        "Pitch": -6.0,
+        "Roll": 0.0
+      }
+    },
+    {
+      "SpawnerId": "Burst_Hit_Reach",
+      "FixedRotation": true,
+      "PositionOffset": {
+        "X": 0.606,
+        "Y": 0.302,
+        "Z": -1.05
+      },
+      "RotationOffset": {
+        "Yaw": 330.0,
+        "Pitch": 14.0,
+        "Roll": 0.0
+      }
+    },
+    {
+      "SpawnerId": "Burst_Hit_Reach",
+      "FixedRotation": true,
+      "PositionOffset": {
+        "X": 0.652,
+        "Y": 1.06,
+        "Z": 0.115
+      },
+      "RotationOffset": {
+        "Yaw": 260.0,
+        "Pitch": 58.0,
+        "Roll": 0.0
+      }
+    },
+    {
+      "SpawnerId": "Burst_Hit_Forks",
+      "FixedRotation": true,
+      "StartDelay": 0.16,
+      "PositionOffset": {
+        "X": -0.414,
+        "Y": -0.15,
+        "Z": -0.57
+      },
+      "RotationOffset": {
+        "Yaw": 36.0,
+        "Pitch": -12.0,
+        "Roll": 0.0
+      }
+    },
+    {
+      "SpawnerId": "Burst_Hit_Forks",
+      "FixedRotation": true,
+      "StartDelay": 0.16,
+      "PositionOffset": {
+        "X": -0.695,
+        "Y": 0.174,
+        "Z": -0.073
+      },
+      "RotationOffset": {
+        "Yaw": 84.0,
+        "Pitch": 14.0,
+        "Roll": 0.0
+      }
+    },
+    {
+      "SpawnerId": "Burst_Hit_Forks",
+      "FixedRotation": true,
+      "StartDelay": 0.16,
+      "PositionOffset": {
+        "X": -0.47,
+        "Y": 0.403,
+        "Z": 0.367
+      },
+      "RotationOffset": {
+        "Yaw": 128.0,
+        "Pitch": 34.0,
+        "Roll": 0.0
+      }
+    },
+    {
+      "SpawnerId": "Burst_Hit_Forks",
+      "FixedRotation": true,
+      "StartDelay": 0.16,
+      "PositionOffset": {
+        "X": -0.05,
+        "Y": -0.1,
+        "Z": 0.711
+      },
+      "RotationOffset": {
+        "Yaw": 176.0,
+        "Pitch": -8.0,
+        "Roll": 0.0
+      }
+    },
+    {
+      "SpawnerId": "Burst_Hit_Forks",
+      "FixedRotation": true,
+      "StartDelay": 0.16,
+      "PositionOffset": {
+        "X": 0.308,
+        "Y": 0.463,
+        "Z": 0.457
+      },
+      "RotationOffset": {
+        "Yaw": 214.0,
+        "Pitch": 40.0,
+        "Roll": 0.0
+      }
+    },
+    {
+      "SpawnerId": "Burst_Hit_Forks",
+      "FixedRotation": true,
+      "StartDelay": 0.16,
+      "PositionOffset": {
+        "X": 0.688,
+        "Y": 0.125,
+        "Z": 0.172
+      },
+      "RotationOffset": {
+        "Yaw": 256.0,
+        "Pitch": 10.0,
+        "Roll": 0.0
+      }
+    },
+    {
+      "SpawnerId": "Burst_Hit_Forks",
+      "FixedRotation": true,
+      "StartDelay": 0.16,
+      "PositionOffset": {
+        "X": 0.543,
+        "Y": -0.125,
+        "Z": -0.456
+      },
+      "RotationOffset": {
+        "Yaw": 310.0,
+        "Pitch": -10.0,
+        "Roll": 0.0
+      }
+    },
+    {
+      "SpawnerId": "Burst_Hit_Restrike",
+      "FixedRotation": true,
+      "StartDelay": 0.16,
+      "PositionOffset": {
+        "X": -0.509,
+        "Y": 0.252,
+        "Z": -0.248
+      },
+      "RotationOffset": {
+        "Yaw": 64.0,
+        "Pitch": 24.0,
+        "Roll": 0.0
+      }
+    },
+    {
+      "SpawnerId": "Burst_Hit_Restrike",
+      "FixedRotation": true,
+      "StartDelay": 0.16,
+      "PositionOffset": {
+        "X": 0.212,
+        "Y": -0.043,
+        "Z": 0.581
+      },
+      "RotationOffset": {
+        "Yaw": 200.0,
+        "Pitch": -4.0,
+        "Roll": 0.0
+      }
+    },
+    {
+      "SpawnerId": "Burst_Hit_Forks",
+      "FixedRotation": true,
+      "StartDelay": 0.29,
+      "PositionOffset": {
+        "X": -0.501,
+        "Y": 0.338,
+        "Z": -0.391
+      },
+      "RotationOffset": {
+        "Yaw": 52.0,
+        "Pitch": 28.0,
+        "Roll": 0.0
+      }
+    },
+    {
+      "SpawnerId": "Burst_Hit_Forks",
+      "FixedRotation": true,
+      "StartDelay": 0.29,
+      "PositionOffset": {
+        "X": 0.661,
+        "Y": 0.222,
+        "Z": -0.177
+      },
+      "RotationOffset": {
+        "Yaw": 285.0,
+        "Pitch": 18.0,
+        "Roll": 0.0
+      }
+    },
+    {
+      "SpawnerId": "Burst_Hit_Restrike",
+      "FixedRotation": true,
+      "StartDelay": 0.29,
+      "PositionOffset": {
+        "X": -0.542,
+        "Y": 0.086,
+        "Z": 0.288
+      },
+      "RotationOffset": {
+        "Yaw": 118.0,
+        "Pitch": 8.0,
+        "Roll": 0.0
+      }
+    },
+    {
+      "SpawnerId": "Burst_Hit_Reach",
+      "FixedRotation": true,
+      "StartDelay": 0.29,
+      "PositionOffset": {
+        "X": -0.421,
+        "Y": 0.217,
+        "Z": -1.157
+      },
+      "RotationOffset": {
+        "Yaw": 20.0,
+        "Pitch": 10.0,
+        "Roll": 0.0
+      }
+    },
+    {
+      "SpawnerId": "Burst_Hit_Reach",
+      "FixedRotation": true,
+      "StartDelay": 0.29,
+      "PositionOffset": {
+        "X": -0.402,
+        "Y": 0.428,
+        "Z": 1.104
+      },
+      "RotationOffset": {
+        "Yaw": 160.0,
+        "Pitch": 20.0,
+        "Roll": 0.0
+      }
+    },
+    {
+      "SpawnerId": "Burst_Hit_Reach",
+      "FixedRotation": true,
+      "StartDelay": 0.29,
+      "PositionOffset": {
+        "X": 1.083,
+        "Y": 0.0,
+        "Z": 0.625
+      },
+      "RotationOffset": {
+        "Yaw": 240.0,
+        "Pitch": 0.0,
+        "Roll": 0.0
+      }
+    }
+  ]
+}

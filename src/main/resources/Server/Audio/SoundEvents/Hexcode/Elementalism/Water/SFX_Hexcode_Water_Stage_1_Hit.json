@@ -1,0 +1,23 @@
+{
+  "Layers": [
+    {
+      "Files": [
+        "Sounds/Tools/Watering_Can/Watering_Can_Success_01.ogg",
+        "Sounds/Tools/Watering_Can/Watering_Can_Success_02.ogg",
+        "Sounds/Tools/Watering_Can/Watering_Can_Success_03.ogg",
+        "Sounds/Tools/Watering_Can/Watering_Can_Success_04.ogg",
+        "Sounds/Tools/Watering_Can/Watering_Can_Success_05.ogg"
+      ],
+      "StartDelay": 0,
+      "Volume": 5.9,
+      "RandomSettings": {
+        "MinPitch": -3.86,
+        "MaxPitch": 3.16
+      }
+    }
+  ],
+  "Volume": 6.4,
+  "MaxInstance": 3,
+  "PreventSoundInterruption": true,
+  "Parent": "SFX_Attn_Quiet"
+}

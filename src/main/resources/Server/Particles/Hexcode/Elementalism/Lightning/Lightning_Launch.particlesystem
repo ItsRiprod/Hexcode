@@ -1,0 +1,96 @@
+{
+  "LifeSpan": 0.25,
+  "CullDistance": 100.0,
+  "BoundingRadius": 1.5,
+  "IsImportant": false,
+  "Spawners": [
+    {
+      "SpawnerId": "Lightning_Launch_Forks",
+      "FixedRotation": true,
+      "PositionOffset": {
+        "X": -0.103,
+        "Y": 0.053,
+        "Z": -0.283
+      },
+      "RotationOffset": {
+        "Yaw": 20.0,
+        "Pitch": 10.0,
+        "Roll": 0.0
+      }
+    },
+    {
+      "SpawnerId": "Lightning_Launch_Forks",
+      "FixedRotation": true,
+      "PositionOffset": {
+        "X": -0.285,
+        "Y": -0.043,
+        "Z": 0.104
+      },
+      "RotationOffset": {
+        "Yaw": 110.0,
+        "Pitch": -8.0,
+        "Roll": 0.0
+      }
+    },
+    {
+      "SpawnerId": "Lightning_Launch_Forks",
+      "FixedRotation": true,
+      "PositionOffset": {
+        "X": 0.096,
+        "Y": 0.124,
+        "Z": 0.263
+      },
+      "RotationOffset": {
+        "Yaw": 200.0,
+        "Pitch": 24.0,
+        "Roll": 0.0
+      }
+    },
+    {
+      "SpawnerId": "Lightning_Launch_Forks",
+      "FixedRotation": true,
+      "PositionOffset": {
+        "X": 0.287,
+        "Y": 0.011,
+        "Z": -0.105
+      },
+      "RotationOffset": {
+        "Yaw": 290.0,
+        "Pitch": 2.0,
+        "Roll": 0.0
+      }
+    },
+    {
+      "SpawnerId": "Lightning_Launch_Hot",
+      "FixedRotation": true,
+      "PositionOffset": {
+        "X": -0.175,
+        "Y": 0.103,
+        "Z": -0.081
+      },
+      "RotationOffset": {
+        "Yaw": 65.0,
+        "Pitch": 28.0,
+        "Roll": 0.0
+      }
+    },
+    {
+      "SpawnerId": "Lightning_Launch_Hot",
+      "FixedRotation": true,
+      "PositionOffset": {
+        "X": 0.197,
+        "Y": -0.023,
+        "Z": 0.092
+      },
+      "RotationOffset": {
+        "Yaw": 245.0,
+        "Pitch": -6.0,
+        "Roll": 0.0
+      }
+    },
+    {
+      "SpawnerId": "Lightning_Launch_Sparks",
+      "FixedRotation": true
+    }
+  ]
+}

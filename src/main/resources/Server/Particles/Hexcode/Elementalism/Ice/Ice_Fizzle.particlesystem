@@ -1,0 +1,16 @@
+{
+  "LifeSpan": 1.0,
+  "CullDistance": 100.0,
+  "BoundingRadius": 1.5,
+  "IsImportant": false,
+  "Spawners": [
+    {
+      "SpawnerId": "Ice_Fizzle_Mist",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Ice_Fizzle_Motes",
+      "FixedRotation": true
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "LifeSpan": 0.4,
+  "CullDistance": 100.0,
+  "BoundingRadius": 1.5,
+  "IsImportant": false,
+  "Spawners": [
+    {
+      "SpawnerId": "Burst_Path_Bolt",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Burst_Path_Hot",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Burst_Path_Sparks",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Burst_Path_Bolt",
+      "FixedRotation": true,
+      "StartDelay": 0.17
+    },
+    {
+      "SpawnerId": "Burst_Path_Cross",
+      "FixedRotation": true,
+      "StartDelay": 0.17
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "Layers": [
+    {
+      "Files": [
+        "Sounds/Magic/Avatar/Avatar_Powers_Enable_01.ogg"
+      ],
+      "StartDelay": 0,
+      "Volume": 2,
+      "RandomSettings": {
+        "MinVolume": 0,
+        "MinPitch": 0,
+        "MaxPitch": 0
+      }
+    }
+  ],
+  "Volume": 9.8,
+  "MaxInstance": 3,
+  "Parent": "SFX_Attn_Quiet"
+}

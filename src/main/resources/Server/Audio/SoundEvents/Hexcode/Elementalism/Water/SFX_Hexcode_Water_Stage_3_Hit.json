@@ -1,0 +1,6 @@
+{
+  "Parent": "SFX_Hexcode_Water_Hit",
+  "Volume": 8.4,
+  "MaxDistance": 45,
+  "StartAttenuationDistance": 15
+}

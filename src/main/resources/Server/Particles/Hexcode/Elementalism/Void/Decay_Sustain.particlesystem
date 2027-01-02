@@ -1,0 +1,37 @@
+{
+  "CullDistance": 100.0,
+  "BoundingRadius": 2.0,
+  "IsImportant": false,
+  "Spawners": [
+    {
+      "SpawnerId": "Decay_Sustain_Arm",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Decay_Sustain_Halo",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Decay_Sustain_Rim",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Decay_Sustain_Wisps",
+      "FixedRotation": true,
+      "RotationOffset": {
+        "Pitch": 24.0,
+        "Yaw": 0.0,
+        "Roll": 0.0
+      }
+    },
+    {
+      "SpawnerId": "Decay_Sustain_Motes",
+      "FixedRotation": true,
+      "RotationOffset": {
+        "Pitch": 24.0,
+        "Yaw": 0.0,
+        "Roll": 0.0
+      }
+    }
+  ]
+}

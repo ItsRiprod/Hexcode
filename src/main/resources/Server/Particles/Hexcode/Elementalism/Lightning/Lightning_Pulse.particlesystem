@@ -1,0 +1,43 @@
+{
+  "LifeSpan": 0.3,
+  "CullDistance": 100.0,
+  "BoundingRadius": 1.5,
+  "IsImportant": false,
+  "Spawners": [
+    {
+      "SpawnerId": "Lightning_Pulse_Flash",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Lightning_Pulse_Forks",
+      "FixedRotation": true,
+      "RotationOffset": {
+        "Yaw": 15.0,
+        "Pitch": 0.0,
+        "Roll": 0.0
+      }
+    },
+    {
+      "SpawnerId": "Lightning_Pulse_Forks",
+      "FixedRotation": true,
+      "RotationOffset": {
+        "Yaw": 75.0,
+        "Pitch": 0.0,
+        "Roll": 0.0
+      }
+    },
+    {
+      "SpawnerId": "Lightning_Pulse_Forks",
+      "FixedRotation": true,
+      "RotationOffset": {
+        "Yaw": 135.0,
+        "Pitch": 0.0,
+        "Roll": 0.0
+      }
+    },
+    {
+      "SpawnerId": "Lightning_Pulse_Sparks",
+      "FixedRotation": true
+    }
+  ]
+}

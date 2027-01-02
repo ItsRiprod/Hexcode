@@ -1,0 +1,106 @@
+{
+  "Shape": "Sphere",
+  "RenderMode": "BlendAdd",
+  "ParticleRotationInfluence": "Billboard",
+  "LinearFiltering": true,
+  "LightInfluence": 0.0,
+  "SpawnBurst": true,
+  "SpawnRate": {
+    "Min": 14.0,
+    "Max": 14.0
+  },
+  "TotalParticles": {
+    "Min": 14,
+    "Max": 14
+  },
+  "LifeSpan": 0.1,
+  "ParticleLifeSpan": {
+    "Min": 1.3,
+    "Max": 1.9
+  },
+  "EmitOffset": {
+    "X": {
+      "Min": 2.8,
+      "Max": 3.8
+    },
+    "Z": {
+      "Min": 2.8,
+      "Max": 3.8
+    }
+  },
+  "UseEmitDirection": true,
+  "InitialVelocity": {
+    "Speed": {
+      "Min": 0.5,
+      "Max": 1.1
+    }
+  },
+  "TrailSpawnerPositionMultiplier": 0.0,
+  "TrailSpawnerRotationMultiplier": 0.0,
+  "Particle": {
+    "Texture": "Particles/Textures/Smoke/Smoke_Smooth.png",
+    "ScaleRatioConstraint": "OneToOne",
+    "UVOption": "RandomFlipU",
+    "FrameSize": {
+      "Width": 64,
+      "Height": 64
+    },
+    "InitialAnimationFrame": {
+      "Scale": {
+        "X": {
+          "Min": 0.7,
+          "Max": 1.0
+        }
+      },
+      "Opacity": 1.0,
+      "FrameIndex": {
+        "Min": 0,
+        "Max": 3
+      },
+      "Rotation": {
+        "Z": {
+          "Min": -180.0,
+          "Max": 180.0
+        }
+      }
+    },
+    "Animation": {
+      "0": {
+        "Scale": {
+          "X": {
+            "Min": 0.7,
+            "Max": 0.7
+          }
+        },
+        "Opacity": 0
+      },
+      "20": {
+        "Scale": {
+          "X": {
+            "Min": 1.0,
+            "Max": 1.0
+          }
+        },
+        "Opacity": 0.13
+      },
+      "65": {
+        "Scale": {
+          "X": {
+            "Min": 1.2,
+            "Max": 1.2
+          }
+        },
+        "Opacity": 0.10400000000000001
+      },
+      "100": {
+        "Scale": {
+          "X": {
+            "Min": 1.4,
+            "Max": 1.4
+          }
+        },
+        "Opacity": 0
+      }
+    }
+  }
+}

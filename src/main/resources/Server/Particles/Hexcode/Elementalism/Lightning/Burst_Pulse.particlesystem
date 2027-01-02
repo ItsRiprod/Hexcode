@@ -1,0 +1,34 @@
+{
+  "LifeSpan": 0.3,
+  "CullDistance": 100.0,
+  "BoundingRadius": 3.0,
+  "IsImportant": false,
+  "Spawners": [
+    {
+      "SpawnerId": "Burst_Pulse_Glow",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Burst_Pulse_Flash",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Burst_Pulse_Forks",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Burst_Pulse_Sparks",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Burst_Pulse_Forks",
+      "FixedRotation": true,
+      "StartDelay": 0.1
+    },
+    {
+      "SpawnerId": "Electrocute_Pulse_Forks",
+      "FixedRotation": true,
+      "StartDelay": 0.18
+    }
+  ]
+}

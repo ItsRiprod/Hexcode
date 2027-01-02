@@ -1,0 +1,22 @@
+{
+  "Layers": [
+    {
+      "Files": [
+        "Sounds/Weapons/Staff/Flame/Staff_Flame_Fireball_Launch_01.ogg",
+        "Sounds/Weapons/Staff/Flame/Staff_Flame_Fireball_Launch_02.ogg",
+        "Sounds/Weapons/Staff/Flame/Staff_Flame_Fireball_Launch_03.ogg",
+        "Sounds/Weapons/Staff/Flame/Staff_Flame_Fireball_Launch_04.ogg"
+      ],
+      "StartDelay": 0,
+      "Volume": -1,
+      "RandomSettings": {
+        "MinPitch": -2,
+        "MaxPitch": 2
+      }
+    }
+  ],
+  "Volume": -8.9,
+  "MaxInstance": 3,
+  "PreventSoundInterruption": true,
+  "Parent": "SFX_Attn_Quiet"
+}

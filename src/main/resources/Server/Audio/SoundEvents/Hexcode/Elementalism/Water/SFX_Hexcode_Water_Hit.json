@@ -1,0 +1,24 @@
+{
+  "Layers": [
+    {
+      "Files": [
+        "Sounds/PlayerActions/Footsteps/Block_Steps_Misc/Walk_Water_01.ogg",
+        "Sounds/PlayerActions/Footsteps/Block_Steps_Misc/Walk_Water_02.ogg",
+        "Sounds/PlayerActions/Footsteps/Block_Steps_Misc/Walk_Water_03.ogg",
+        "Sounds/PlayerActions/Footsteps/Block_Steps_Misc/Walk_Water_04.ogg",
+        "Sounds/PlayerActions/Footsteps/Block_Steps_Misc/Walk_Water_05.ogg"
+      ],
+      "StartDelay": 0.1,
+      "Volume": -4.4,
+      "RandomSettings": {
+        "MinVolume": -2,
+        "MinPitch": -1.82,
+        "MaxPitch": 1.65
+      }
+    }
+  ],
+  "Volume": -0.3,
+  "MaxInstance": 3,
+  "PreventSoundInterruption": true,
+  "Parent": "SFX_Attn_Quiet"
+}
