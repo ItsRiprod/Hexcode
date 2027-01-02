@@ -1,0 +1,17 @@
+{
+  "Parent": "Burst_Sustain_Wire_1",
+  "InitialVelocity": {
+    "Yaw": {
+      "Min": 20.054,
+      "Max": 20.054
+    },
+    "Pitch": {
+      "Min": 0.0,
+      "Max": 0.0
+    },
+    "Speed": {
+      "Min": 0.2,
+      "Max": 0.2
+    }
+  }
+}

@@ -1,42 +1,50 @@
 {
   "Shape": "Sphere",
-  "RenderMode": "BlendAdd",
+  "RenderMode": "BlendLinear",
   "ParticleRotationInfluence": "BillboardVelocity",
   "LinearFiltering": false,
   "LightInfluence": 0.0,
+  "MaxConcurrentParticles": 20,
+  "ParticleLifeSpan": {
+    "Min": 0.55,
+    "Max": 0.62
+  },
   "SpawnBurst": true,
   "SpawnRate": {
-    "Min": 9.0,
-    "Max": 9.0
+    "Min": 20,
+    "Max": 20
   },
-  "TotalParticles": {
-    "Min": 9,
-    "Max": 9
-  },
-  "LifeSpan": 0.1,
-  "ParticleLifeSpan": {
-    "Min": 0.4,
-    "Max": 0.45
+  "WaveDelay": {
+    "Min": 1,
+    "Max": 1
   },
   "EmitOffset": {
     "X": {
-      "Min": 0.2,
-      "Max": 0.24
+      "Min": 0.5,
+      "Max": 0.6
     },
     "Y": {
-      "Min": 0.2,
-      "Max": 0.24
+      "Min": 0.5,
+      "Max": 0.6
     },
     "Z": {
-      "Min": 0.2,
-      "Max": 0.24
+      "Min": 0.5,
+      "Max": 0.6
     }
   },
   "UseEmitDirection": true,
   "InitialVelocity": {
+    "Yaw": {
+      "Min": -180,
+      "Max": 180
+    },
+    "Pitch": {
+      "Min": -90,
+      "Max": 90
+    },
     "Speed": {
-      "Min": 9.0,
-      "Max": 11.0
+      "Min": 7,
+      "Max": 9
     }
   },
   "TrailSpawnerPositionMultiplier": 0.0,
@@ -57,63 +65,93 @@
   ],
   "Particle": {
     "Texture": "Particles/Textures/Basic/Shape2.png",
-    "ScaleRatioConstraint": "OneToOne",
+    "ScaleRatioConstraint": "None",
+    "SoftParticles": "Disable",
     "UVOption": "RandomFlipU",
     "InitialAnimationFrame": {
       "Scale": {
         "X": {
-          "Min": 0.09,
-          "Max": 0.13
+          "Min": 0.14,
+          "Max": 0.19
+        },
+        "Y": {
+          "Min": 0.2,
+          "Max": 0.28
         }
       },
       "Opacity": 1.0
     },
     "Animation": {
       "0": {
+        "Opacity": 0.0,
         "Scale": {
           "X": {
             "Min": 0.4,
             "Max": 0.4
+          },
+          "Y": {
+            "Min": 0.4,
+            "Max": 0.4
           }
-        },
-        "Opacity": 0.0
+        }
       },
-      "6": {
+      "5": {
+        "Opacity": 1.0,
         "Scale": {
           "X": {
             "Min": 1.1,
             "Max": 1.1
+          },
+          "Y": {
+            "Min": 1.1,
+            "Max": 1.1
           }
-        },
-        "Opacity": 1.0
+        }
       },
-      "14": {
+      "12": {
+        "Opacity": 1.0,
         "Scale": {
           "X": {
             "Min": 1.0,
             "Max": 1.0
+          },
+          "Y": {
+            "Min": 1.0,
+            "Max": 1.0
           }
-        },
-        "Opacity": 1.0
+        }
       },
-      "92": {
+      "93": {
+        "Opacity": 1.0,
         "Scale": {
           "X": {
             "Min": 1.0,
             "Max": 1.0
+          },
+          "Y": {
+            "Min": 1.0,
+            "Max": 1.0
           }
-        },
-        "Opacity": 1.0
+        }
       },
       "100": {
+        "Opacity": 0.0,
         "Scale": {
           "X": {
             "Min": 0.9,
             "Max": 0.9
+          },
+          "Y": {
+            "Min": 0.9,
+            "Max": 0.9
           }
-        },
-        "Opacity": 0.0
+        }
       }
     }
-  }
+  },
+  "TotalParticles": {
+    "Min": 20,
+    "Max": 20
+  },
+  "LifeSpan": 0.1
 }

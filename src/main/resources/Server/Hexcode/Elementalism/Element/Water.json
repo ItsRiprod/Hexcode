@@ -14,8 +14,8 @@
   "BranchEfficiency": {
     "Type": "LiveBranches",
     "Base": 1.0,
-    "Limit": 0.8,
-    "Rate": 0.8
+    "Limit": 0.5,
+    "Rate": 0.7
   },
   "Effects": {
     "PrimaryColor": "#3C8CDC",
@@ -116,7 +116,7 @@
       "Name": "server.hexcode.elementalism.torrent.name",
       "Description": "server.hexcode.elementalism.torrent.description",
       "Lore": "server.hexcode.elementalism.torrent.lore",
-      "Damage": 22,
+      "Damage": 25,
       "DamageCause": "Water",
       "Block": [
         {
@@ -178,7 +178,7 @@
         "DamageEntities": true,
         "DamageBlocks": false,
         "DetonateExplosiveBlocks": false,
-        "EntityDamage": 34,
+        "EntityDamage": 28,
         "EntityDamageCause": "Water",
         "EntityDamageRadius": 10,
         "EntityDamageFalloff": 0.25
@@ -192,8 +192,8 @@
           "GroundResistanceMax": 0.3,
           "Threshold": 3.0
         },
-        "Force": 12,
-        "VelocityY": 3,
+        "Force": 20,
+        "VelocityY": 6,
         "VelocityType": "Set"
       },
       "Block": [

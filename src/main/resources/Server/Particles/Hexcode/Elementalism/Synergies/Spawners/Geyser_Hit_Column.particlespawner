@@ -13,6 +13,7 @@
     "Min": 110.0,
     "Max": 130.0
   },
+  "MaxConcurrentParticles": 78,
   "EmitOffset": {
     "X": {
       "Min": -1.1,

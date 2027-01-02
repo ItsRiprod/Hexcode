@@ -61,8 +61,9 @@
       "RoundRobinHistorySize": 1
     }
   ],
-  "Volume": -4.8,
+  "Volume": -6.1,
   "MaxInstance": 3,
   "PreventSoundInterruption": true,
-  "Parent": "SFX_Attn_Loud"
+  "Parent": "SFX_Attn_Quiet",
+  "MaxDistance": 25
 }

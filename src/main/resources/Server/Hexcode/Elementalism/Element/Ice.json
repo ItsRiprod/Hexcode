@@ -13,7 +13,7 @@
   "BranchEfficiency": {
     "Type": "LiveBranches",
     "Base": 1.0,
-    "Limit": 0.5,
+    "Limit": 0.0,
     "Rate": 0.7
   },
   "Effects": {
@@ -123,7 +123,7 @@
       "Name": "server.hexcode.elementalism.snap.name",
       "Description": "server.hexcode.elementalism.snap.description",
       "Lore": "server.hexcode.elementalism.snap.lore",
-      "Damage": 24,
+      "Damage": 26,
       "DamageCause": "Ice",
       "Effects": {
         "Reach": {

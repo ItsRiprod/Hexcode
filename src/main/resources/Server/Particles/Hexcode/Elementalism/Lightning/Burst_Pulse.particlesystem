@@ -1,7 +1,7 @@
 {
-  "LifeSpan": 0.3,
+  "LifeSpan": 0.5,
   "CullDistance": 100.0,
-  "BoundingRadius": 3.0,
+  "BoundingRadius": 3,
   "IsImportant": false,
   "Spawners": [
     {
@@ -13,22 +13,198 @@
       "FixedRotation": true
     },
     {
-      "SpawnerId": "Burst_Pulse_Forks",
-      "FixedRotation": true
-    },
-    {
       "SpawnerId": "Burst_Pulse_Sparks",
       "FixedRotation": true
     },
     {
-      "SpawnerId": "Burst_Pulse_Forks",
-      "FixedRotation": true,
-      "StartDelay": 0.1
+      "SpawnerId": "Burst_Pulse_Hoop_1",
+      "PositionOffset": {
+        "X": 0.0,
+        "Y": 0,
+        "Z": 1.15
+      },
+      "FixedRotation": true
     },
     {
-      "SpawnerId": "Electrocute_Pulse_Forks",
-      "FixedRotation": true,
-      "StartDelay": 0.18
+      "SpawnerId": "Burst_Pulse_Hoop_2",
+      "PositionOffset": {
+        "X": 0.8132,
+        "Y": 0,
+        "Z": 0.8132
+      },
+      "StartDelay": 0.012,
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Burst_Pulse_Hoop_3",
+      "PositionOffset": {
+        "X": 1.15,
+        "Y": 0,
+        "Z": 0.0
+      },
+      "StartDelay": 0.024,
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Burst_Pulse_Hoop_4",
+      "PositionOffset": {
+        "X": 0.8132,
+        "Y": 0,
+        "Z": -0.8132
+      },
+      "StartDelay": 0.036,
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Burst_Pulse_Hoop_1",
+      "PositionOffset": {
+        "X": 0.0,
+        "Y": 0,
+        "Z": -1.15
+      },
+      "StartDelay": 0.048,
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Burst_Pulse_Hoop_2",
+      "PositionOffset": {
+        "X": -0.8132,
+        "Y": 0,
+        "Z": -0.8132
+      },
+      "StartDelay": 0.06,
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Burst_Pulse_Hoop_3",
+      "PositionOffset": {
+        "X": -1.15,
+        "Y": 0,
+        "Z": -0.0
+      },
+      "StartDelay": 0.072,
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Burst_Pulse_Hoop_4",
+      "PositionOffset": {
+        "X": -0.8132,
+        "Y": 0,
+        "Z": 0.8132
+      },
+      "StartDelay": 0.084,
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Burst_Pulse_Node",
+      "PositionOffset": {
+        "X": 0.3943,
+        "Y": 0,
+        "Z": 1.0803
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Burst_Pulse_Node_Hot",
+      "PositionOffset": {
+        "X": 0.3943,
+        "Y": 0,
+        "Z": 1.0803
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Burst_Pulse_Node",
+      "PositionOffset": {
+        "X": 1.0803,
+        "Y": 0,
+        "Z": -0.3943
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Burst_Pulse_Node_Hot",
+      "PositionOffset": {
+        "X": 1.0803,
+        "Y": 0,
+        "Z": -0.3943
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Burst_Pulse_Node",
+      "PositionOffset": {
+        "X": -0.3943,
+        "Y": 0,
+        "Z": -1.0803
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Burst_Pulse_Node_Hot",
+      "PositionOffset": {
+        "X": -0.3943,
+        "Y": 0,
+        "Z": -1.0803
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Burst_Pulse_Node",
+      "PositionOffset": {
+        "X": -1.0803,
+        "Y": 0,
+        "Z": 0.3943
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Burst_Pulse_Node_Hot",
+      "PositionOffset": {
+        "X": -1.0803,
+        "Y": 0,
+        "Z": 0.3943
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Burst_Pulse_Wire_1",
+      "PositionOffset": {
+        "X": 0.2169,
+        "Y": 0.0,
+        "Z": 0.5942
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Burst_Pulse_Wire_2",
+      "PositionOffset": {
+        "X": 0.5942,
+        "Y": 0.0,
+        "Z": -0.2169
+      },
+      "StartDelay": 0.06,
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Burst_Pulse_Wire_3",
+      "PositionOffset": {
+        "X": -0.2169,
+        "Y": 0.0,
+        "Z": -0.5942
+      },
+      "StartDelay": 0.12,
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Burst_Pulse_Wire_4",
+      "PositionOffset": {
+        "X": -0.5942,
+        "Y": 0.0,
+        "Z": 0.2169
+      },
+      "StartDelay": 0.18,
+      "FixedRotation": true
     }
   ]
 }

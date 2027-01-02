@@ -1,6 +1,7 @@
 {
+  "LifeSpan": 0,
   "CullDistance": 100.0,
-  "BoundingRadius": 3.0,
+  "BoundingRadius": 3,
   "IsImportant": false,
   "Spawners": [
     {
@@ -21,6 +22,196 @@
     },
     {
       "SpawnerId": "Burst_Sustain_Spray",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Burst_Sustain_Hoop_1",
+      "PositionOffset": {
+        "X": 0.0,
+        "Y": 0,
+        "Z": 1.18
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Burst_Sustain_Hoop_2",
+      "PositionOffset": {
+        "X": 0.8344,
+        "Y": 0,
+        "Z": 0.8344
+      },
+      "StartDelay": 0.03,
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Burst_Sustain_Hoop_3",
+      "PositionOffset": {
+        "X": 1.18,
+        "Y": 0,
+        "Z": 0.0
+      },
+      "StartDelay": 0.06,
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Burst_Sustain_Hoop_4",
+      "PositionOffset": {
+        "X": 0.8344,
+        "Y": 0,
+        "Z": -0.8344
+      },
+      "StartDelay": 0.09,
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Burst_Sustain_Hoop_1",
+      "PositionOffset": {
+        "X": 0.0,
+        "Y": 0,
+        "Z": -1.18
+      },
+      "StartDelay": 0.12,
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Burst_Sustain_Hoop_2",
+      "PositionOffset": {
+        "X": -0.8344,
+        "Y": 0,
+        "Z": -0.8344
+      },
+      "StartDelay": 0.15,
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Burst_Sustain_Hoop_3",
+      "PositionOffset": {
+        "X": -1.18,
+        "Y": 0,
+        "Z": -0.0
+      },
+      "StartDelay": 0.18,
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Burst_Sustain_Hoop_4",
+      "PositionOffset": {
+        "X": -0.8344,
+        "Y": 0,
+        "Z": 0.8344
+      },
+      "StartDelay": 0.21,
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Burst_Sustain_Node",
+      "PositionOffset": {
+        "X": 0.4046,
+        "Y": 0,
+        "Z": 1.1085
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Burst_Sustain_Node_Hot",
+      "PositionOffset": {
+        "X": 0.4046,
+        "Y": 0,
+        "Z": 1.1085
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Burst_Sustain_Node",
+      "PositionOffset": {
+        "X": 1.1085,
+        "Y": 0,
+        "Z": -0.4046
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Burst_Sustain_Node_Hot",
+      "PositionOffset": {
+        "X": 1.1085,
+        "Y": 0,
+        "Z": -0.4046
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Burst_Sustain_Node",
+      "PositionOffset": {
+        "X": -0.4046,
+        "Y": 0,
+        "Z": -1.1085
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Burst_Sustain_Node_Hot",
+      "PositionOffset": {
+        "X": -0.4046,
+        "Y": 0,
+        "Z": -1.1085
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Burst_Sustain_Node",
+      "PositionOffset": {
+        "X": -1.1085,
+        "Y": 0,
+        "Z": 0.4046
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Burst_Sustain_Node_Hot",
+      "PositionOffset": {
+        "X": -1.1085,
+        "Y": 0,
+        "Z": 0.4046
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Burst_Sustain_Wire_1",
+      "PositionOffset": {
+        "X": 0.2225,
+        "Y": 0.0,
+        "Z": 0.6097
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Burst_Sustain_Wire_2",
+      "PositionOffset": {
+        "X": 0.6097,
+        "Y": 0.0,
+        "Z": -0.2225
+      },
+      "StartDelay": 0.06,
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Burst_Sustain_Wire_3",
+      "PositionOffset": {
+        "X": -0.2225,
+        "Y": 0.0,
+        "Z": -0.6097
+      },
+      "StartDelay": 0.12,
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Burst_Sustain_Wire_4",
+      "PositionOffset": {
+        "X": -0.6097,
+        "Y": 0.0,
+        "Z": 0.2225
+      },
+      "StartDelay": 0.18,
       "FixedRotation": true
     }
   ]

@@ -1,4 +1,5 @@
 {
+  "LifeSpan": 0,
   "CullDistance": 100.0,
   "BoundingRadius": 2.5,
   "IsImportant": false,
@@ -25,6 +26,89 @@
     },
     {
       "SpawnerId": "Electrocute_Sustain_Spray",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Electrocute_Sustain_Node",
+      "PositionOffset": {
+        "X": 0.301,
+        "Y": 0.72,
+        "Z": 0.8269
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Electrocute_Sustain_Node_Hot",
+      "PositionOffset": {
+        "X": 0.301,
+        "Y": 0.72,
+        "Z": 0.8269
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Electrocute_Sustain_Node",
+      "PositionOffset": {
+        "X": 0.5657,
+        "Y": -0.05,
+        "Z": -0.6741
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Electrocute_Sustain_Node_Hot",
+      "PositionOffset": {
+        "X": 0.5657,
+        "Y": -0.05,
+        "Z": -0.6741
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Electrocute_Sustain_Node",
+      "PositionOffset": {
+        "X": -0.8666,
+        "Y": -0.72,
+        "Z": -0.1528
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Electrocute_Sustain_Node_Hot",
+      "PositionOffset": {
+        "X": -0.8666,
+        "Y": -0.72,
+        "Z": -0.1528
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Electrocute_Sustain_Wire_1",
+      "PositionOffset": {
+        "X": 0.1655,
+        "Y": 0.396,
+        "Z": 0.4548
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Electrocute_Sustain_Wire_2",
+      "PositionOffset": {
+        "X": 0.3111,
+        "Y": -0.0275,
+        "Z": -0.3708
+      },
+      "StartDelay": 0.06,
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Electrocute_Sustain_Wire_3",
+      "PositionOffset": {
+        "X": -0.4766,
+        "Y": -0.396,
+        "Z": -0.084
+      },
+      "StartDelay": 0.12,
       "FixedRotation": true
     }
   ]

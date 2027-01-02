@@ -1,28 +1,20 @@
 {
+  "LifeSpan": 0,
   "CullDistance": 100.0,
-  "BoundingRadius": 2,
+  "BoundingRadius": 2.5,
   "IsImportant": false,
   "Spawners": [
     {
-      "SpawnerId": "Snap_Sustain_Shards",
+      "SpawnerId": "Snap_Sustain_Web",
       "FixedRotation": true
     },
     {
-      "SpawnerId": "Snap_Sustain_Facets",
+      "SpawnerId": "Snap_Sustain_Veins",
       "FixedRotation": true
     },
     {
-      "SpawnerId": "Slow_Sustain_Flurry",
-      "PositionOffset": {
-        "Y": 0.35
-      },
-      "FixedRotation": true
-    },
-    {
-      "SpawnerId": "Ice_Mist",
-      "PositionOffset": {
-        "Y": -0.25
-      },
+      "SpawnerId": "Snap_Sustain_Glass",
+      "StartDelay": 1.15,
       "FixedRotation": true
     },
     {

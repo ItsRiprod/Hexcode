@@ -1,0 +1,17 @@
+{
+  "Parent": "Electrocute_Sustain_Wire_1",
+  "InitialVelocity": {
+    "Yaw": {
+      "Min": -40.0,
+      "Max": -40.0
+    },
+    "Pitch": {
+      "Min": -3.252,
+      "Max": -3.252
+    },
+    "Speed": {
+      "Min": 0.2,
+      "Max": 0.2
+    }
+  }
+}

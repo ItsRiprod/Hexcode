@@ -1,0 +1,159 @@
+{
+  "Shape": "Sphere",
+  "RenderMode": "BlendAdd",
+  "ParticleRotationInfluence": "Billboard",
+  "LinearFiltering": false,
+  "LightInfluence": 0.0,
+  "MaxConcurrentParticles": 2,
+  "ParticleLifeSpan": {
+    "Min": 0.72,
+    "Max": 0.72
+  },
+  "SpawnBurst": true,
+  "SpawnRate": {
+    "Min": 2,
+    "Max": 2
+  },
+  "WaveDelay": {
+    "Min": 1,
+    "Max": 1
+  },
+  "TrailSpawnerPositionMultiplier": 0.0,
+  "TrailSpawnerRotationMultiplier": 0.0,
+  "Particle": {
+    "Texture": "Particles/Textures/Rnd/Cracks5123.png",
+    "ScaleRatioConstraint": "None",
+    "SoftParticles": "Disable",
+    "UVOption": "RandomFlipU",
+    "InitialAnimationFrame": {
+      "Scale": {
+        "X": {
+          "Min": 0.136,
+          "Max": 0.152
+        },
+        "Y": {
+          "Min": 0.136,
+          "Max": 0.152
+        }
+      },
+      "Opacity": 1.0,
+      "Rotation": {
+        "Z": {
+          "Min": -180,
+          "Max": 180
+        }
+      }
+    },
+    "Animation": {
+      "0": {
+        "Opacity": 0.0,
+        "Scale": {
+          "X": {
+            "Min": 0.45,
+            "Max": 0.45
+          },
+          "Y": {
+            "Min": 0.45,
+            "Max": 0.45
+          }
+        }
+      },
+      "4": {
+        "Opacity": 1.0,
+        "Scale": {
+          "X": {
+            "Min": 0.45,
+            "Max": 0.45
+          },
+          "Y": {
+            "Min": 0.45,
+            "Max": 0.45
+          }
+        }
+      },
+      "16": {
+        "Opacity": 1.0,
+        "Scale": {
+          "X": {
+            "Min": 0.45,
+            "Max": 0.45
+          },
+          "Y": {
+            "Min": 0.45,
+            "Max": 0.45
+          }
+        }
+      },
+      "18": {
+        "Opacity": 1.0,
+        "Scale": {
+          "X": {
+            "Min": 0.75,
+            "Max": 0.75
+          },
+          "Y": {
+            "Min": 0.75,
+            "Max": 0.75
+          }
+        }
+      },
+      "32": {
+        "Opacity": 1.0,
+        "Scale": {
+          "X": {
+            "Min": 0.75,
+            "Max": 0.75
+          },
+          "Y": {
+            "Min": 0.75,
+            "Max": 0.75
+          }
+        }
+      },
+      "34": {
+        "Opacity": 1.0,
+        "Scale": {
+          "X": {
+            "Min": 1.0,
+            "Max": 1.0
+          },
+          "Y": {
+            "Min": 1.0,
+            "Max": 1.0
+          }
+        }
+      },
+      "95": {
+        "Opacity": 1.0,
+        "Scale": {
+          "X": {
+            "Min": 1.0,
+            "Max": 1.0
+          },
+          "Y": {
+            "Min": 1.0,
+            "Max": 1.0
+          }
+        }
+      },
+      "100": {
+        "Opacity": 0.0,
+        "Scale": {
+          "X": {
+            "Min": 1.0,
+            "Max": 1.0
+          },
+          "Y": {
+            "Min": 1.0,
+            "Max": 1.0
+          }
+        }
+      }
+    }
+  },
+  "TotalParticles": {
+    "Min": 2,
+    "Max": 2
+  },
+  "LifeSpan": 0.1
+}

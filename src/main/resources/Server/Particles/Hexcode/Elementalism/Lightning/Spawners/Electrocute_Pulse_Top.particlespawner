@@ -4,62 +4,61 @@
   "ParticleRotationInfluence": "BillboardVelocity",
   "LinearFiltering": false,
   "LightInfluence": 0.0,
+  "MaxConcurrentParticles": 12,
   "ParticleLifeSpan": {
-    "Min": 0.14,
-    "Max": 0.3
+    "Min": 0.18,
+    "Max": 0.28
   },
   "SpawnBurst": true,
   "SpawnRate": {
-    "Min": 8,
+    "Min": 12,
     "Max": 12
   },
-  "TotalParticles": {
-    "Min": 8,
-    "Max": 12
+  "WaveDelay": {
+    "Min": 1,
+    "Max": 1
   },
-  "LifeSpan": 0.1,
   "EmitOffset": {
     "X": {
-      "Min": 0.05,
-      "Max": 0.15
+      "Min": 0.2,
+      "Max": 0.5
     },
     "Y": {
-      "Min": 0.05,
-      "Max": 0.15
+      "Min": 0,
+      "Max": 0.03
     },
     "Z": {
-      "Min": 0.05,
-      "Max": 0.15
+      "Min": 0.2,
+      "Max": 0.5
     }
   },
-  "UseEmitDirection": true,
   "InitialVelocity": {
     "Yaw": {
-      "Min": -180.0,
-      "Max": 180.0
+      "Min": -180,
+      "Max": 180
     },
     "Pitch": {
-      "Min": -90.0,
-      "Max": 90.0
+      "Min": 20,
+      "Max": 75
     },
     "Speed": {
-      "Min": 4.0,
-      "Max": 5.5
+      "Min": 3,
+      "Max": 5
     }
   },
-  "TrailSpawnerPositionMultiplier": 0.7,
-  "TrailSpawnerRotationMultiplier": 0.7,
+  "TrailSpawnerPositionMultiplier": 0.6,
+  "TrailSpawnerRotationMultiplier": 0.6,
   "Attractors": [
     {
       "LinearAcceleration": {
         "X": 0.0,
-        "Y": -3.0,
+        "Y": -9,
         "Z": 0.0
       },
       "DampingMultiplier": {
-        "X": 0.9,
-        "Y": 0.9,
-        "Z": 0.9
+        "X": 0.97,
+        "Y": 0.97,
+        "Z": 0.97
       }
     }
   ],
@@ -71,12 +70,12 @@
     "InitialAnimationFrame": {
       "Scale": {
         "X": {
-          "Min": 0.14,
-          "Max": 0.18
+          "Min": 0.15,
+          "Max": 0.2
         },
         "Y": {
-          "Min": 0.25,
-          "Max": 0.4
+          "Min": 0.28,
+          "Max": 0.42
         }
       },
       "Opacity": 1.0
@@ -99,12 +98,12 @@
         "Opacity": 0.8,
         "Scale": {
           "X": {
-            "Min": 0.7,
-            "Max": 0.7
+            "Min": 1.0,
+            "Max": 1.0
           },
           "Y": {
-            "Min": 1.3,
-            "Max": 1.3
+            "Min": 1.0,
+            "Max": 1.0
           }
         }
       },
@@ -112,8 +111,8 @@
         "Opacity": 0.3,
         "Scale": {
           "X": {
-            "Min": 0.3,
-            "Max": 0.3
+            "Min": 0.5,
+            "Max": 0.5
           },
           "Y": {
             "Min": 0.5,
@@ -122,5 +121,10 @@
         }
       }
     }
-  }
+  },
+  "TotalParticles": {
+    "Min": 12,
+    "Max": 12
+  },
+  "LifeSpan": 0.1
 }

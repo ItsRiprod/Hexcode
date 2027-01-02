@@ -2,8 +2,6 @@ package com.riprod.hexcode.plugins.elementalism.utils;
 
 import javax.annotation.Nullable;
 
-import java.util.ArrayList;
-
 import org.joml.Vector3i;
 
 import com.hypixel.hytale.component.CommandBuffer;
@@ -15,7 +13,6 @@ import com.riprod.hexcode.core.common.glyphs.variables.EntityVar;
 import com.riprod.hexcode.core.common.glyphs.variables.HexVar;
 import com.riprod.hexcode.plugins.elementalism.charges.ElementalStage;
 import com.riprod.hexcode.plugins.elementalism.components.assets.ElementAsset;
-import com.riprod.hexcode.plugins.elementalism.components.assets.ElementStages;
 import com.riprod.hexcode.plugins.elementalism.components.hexes.ElementalComponent;
 import com.riprod.hexcode.plugins.elementalism.events.ElementReclaimEvent;
 import com.riprod.hexcode.utils.HexVarUtil;
@@ -56,7 +53,7 @@ public final class DischargeUtils {
         LOGGER.atFine().log("Discharged %.2f %s as stage %s on %s, landed=%s", charge, element.getId(),
                 reached != null ? reached.stage().getId() : "none", entity != null ? entity : block, landed);
         if (landed) {
-            collapse(element, reached, ctx, buffer);
+            collapse(element, ctx, buffer);
         }
         var leftover = landed ? charge - reached.threshold() : charge;
         reclaim(ctx, element.getId(), leftover, buffer);
@@ -82,22 +79,13 @@ public final class DischargeUtils {
         }
     }
 
-    private static void collapse(ElementAsset element, ElementStages.Entry landed, HexContext ctx,
-            CommandBuffer<EntityStore> buffer) {
+    private static void collapse(ElementAsset element, HexContext ctx, CommandBuffer<EntityStore> buffer) {
         if (!element.collapses()) {
             return;
         }
-        var caught = new ArrayList<HexContext>();
         for (var sibling : ctx.cast().liveBranches()) {
-            var charge = sibling.get(ElementalComponent.TYPE).charge(element.getId());
-            if (element.getStages().stageFor(charge) == landed) {
-                caught.add(sibling);
-            }
-        }
-        for (var sibling : caught) {
-            var lost = sibling.get(ElementalComponent.TYPE).forfeit(element.getId());
+            var lost = sibling.get(ElementalComponent.TYPE).forfeit(element.getId(), sibling);
             reclaim(sibling, element.getId(), lost, buffer);
-            sibling.interrupt();
         }
     }
 

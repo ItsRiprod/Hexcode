@@ -17,6 +17,7 @@
     "Min": 7,
     "Max": 8
   },
+  "MaxConcurrentParticles": 8,
   "LifeSpan": 0.1,
   "EmitOffset": {
     "X": {

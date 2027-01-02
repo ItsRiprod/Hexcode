@@ -110,10 +110,18 @@ public final class ElementalComponent
         return surplus;
     }
 
-    public float forfeit(@Nonnull String elementId) {
+    public float forfeit(@Nonnull String elementId, @Nonnull HexContext ctx) {
         if (elementId.equals(active)) {
             active = null;
+            vesselStage = null;
+            ctx.get(CastEffectsComponent.TYPE).setOverride(null);
         }
+        if (elementId.equals(counted)) {
+            ctx.get(ElementThreads.TYPE).remove(counted);
+            counted = null;
+        }
+        charge.elapsed.removeFloat(elementId);
+        charge.announced.removeFloat(elementId);
         return charge.amounts.removeFloat(elementId);
     }
 

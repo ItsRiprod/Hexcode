@@ -13,6 +13,7 @@
     "Min": 6,
     "Max": 8
   },
+  "MaxConcurrentParticles": 8,
   "SpawnRate": {
     "Min": 1000.0,
     "Max": 1000.0

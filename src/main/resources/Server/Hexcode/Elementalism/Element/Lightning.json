@@ -7,8 +7,8 @@
   "ChargeRate": {
     "Type": "HostSpeed",
     "Still": 2,
-    "Moving": 24,
-    "FullSpeed": 20
+    "Moving": 100,
+    "FullSpeed": 60
   },
   "BranchEfficiency": {
     "Type": "LiveBranches",
@@ -119,7 +119,7 @@
       "Name": "server.hexcode.elementalism.electrocute.name",
       "Description": "server.hexcode.elementalism.electrocute.description",
       "Lore": "server.hexcode.elementalism.electrocute.lore",
-      "Damage": 26,
+      "Damage": 28,
       "DamageCause": "Lightning",
       "Block": [
         {

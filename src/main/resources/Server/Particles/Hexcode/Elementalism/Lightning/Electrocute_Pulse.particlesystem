@@ -1,29 +1,114 @@
 {
-  "LifeSpan": 0.3,
+  "LifeSpan": 0.58,
   "CullDistance": 100.0,
-  "BoundingRadius": 2.5,
+  "BoundingRadius": 3,
   "IsImportant": false,
   "Spawners": [
     {
+      "SpawnerId": "Electrocute_Pulse_Rung",
+      "PositionOffset": {
+        "X": 0,
+        "Y": -0.9,
+        "Z": 0
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Electrocute_Pulse_Rung",
+      "PositionOffset": {
+        "X": 0,
+        "Y": -0.5,
+        "Z": 0
+      },
+      "StartDelay": 0.055,
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Electrocute_Pulse_Rung",
+      "PositionOffset": {
+        "X": 0,
+        "Y": -0.1,
+        "Z": 0
+      },
+      "StartDelay": 0.11,
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Electrocute_Pulse_Rung",
+      "PositionOffset": {
+        "X": 0,
+        "Y": 0.3,
+        "Z": 0
+      },
+      "StartDelay": 0.165,
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Electrocute_Pulse_Rung",
+      "PositionOffset": {
+        "X": 0,
+        "Y": 0.7,
+        "Z": 0
+      },
+      "StartDelay": 0.22,
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Electrocute_Pulse_Rung",
+      "PositionOffset": {
+        "X": 0,
+        "Y": 1.1,
+        "Z": 0
+      },
+      "StartDelay": 0.275,
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Electrocute_Pulse_Rail",
+      "PositionOffset": {
+        "X": 0.2126,
+        "Y": 0.05,
+        "Z": 0.5824
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Electrocute_Pulse_Rail",
+      "PositionOffset": {
+        "X": 0.3981,
+        "Y": 0.05,
+        "Z": -0.4753
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Electrocute_Pulse_Rail",
+      "PositionOffset": {
+        "X": -0.6107,
+        "Y": 0.05,
+        "Z": -0.1071
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Electrocute_Pulse_Top",
+      "PositionOffset": {
+        "X": 0,
+        "Y": 1.1,
+        "Z": 0
+      },
+      "StartDelay": 0.3,
+      "FixedRotation": true
+    },
+    {
       "SpawnerId": "Electrocute_Pulse_Glow",
+      "PositionOffset": {
+        "X": 0,
+        "Y": 0.9,
+        "Z": 0
+      },
+      "StartDelay": 0.3,
       "FixedRotation": true
-    },
-    {
-      "SpawnerId": "Electrocute_Pulse_Flash",
-      "FixedRotation": true
-    },
-    {
-      "SpawnerId": "Electrocute_Pulse_Forks",
-      "FixedRotation": true
-    },
-    {
-      "SpawnerId": "Electrocute_Pulse_Sparks",
-      "FixedRotation": true
-    },
-    {
-      "SpawnerId": "Electrocute_Pulse_Forks",
-      "FixedRotation": true,
-      "StartDelay": 0.1
     }
   ]
 }

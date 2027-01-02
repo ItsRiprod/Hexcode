@@ -62,7 +62,7 @@
       "Description": "server.hexcode.elementalism.ignite.description",
       "Lore": "server.hexcode.elementalism.ignite.lore",
       "Status": "Burning",
-      "Duration": 5.1,
+      "Duration": 7.1,
       "Block": [
         {
           "Type": "Light",
@@ -115,7 +115,7 @@
       "Name": "server.hexcode.elementalism.scorch.name",
       "Description": "server.hexcode.elementalism.scorch.description",
       "Lore": "server.hexcode.elementalism.scorch.lore",
-      "Damage": 25,
+      "Damage": 28,
       "DamageCause": "Fire",
       "Effects": {
         "PrimaryColor": "#FFC23A",

@@ -1,11 +1,20 @@
 {
-  "LifeSpan": 0.6,
+  "LifeSpan": 0.62,
   "CullDistance": 100.0,
   "BoundingRadius": 3,
   "IsImportant": false,
   "Spawners": [
     {
-      "SpawnerId": "Permafrost_Pulse_Spikes",
+      "SpawnerId": "Permafrost_Pulse_Fan",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Permafrost_Pulse_Mist",
+      "PositionOffset": {
+        "X": 0,
+        "Y": -0.5,
+        "Z": 0
+      },
       "FixedRotation": true
     },
     {

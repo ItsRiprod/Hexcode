@@ -17,6 +17,7 @@
     "Min": 2,
     "Max": 2
   },
+  "MaxConcurrentParticles": 2,
   "LifeSpan": 0.1,
   "InitialVelocity": {
     "Yaw": {

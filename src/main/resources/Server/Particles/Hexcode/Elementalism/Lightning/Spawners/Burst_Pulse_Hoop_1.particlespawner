@@ -4,75 +4,56 @@
   "ParticleRotationInfluence": "BillboardVelocity",
   "LinearFiltering": false,
   "LightInfluence": 0.0,
+  "MaxConcurrentParticles": 3,
   "ParticleLifeSpan": {
-    "Min": 0.07,
-    "Max": 0.12
+    "Min": 0.1,
+    "Max": 0.15
   },
   "SpawnBurst": true,
   "SpawnRate": {
-    "Min": 6,
-    "Max": 8
+    "Min": 1,
+    "Max": 1
   },
-  "TotalParticles": {
-    "Min": 6,
-    "Max": 8
+  "WaveDelay": {
+    "Min": 0.05,
+    "Max": 0.08
   },
-  "LifeSpan": 0.1,
-  "EmitOffset": {
-    "X": {
-      "Min": 0.75,
-      "Max": 0.9
-    },
-    "Y": {
-      "Min": 0.75,
-      "Max": 0.9
-    },
-    "Z": {
-      "Min": 0.75,
-      "Max": 0.9
-    }
-  },
-  "UseEmitDirection": true,
   "InitialVelocity": {
     "Yaw": {
-      "Min": -180.0,
-      "Max": 180.0
+      "Min": -90.0,
+      "Max": -90.0
     },
     "Pitch": {
-      "Min": -90.0,
-      "Max": 90.0
+      "Min": 0,
+      "Max": 0
     },
     "Speed": {
-      "Min": 0.3,
-      "Max": 0.3
+      "Min": 0.2,
+      "Max": 0.2
     }
   },
   "TrailSpawnerPositionMultiplier": 0.0,
   "TrailSpawnerRotationMultiplier": 0.0,
   "Particle": {
-    "Texture": "Particles/Textures/Shapes/Lightning.png",
-    "FrameSize": {
-      "Width": 64,
-      "Height": 128
-    },
+    "Texture": "Particles/Textures/Rnd/LightningArch.png",
     "ScaleRatioConstraint": "None",
     "SoftParticles": "Disable",
     "UVOption": "RandomFlipU",
     "InitialAnimationFrame": {
       "Scale": {
         "X": {
-          "Min": 0.4,
-          "Max": 0.5
+          "Min": 0.2,
+          "Max": 0.27
         },
         "Y": {
-          "Min": 0.34,
-          "Max": 0.42
+          "Min": 0.26,
+          "Max": 0.29
         }
       },
-      "Opacity": 0.5,
+      "Opacity": 1.0,
       "FrameIndex": {
-        "Min": 1,
-        "Max": 1
+        "Min": 0,
+        "Max": 5
       }
     },
     "Animation": {
@@ -89,8 +70,8 @@
           }
         },
         "FrameIndex": {
-          "Min": 1,
-          "Max": 1
+          "Min": 0,
+          "Max": 5
         }
       },
       "55": {
@@ -106,8 +87,8 @@
           }
         },
         "FrameIndex": {
-          "Min": 1,
-          "Max": 1
+          "Min": 0,
+          "Max": 5
         }
       },
       "60": {
@@ -123,8 +104,8 @@
           }
         },
         "FrameIndex": {
-          "Min": 1,
-          "Max": 1
+          "Min": 0,
+          "Max": 5
         }
       },
       "85": {
@@ -140,8 +121,8 @@
           }
         },
         "FrameIndex": {
-          "Min": 1,
-          "Max": 1
+          "Min": 0,
+          "Max": 5
         }
       },
       "100": {
@@ -157,10 +138,19 @@
           }
         },
         "FrameIndex": {
-          "Min": 1,
-          "Max": 1
+          "Min": 0,
+          "Max": 5
         }
       }
+    },
+    "FrameSize": {
+      "Width": 64,
+      "Height": 128
     }
-  }
+  },
+  "TotalParticles": {
+    "Min": 4,
+    "Max": 4
+  },
+  "LifeSpan": 0.3
 }

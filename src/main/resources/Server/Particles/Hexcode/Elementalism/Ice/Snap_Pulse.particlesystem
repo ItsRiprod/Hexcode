@@ -1,15 +1,25 @@
 {
-  "LifeSpan": 0.45,
+  "LifeSpan": 0.74,
   "CullDistance": 100.0,
   "BoundingRadius": 2,
   "IsImportant": false,
   "Spawners": [
     {
-      "SpawnerId": "Snap_Pulse_Shards",
+      "SpawnerId": "Snap_Pulse_Web",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Snap_Pulse_Veins",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Snap_Pulse_Glass",
+      "StartDelay": 0.24,
       "FixedRotation": true
     },
     {
       "SpawnerId": "Ice_Pulse_Flash",
+      "StartDelay": 0.24,
       "FixedRotation": true
     }
   ]

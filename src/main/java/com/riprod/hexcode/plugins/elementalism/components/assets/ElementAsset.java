@@ -152,7 +152,7 @@ public class ElementAsset implements JsonAssetWithMap<String, DefaultAssetMap<St
                 .appendInherited(new KeyedCodec<>("Collapse", Codec.BOOLEAN),
                         (a, v) -> a.collapse = v, a -> a.collapse,
                         (a, p) -> a.collapse = p.collapse)
-                .documentation("When a stage of this element lands, every other branch of the cast at the same stage ends and loses its charge of it")
+                .documentation("When a stage of this element lands, every other branch of the cast loses its charge of it and stops charging it")
                 .add()
                 .appendInherited(new KeyedCodec<>("Stages", ElementStages.CODEC),
                         (a, v) -> a.stages = v, a -> a.stages,

@@ -1,83 +1,132 @@
 {
   "Shape": "Sphere",
-  "RenderMode": "Erosion",
-  "ParticleRotationInfluence": "BillboardVelocity",
+  "RenderMode": "BlendLinear",
+  "ParticleRotationInfluence": "Billboard",
   "LinearFiltering": false,
   "LightInfluence": 0.0,
+  "MaxConcurrentParticles": 10,
   "ParticleLifeSpan": {
-    "Min": 0.05,
-    "Max": 0.08
+    "Min": 0.8,
+    "Max": 1.15
   },
   "SpawnBurst": true,
   "SpawnRate": {
-    "Min": 3,
-    "Max": 3
+    "Min": 10,
+    "Max": 10
   },
-  "TotalParticles": {
-    "Min": 3,
-    "Max": 3
+  "WaveDelay": {
+    "Min": 1.2,
+    "Max": 1.2
   },
-  "LifeSpan": 0.1,
   "EmitOffset": {
     "X": {
-      "Min": 0.374,
-      "Max": 0.44
+      "Min": 0.4,
+      "Max": 0.5
     },
     "Y": {
-      "Min": 0.374,
-      "Max": 0.44
+      "Min": 0.4,
+      "Max": 0.5
     },
     "Z": {
-      "Min": 0.374,
-      "Max": 0.44
+      "Min": 0.4,
+      "Max": 0.5
     }
   },
   "UseEmitDirection": true,
   "InitialVelocity": {
     "Yaw": {
-      "Min": -180.0,
-      "Max": 180.0
+      "Min": -180,
+      "Max": 180
     },
     "Pitch": {
-      "Min": -90.0,
-      "Max": 90.0
+      "Min": -90,
+      "Max": 90
     },
     "Speed": {
-      "Min": 0.3,
-      "Max": 0.3
+      "Min": 3,
+      "Max": 7.5
     }
   },
   "TrailSpawnerPositionMultiplier": 0.0,
   "TrailSpawnerRotationMultiplier": 0.0,
+  "Attractors": [
+    {
+      "LinearAcceleration": {
+        "X": 0.0,
+        "Y": 0.0,
+        "Z": 0.0
+      },
+      "DampingMultiplier": {
+        "X": 0.25,
+        "Y": 0.25,
+        "Z": 0.25
+      }
+    }
+  ],
   "Particle": {
-    "Texture": "Particles/Textures/Rnd/LightningArch.png",
-    "FrameSize": {
-      "Width": 64,
-      "Height": 128
-    },
+    "Texture": "Particles/Textures/Shapes/Glass.png",
     "ScaleRatioConstraint": "None",
     "SoftParticles": "Disable",
     "UVOption": "RandomFlipU",
     "InitialAnimationFrame": {
       "Scale": {
         "X": {
-          "Min": 0.12100000000000001,
-          "Max": 0.154
+          "Min": 0.26,
+          "Max": 0.42
         },
         "Y": {
-          "Min": 0.198,
-          "Max": 0.24200000000000002
+          "Min": 0.26,
+          "Max": 0.42
         }
       },
       "Opacity": 1.0,
+      "Rotation": {
+        "Z": {
+          "Min": -180,
+          "Max": 180
+        }
+      },
       "FrameIndex": {
         "Min": 0,
-        "Max": 5
-      },
-      "Color": "#FFF6B0"
+        "Max": 3
+      }
     },
     "Animation": {
       "0": {
+        "Opacity": 0.0,
+        "Scale": {
+          "X": {
+            "Min": 0.8,
+            "Max": 0.8
+          },
+          "Y": {
+            "Min": 0.8,
+            "Max": 0.8
+          }
+        },
+        "FrameIndex": {
+          "Min": 0,
+          "Max": 3
+        }
+      },
+      "3": {
+        "Opacity": 1.0,
+        "Scale": {
+          "X": {
+            "Min": 1.25,
+            "Max": 1.25
+          },
+          "Y": {
+            "Min": 1.25,
+            "Max": 1.25
+          }
+        },
+        "FrameIndex": {
+          "Min": 0,
+          "Max": 3
+        }
+      },
+      "7": {
         "Opacity": 1.0,
         "Scale": {
           "X": {
@@ -91,10 +140,10 @@
         },
         "FrameIndex": {
           "Min": 0,
-          "Max": 5
+          "Max": 3
         }
       },
-      "55": {
+      "96": {
         "Opacity": 1.0,
         "Scale": {
           "X": {
@@ -108,60 +157,30 @@
         },
         "FrameIndex": {
           "Min": 0,
-          "Max": 5
-        }
-      },
-      "60": {
-        "Opacity": 0.55,
-        "Scale": {
-          "X": {
-            "Min": 1.0,
-            "Max": 1.0
-          },
-          "Y": {
-            "Min": 1.0,
-            "Max": 1.0
-          }
-        },
-        "FrameIndex": {
-          "Min": 0,
-          "Max": 5
-        }
-      },
-      "85": {
-        "Opacity": 0.3,
-        "Scale": {
-          "X": {
-            "Min": 1.0,
-            "Max": 1.0
-          },
-          "Y": {
-            "Min": 1.0,
-            "Max": 1.0
-          }
-        },
-        "FrameIndex": {
-          "Min": 0,
-          "Max": 5
+          "Max": 3
         }
       },
       "100": {
         "Opacity": 0.0,
         "Scale": {
           "X": {
-            "Min": 1.0,
-            "Max": 1.0
+            "Min": 0.95,
+            "Max": 0.95
           },
           "Y": {
-            "Min": 1.0,
-            "Max": 1.0
+            "Min": 0.95,
+            "Max": 0.95
           }
         },
         "FrameIndex": {
           "Min": 0,
-          "Max": 5
+          "Max": 3
         }
       }
+    },
+    "FrameSize": {
+      "Width": 32,
+      "Height": 32
     }
   }
 }

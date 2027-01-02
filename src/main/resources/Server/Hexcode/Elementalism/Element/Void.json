@@ -105,7 +105,7 @@
       "Name": "server.hexcode.elementalism.rend.name",
       "Description": "server.hexcode.elementalism.rend.description",
       "Lore": "server.hexcode.elementalism.rend.lore",
-      "Damage": 24,
+      "Damage": 27,
       "DamageCause": "Void",
       "Effects": {
         "Reach": {

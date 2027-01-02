@@ -13,6 +13,7 @@
     "Min": 14,
     "Max": 14
   },
+  "MaxConcurrentParticles": 14,
   "LifeSpan": 0.1,
   "ParticleLifeSpan": {
     "Min": 1.3,
