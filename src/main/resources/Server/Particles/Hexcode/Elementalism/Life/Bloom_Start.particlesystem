@@ -1,0 +1,20 @@
+{
+  "LifeSpan": 0.55,
+  "CullDistance": 100.0,
+  "BoundingRadius": 3,
+  "IsImportant": false,
+  "Spawners": [
+    {
+      "SpawnerId": "Bloom_Start_Glow",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Bloom_Start_Petals",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Bloom_Start_Leaves",
+      "FixedRotation": true
+    }
+  ]
+}

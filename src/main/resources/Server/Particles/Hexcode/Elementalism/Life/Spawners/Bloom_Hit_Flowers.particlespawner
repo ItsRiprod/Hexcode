@@ -1,0 +1,136 @@
+{
+  "Shape": "Sphere",
+  "RenderMode": "BlendLinear",
+  "ParticleRotationInfluence": "Billboard",
+  "LinearFiltering": false,
+  "LightInfluence": 0.0,
+  "MaxConcurrentParticles": 7,
+  "ParticleLifeSpan": {
+    "Min": 1.5,
+    "Max": 1.9
+  },
+  "SpawnBurst": true,
+  "SpawnRate": {
+    "Min": 7,
+    "Max": 7
+  },
+  "TotalParticles": {
+    "Min": 7,
+    "Max": 7
+  },
+  "LifeSpan": 0.1,
+  "EmitOffset": {
+    "X": {
+      "Min": 0.4,
+      "Max": 1.3
+    },
+    "Z": {
+      "Min": 0.4,
+      "Max": 1.3
+    }
+  },
+  "InitialVelocity": {
+    "Yaw": {
+      "Min": -180,
+      "Max": 180
+    },
+    "Pitch": {
+      "Min": 90,
+      "Max": 90
+    },
+    "Speed": {
+      "Min": 2.4,
+      "Max": 3.2
+    }
+  },
+  "TrailSpawnerPositionMultiplier": 0.0,
+  "TrailSpawnerRotationMultiplier": 0.0,
+  "Attractors": [
+    {
+      "DampingMultiplier": {
+        "X": 0.464,
+        "Y": 0.464,
+        "Z": 0.464
+      }
+    }
+  ],
+  "Particle": {
+    "Texture": "Particles/Textures/Shapes/Flower_GS.png",
+    "CameraNearFadeStartDistance": 0.7,
+    "CameraNearFadeEndDistance": 1.5,
+    "ScaleRatioConstraint": "OneToOne",
+    "SoftParticles": "Disable",
+    "InitialAnimationFrame": {
+      "Scale": {
+        "X": {
+          "Min": 0.5,
+          "Max": 0.7
+        },
+        "Y": {
+          "Min": 0.5,
+          "Max": 0.7
+        }
+      },
+      "Opacity": 1.0,
+      "Color": "#ffd9ea"
+    },
+    "Animation": {
+      "0": {
+        "Opacity": 0,
+        "Scale": {
+          "X": {
+            "Min": 0.1,
+            "Max": 0.1
+          },
+          "Y": {
+            "Min": 0.1,
+            "Max": 0.1
+          }
+        },
+        "Color": "#ffd9ea"
+      },
+      "25": {
+        "Opacity": 1,
+        "Scale": {
+          "X": {
+            "Min": 1,
+            "Max": 1
+          },
+          "Y": {
+            "Min": 1,
+            "Max": 1
+          }
+        },
+        "Color": "#ffd9ea"
+      },
+      "80": {
+        "Opacity": 1,
+        "Scale": {
+          "X": {
+            "Min": 1,
+            "Max": 1
+          },
+          "Y": {
+            "Min": 1,
+            "Max": 1
+          }
+        },
+        "Color": "#ffd9ea"
+      },
+      "100": {
+        "Opacity": 0,
+        "Scale": {
+          "X": {
+            "Min": 0.9,
+            "Max": 0.9
+          },
+          "Y": {
+            "Min": 0.9,
+            "Max": 0.9
+          }
+        },
+        "Color": "#ffd9ea"
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "Parent": "Bloom_Hit_Petal_1",
+  "InitialVelocity": {
+    "Yaw": {
+      "Min": -90.0,
+      "Max": -90.0
+    },
+    "Pitch": {
+      "Min": 16,
+      "Max": 16
+    },
+    "Speed": {
+      "Min": 4.5,
+      "Max": 4.5
+    }
+  }
+}

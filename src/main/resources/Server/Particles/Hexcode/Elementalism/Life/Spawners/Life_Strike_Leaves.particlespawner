@@ -1,0 +1,140 @@
+{
+  "Shape": "Sphere",
+  "RenderMode": "BlendLinear",
+  "ParticleRotationInfluence": "BillboardVelocity",
+  "LinearFiltering": false,
+  "LightInfluence": 0.0,
+  "MaxConcurrentParticles": 9,
+  "ParticleLifeSpan": {
+    "Min": 0.35,
+    "Max": 0.5
+  },
+  "SpawnBurst": true,
+  "SpawnRate": {
+    "Min": 9,
+    "Max": 9
+  },
+  "TotalParticles": {
+    "Min": 9,
+    "Max": 9
+  },
+  "LifeSpan": 0.1,
+  "InitialVelocity": {
+    "Yaw": {
+      "Min": -180,
+      "Max": 180
+    },
+    "Pitch": {
+      "Min": -60,
+      "Max": 80
+    },
+    "Speed": {
+      "Min": 2,
+      "Max": 4
+    }
+  },
+  "TrailSpawnerPositionMultiplier": 0.0,
+  "TrailSpawnerRotationMultiplier": 0.0,
+  "Attractors": [
+    {
+      "LinearAcceleration": {
+        "X": 0,
+        "Y": -3,
+        "Z": 0
+      },
+      "DampingMultiplier": {
+        "X": 0.531,
+        "Y": 0.531,
+        "Z": 0.531
+      }
+    }
+  ],
+  "Particle": {
+    "Texture": "Particles/Textures/Nature/Leave_Sharp_GS.png",
+    "CameraNearFadeStartDistance": 0.7,
+    "CameraNearFadeEndDistance": 1.5,
+    "ScaleRatioConstraint": "OneToOne",
+    "SoftParticles": "Disable",
+    "FrameSize": {
+      "Width": 32,
+      "Height": 32
+    },
+    "InitialAnimationFrame": {
+      "Scale": {
+        "X": {
+          "Min": 0.28,
+          "Max": 0.42
+        },
+        "Y": {
+          "Min": 0.28,
+          "Max": 0.42
+        }
+      },
+      "Opacity": 1.0,
+      "Rotation": {
+        "Z": {
+          "Min": 45,
+          "Max": 45
+        }
+      },
+      "FrameIndex": {
+        "Min": 0,
+        "Max": 3
+      }
+    },
+    "Animation": {
+      "0": {
+        "Opacity": 1,
+        "Scale": {
+          "X": {
+            "Min": 0.4,
+            "Max": 0.4
+          },
+          "Y": {
+            "Min": 0.4,
+            "Max": 0.4
+          }
+        }
+      },
+      "20": {
+        "Opacity": 1,
+        "Scale": {
+          "X": {
+            "Min": 1,
+            "Max": 1
+          },
+          "Y": {
+            "Min": 1,
+            "Max": 1
+          }
+        }
+      },
+      "65": {
+        "Opacity": 1,
+        "Scale": {
+          "X": {
+            "Min": 1,
+            "Max": 1
+          },
+          "Y": {
+            "Min": 1,
+            "Max": 1
+          }
+        }
+      },
+      "100": {
+        "Opacity": 0,
+        "Scale": {
+          "X": {
+            "Min": 0.5,
+            "Max": 0.5
+          },
+          "Y": {
+            "Min": 0.5,
+            "Max": 0.5
+          }
+        }
+      }
+    }
+  }
+}

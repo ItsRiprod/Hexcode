@@ -1,0 +1,24 @@
+{
+  "LifeSpan": 0,
+  "CullDistance": 100.0,
+  "BoundingRadius": 2,
+  "IsImportant": false,
+  "Spawners": [
+    {
+      "SpawnerId": "Life_Sustain_Mist",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Life_Sustain_Motes",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Life_Sustain_Glow",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Life_Sustain_Leaves",
+      "FixedRotation": true
+    }
+  ]
+}

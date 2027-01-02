@@ -1,0 +1,17 @@
+{
+  "Parent": "Mend_Pulse_Leaf_2_1",
+  "InitialVelocity": {
+    "Yaw": {
+      "Min": -160.0,
+      "Max": -160.0
+    },
+    "Pitch": {
+      "Min": 0.0,
+      "Max": 0.0
+    },
+    "Speed": {
+      "Min": 0.05,
+      "Max": 0.05
+    }
+  }
+}

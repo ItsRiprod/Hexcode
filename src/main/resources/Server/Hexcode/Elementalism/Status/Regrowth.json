@@ -6,7 +6,7 @@
     "Sustain": {
       "Pulse": [
         {
-          "SystemId": "Hexcode_Grow_Effect"
+          "SystemId": "Regrowth_Block_Pulse"
         }
       ],
       "Interval": 2.0

@@ -1,0 +1,194 @@
+{
+  "LifeSpan": 3.65,
+  "CullDistance": 100.0,
+  "BoundingRadius": 3,
+  "IsImportant": false,
+  "Spawners": [
+    {
+      "SpawnerId": "Life_Pulse_Mist",
+      "LifeSpan": {
+        "Min": 1.65,
+        "Max": 1.65
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Life_Pulse_Motes",
+      "LifeSpan": {
+        "Min": 1.65,
+        "Max": 1.65
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Life_Pulse_Warp",
+      "LifeSpan": {
+        "Min": 1.65,
+        "Max": 1.65
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Mend_Pulse_Leaf_1_1",
+      "PositionOffset": {
+        "X": 0.68,
+        "Y": 0.15,
+        "Z": 0.0
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Mend_Pulse_Leaf_1_2",
+      "PositionOffset": {
+        "X": 0.521,
+        "Y": 0.15,
+        "Z": 0.437
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Mend_Pulse_Leaf_1_3",
+      "PositionOffset": {
+        "X": 0.118,
+        "Y": 0.15,
+        "Z": 0.67
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Mend_Pulse_Leaf_1_4",
+      "PositionOffset": {
+        "X": -0.34,
+        "Y": 0.15,
+        "Z": 0.589
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Mend_Pulse_Leaf_1_5",
+      "PositionOffset": {
+        "X": -0.639,
+        "Y": 0.15,
+        "Z": 0.233
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Mend_Pulse_Leaf_1_6",
+      "PositionOffset": {
+        "X": -0.639,
+        "Y": 0.15,
+        "Z": -0.233
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Mend_Pulse_Leaf_1_7",
+      "PositionOffset": {
+        "X": -0.34,
+        "Y": 0.15,
+        "Z": -0.589
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Mend_Pulse_Leaf_1_8",
+      "PositionOffset": {
+        "X": 0.118,
+        "Y": 0.15,
+        "Z": -0.67
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Mend_Pulse_Leaf_1_9",
+      "PositionOffset": {
+        "X": 0.521,
+        "Y": 0.15,
+        "Z": -0.437
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Mend_Pulse_Leaf_2_1",
+      "PositionOffset": {
+        "X": 0.639,
+        "Y": 0.05,
+        "Z": 0.233
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Mend_Pulse_Leaf_2_2",
+      "PositionOffset": {
+        "X": 0.34,
+        "Y": 0.05,
+        "Z": 0.589
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Mend_Pulse_Leaf_2_3",
+      "PositionOffset": {
+        "X": -0.118,
+        "Y": 0.05,
+        "Z": 0.67
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Mend_Pulse_Leaf_2_4",
+      "PositionOffset": {
+        "X": -0.521,
+        "Y": 0.05,
+        "Z": 0.437
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Mend_Pulse_Leaf_2_5",
+      "PositionOffset": {
+        "X": -0.68,
+        "Y": 0.05,
+        "Z": 0.0
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Mend_Pulse_Leaf_2_6",
+      "PositionOffset": {
+        "X": -0.521,
+        "Y": 0.05,
+        "Z": -0.437
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Mend_Pulse_Leaf_2_7",
+      "PositionOffset": {
+        "X": -0.118,
+        "Y": 0.05,
+        "Z": -0.67
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Mend_Pulse_Leaf_2_8",
+      "PositionOffset": {
+        "X": 0.34,
+        "Y": 0.05,
+        "Z": -0.589
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Mend_Pulse_Leaf_2_9",
+      "PositionOffset": {
+        "X": 0.639,
+        "Y": 0.05,
+        "Z": -0.233
+      },
+      "FixedRotation": true
+    }
+  ]
+}

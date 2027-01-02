@@ -1,0 +1,50 @@
+{
+  "LifeSpan": 4.45,
+  "CullDistance": 100.0,
+  "BoundingRadius": 3,
+  "IsImportant": false,
+  "Spawners": [
+    {
+      "SpawnerId": "Life_Pulse_Mist",
+      "LifeSpan": {
+        "Min": 2.45,
+        "Max": 2.45
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Bloom_Pulse_Pollen",
+      "LifeSpan": {
+        "Min": 2.45,
+        "Max": 2.45
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Life_Pulse_Warp",
+      "LifeSpan": {
+        "Min": 2.45,
+        "Max": 2.45
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Bloom_Pulse_Petal",
+      "PositionOffset": {
+        "X": -0.507,
+        "Y": 0.413,
+        "Z": -0.425
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Bloom_Pulse_Leaf",
+      "PositionOffset": {
+        "X": -0.507,
+        "Y": 0.413,
+        "Z": -0.425
+      },
+      "FixedRotation": true
+    }
+  ]
+}

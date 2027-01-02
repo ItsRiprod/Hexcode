@@ -1,0 +1,17 @@
+{
+  "Parent": "Mend_Hit_Petal_1",
+  "InitialVelocity": {
+    "Yaw": {
+      "Min": -180.0,
+      "Max": -180.0
+    },
+    "Pitch": {
+      "Min": 30,
+      "Max": 30
+    },
+    "Speed": {
+      "Min": 4.2,
+      "Max": 4.2
+    }
+  }
+}

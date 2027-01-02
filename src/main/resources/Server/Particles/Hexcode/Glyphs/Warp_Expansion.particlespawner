@@ -13,12 +13,12 @@
   }],
   "Particle": {
     "Texture": "Particles/Textures/Basic/Ball2.png",
-    "FrameSize": { "Width": 32, "Height": 32 },
+    "FrameSize": { "Width": 64, "Height": 64 },
     "ScaleRatioConstraint": "OneToOne",
     "Animation": {
-      "0": { "Opacity": 1.0, "Color": "#ffffff", "Scale": { "X": { "Min": 0.15, "Max": 0.15 }, "Y": { "Min": 0.15, "Max": 0.15 } } },
-      "50": { "Opacity": 0.5, "Color": "#ffffff", "Scale": { "X": { "Min": 0.1, "Max": 0.1 }, "Y": { "Min": 0.1, "Max": 0.1 } } },
-      "100": { "Opacity": 0, "Color": "#ffffff", "Scale": { "X": { "Min": 0.03, "Max": 0.03 }, "Y": { "Min": 0.03, "Max": 0.03 } } }
+      "0": { "Opacity": 1.0, "Color": "#ffffff", "Scale": { "X": { "Min": 0.075, "Max": 0.075 }, "Y": { "Min": 0.075, "Max": 0.075 } } },
+      "50": { "Opacity": 0.5, "Color": "#ffffff", "Scale": { "X": { "Min": 0.05, "Max": 0.05 }, "Y": { "Min": 0.05, "Max": 0.05 } } },
+      "100": { "Opacity": 0, "Color": "#ffffff", "Scale": { "X": { "Min": 0.015, "Max": 0.015 }, "Y": { "Min": 0.015, "Max": 0.015 } } }
     }
   }
 }

@@ -1,35 +1,37 @@
 {
   "Shape": "Sphere",
-  "RenderMode": "BlendLinear",
+  "RenderMode": "Erosion",
   "ParticleRotationInfluence": "Billboard",
   "LinearFiltering": false,
   "LightInfluence": 0.0,
-  "MaxConcurrentParticles": 12,
+  "MaxConcurrentParticles": 3,
   "ParticleLifeSpan": {
-    "Min": 0.4,
-    "Max": 0.5
+    "Min": 0.5,
+    "Max": 0.7
   },
+  "TrailSpawnerPositionMultiplier": 0.0,
+  "TrailSpawnerRotationMultiplier": 0.0,
   "SpawnBurst": true,
   "SpawnRate": {
-    "Min": 12,
-    "Max": 12
+    "Min": 3,
+    "Max": 3
   },
   "WaveDelay": {
-    "Min": 1,
-    "Max": 1
+    "Min": 2.4,
+    "Max": 2.4
   },
   "EmitOffset": {
     "X": {
-      "Min": 0.44,
-      "Max": 0.52
+      "Min": 0.3,
+      "Max": 0.45
     },
     "Y": {
-      "Min": 0.44,
-      "Max": 0.52
+      "Min": 0.3,
+      "Max": 0.45
     },
     "Z": {
-      "Min": 0.44,
-      "Max": 0.52
+      "Min": 0.3,
+      "Max": 0.45
     }
   },
   "UseEmitDirection": true,
@@ -43,40 +45,42 @@
       "Max": 90
     },
     "Speed": {
-      "Min": 2.4,
-      "Max": 6.4
+      "Min": 1.5,
+      "Max": 3.0
     }
   },
-  "TrailSpawnerPositionMultiplier": 0.0,
-  "TrailSpawnerRotationMultiplier": 0.0,
   "Attractors": [
     {
       "LinearAcceleration": {
         "X": 0.0,
-        "Y": 0.0,
+        "Y": -3.0,
         "Z": 0.0
       },
       "DampingMultiplier": {
-        "X": 0.25,
-        "Y": 0.25,
-        "Z": 0.25
+        "X": 0.85,
+        "Y": 0.95,
+        "Z": 0.85
       }
     }
   ],
   "Particle": {
-    "Texture": "Particles/Textures/Shapes/Glass.png",
+    "Texture": "Particles/Textures/Ice/Icepart.png",
+    "FrameSize": {
+      "Width": 32,
+      "Height": 32
+    },
     "ScaleRatioConstraint": "None",
     "SoftParticles": "Disable",
     "UVOption": "RandomFlipU",
     "InitialAnimationFrame": {
       "Scale": {
         "X": {
-          "Min": 0.3,
-          "Max": 0.5
+          "Min": 0.24,
+          "Max": 0.38
         },
         "Y": {
-          "Min": 0.3,
-          "Max": 0.5
+          "Min": 0.24,
+          "Max": 0.38
         }
       },
       "Opacity": 1.0,
@@ -96,12 +100,12 @@
         "Opacity": 0.0,
         "Scale": {
           "X": {
-            "Min": 0.4,
-            "Max": 0.4
+            "Min": 0.6,
+            "Max": 0.6
           },
           "Y": {
-            "Min": 0.4,
-            "Max": 0.4
+            "Min": 0.6,
+            "Max": 0.6
           }
         },
         "FrameIndex": {
@@ -109,7 +113,7 @@
           "Max": 3
         }
       },
-      "5": {
+      "6": {
         "Opacity": 1.0,
         "Scale": {
           "X": {
@@ -126,7 +130,7 @@
           "Max": 3
         }
       },
-      "12": {
+      "14": {
         "Opacity": 1.0,
         "Scale": {
           "X": {
@@ -143,7 +147,7 @@
           "Max": 3
         }
       },
-      "93": {
+      "60": {
         "Opacity": 1.0,
         "Scale": {
           "X": {
@@ -164,12 +168,12 @@
         "Opacity": 0.0,
         "Scale": {
           "X": {
-            "Min": 0.9,
-            "Max": 0.9
+            "Min": 0.7,
+            "Max": 0.7
           },
           "Y": {
-            "Min": 0.9,
-            "Max": 0.9
+            "Min": 0.7,
+            "Max": 0.7
           }
         },
         "FrameIndex": {
@@ -177,15 +181,6 @@
           "Max": 3
         }
       }
-    },
-    "FrameSize": {
-      "Width": 32,
-      "Height": 32
     }
-  },
-  "TotalParticles": {
-    "Min": 12,
-    "Max": 12
-  },
-  "LifeSpan": 0.1
+  }
 }

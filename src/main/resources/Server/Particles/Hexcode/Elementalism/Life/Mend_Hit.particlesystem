@@ -1,0 +1,72 @@
+{
+  "LifeSpan": 1.3,
+  "CullDistance": 100.0,
+  "BoundingRadius": 3,
+  "IsImportant": false,
+  "Spawners": [
+    {
+      "SpawnerId": "Mend_Hit_Petal_1",
+      "PositionOffset": {
+        "X": 0,
+        "Y": -0.75,
+        "Z": 0
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Mend_Hit_Petal_2",
+      "PositionOffset": {
+        "X": 0,
+        "Y": -0.75,
+        "Z": 0
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Mend_Hit_Petal_3",
+      "PositionOffset": {
+        "X": 0,
+        "Y": -0.75,
+        "Z": 0
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Mend_Hit_Petal_4",
+      "PositionOffset": {
+        "X": 0,
+        "Y": -0.75,
+        "Z": 0
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Mend_Hit_Petal_5",
+      "PositionOffset": {
+        "X": 0,
+        "Y": -0.75,
+        "Z": 0
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Mend_Hit_Petal_6",
+      "PositionOffset": {
+        "X": 0,
+        "Y": -0.75,
+        "Z": 0
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Mend_Hit_Signs",
+      "PositionOffset": {
+        "X": 0,
+        "Y": 0.1,
+        "Z": 0
+      },
+      "StartDelay": 0.2,
+      "FixedRotation": true
+    }
+  ]
+}

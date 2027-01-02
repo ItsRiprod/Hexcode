@@ -1,0 +1,123 @@
+{
+  "LifeSpan": 2.4,
+  "CullDistance": 100.0,
+  "BoundingRadius": 3,
+  "IsImportant": false,
+  "Spawners": [
+    {
+      "SpawnerId": "Bloom_Hit_Cleanse",
+      "PositionOffset": {
+        "X": 0,
+        "Y": -0.2,
+        "Z": 0
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Bloom_Hit_Ring",
+      "PositionOffset": {
+        "X": 0,
+        "Y": -0.4,
+        "Z": 0
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Bloom_Hit_Petal_1",
+      "PositionOffset": {
+        "X": 0,
+        "Y": -0.4,
+        "Z": 0
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Bloom_Hit_Petal_2",
+      "PositionOffset": {
+        "X": 0,
+        "Y": -0.4,
+        "Z": 0
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Bloom_Hit_Petal_3",
+      "PositionOffset": {
+        "X": 0,
+        "Y": -0.4,
+        "Z": 0
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Bloom_Hit_Petal_4",
+      "PositionOffset": {
+        "X": 0,
+        "Y": -0.4,
+        "Z": 0
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Bloom_Hit_Petal_5",
+      "PositionOffset": {
+        "X": 0,
+        "Y": -0.4,
+        "Z": 0
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Bloom_Hit_Petal_6",
+      "PositionOffset": {
+        "X": 0,
+        "Y": -0.4,
+        "Z": 0
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Bloom_Hit_Petal_7",
+      "PositionOffset": {
+        "X": 0,
+        "Y": -0.4,
+        "Z": 0
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Bloom_Hit_Petal_8",
+      "PositionOffset": {
+        "X": 0,
+        "Y": -0.4,
+        "Z": 0
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Bloom_Hit_Scatter",
+      "StartDelay": 0.1,
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Bloom_Hit_Grass",
+      "PositionOffset": {
+        "X": 0,
+        "Y": -0.4,
+        "Z": 0
+      },
+      "StartDelay": 0.5,
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Bloom_Hit_Flowers",
+      "PositionOffset": {
+        "X": 0,
+        "Y": -0.4,
+        "Z": 0
+      },
+      "StartDelay": 0.55,
+      "FixedRotation": true
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "LifeSpan": 0.55,
+  "CullDistance": 100.0,
+  "BoundingRadius": 3,
+  "IsImportant": false,
+  "Spawners": [
+    {
+      "SpawnerId": "Mend_Start_Glow",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Mend_Start_Leaf_1",
+      "PositionOffset": {
+        "X": 0.45,
+        "Y": 0,
+        "Z": 0.0
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Mend_Start_Leaf_2",
+      "PositionOffset": {
+        "X": 0.318,
+        "Y": 0,
+        "Z": 0.318
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Mend_Start_Leaf_3",
+      "PositionOffset": {
+        "X": 0.0,
+        "Y": 0,
+        "Z": 0.45
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Mend_Start_Leaf_4",
+      "PositionOffset": {
+        "X": -0.318,
+        "Y": 0,
+        "Z": 0.318
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Mend_Start_Leaf_5",
+      "PositionOffset": {
+        "X": -0.45,
+        "Y": 0,
+        "Z": 0.0
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Mend_Start_Leaf_6",
+      "PositionOffset": {
+        "X": -0.318,
+        "Y": 0,
+        "Z": -0.318
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Mend_Start_Leaf_7",
+      "PositionOffset": {
+        "X": -0.0,
+        "Y": 0,
+        "Z": -0.45
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Mend_Start_Leaf_8",
+      "PositionOffset": {
+        "X": 0.318,
+        "Y": 0,
+        "Z": -0.318
+      },
+      "FixedRotation": true
+    }
+  ]
+}

@@ -5,20 +5,44 @@
   "IsImportant": false,
   "Spawners": [
     {
-      "SpawnerId": "Snap_Sustain_Web",
+      "SpawnerId": "Snap_Sustain_Ring",
       "FixedRotation": true
     },
     {
-      "SpawnerId": "Snap_Sustain_Veins",
+      "SpawnerId": "Snap_Sustain_Ring",
+      "StartDelay": 3.2,
       "FixedRotation": true
     },
     {
-      "SpawnerId": "Snap_Sustain_Glass",
-      "StartDelay": 1.15,
+      "SpawnerId": "Snap_Sustain_Crack",
+      "StartDelay": 0.4,
       "FixedRotation": true
     },
     {
-      "SpawnerId": "Ice_Glint_Sharp",
+      "SpawnerId": "Snap_Sustain_Crack",
+      "StartDelay": 2.8,
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Snap_Sustain_Frost",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Snap_Sustain_Sparkle",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Snap_Sustain_Bits",
+      "StartDelay": 2.8,
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Ice_Sustain_Motes",
+      "PositionOffset": {
+        "X": 0,
+        "Y": 0.3,
+        "Z": 0
+      },
       "FixedRotation": true
     }
   ]

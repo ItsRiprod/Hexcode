@@ -1,0 +1,44 @@
+{
+  "LifeSpan": 2.1,
+  "CullDistance": 100.0,
+  "BoundingRadius": 3,
+  "IsImportant": false,
+  "Spawners": [
+    {
+      "SpawnerId": "Regrowth_Hit_Vine_1",
+      "PositionOffset": {
+        "X": 0.62,
+        "Y": -0.9,
+        "Z": 0
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Regrowth_Hit_Vine_2",
+      "PositionOffset": {
+        "X": -0.62,
+        "Y": -0.9,
+        "Z": 0
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Regrowth_Hit_Leaf_1",
+      "PositionOffset": {
+        "X": 0.62,
+        "Y": -0.9,
+        "Z": 0
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Regrowth_Hit_Leaf_2",
+      "PositionOffset": {
+        "X": -0.62,
+        "Y": -0.9,
+        "Z": 0
+      },
+      "FixedRotation": true
+    }
+  ]
+}

@@ -1,25 +1,25 @@
 {
-  "LifeSpan": 0.74,
+  "LifeSpan": 1.0,
   "CullDistance": 100.0,
   "BoundingRadius": 2,
   "IsImportant": false,
   "Spawners": [
     {
-      "SpawnerId": "Snap_Pulse_Web",
+      "SpawnerId": "Snap_Pulse_Crack",
       "FixedRotation": true
     },
     {
-      "SpawnerId": "Snap_Pulse_Veins",
+      "SpawnerId": "Snap_Pulse_Frost",
       "FixedRotation": true
     },
     {
-      "SpawnerId": "Snap_Pulse_Glass",
-      "StartDelay": 0.24,
+      "SpawnerId": "Snap_Pulse_Bits",
+      "StartDelay": 0.15,
       "FixedRotation": true
     },
     {
-      "SpawnerId": "Ice_Pulse_Flash",
-      "StartDelay": 0.24,
+      "SpawnerId": "Snap_Pulse_Sparkle",
+      "StartDelay": 0.15,
       "FixedRotation": true
     }
   ]

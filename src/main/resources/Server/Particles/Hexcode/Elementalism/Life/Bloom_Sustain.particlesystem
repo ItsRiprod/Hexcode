@@ -1,0 +1,42 @@
+{
+  "LifeSpan": 0,
+  "CullDistance": 100.0,
+  "BoundingRadius": 2,
+  "IsImportant": false,
+  "Spawners": [
+    {
+      "SpawnerId": "Life_Sustain_Mist",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Bloom_Sustain_Pollen",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Life_Sustain_Warp",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Bloom_Sustain_Glow",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Bloom_Sustain_Petal",
+      "PositionOffset": {
+        "X": -0.325,
+        "Y": 0.265,
+        "Z": -0.273
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Bloom_Sustain_Leaf",
+      "PositionOffset": {
+        "X": -0.325,
+        "Y": 0.265,
+        "Z": -0.273
+      },
+      "FixedRotation": true
+    }
+  ]
+}

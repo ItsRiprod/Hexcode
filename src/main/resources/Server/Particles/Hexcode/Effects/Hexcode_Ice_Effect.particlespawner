@@ -19,13 +19,13 @@
   },
   "Particle": {
     "Texture": "Particles/Hexcode/Glyphs/glyph_ice.png",
-    "FrameSize": { "Width": 32, "Height": 32 },
+    "FrameSize": { "Width": 128, "Height": 128 },
     "ScaleRatioConstraint": "OneToOne",
     "Animation": {
       "0": {
         "Scale": {
-          "X": { "Min": 0.06, "Max": 0.1 },
-          "Y": { "Min": 0.06, "Max": 0.1 }
+          "X": { "Min": 0.015, "Max": 0.025 },
+          "Y": { "Min": 0.015, "Max": 0.025 }
         },
         "Opacity": 0
       },
@@ -34,8 +34,8 @@
       "100": {
         "Opacity": 0,
         "Scale": {
-          "X": { "Min": 0.03, "Max": 0.05 },
-          "Y": { "Min": 0.03, "Max": 0.05 }
+          "X": { "Min": 0.0075, "Max": 0.0125 },
+          "Y": { "Min": 0.0075, "Max": 0.0125 }
         }
       }
     }

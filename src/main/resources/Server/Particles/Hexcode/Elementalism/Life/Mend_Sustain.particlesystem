@@ -1,0 +1,150 @@
+{
+  "LifeSpan": 0,
+  "CullDistance": 100.0,
+  "BoundingRadius": 2,
+  "IsImportant": false,
+  "Spawners": [
+    {
+      "SpawnerId": "Life_Sustain_Mist",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Life_Sustain_Motes",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Life_Sustain_Warp",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Mend_Sustain_Glow",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Mend_Sustain_Leaf_1_1",
+      "PositionOffset": {
+        "X": 0.46,
+        "Y": 0.05,
+        "Z": 0.0
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Mend_Sustain_Leaf_1_2",
+      "PositionOffset": {
+        "X": 0.287,
+        "Y": 0.05,
+        "Z": 0.36
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Mend_Sustain_Leaf_1_3",
+      "PositionOffset": {
+        "X": -0.102,
+        "Y": 0.05,
+        "Z": 0.448
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Mend_Sustain_Leaf_1_4",
+      "PositionOffset": {
+        "X": -0.414,
+        "Y": 0.05,
+        "Z": 0.2
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Mend_Sustain_Leaf_1_5",
+      "PositionOffset": {
+        "X": -0.414,
+        "Y": 0.05,
+        "Z": -0.2
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Mend_Sustain_Leaf_1_6",
+      "PositionOffset": {
+        "X": -0.102,
+        "Y": 0.05,
+        "Z": -0.448
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Mend_Sustain_Leaf_1_7",
+      "PositionOffset": {
+        "X": 0.287,
+        "Y": 0.05,
+        "Z": -0.36
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Mend_Sustain_Leaf_2_1",
+      "PositionOffset": {
+        "X": 0.414,
+        "Y": -0.05,
+        "Z": 0.2
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Mend_Sustain_Leaf_2_2",
+      "PositionOffset": {
+        "X": 0.102,
+        "Y": -0.05,
+        "Z": 0.448
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Mend_Sustain_Leaf_2_3",
+      "PositionOffset": {
+        "X": -0.287,
+        "Y": -0.05,
+        "Z": 0.36
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Mend_Sustain_Leaf_2_4",
+      "PositionOffset": {
+        "X": -0.46,
+        "Y": -0.05,
+        "Z": 0.0
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Mend_Sustain_Leaf_2_5",
+      "PositionOffset": {
+        "X": -0.287,
+        "Y": -0.05,
+        "Z": -0.36
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Mend_Sustain_Leaf_2_6",
+      "PositionOffset": {
+        "X": 0.102,
+        "Y": -0.05,
+        "Z": -0.448
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Mend_Sustain_Leaf_2_7",
+      "PositionOffset": {
+        "X": 0.414,
+        "Y": -0.05,
+        "Z": -0.2
+      },
+      "FixedRotation": true
+    }
+  ]
+}

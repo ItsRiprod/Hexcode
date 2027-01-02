@@ -1,0 +1,68 @@
+{
+  "LifeSpan": 3.65,
+  "CullDistance": 100.0,
+  "BoundingRadius": 3,
+  "IsImportant": false,
+  "Spawners": [
+    {
+      "SpawnerId": "Life_Pulse_Mist",
+      "LifeSpan": {
+        "Min": 1.65,
+        "Max": 1.65
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Life_Pulse_Motes",
+      "LifeSpan": {
+        "Min": 1.65,
+        "Max": 1.65
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Life_Pulse_Warp",
+      "LifeSpan": {
+        "Min": 1.65,
+        "Max": 1.65
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Regrowth_Pulse_Vine_1",
+      "PositionOffset": {
+        "X": 0.66,
+        "Y": -0.95,
+        "Z": 0
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Regrowth_Pulse_Vine_2",
+      "PositionOffset": {
+        "X": -0.66,
+        "Y": -0.95,
+        "Z": 0
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Regrowth_Pulse_Leaf_1",
+      "PositionOffset": {
+        "X": 0.66,
+        "Y": -0.95,
+        "Z": 0
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Regrowth_Pulse_Leaf_2",
+      "PositionOffset": {
+        "X": -0.66,
+        "Y": -0.95,
+        "Z": 0
+      },
+      "FixedRotation": true
+    }
+  ]
+}

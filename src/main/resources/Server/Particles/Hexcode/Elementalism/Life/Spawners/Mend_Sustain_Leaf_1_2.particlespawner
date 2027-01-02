@@ -1,0 +1,17 @@
+{
+  "Parent": "Mend_Sustain_Leaf_1_1",
+  "InitialVelocity": {
+    "Yaw": {
+      "Min": 128.6,
+      "Max": 128.6
+    },
+    "Pitch": {
+      "Min": 0.0,
+      "Max": 0.0
+    },
+    "Speed": {
+      "Min": 0.05,
+      "Max": 0.05
+    }
+  }
+}

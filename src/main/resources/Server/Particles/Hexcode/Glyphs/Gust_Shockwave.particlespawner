@@ -46,7 +46,7 @@
     "Texture": "Particles/Textures/Basic/Ray.png",
     "FrameSize": {
       "Width": 32,
-      "Height": 32
+      "Height": 96
     },
     "ScaleRatioConstraint": "OneToOne",
     "Animation": {

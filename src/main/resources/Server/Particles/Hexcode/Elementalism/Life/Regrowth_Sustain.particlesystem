@@ -1,0 +1,60 @@
+{
+  "LifeSpan": 0,
+  "CullDistance": 100.0,
+  "BoundingRadius": 2,
+  "IsImportant": false,
+  "Spawners": [
+    {
+      "SpawnerId": "Life_Sustain_Mist",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Life_Sustain_Motes",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Life_Sustain_Warp",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Regrowth_Sustain_Glow",
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Regrowth_Sustain_Vine_1",
+      "PositionOffset": {
+        "X": 0.42,
+        "Y": -0.5,
+        "Z": 0
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Regrowth_Sustain_Vine_2",
+      "PositionOffset": {
+        "X": -0.42,
+        "Y": -0.5,
+        "Z": 0
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Regrowth_Sustain_Leaf_1",
+      "PositionOffset": {
+        "X": 0.42,
+        "Y": -0.5,
+        "Z": 0
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Regrowth_Sustain_Leaf_2",
+      "PositionOffset": {
+        "X": -0.42,
+        "Y": -0.5,
+        "Z": 0
+      },
+      "FixedRotation": true
+    }
+  ]
+}

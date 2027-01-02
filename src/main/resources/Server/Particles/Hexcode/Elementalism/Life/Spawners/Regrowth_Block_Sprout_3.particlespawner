@@ -1,0 +1,17 @@
+{
+  "Parent": "Regrowth_Block_Sprout_1",
+  "InitialVelocity": {
+    "Yaw": {
+      "Min": -90.0,
+      "Max": -90.0
+    },
+    "Pitch": {
+      "Min": 62,
+      "Max": 62
+    },
+    "Speed": {
+      "Min": 1.6,
+      "Max": 1.6
+    }
+  }
+}

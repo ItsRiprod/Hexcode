@@ -11,11 +11,11 @@
   "InitialVelocity": { "Yaw": { "Min": 0, "Max": 360 }, "Pitch": { "Min": 0, "Max": 360 }, "Speed": { "Min": 0.5, "Max": 1.5 } },
   "Particle": {
     "Texture": "Particles/Textures/Basic/Glow_Noise.png",
-    "FrameSize": { "Width": 32, "Height": 32 },
+    "FrameSize": { "Width": 64, "Height": 64 },
     "ScaleRatioConstraint": "OneToOne",
     "Animation": {
-      "0": { "Opacity": 1.0, "Color": "#ffffff", "Scale": { "X": { "Min": 0.05, "Max": 0.15 }, "Y": { "Min": 0.05, "Max": 0.15 } } },
-      "100": { "Opacity": 0, "Color": "#ffffff", "Scale": { "X": { "Min": 0.02, "Max": 0.05 }, "Y": { "Min": 0.02, "Max": 0.05 } } }
+      "0": { "Opacity": 1.0, "Color": "#ffffff", "Scale": { "X": { "Min": 0.025, "Max": 0.075 }, "Y": { "Min": 0.025, "Max": 0.075 } } },
+      "100": { "Opacity": 0, "Color": "#ffffff", "Scale": { "X": { "Min": 0.01, "Max": 0.025 }, "Y": { "Min": 0.01, "Max": 0.025 } } }
     }
   }
 }

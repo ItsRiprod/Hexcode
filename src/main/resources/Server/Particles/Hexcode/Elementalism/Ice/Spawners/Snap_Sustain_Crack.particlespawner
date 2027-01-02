@@ -4,22 +4,22 @@
   "ParticleRotationInfluence": "Billboard",
   "LinearFiltering": false,
   "LightInfluence": 0.0,
-  "MaxConcurrentParticles": 2,
+  "MaxConcurrentParticles": 1,
   "ParticleLifeSpan": {
-    "Min": 1.2,
-    "Max": 1.2
-  },
-  "SpawnBurst": true,
-  "SpawnRate": {
-    "Min": 2,
-    "Max": 2
-  },
-  "WaveDelay": {
-    "Min": 1.2,
-    "Max": 1.2
+    "Min": 3.0,
+    "Max": 3.0
   },
   "TrailSpawnerPositionMultiplier": 0.0,
   "TrailSpawnerRotationMultiplier": 0.0,
+  "SpawnBurst": true,
+  "SpawnRate": {
+    "Min": 1,
+    "Max": 1
+  },
+  "WaveDelay": {
+    "Min": 4.8,
+    "Max": 4.8
+  },
   "Particle": {
     "Texture": "Particles/Textures/Rnd/Cracks5123.png",
     "ScaleRatioConstraint": "None",
@@ -28,12 +28,12 @@
     "InitialAnimationFrame": {
       "Scale": {
         "X": {
-          "Min": 0.13,
-          "Max": 0.15
+          "Min": 0.12,
+          "Max": 0.14
         },
         "Y": {
-          "Min": 0.13,
-          "Max": 0.15
+          "Min": 0.12,
+          "Max": 0.14
         }
       },
       "Opacity": 1.0,
@@ -49,69 +49,17 @@
         "Opacity": 0.0,
         "Scale": {
           "X": {
-            "Min": 0.5,
-            "Max": 0.5
+            "Min": 1.0,
+            "Max": 1.0
           },
           "Y": {
-            "Min": 0.5,
-            "Max": 0.5
+            "Min": 1.0,
+            "Max": 1.0
           }
         }
       },
-      "2": {
-        "Opacity": 1.0,
-        "Scale": {
-          "X": {
-            "Min": 0.5,
-            "Max": 0.5
-          },
-          "Y": {
-            "Min": 0.5,
-            "Max": 0.5
-          }
-        }
-      },
-      "24": {
-        "Opacity": 1.0,
-        "Scale": {
-          "X": {
-            "Min": 0.5,
-            "Max": 0.5
-          },
-          "Y": {
-            "Min": 0.5,
-            "Max": 0.5
-          }
-        }
-      },
-      "26": {
-        "Opacity": 1.0,
-        "Scale": {
-          "X": {
-            "Min": 0.75,
-            "Max": 0.75
-          },
-          "Y": {
-            "Min": 0.75,
-            "Max": 0.75
-          }
-        }
-      },
-      "48": {
-        "Opacity": 1.0,
-        "Scale": {
-          "X": {
-            "Min": 0.75,
-            "Max": 0.75
-          },
-          "Y": {
-            "Min": 0.75,
-            "Max": 0.75
-          }
-        }
-      },
-      "50": {
-        "Opacity": 1.0,
+      "20": {
+        "Opacity": 0.6,
         "Scale": {
           "X": {
             "Min": 1.0,
@@ -123,8 +71,8 @@
           }
         }
       },
-      "96": {
-        "Opacity": 1.0,
+      "80": {
+        "Opacity": 0.6,
         "Scale": {
           "X": {
             "Min": 1.0,

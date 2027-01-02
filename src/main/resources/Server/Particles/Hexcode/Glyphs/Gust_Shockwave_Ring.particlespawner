@@ -26,8 +26,8 @@
   "Particle": {
     "Texture": "Particles/Textures/Circles/Explosion_Shockwave.png",
     "FrameSize": {
-      "Width": 128,
-      "Height": 128
+      "Width": 256,
+      "Height": 256
     },
     "ScaleRatioConstraint": "OneToOne",
     "Animation": {
@@ -39,8 +39,8 @@
             "Max": 0.0
           },
           "Y": {
-            "Min": 0.5,
-            "Max": 0.5
+            "Min": 0.25,
+            "Max": 0.25
           }
         }
       },
@@ -48,12 +48,12 @@
         "Opacity": 0.5,
         "Scale": {
           "X": {
-            "Min": 1.0,
-            "Max": 1.0
+            "Min": 0.5,
+            "Max": 0.5
           },
           "Y": {
-            "Min": 1.0,
-            "Max": 1.0
+            "Min": 0.5,
+            "Max": 0.5
           }
         }
       },
@@ -61,12 +61,12 @@
         "Opacity": 0,
         "Scale": {
           "X": {
-            "Min": 1.5,
-            "Max": 1.5
+            "Min": 0.75,
+            "Max": 0.75
           },
           "Y": {
-            "Min": 1.5,
-            "Max": 1.5
+            "Min": 0.75,
+            "Max": 0.75
           }
         }
       }

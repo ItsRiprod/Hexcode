@@ -1,0 +1,42 @@
+{
+  "LifeSpan": 3.25,
+  "CullDistance": 100.0,
+  "BoundingRadius": 3,
+  "IsImportant": false,
+  "Spawners": [
+    {
+      "SpawnerId": "Life_Pulse_Mist",
+      "LifeSpan": {
+        "Min": 1.25,
+        "Max": 1.25
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Life_Pulse_Motes",
+      "LifeSpan": {
+        "Min": 1.25,
+        "Max": 1.25
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Life_Pulse_Leaves",
+      "PositionOffset": {
+        "X": 0,
+        "Y": 0.85,
+        "Z": 0
+      },
+      "FixedRotation": true
+    },
+    {
+      "SpawnerId": "Life_Pulse_Leaves",
+      "PositionOffset": {
+        "X": 0,
+        "Y": 0.25,
+        "Z": 0
+      },
+      "FixedRotation": true
+    }
+  ]
+}
