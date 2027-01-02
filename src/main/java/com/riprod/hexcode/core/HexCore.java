@@ -83,6 +83,7 @@ import com.riprod.hexcode.core.common.glyphs.component.GlyphComponent;
 import com.riprod.hexcode.core.common.glyphs.icon.GlyphEditorPreview;
 import com.riprod.hexcode.core.common.glyphs.icon.GlyphIconEditorButton;
 import com.riprod.hexcode.core.common.glyphs.icon.GlyphIconStore;
+import com.riprod.hexcode.core.common.glyphs.plugin.GlyphPlugin;
 import com.riprod.hexcode.core.common.glyphs.registry.GlyphAsset;
 import com.riprod.hexcode.core.common.glyphs.variables.BlockVar;
 import com.riprod.hexcode.core.common.glyphs.variables.EntityVar;
@@ -195,35 +196,7 @@ public class HexCore {
                         .loadsAfter(GlyphEffects.class)
                         .loadsBefore(Item.class, Interaction.class, RootInteraction.class)
                         .build());
-        AssetRegistry.register(
-                HytaleAssetStore
-                        .builder(GlyphAsset.class, new DefaultAssetMap<String, GlyphAsset>())
-                        .setPath("Hexcode/Glyphs")
-                        .setCodec(GlyphAsset.CODEC)
-                        .setKeyFunction(GlyphAsset::getId)
-                        .loadsAfter(NodeConfig.class)
-                        .loadsAfter(GlyphEffects.class)
-                        .loadsAfter(ParticleSystem.class)
-                        .loadsAfter(SoundEvent.class)
-                        .loadsAfter(ModelAsset.class)
-                        .loadsAfter(ShapeAsset.class)
-                        .build());
-        AssetRegistry.register(
-                HytaleAssetStore
-                        .builder(ShapeAsset.class, new DefaultAssetMap<String, ShapeAsset>())
-                        .setPath("Hexcode/Shapes")
-                        .setCodec(ShapeAsset.CODEC)
-                        .setKeyFunction(ShapeAsset::getId)
-                        .build());
-        AssetRegistry.register(
-                HytaleAssetStore
-                        .builder(TemplateAsset.class,
-                                new DefaultAssetMap<String, TemplateAsset>())
-                        .setPath("Hexcode/Templates")
-                        .setCodec(TemplateAsset.CODEC)
-                        .setKeyFunction(TemplateAsset::getId)
-                        .loadsAfter(ShapeAsset.class)
-                        .build());
+        registerGlyphAssets();
         AssetRegistry.register(
                 HytaleAssetStore
                         .builder(HexBookAsset.class,
@@ -265,6 +238,47 @@ public class HexCore {
                         .loadsAfter(Item.class)
                         .build());
 
+    }
+
+    @SuppressWarnings("null")
+    private static void registerGlyphAssets() {
+        AssetRegistry.register(
+                HytaleAssetStore
+                        .builder(GlyphPlugin.class, new DefaultAssetMap<String, GlyphPlugin>())
+                        .setPath("Hexcode/Plugins/Glyphs")
+                        .setCodec(GlyphPlugin.CODEC)
+                        .setKeyFunction(GlyphPlugin::getId)
+                        .build());
+        AssetRegistry.register(
+                HytaleAssetStore
+                        .builder(GlyphAsset.class, new DefaultAssetMap<String, GlyphAsset>())
+                        .setPath("Hexcode/Glyphs")
+                        .setCodec(GlyphAsset.CODEC)
+                        .setKeyFunction(GlyphAsset::getId)
+                        .loadsAfter(GlyphPlugin.class)
+                        .loadsAfter(NodeConfig.class)
+                        .loadsAfter(GlyphEffects.class)
+                        .loadsAfter(ParticleSystem.class)
+                        .loadsAfter(SoundEvent.class)
+                        .loadsAfter(ModelAsset.class)
+                        .loadsAfter(ShapeAsset.class)
+                        .build());
+        AssetRegistry.register(
+                HytaleAssetStore
+                        .builder(ShapeAsset.class, new DefaultAssetMap<String, ShapeAsset>())
+                        .setPath("Hexcode/Shapes")
+                        .setCodec(ShapeAsset.CODEC)
+                        .setKeyFunction(ShapeAsset::getId)
+                        .build());
+        AssetRegistry.register(
+                HytaleAssetStore
+                        .builder(TemplateAsset.class,
+                                new DefaultAssetMap<String, TemplateAsset>())
+                        .setPath("Hexcode/Templates")
+                        .setCodec(TemplateAsset.CODEC)
+                        .setKeyFunction(TemplateAsset::getId)
+                        .loadsAfter(ShapeAsset.class)
+                        .build());
     }
 
     private static void registerEntityComponents(JavaPlugin plugin) {

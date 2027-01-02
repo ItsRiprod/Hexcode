@@ -15,15 +15,21 @@ public class GlyphEvent implements IEvent<Void>, ICancellable {
     private final Glyph glyph;
     private final GlyphAsset asset;
     private final HexContext context;
+    private final float baseCost;
     private float costMultiplier = 1f;
     private float costFlat = 0f;
     private float resolvedCost = 0f;
     private boolean cancelled;
 
-    public GlyphEvent(Glyph glyph, GlyphAsset asset, HexContext context) {
+    public GlyphEvent(Glyph glyph, GlyphAsset asset, HexContext context, float baseCost) {
         this.glyph = glyph;
         this.asset = asset;
         this.context = context;
+        this.baseCost = baseCost;
+    }
+
+    public float getBaseCost() {
+        return baseCost;
     }
 
     public Glyph getGlyph() {

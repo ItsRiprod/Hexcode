@@ -35,7 +35,7 @@ public final class SpellMana {
             if (asset == null)
                 continue;
      
-            total += asset.collectMana(glyph, asset);
+            total += asset.manaCost(glyph);
         }
         return total;
     }

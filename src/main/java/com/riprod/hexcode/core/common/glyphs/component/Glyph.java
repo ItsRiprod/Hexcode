@@ -318,7 +318,7 @@ public class Glyph {
 
         hexContext.pushResolving(linked.getId());
         try {
-            HexVar v = requireFinite(linkedAsset.readValue(linked, hexContext));
+            var v = requireFinite(linkedAsset.read(linked, hexContext));
             return v != null ? v : resolveAssetDefault(key, hexContext, defaultSupplier);
         } finally {
             hexContext.popResolving();
@@ -423,7 +423,7 @@ public class Glyph {
 
             hexContext.pushResolving(linked.getId());
             try {
-                HexVar value = requireFinite(linkedAsset.readValue(linked, hexContext));
+                var value = requireFinite(linkedAsset.read(linked, hexContext));
                 if (value != null)
                     resolved.add(value);
             } finally {
